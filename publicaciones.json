@@ -4246,5 +4246,76 @@
   "unipost_id": "7c703895-89ce-4e56-801e-4851a16eb4ea",
   "nota": "publicado en TikTok con UniPost como «Todos»",
   "url": "https://www.tiktok.com/@lacreaciondelrobert"
+ },
+ {
+  "clave": "amb-06-hundimiento",
+  "red": "facebook",
+  "modo": "real",
+  "fecha": "2026-12-05T15:22:17Z",
+  "run": "47535675525",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "1420379534499947",
+  "url": "https://www.facebook.com/reel/1420379534499947",
+  "nota": "ready"
+ },
+ {
+  "clave": "amb-06-hundimiento",
+  "red": "instagram",
+  "modo": "real",
+  "fecha": "2026-12-05T15:22:59Z",
+  "run": "47535675525",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "18657256903012590",
+  "url": "https://www.instagram.com/reel/Dgkl-8DNwBE/"
+ },
+ {
+  "clave": "amb-06-hundimiento",
+  "red": "threads",
+  "modo": "real",
+  "fecha": "2026-12-05T15:24:46Z",
+  "run": "47535675525",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "18470267179186604",
+  "url": "https://www.threads.com/@lacreaciondelrobert/post/DgkmGDsRcn-"
+ },
+ {
+  "clave": "amb-06-hundimiento",
+  "red": "youtube",
+  "modo": "real",
+  "fecha": "2026-12-05T15:25:19Z",
+  "run": "47535675525",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "bfVdKQG9ptI",
+  "url": "https://youtube.com/shorts/bfVdKQG9ptI",
+  "nota": "public"
+ },
+ {
+  "clave": "amb-06-hundimiento",
+  "red": "linkedin",
+  "modo": "real",
+  "fecha": "2026-12-05T15:25:21Z",
+  "run": "47535675525",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "urn:li:ugcPost:7535001459399069697",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7535001459399069697/"
+ },
+ {
+  "clave": "amb-06-hundimiento",
+  "red": "tiktok",
+  "modo": "real",
+  "fecha": "2026-12-05T15:25:42Z",
+  "run": "47535675525",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "v_pub_file~v2-1.7715841141555972148",
+  "via": "unipost",
+  "unipost_id": "351c59ac-e23f-4ac4-bd81-c1c450b58e19",
+  "nota": "publicado en TikTok con UniPost como «Todos»",
+  "url": "https://www.tiktok.com/@lacreaciondelrobert"
  }
 ]
