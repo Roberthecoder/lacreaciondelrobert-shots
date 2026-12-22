@@ -26,7 +26,7 @@ jobs:
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
       LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
-      LINKEDIN_VENCE: '2026-12-28'   # cámbialo cuando Robert regenere el token de LinkedIn (dura 2 meses)
+      LINKEDIN_VENCE: '2027-02-21'   # cámbialo cuando Robert regenere el token de LinkedIn (dura 2 meses)
       TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
     steps:
