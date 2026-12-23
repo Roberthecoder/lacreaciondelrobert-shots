@@ -1,2 +1,13 @@
-# Arreglo del estilo cine (23 dic 2026): letreros completos, sin exceso de zoom, trazos finos limpios
+# Arreglo del estilo cine, en orden de publicación (dic 2026)
 fes-11-nochebuena
+bio-09-cepario
+amb-09-chapala
+fun-24-roya-cafe
+cie-09-atardecer-marte
+qui-09-agua-oxigenada
+ia-09-detectores
+fun-25-papa-irlanda
+fun-26-shiitake
+fes-12-fuegos-artificiales
+bio-10-quimosina
+amb-10-microfibras

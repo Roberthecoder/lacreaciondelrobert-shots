@@ -42,7 +42,7 @@ const CineCtx = React.createContext({ velo: false, a: null });
 function FondoMarca({ color = '#1b2a44', patron = 'puntos', T }) {
   const ctx = React.useContext(CineCtx);
   const comp = typeof useComposition === 'function' ? useComposition() : null;
-  if (ctx && ctx.velo) return <div style={{ position:'absolute', inset:0, background:'rgba(8,12,22,.46)' }}></div>;
+  if (ctx && ctx.velo) return cineFija(<div data-cine-fijo="1" style={{ position:'absolute', inset:0, background:'rgba(8,12,22,.46)' }}></div>, ctx.enc);
   // Disolvencia larga: el fondo de una escena nueva tarda ~1.2 s en volverse sólido, y mientras tanto la escena anterior
   // (que dura 0.9 s más) se sigue viendo detrás. Así no hay pantalla vacía mientras entra el dibujo nuevo.
   const tt = T != null && T !== 0 ? T : (comp ? comp.T : 0);
@@ -97,9 +97,13 @@ function cineEscena(Kit) {
     const A = window.CINE_AJUSTE;
     if (A && !window.CINE_SIN_AJUSTE && comp && comp.CUES) {
       const c = Object.entries(comp.CUES).find(([nom, t]) => A[nom] && t >= p.a - 0.08 && t < p.b - 0.08);
-      if (c) { const [k, dx = 0, dy = 0] = A[c[0]]; enc = { k, dx: KW / 2 * (1 - k) + dx, dy: KH * 0.45 * (1 - k) + dy }; }
+      if (c) { const [k, dx = 0, dy = 0] = A[c[0]]; const e0 = enc || { k: 1, dx: 0, dy: 0 };
+        enc = { k: k * e0.k, dx: k * e0.dx + KW / 2 * (1 - k) + dx, dy: k * e0.dy + KH * 0.45 * (1 - k) + dy }; }   // se suma al encuadre automático
     }
-    const hijos = enc ? <React.Fragment>{enc.dy > 0 ? <div style={{ position:'absolute', inset:0, background:CINE.fondo }}></div> : null}<div style={{ position:'absolute', left:0, top:0, width:KW, height:KH, transform:`translate(${enc.dx}px,${enc.dy}px) scale(${enc.k})`, transformOrigin:'0 0' }}>{p.children}</div></React.Fragment> : p.children;
+    // Los fondos planos de la escena (div inset 0 sin nada adentro) no se encogen con el dibujo: siempre cubren el cuadro.
+    const esFondo = (c) => c && c.type === 'div' && c.props.style && c.props.style.inset === 0 && (c.props.style.background || c.props.style.backgroundColor) && !React.Children.count(c.props.children);
+    const ninos = React.Children.map(p.children, (c) => (esFondo(c) ? cineFija(React.cloneElement(c, { 'data-cine-fijo': '1' }), enc) : c));
+    const hijos = enc ? <React.Fragment><div style={{ position:'absolute', left:0, top:0, width:KW, height:KH, transform:`translate(${enc.dx}px,${enc.dy}px) scale(${enc.k})`, transformOrigin:'0 0' }}>{ninos}</div></React.Fragment> : ninos;
     // El `fondo` de color de la Escena se veía como un destello saturado al entrar (durante la disolvencia): pasa a su versión oscura.
     const fondo = (typeof p.fondo === 'string' && /^#[0-9a-f]{6}$/i.test(p.fondo)) ? cineMix(p.fondo, CINE.fondo, 0.82) : p.fondo;
     if (comp && comp.CUES) (window.CINE_ESCS = window.CINE_ESCS || {})[p.a] = { a: p.a, b: p.b, cues: Object.entries(comp.CUES).filter(([, t]) => t >= p.a - 0.08 && t < p.b - 0.08).map((c) => c[0]) };
@@ -146,7 +150,7 @@ function RobertF() { return null; }
 // perdería. Un contorno oscuro fino la deja legible sobre cualquier color.
 if (typeof document !== 'undefined' && !document.getElementById('cine-css')) {
   const st = document.createElement('style'); st.id = 'cine-css';
-  st.textContent = '.cine-esc div{font-size:34px !important;font-weight:800 !important} svg text{paint-order:stroke;stroke:rgba(7,10,18,.8);stroke-width:.1em;stroke-linejoin:round}'
+  st.textContent = '[data-cine-esc] svg[width="1080"]{overflow:visible} .cine-esc div{font-size:34px !important;font-weight:800 !important} svg text{paint-order:stroke;stroke:rgba(7,10,18,.8);stroke-width:.1em;stroke-linejoin:round}'
     + (CINE_OPC.resplandor ? ' [data-om-exportable-video-with-duration-secs] svg{filter:' + (CINE_OPC.volumen ? 'url(#cine-vol)' : 'drop-shadow(0 0 7px rgba(150,195,255,.30))') + ' saturate(' + CINE_REF.saturacion + ')}' : '');
   document.head.appendChild(st);
 }
@@ -194,10 +198,11 @@ if (typeof document !== 'undefined' && CINE_OPC.volumen && !document.getElementB
   // la pieza del fondo oscuro, así los contornos pueden volver a ser de tinta oscura.
   d.innerHTML = '<svg width="0" height="0"><defs><filter id="cine-vol" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">'
     // «cuerpo» = la silueta sin lo delgado (letras, líneas): el filo y la luz solo tocan piezas con cuerpo, las letras salen limpias
-    + '<feMorphology in="SourceAlpha" operator="erode" radius="7" result="flaco"/><feMorphology in="flaco" operator="dilate" radius="7" result="abierto"/>'
-    + '<feMorphology in="abierto" operator="dilate" radius="' + CINE_VOL.filo + '" result="gordo"/>'
+    // (con dos desenfoques y umbral en vez de feMorphology: se ve igual y el render tarda la tercera parte)
+    + '<feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="b1"/><feComponentTransfer in="b1" result="flaco"><feFuncA type="linear" slope="14" intercept="-12.6"/></feComponentTransfer>'
+    + '<feGaussianBlur in="flaco" stdDeviation="4.5" result="h"/><feComponentTransfer in="h" result="gordo"><feFuncA type="linear" slope="14" intercept="-0.35"/></feComponentTransfer>'
+    + '<feComposite in="gordo" in2="SourceAlpha" operator="in" result="abierto"/>'
     + '<feFlood flood-color="#dfe7ff" flood-opacity="' + CINE_VOL.filoFuerza + '"/><feComposite in2="gordo" operator="in" result="filo"/>'
-    + '<feGaussianBlur in="abierto" stdDeviation="' + CINE_VOL.suave + '" result="h"/>'
     + '<feDiffuseLighting in="h" surfaceScale="' + CINE_VOL.relieve + '" diffuseConstant="1.22" lighting-color="#ffffff" result="dif"><feDistantLight azimuth="232" elevation="56"/></feDiffuseLighting>'
     + '<feComposite in="dif" in2="abierto" operator="in" result="difC"/><feFlood flood-color="#ffffff" result="bl"/><feMerge result="difIn"><feMergeNode in="bl"/><feMergeNode in="difC"/></feMerge>'
     + '<feBlend in="SourceGraphic" in2="difIn" mode="multiply" result="sombra"/>'
@@ -275,8 +280,10 @@ function cineRecorre(el, st, m) {
   const S = st.getBoundingClientRect(), f = S.width / KW, r = el.getBoundingClientRect();
   const l = (r.left - S.left) / f, d = (r.right - S.left) / f;
   if (d < 0 || l > KW) return;                       // está fuera a propósito (va a entrar o ya salió)
+  // el logo vive arriba a la izquierda (x 96–176, y 190–270): ningún letrero se le encima
+  const t0 = (r.top - S.top) / f, t1 = (r.bottom - S.top) / f, junto = t0 < 275 && t1 > 185 && l < 196 && d - l < KW - 196 - m;
   let c = 0;
-  if (d - l > KW - 2 * m) c = KW / 2 - (l + d) / 2; else if (d > KW - m) c = KW - m - d; else if (l < m) c = m - l;
+  if (junto) c = 200 - l; else if (d - l > KW - 2 * m) c = KW / 2 - (l + d) / 2; else if (d > KW - m) c = KW - m - d; else if (l < m) c = m - l;
   if (c) el.style.translate = `${(c * f) / (cineEscala(el) || 1)}px 0px`;
 }
 function useSeguro(m = CINE_SEG) {
@@ -387,9 +394,10 @@ function cineTinta() {
     const lf = +q.fillOpacity * +q.opacity > 0.45 && h.tagName !== 'line' ? cineLum(q.fill) : null, ls = parseFloat(q.strokeWidth) >= 14 ? cineLum(q.stroke) : null;
     return (info[j] = lf == null && ls == null ? null : { lf, ls, r: h.getBoundingClientRect() });
   };
-  const debajo = (i, px, py) => {   // brillo de la última pieza opaca dibujada antes que i y que contiene el punto
+  const escDe = hojas.map((h) => h.closest('[data-cine-esc]'));   // durante una disolvencia, lo de la otra escena no cuenta
+  const debajo = (i, px, py, esc = escDe[i]) => {   // brillo de la última pieza opaca dibujada antes que i y que contiene el punto
     for (let j = i - 1; j >= 0; j--) {
-      const c = dato(j); if (!c || px < c.r.left - 1 || px > c.r.right + 1 || py < c.r.top - 1 || py > c.r.bottom + 1) continue;
+      if (escDe[j] !== esc) continue; const c = dato(j); if (!c || px < c.r.left - 1 || px > c.r.right + 1 || py < c.r.top - 1 || py > c.r.bottom + 1) continue;
       try { const q = new DOMPoint(px, py).matrixTransform(hojas[j].getScreenCTM().inverse());
         if (c.lf != null && hojas[j].isPointInFill(q)) return c.lf; if (c.ls != null && hojas[j].isPointInStroke(q)) return c.ls; } catch (e) {}
     }
@@ -413,7 +421,8 @@ function cineTinta() {
       let px = r.left + r.width / 2, py = r.top + r.height / 2;
       if (!fInk && el.getTotalLength) { try { const q = el.getPointAtLength(el.getTotalLength() * 0.5).matrixTransform(el.getScreenCTM()); px = q.x; py = q.y; } catch (e) {} }
       const own = sInk && !fInk && +cs.fillOpacity > 0.45 ? cineLum(cs.fill) : null, B = own != null ? null : debajo(i, px, py);
-      if (sInk && (own != null ? own > 0.2 : B != null && B > 0.34)) el.style.stroke = CINE_TINTA;
+      const cf = own != null && own <= 0.2 ? cs.fill.match(/\d+/g) : null, calido = cf && +cf[0] > +cf[2] + 8;   // pelo, tierra, madera, boca: oscuros cálidos, con contorno oscuro (el azul noche de las tarjetas conserva su borde claro)
+      if (sInk && (calido || own != null ? calido || own > 0.2 : B != null && B > 0.34)) el.style.stroke = CINE_TINTA;
       if (fInk && B != null && B > 0.34) el.style.fill = CINE_TINTA;
     }
     cineTintaHecha.set(el, clave);
@@ -434,7 +443,7 @@ function cineTinta() {
     let B = null, img = false;
     for (let q = el; q && q !== raiz && B == null; q = q.parentElement) { const c = getComputedStyle(q); if (c.backgroundImage !== 'none' && q !== el.closest('[data-cine-fondo]')) { img = !q.dataset.cineFijo && !/radial-gradient\(90% 60%/.test(c.backgroundImage); if (img) break; } B = cineLum(c.backgroundColor); }
     if (!img) {
-      if (B == null) { const r = el.getBoundingClientRect(); if (r.width < 2) return; B = debajo(hojas.length, r.left + r.width / 2, r.top + r.height / 2); if (B == null) B = 0.06; }
+      if (B == null) { const r = el.getBoundingClientRect(); if (r.width < 2) return; B = debajo(hojas.length, r.left + r.width / 2, r.top + r.height / 2, el.closest('[data-cine-esc]')); if (B == null) B = 0.06; }
       if (L < 0.3 && B < 0.3) el.style.color = CINE.texto; else if (L > 0.72 && B > 0.72) el.style.color = CINE_TINTA;
     }
     cineTintaHecha.set(el, el.style.color);

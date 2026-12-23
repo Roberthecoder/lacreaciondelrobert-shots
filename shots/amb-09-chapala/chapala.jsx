@@ -167,7 +167,7 @@ function ChapalaShot() {
 
       {/* datos y etiquetas */}
       <NumeroGigante T={T} at={K.G + 0.2} until={K.L - 0.2} valor={6} dur={1.2} sufijo=" de 10" etiqueta="litros en Guadalajara:" x={540} y={330} tam={150} color={KC.yellow} />
-      <Chip T={T} at={K.G + 3.2} until={K.L - 0.2} texto="lleno: 8 m en lo más hondo" y={1455} x={640} tam={36} borde={KC.ink} />
+      <Chip T={T} at={K.G + 3.2} until={K.L - 0.2} texto="lleno: 8 m en lo más hondo" y={1580} x={540} tam={36} borde={KC.ink} />
       <Chip T={T} at={K.L + 0.3} until={K.Pl - 0.2} texto="Lago de Chapala · el más grande de México" y={1300} x={540} tam={34} borde={KC.cyan} />
       <Chip T={T} at={K.Pl + 0.4} until={K.P - 0.2} texto="1 m de largo → 0.1 mm de hondo" y={265} x={540} tam={38} borde={KC.ink} />
       <Chip T={T} at={K.Es + 0.3} until={K.M - 0.2} texto="lluvias: sube · secas: baja" y={400} x={540} tam={40} borde={KC.ink} />
