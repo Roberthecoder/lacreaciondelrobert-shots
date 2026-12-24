@@ -109,8 +109,8 @@ function Motivo({ T, at, x, y, titulo, pct, icono, tachar = null, chico = false 
 function Columnas({ T, at, filas, base = 930, alto = 470, max = 893 }) {
   return <>{filas.map((f, i) => { if (T < f.at) return null; const g = kprog(T, f.at, f.at + 1.0, kEase.sale), h = alto * f.valor / max * g;
     return <div key={i} style={{ position:'absolute', left:f.x, top:base - h, width:150, height:h, zIndex:40, background:f.color, border:`6px solid ${KC.ink}`, borderRadius:'16px 16px 0 0', boxShadow:`8px 0 0 ${KC.ink}` }}>
-      <div style={{ position:'absolute', left:'50%', top:-86, transform:'translateX(-50%)', font:`400 74px ${KF.titulo}`, color:KC.ink, whiteSpace:'nowrap' }}>{kformato(Math.round(f.valor * g))}</div>
-      <div style={{ position:'absolute', left:'50%', top:h + 8, transform:'translateX(-50%)', font:`900 28px/1.1 ${KF.texto}`, color:KC.ink, whiteSpace:'nowrap', textAlign:'center' }}>{f.etiqueta}</div>
+      <div style={{ position:'absolute', left:'50%', top:-86, transform:'translateX(-50%)', font:`400 74px ${KF.titulo}`, color:'#dfe7ff', whiteSpace:'nowrap' }}>{kformato(Math.round(f.valor * g))}</div>
+      <div style={{ position:'absolute', left:'50%', top:h + 8, transform:'translateX(-50%)', font:`900 28px/1.1 ${KF.texto}`, color:'#dfe7ff', whiteSpace:'nowrap', textAlign:'center' }}>{f.etiqueta}</div>
     </div>; })}</>;
 }
 // Pastel de los 303.
@@ -153,11 +153,11 @@ function Nazca() {
         <MapaNazca T={T} negros={negros} amarillos={amarillos} />
       </Escena>
       <Chip T={T} at={K.G + 0.15} until={K.O - 0.2} texto="Nazca, Perú · esquema" x={540} y={1535} tam={30} borde={KC.ink} />
-      <div style={{ position:'absolute', left:300, top:285, zIndex:41, transform:'translate(-50%,-50%)', textAlign:'center', opacity:kprog(T, K.G + 0.15, K.G + 0.5) * (1 - kprog(T, K.O - 0.2, K.O + 0.2)) }}>
+      <div style={{ position:'absolute', left:330, top:330, zIndex:41, transform:'translate(-50%,-50%)', textAlign:'center', opacity:kprog(T, K.G + 0.15, K.G + 0.5) * (1 - kprog(T, K.O - 0.2, K.O + 0.2)) }}>
         <div style={{ font:`900 34px ${KF.texto}`, color:KC.ink }}>casi 100 años</div>
         <div style={{ font:`400 130px/1 ${KF.titulo}`, color:KC.texto, WebkitTextStroke:`4px ${KC.ink}`, textShadow:`5px 5px 0 ${KC.ink}` }}>{kformato(Math.round(negros))}</div>
       </div>
-      {T > K.G + 4.4 && <div style={{ position:'absolute', left:780, top:285, zIndex:41, transform:'translate(-50%,-50%)', textAlign:'center', opacity:kprog(T, K.G + 4.4, K.G + 4.7) * (1 - kprog(T, K.O - 0.2, K.O + 0.2)) }}>
+      {T > K.G + 4.4 && <div style={{ position:'absolute', left:780, top:330, zIndex:41, transform:'translate(-50%,-50%)', textAlign:'center', opacity:kprog(T, K.G + 4.4, K.G + 4.7) * (1 - kprog(T, K.O - 0.2, K.O + 0.2)) }}>
         <div style={{ font:`900 34px ${KF.texto}`, color:KC.ink }}>con IA · 6 meses</div>
         <div style={{ font:`400 130px/1 ${KF.titulo}`, color:KC.yellow, WebkitTextStroke:`4px ${KC.ink}`, textShadow:`5px 5px 0 ${KC.ink}` }}>+{kformato(Math.round(amarillos))}</div>
       </div>}

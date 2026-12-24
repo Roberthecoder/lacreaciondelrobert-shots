@@ -633,7 +633,9 @@ function cineTinta() {
       if (!el.closest('[data-cine-fijo]')) minimo(el, c, 1); }
     const L = cineLum(getComputedStyle(el).color); if (L == null) return;
     let B = null, img = false;
-    for (let q = el; q && q !== raiz && B == null; q = q.parentElement) { const c = getComputedStyle(q); if (c.backgroundImage !== 'none' && q !== el.closest('[data-cine-fondo]')) { img = !q.dataset.cineFijo && !/radial-gradient\(90% 60%/.test(c.backgroundImage); if (img) break; } B = cineLum(c.backgroundColor); }
+    const re = el.getBoundingClientRect(), mx = re.left + re.width / 2, my = re.top + re.height / 2;
+    for (let q = el; q && q !== raiz && B == null; q = q.parentElement) { if (q !== el) { const rq = q.getBoundingClientRect(); if (rq.width > 0 && (my < rq.top || my > rq.bottom || mx < rq.left || mx > rq.right)) continue; }   // un letrero que cuelga fuera de su caja no está sobre ella
+      const c = getComputedStyle(q); if (c.backgroundImage !== 'none' && q !== el.closest('[data-cine-fondo]')) { img = !q.dataset.cineFijo && !/radial-gradient\(90% 60%/.test(c.backgroundImage); if (img) break; } B = cineLum(c.backgroundColor); }
     if (!img) {
       if (B == null) { const r = el.getBoundingClientRect(); if (r.width < 2) return; B = debajo(hojas.length, r.left + r.width / 2, r.top + r.height / 2, el.closest('[data-cine-esc]')); if (B == null) B = 0.06; }
       if (L < 0.3 && B < 0.3) el.style.color = CINE.texto; else if (L < 0.46 && B < 0.2) el.style.color = '#b9c2d8'; else if (L > 0.72 && B > 0.72) el.style.color = CINE_TINTA;

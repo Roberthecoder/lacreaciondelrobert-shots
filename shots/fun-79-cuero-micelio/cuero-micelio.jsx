@@ -436,7 +436,7 @@ function CueroShot() {
         </svg>} />
 
       {/* textos */}
-      <Titulo T={T} at={K.G + 0.3} until={K.He - 0.3} texto="ES DE HONGO" x={60} y={330} tam={104} />
+      <Titulo T={T} at={K.G + 0.3} until={K.He - 0.3} texto="ES DE HONGO" x={120} y={330} tam={104} />
       <TarjetaTexto T={T} at={K.He + 0.3} until={K.Cu - 0.3} anio="2021" nombre="Hermès + MycoWorks" x={540} y={1320} ancho={920}
         texto="bolso con micelio «Sylvania», curtido en Francia">
         <div style={{ font:`900 26px ${KF.texto}`, color:'#ff8a7a', marginTop:8, opacity:kprog(T, K.He + 1.6, K.He + 1.9) }}>también lleva lona y piel de becerro</div>
@@ -476,7 +476,7 @@ function CueroShot() {
       </>, 44)}
       <TarjetaTexto T={T} at={K.Ne + 3.4} until={K.Ci - 0.3} anio="2025" nombre="MycoWorks" x={540} y={740} ancho={880}
         texto="anuncia que cierra su fábrica (Carolina del Sur): costo de capital demasiado alto" />
-      <Titulo T={T} at={K.Ci + 0.2} until={K.Ou} texto="SÍ ES DE HONGO" x={60} y={400} tam={96} />
+      <Titulo T={T} at={K.Ci + 0.2} until={K.Ou} texto="SÍ ES DE HONGO" x={120} y={400} tam={96} />
       <EtqR T={T} at={K.Ci + 1.4} until={K.Ou} x={40} y={1220} color={KC.ink} tam={30}>hifas de hongo ✓</EtqR>
       <EtqR T={T} at={K.Ci + 2.4} until={K.Ou} x={40} y={1280} color={KC.ink} tam={28}>capita de plástico</EtqR>
       <EtqR T={T} at={K.Ci + 2.4} until={K.Ou} x={40} y={1325} color={KC.ink} tam={27}>(muchas veces)</EtqR>
