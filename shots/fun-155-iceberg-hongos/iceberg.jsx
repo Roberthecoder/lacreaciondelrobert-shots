@@ -419,7 +419,7 @@ function ParadaQu({ T, K, zc }) {
 function ParadaBr({ T, K, zc }) {
   const t0 = K.Br;
   const HONGOS = [[170, 0, 1.0, -10], [240, 0, 0.75, 8], [330, 0, 1.15, -4], [420, 0, 0.8, 14], [520, 0, 1.05, -12], [600, 0, 0.7, 6], [690, 0, 0.95, 10], [770, 0, 0.8, -6]];
-  const osc = kprog(T, t0 + 1.3, t0 + 2.2);
+  const osc = kprog(T, t0 + 1.3, t0 + 2.2) * (1 - kprog(T, K.Ar - 0.3, K.Ar + 0.9));
   return <g transform={enParada(P.br)}>
     <rect x={-1400} y={-400} width={3880} height={2800} fill="#050816" opacity={osc * 0.5} />
     <Placa T={T} at={t0 + 0.1} x={50} y={420} n="3" nombre={TX.niveles[2][1]} color={KC.lilac} zc={zc} />

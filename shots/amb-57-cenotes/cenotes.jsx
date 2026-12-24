@@ -31,11 +31,11 @@ function Perfil({ T, cueva = 1, colapso = 1, capas = 0, flujo = 1, mar = 0, marX
   const hueco = `M ${C - 120} ${G} L ${C + 120} ${G} Q ${C + 150} ${W - 60} ${C + 175} ${W} L ${C - 175} ${W} Q ${C - 150} ${W - 60} ${C - 120} ${G} Z`;
   return <g>
     {/* caliza */}
-    <rect x={-10} y={G} width={1100} height={B - G + 40} fill={CE_ROCA} stroke={KC.ink} strokeWidth={8} />
+    <rect x={-10} y={G} width={1100} height={B - G + 1400} fill={CE_ROCA} stroke={KC.ink} strokeWidth={8} />
     {poros.map(([x, y, rr], i) => <ellipse key={i} cx={x} cy={y} rx={rr * 1.6} ry={rr} fill={CE_ROCA2} opacity={0.8} />)}
     {/* agua dulce (roca saturada) y agua salada debajo */}
-    <rect x={-10} y={W} width={1100} height={B - W + 40} fill={dulce} opacity={0.55} />
-    {capas > 0 && <path d={`M -10 ${H} ${Array.from({ length: 12 }, (_, i) => `Q ${i * 95 + 47} ${H + (i % 2 ? 14 : -14) + Math.sin(T * 2 + i) * 4} ${(i + 1) * 95} ${H}`).join(' ')} L 1100 ${B + 40} L -10 ${B + 40} Z`} fill={CE_SAL} opacity={0.85 * capas} stroke="#9fd8ff" strokeWidth={5} strokeOpacity={capas} />}
+    <rect x={-10} y={W} width={1100} height={B - W + 1400} fill={dulce} opacity={0.55} />
+    {capas > 0 && <path d={`M -10 ${H} ${Array.from({ length: 12 }, (_, i) => `Q ${i * 95 + 47} ${H + (i % 2 ? 14 : -14) + Math.sin(T * 2 + i) * 4} ${(i + 1) * 95} ${H}`).join(' ')} L 1100 ${B + 1400} L -10 ${B + 1400} Z`} fill={CE_SAL} opacity={0.85 * capas} stroke="#9fd8ff" strokeWidth={5} strokeOpacity={capas} />}
     <line x1={-10} y1={W} x2={1100} y2={W} stroke="#2a89c9" strokeWidth={5} strokeDasharray="18 12" />
     {/* conducto: el río que corre bajo tus pies */}
     <path d={tubo} stroke={KC.ink} strokeWidth={84} fill="none" />
@@ -56,7 +56,7 @@ function Perfil({ T, cueva = 1, colapso = 1, capas = 0, flujo = 1, mar = 0, marX
       <path d={`M ${C - 120} ${G} L ${C + 120} ${G} L ${C + 110} ${W - 90} L ${C - 110} ${W - 90} Z`} fill={CE_ROCA} stroke={KC.ink} strokeWidth={7} /></g>}
     {abre > 0 && [[-90, 0], [-30, 10], [40, 4], [100, 12], [10, 30]].map(([dx, dy], i) => <ellipse key={i} cx={C + dx} cy={W + 95 + dy} rx={34} ry={20} fill={CE_ROCA2} stroke={KC.ink} strokeWidth={4} opacity={abre} />)}
     {/* mar a la derecha */}
-    {mar > 0 && <g opacity={mar}><path d={`M ${marX} ${G} Q ${marX + 60} ${G + 30} ${marX + 100} ${G + 40} L 1100 ${G + 40} L 1100 ${B + 40} L ${marX} ${B + 40} Z`} fill="#1f6fd0" stroke={KC.ink} strokeWidth={6} />
+    {mar > 0 && <g opacity={mar}><path d={`M ${marX} ${G} Q ${marX + 60} ${G + 30} ${marX + 100} ${G + 40} L 1100 ${G + 40} L 1100 ${B + 1400} L ${marX} ${B + 1400} Z`} fill="#1f6fd0" stroke={KC.ink} strokeWidth={6} />
       {Array.from({ length: 3 }, (_, i) => <path key={i} d={`M ${marX + 30 + i * 50} ${G + 60 + i * 6} q 12 -10 24 0`} stroke="#bfe7ff" strokeWidth={5} fill="none" />)}</g>}
     {/* superficie */}
     <rect x={-10} y={G - 10} width={1100} height={14} fill="#6b8f3a" />
