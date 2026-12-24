@@ -91,8 +91,7 @@ function Recolector({ T, x, y, s = 1, fase = 0, color = '#ff6b5a', espejo = fals
   const pala = Math.sin(T * 6 + fase) * 10;
   return <g transform={`translate(${x} ${y}) scale(${espejo ? -s : s} ${s})`}>
     <path d="M -50 0 L -40 -70 Q -10 -120 40 -100 L 50 -60 L 20 -40 L 10 0 Z" fill={color} stroke={KC.ink} strokeWidth={5} strokeLinejoin="round" />
-    <circle cx={62} cy={-92} r={26} fill="#d79a6e" stroke={KC.ink} strokeWidth={5} />
-    <path d="M 52 -118 Q 70 -132 88 -110" stroke={KC.ink} strokeWidth={10} fill="none" strokeLinecap="round" />
+    <CineCara cx={62} cy={-92} r={27} piel="#d79a6e" seed={1} />
     <g transform={`rotate(${pala} 40 -60)`}><line x1={40} y1={-60} x2={90} y2={-4} stroke={KC.ink} strokeWidth={7} strokeLinecap="round" />
       <path d="M 82 -10 L 104 8 L 92 16 L 78 0 Z" fill="#b8c0c8" stroke={KC.ink} strokeWidth={4} /></g>
   </g>;

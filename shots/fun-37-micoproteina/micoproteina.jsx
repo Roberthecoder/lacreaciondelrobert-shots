@@ -154,8 +154,7 @@ function Pesista({ x, y, s = 1, color = '#8fb6ff', on = 1 }) {
     <line x1={-46} y1={-30} x2={46} y2={-30} stroke={KC.ink} strokeWidth={8} strokeLinecap="round" />
     <rect x={-58} y={-46} width={14} height={32} rx={4} fill="#55606c" stroke={KC.ink} strokeWidth={4} />
     <rect x={44} y={-46} width={14} height={32} rx={4} fill="#55606c" stroke={KC.ink} strokeWidth={4} />
-    <circle cx={0} cy={-62} r={24} fill="#f2c29b" stroke={KC.ink} strokeWidth={5} />
-    <circle cx={0} cy={-62} r={22} fill="url(#mi-luz)" />
+    <CineCara cx={0} cy={-60} r={26} seed={Math.abs(Math.round(x || 0))} />
     <path d="M -34 30 Q -36 -22 0 -24 Q 36 -22 34 30 Z" fill={color} stroke={KC.ink} strokeWidth={5} />
     <path d="M -34 30 Q -36 -22 0 -24 Q 36 -22 34 30 Z" fill="url(#mi-luz)" />
   </g>;

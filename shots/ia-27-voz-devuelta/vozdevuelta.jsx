@@ -157,10 +157,10 @@ function TeleVieja({ x, y, s = 1, T = 0 }) {
     <rect x={-140} y={180} width={40} height={40} fill={KC.ink} /><rect x={100} y={180} width={40} height={40} fill={KC.ink} />
     <g transform="translate(-45 -20)">
       <path d="M -80 -60 Q -120 60 -130 120 L 0 120 Q -10 40 -40 -60 Z" fill="#fff" stroke={KC.ink} strokeWidth={5} opacity=".9" />
-      <circle cx={-60} cy={-50} r={34} fill={PIEL} stroke={KC.ink} strokeWidth={5} />
+      <CineCara cx={-60} cy={-48} r={33} gesto="sonrie" seed={1} />
       <path d="M -94 -60 Q -60 -100 -26 -60 Q -10 20 -20 60" stroke="#fff" strokeWidth={10} fill="none" opacity=".85" />
       <path d="M 30 -10 L 20 120 L 110 120 L 100 -10 Q 65 -30 30 -10 Z" fill="#2b2b33" stroke={KC.ink} strokeWidth={5} />
-      <circle cx={65} cy={-40} r={32} fill={PIEL} stroke={KC.ink} strokeWidth={5} />
+      <CineCara cx={65} cy={-40} r={33} gesto="sonrie" seed={2} />
       <path d="M -40 -80 Q 0 -110 40 -80" stroke={KC.pink} strokeWidth={6} fill="none" />
       <text x={-130} y={-90} style={{ font:`700 26px ${KF.mono}` }} fill={KC.red}>● REC</text>
     </g>

@@ -353,8 +353,8 @@ function Fuegos() {
             <rect x={40} y={1060} width={1000} height={120} fill="#140c22" />
             <rect x={780} y={1000} width={240} height={180} fill="#140c22" />
             {/* persona en la azotea */}
-            <g transform="translate(900 1000) scale(1.8)"><circle cx={0} cy={-120} r={30} fill={KC.paper} stroke={KC.ink} strokeWidth={5} /><path d="M -32 0 L -26 -82 Q 0 -96 26 -82 L 32 0 Z" fill={KC.pink} stroke={KC.ink} strokeWidth={5} />
-              {T > K.D + 3.3 && T < K.D + 4.4 && <text x={0} y={-180} textAnchor="middle" style={{ font:`400 70px ${KF.titulo}` }} fill={KC.yellow} stroke={KC.ink} strokeWidth={4} paintOrder="stroke" transform={`scale(${klerp(0.6, 1, kprog(T, K.D + 3.3, K.D + 3.5, kEase.rebote))})`}>¡PUM!</text>}</g>
+            <g transform="translate(900 1000) scale(1.8)"><CineCara cx={0} cy={-114} r={30} gesto={T > K.D + 3.3 ? "o" : "sonrie"} seed={1} /><path d="M -32 0 L -26 -82 Q 0 -96 26 -82 L 32 0 Z" fill={KC.pink} stroke={KC.ink} strokeWidth={5} />
+              {T > K.D + 3.3 && T < K.D + 4.4 && <text x={-20} y={-180} textAnchor="middle" style={{ font:`400 52px ${KF.titulo}` }} fill={KC.yellow} stroke={KC.ink} strokeWidth={4} paintOrder="stroke" transform={`scale(${klerp(0.6, 1, kprog(T, K.D + 3.3, K.D + 3.5, kEase.rebote))})`}>¡PUM!</text>}</g>
             {[1, 2, 3].map((n, k) => T > K.D + 0.6 + k * 0.9 && T < K.D + 3.4 + (k === 2 ? 0.8 : 0) && (k === 2 || T < K.D + 1.5 + k * 0.9) ? <text key={n} x={700} y={560} textAnchor="middle" style={{ font:`400 150px ${KF.titulo}` }} fill={KC.texto} stroke={KC.ink} strokeWidth={6} paintOrder="stroke">{n} s</text> : null)}
             <g opacity={kprog(T, K.D + 3.6, K.D + 4.0)}>
               <line x1={470} y1={1130} x2={900} y2={1130} stroke={KC.yellow} strokeWidth={8} /><line x1={470} y1={1105} x2={470} y2={1155} stroke={KC.yellow} strokeWidth={8} /><line x1={900} y1={1105} x2={900} y2={1155} stroke={KC.yellow} strokeWidth={8} />

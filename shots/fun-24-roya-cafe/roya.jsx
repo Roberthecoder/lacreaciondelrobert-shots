@@ -330,7 +330,7 @@ function RoyaShot() {
         <FondoLunares color={KC.pink} />
         {/* modo cine (pase a mano): los dos termómetros 1.3 veces más grandes y al centro; las esporas también crecen */}
         {fsvg(<><g transform="translate(620 950) scale(1.3) translate(-615 -800)">
-          <Termometro x={430} y={960} alto={440} nivel={nNoche} color="#5b7bff" icono={<g><circle r={46} fill="#f4f1d0" stroke={KC.ink} strokeWidth={5} /><circle cx={22} cy={-12} r={40} fill={KC.pink} /></g>} />
+          <Termometro x={430} y={960} alto={440} nivel={nNoche} color="#5b7bff" icono={<path d="M 14 -44 A 46 46 0 1 0 44 18 A 38 38 0 1 1 14 -44 Z" fill="#f4f1d0" stroke={KC.ink} strokeWidth={5} strokeLinejoin="round" />} />
           <Termometro x={800} y={960} alto={440} nivel={nDia} color={KC.red} icono={<g>{Array.from({ length: 8 }, (_, i) => <line key={i} x1={0} y1={0} x2={Math.cos(i * 0.785) * 66} y2={Math.sin(i * 0.785) * 66} stroke={KC.ink} strokeWidth={6} />)}<circle r={40} fill={KC.yellow} stroke={KC.ink} strokeWidth={5} /></g>} />
           {(() => { const yN = 960 - 440 * nNoche, yD = 960 - 440 * nDia; return <g>
             <line x1={470} y1={yN} x2={760} y2={yN} stroke={KC.ink} strokeWidth={4} strokeDasharray="10 8" /><line x1={615} y1={yD} x2={760} y2={yD} stroke={KC.ink} strokeWidth={4} strokeDasharray="10 8" />

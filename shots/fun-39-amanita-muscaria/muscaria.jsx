@@ -313,7 +313,7 @@ function MuscariaShot() {
           <rect x={140} y={1020} width={20} height={150} fill="#9aa3ad" stroke={KC.ink} strokeWidth={5} /><rect x={700} y={1020} width={20} height={150} fill="#9aa3ad" stroke={KC.ink} strokeWidth={5} />
           <rect x={150} y={910} width={150} height={60} rx={24} fill="#e6f3ff" stroke={KC.ink} strokeWidth={6} />
           <path d="M 260 960 Q 280 900 420 905 L 700 915 Q 720 935 700 960 Z" fill="#8fb6ff" stroke={KC.ink} strokeWidth={6} />
-          <circle cx={240} cy={895} r={44} fill="#e8b48f" stroke={KC.ink} strokeWidth={6} />
+          <g transform="rotate(-80 240 895)"><CineCara cx={240} cy={895} r={46} gesto="triste" seed={1} /></g>
           <rect x={800} y={760} width={190} height={260} rx={18} fill="#d7dde6" stroke={KC.ink} strokeWidth={7} />
           <rect x={820} y={785} width={150} height={100} rx={10} fill="#0d1424" stroke={KC.ink} strokeWidth={4} />
           <path d={`M 828 ${840} ${Array.from({ length: 14 }, (_, i) => `L ${830 + i * 10} ${840 - 28 * Math.max(0, Math.sin(T * 5 - i * 0.6))}`).join(' ')}`} stroke={KC.mint} strokeWidth={4} fill="none" />

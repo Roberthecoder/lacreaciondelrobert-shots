@@ -134,7 +134,7 @@ function Cenote({ T, x = 0, y = 0, nadadores = 0, cerrado = 0, seed = 5 }) {
     {[[250, 900], [320, 872], [760, 872], [830, 900], [700, 860]].map(([mx, my], i) => <Murcielago key={i} T={T} x={mx} y={my} s={0.55} seed={i + seed} />)}
     <path d={`M 128 1110 ${Array.from({ length: 21 }, (_, i) => `L ${128 + i * 41.6} ${1110 + Math.sin(T * 2.4 + i * 0.9) * 6}`).join(' ')} L 955 1210 L 125 1210 Z`} fill={HP.agua} stroke={KC.ink} strokeWidth={6} opacity=".95" />
     {nadadores > 0 && [380, 480, 600, 700].map((nx, i) => { const k = kprog(nadadores, i * 0.2, i * 0.2 + 0.4, kEase.rebote); return k > 0 ? <g key={i} transform={`translate(${nx + Math.sin(T * 1.2 + i) * 14} ${1104 + Math.sin(T * 2.4 + i) * 5}) scale(${k})`}>
-      <circle r={22} fill="#f2c29b" stroke={KC.ink} strokeWidth={5} /><path d="M -40 14 Q 0 0 40 14" stroke="#fff" strokeWidth={5} fill="none" /></g> : null; })}
+      <CineCara cx={0} cy={0} r={24} gesto="sonrie" seed={i} /><path d="M -40 14 Q 0 0 40 14" stroke="#fff" strokeWidth={5} fill="none" /></g> : null; })}
     {cerrado > 0 && <g opacity={kprog(cerrado, 0, 0.3)}>
       {[[-14, 0], [12, 1]].map(([rot, k]) => <g key={k} transform={`translate(540 ${770 + k * 50}) rotate(${rot}) scale(${kprog(cerrado, k * 0.25, k * 0.25 + 0.4, kEase.sale)} 1)`}>
         <rect x={-560} y={-30} width={1120} height={60} fill={KC.yellow} stroke={KC.ink} strokeWidth={6} />
@@ -180,8 +180,7 @@ function HistoplasmaShot() {
       <Escena T={T} a={K.Pu} b={K.Ca} zoom={0.06} origen="50% 60%">
         <FondoLunares color={KC.cyan} />
         {fsvg(<>
-          <circle cx={540} cy={560} r={110} fill="#f2c29b" stroke={KC.ink} strokeWidth={8} />
-          <path d="M 500 600 Q 540 625 580 600" stroke={KC.ink} strokeWidth={6} fill="none" />
+          <CineCara cx={540} cy={565} r={112} seed={1} />
           <path d="M 260 1250 Q 250 760 540 720 Q 830 760 820 1250 Z" fill="#8fb6ff" stroke={KC.ink} strokeWidth={8} />
           <path d="M 520 780 Q 380 790 350 950 Q 330 1120 470 1130 Q 520 1040 520 900 Z" fill="#ff8fa8" stroke={KC.ink} strokeWidth={7} />
           <path d="M 560 780 Q 700 790 730 950 Q 750 1120 610 1130 Q 560 1040 560 900 Z" fill="#ff8fa8" stroke={KC.ink} strokeWidth={7} />

@@ -98,11 +98,7 @@ const CINE_T = "#10172a";
 // Mano abierta (de lado) que tapa la boca. (x, y) = centro de la palma.
 function ManoTapa({ x, y, s = 1, manga = KC.blue }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <window.CineBrazo pts={[[-150, 470], [-78, 330], [-14, 96]]} g={74} manga={manga} piel={CPIEL} mano={null} />
-    {[[CINE_T, 72], [CPIEL, 54]].map(([c, w], i) => <path key={i} d="M -8 84 Q 12 10 4 -46 Q -4 -92 -34 -122" fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />)}
-    <path d="M 8 -8 Q 4 -62 -22 -98" fill="none" stroke={CPIEL2} strokeWidth={5} strokeLinecap="round" />
-    {[[CINE_T, 48], [CPIEL, 32]].map(([c, w], i) => <path key={'p' + i} d="M -14 44 Q -44 22 -46 -20" fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" />)}
-    <ellipse cx={-38} cy={-120} rx={9} ry={7} fill="rgba(255,236,226,.85)" transform="rotate(50 -38 -120)" /><ellipse cx={-46} cy={-22} rx={6} ry={9} fill="rgba(255,236,226,.85)" />
+    <window.CineBrazo pts={[[60, 560], [120, 380], [20, 120]]} g={66} manga={manga} piel={CPIEL} mano="abierta" />
   </g>;
 }
 // Brazo doblado con el codo enfrente de la boca (cabeza de perfil en hx, hy con escala hs).

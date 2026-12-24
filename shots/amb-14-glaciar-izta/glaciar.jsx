@@ -61,7 +61,7 @@ function Montanista({ x, y, s = 1, T = 0, color = KC.red }) {
     <line x1={0} y1={-40} x2={10 - p * 0.6} y2={0} stroke={KC.ink} strokeWidth={9} strokeLinecap="round" />
     <rect x={-14} y={-92} width={28} height={56} rx={12} fill={color} stroke={KC.ink} strokeWidth={5} />
     <rect x={-32} y={-88} width={20} height={42} rx={7} fill={KC.yellow} stroke={KC.ink} strokeWidth={5} />
-    <circle cx={2} cy={-108} r={15} fill="#f2c29b" stroke={KC.ink} strokeWidth={5} />
+    <CineCara cx={2} cy={-107} r={17} seed={1} />
     <path d="M -15 -110 Q 2 -134 19 -110 Z" fill={KC.orange} stroke={KC.ink} strokeWidth={4} />
     <line x1={14} y1={-70} x2={34} y2={0} stroke="#555" strokeWidth={5} />
   </g>;

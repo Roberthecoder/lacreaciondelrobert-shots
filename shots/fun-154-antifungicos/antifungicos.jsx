@@ -184,7 +184,7 @@ function AntifungicosShot() {
             {L(450, 930, 300, 730, p3)}{L(450, 930, 600, 730, p3)}
             {p1 > 0.3 && <g transform="translate(110 890)"><path d="M 0 0 L 0 -90" stroke="#3fbf4a" strokeWidth={10} /><ellipse cx={-30} cy={-70} rx={34} ry={16} fill="#3fbf4a" stroke={KC.ink} strokeWidth={4} transform="rotate(-25 -30 -70)" /><ellipse cx={30} cy={-90} rx={34} ry={16} fill="#3fbf4a" stroke={KC.ink} strokeWidth={4} transform="rotate(25 30 -90)" /></g>}
             <Seta x={300} y={720} s={0.9} crece={kprog(T, K.Ar + 0.2, K.Ar + 0.9)} />
-            {T > K.Ar + 0.3 && <g transform={`translate(600 720) scale(${kEase.rebote(kprog(T, K.Ar + 0.3, K.Ar + 1.0))})`}><circle cx={0} cy={-130} r={34} fill={AF.piel} stroke={KC.ink} strokeWidth={6} /><rect x={-36} y={-92} width={72} height={92} rx={26} fill={KC.blue} stroke={KC.ink} strokeWidth={6} /></g>}
+            {T > K.Ar + 0.3 && <g transform={`translate(600 720) scale(${kEase.rebote(kprog(T, K.Ar + 0.3, K.Ar + 1.0))})`}><CineCara cx={0} cy={-128} r={36} gesto="sonrie" seed={1} /><rect x={-36} y={-92} width={72} height={92} rx={26} fill={KC.blue} stroke={KC.ink} strokeWidth={6} /></g>}
             {T > K.Ar + 3.0 && <path d={`M 300 540 Q 450 ${470 - 20 * Math.sin(T * 3)} 600 540`} stroke={KC.pink} strokeWidth={8} fill="none" strokeDasharray="16 12" />}
           </g>; })())}
       </Escena>

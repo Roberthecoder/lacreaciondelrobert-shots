@@ -141,6 +141,7 @@ function Nina({ T, x, y, s = 1, tambalea = 0, sonrie = 0 }) {
     <defs><linearGradient id="vestGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d9c2ff" /><stop offset="1" stopColor="#8f6fd1" /></linearGradient></defs>
     <path d="M -70 0 L -40 -170 L 40 -170 L 70 0 Z" fill="url(#vestGrad)" stroke={KC.ink} strokeWidth={6} />
     <line x1={-25} y1={0} x2={-25} y2={70} stroke={KC.ink} strokeWidth={12} strokeLinecap="round" /><line x1={25} y1={0} x2={25} y2={70} stroke={KC.ink} strokeWidth={12} strokeLinecap="round" />
+    {[-1, 1].map((k) => <window.CineBrazo key={k} pts={[[k * 36, -150], [k * 74, -96], [k * 88, -34]]} g={26} manga="#b79bf0" piel="#f2c29b" mano="puno" flip={k > 0} trazo={5} />)}
     <circle cx={0} cy={-220} r={56} fill="#f2c29b" stroke={KC.ink} strokeWidth={6} />
     <path d="M -58 -230 Q -50 -292 0 -284 Q 52 -292 58 -230 Q 30 -262 -58 -230 Z" fill="#5a3a22" stroke={KC.ink} strokeWidth={5} />
     <circle cx={-20} cy={-222} r={6} fill={KC.ink} /><circle cx={20} cy={-222} r={6} fill={KC.ink} />

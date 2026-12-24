@@ -92,7 +92,7 @@ function Juguete({ T, x, y, s = 1, salto }) {
 function Persona({ x, y, alto = 230 }) {
   const k = alto / 230;
   return <g transform={`translate(${x} ${y}) scale(${k})`}>
-    <circle cx={0} cy={-205} r={25} fill="#f2c29b" stroke={KC.ink} strokeWidth={5} />
+    <CineCara cx={0} cy={-205} r={27} gesto="sonrie" seed={1} />
     <path d="M -36 -175 Q 0 -185 36 -175 L 30 -95 L -30 -95 Z" fill={KC.blue} stroke={KC.ink} strokeWidth={5} />
     <path d="M -28 -95 L -22 0 L -4 0 L 0 -70 L 4 0 L 22 0 L 28 -95 Z" fill="#3b3f4a" stroke={KC.ink} strokeWidth={5} />
   </g>;
@@ -327,7 +327,7 @@ function ArtilleroShot() {
       <TarjetaEstudio T={T} at={K.E + 0.2} until={ESTUDIO_T0 - 0.4} anio="2004" quien="Penn State · EUA" revista="27 mantillos · publicado en 2004" y={480} />
       {T > ESTUDIO_T0 && T < K.V && <div style={{ position:'absolute', left:70, top:600, zIndex:42, font:`900 54px ${KF.texto}`, color:KC.ink, opacity:kprog(T, ESTUDIO_T0, ESTUDIO_T0 + 0.3) * (1 - kprog(T, K.V - 0.3, K.V)) }}>año {Math.min(4, 1 + Math.floor(kprog(T, ESTUDIO_T0 + 0.2, ESTUDIO_T0 + 4.6) * 4))} de ~4</div>}
       <Chip T={T} at={ESTUDIO_T0 + 3.4} until={K.V - 0.3} texto="madera o corteza: todos lo dejaron disparar" x={540} y={770} tam={28} borde={KC.ink} />
-      <NumeroGigante T={T} at={K.V + 0.4} until={K.C - 0.3} valor={10} dur={0.8} sufijo=" años" etiqueta="puede seguir viva más de" x={360} y={560} tam={150} color={KC.leaf} />
+      <NumeroGigante T={T} at={K.V + 0.4} until={K.C - 0.3} valor={10} dur={0.8} sufijo=" años" etiqueta="puede seguir viva más de" x={360} y={500} tam={150} color={KC.leaf} />
       <MitoTachado T={T} at={K.C + 0.3} tacharEn={K.C + 0.9} until={K.Ou} texto="lodo" x={260} y={600} tam={54} />
       <Chip T={T} at={K.C + 1.3} until={K.Ou} texto="balas de un hongo" x={330} y={720} tam={42} borde={KC.yellow} />
 

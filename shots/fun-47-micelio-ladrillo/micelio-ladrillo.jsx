@@ -126,7 +126,7 @@ function Torre({ T, base = 1180, sube = 1, cae = 0 }) {
 }
 // Persona de referencia (1.7 m ≈ 128 px a 75 px/m).
 function Persona({ x, y }) {
-  return <g transform={`translate(${x} ${y})`}><circle cx={0} cy={-112} r={16} fill="#f2c29b" stroke={KC.ink} strokeWidth={4} />
+  return <g transform={`translate(${x} ${y})`}><CineCara cx={0} cy={-111} r={18} seed={1} />
     <path d="M -22 -94 L 22 -94 L 18 -40 L 10 0 L -10 0 L -18 -40 Z" fill="#2346ff" stroke={KC.ink} strokeWidth={4} /></g>;
 }
 // Brote (plantita).

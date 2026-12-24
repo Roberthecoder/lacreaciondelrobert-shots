@@ -29,7 +29,7 @@ function Cara({ x, y, s = 1, mancha = 0, T = 0 }) {
 // Persona (ícono chico).
 function Personita({ x, y, s = 1, color = '#8fb6ff', pastilla = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-34} r={14} fill="#f2c29b" stroke={KC.ink} strokeWidth={3.5} />
+    <CineCara cx={0} cy={-33} r={16} seed={Math.abs(Math.round(x || 0))} />
     <path d="M -20 14 Q -22 -14 0 -16 Q 22 -14 20 14 Z" fill={color} stroke={KC.ink} strokeWidth={3.5} />
   </g>;
 }

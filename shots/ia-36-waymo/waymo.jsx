@@ -150,7 +150,7 @@ function LupaIcono({ x, y, s = 1, rot = -30 }) {
 // Personita (autor).
 function Autor({ x, y, color, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-46} r={26} fill="#f1b48f" stroke={KC.ink} strokeWidth={5} />
+    <CineCara cx={0} cy={-44} r={27} seed={Math.abs(Math.round(x || 0))} />
     <path d="M -42 40 Q -42 -14 0 -14 Q 42 -14 42 40 Z" fill={color} stroke={KC.ink} strokeWidth={5} />
   </g>;
 }

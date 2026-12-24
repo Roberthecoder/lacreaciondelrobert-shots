@@ -190,7 +190,7 @@ function Personita({ x, y, s = 1, blur = 0, id = 'p' }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <defs><filter id={`f-${id}`}><feGaussianBlur stdDeviation={blur} /></filter></defs>
     <g filter={`url(#f-${id})`}>
-      <circle cx={0} cy={-80} r={34} fill={PIEL} stroke={KC.ink} strokeWidth={6} />
+      <CineCara cx={0} cy={-78} r={35} seed={1} />
       <path d="M -40 -40 Q 0 -50 40 -40 L 50 60 L -50 60 Z" fill="#e05a7a" stroke={KC.ink} strokeWidth={6} />
       <rect x={-34} y={60} width={26} height={70} fill="#33445e" stroke={KC.ink} strokeWidth={5} /><rect x={8} y={60} width={26} height={70} fill="#33445e" stroke={KC.ink} strokeWidth={5} />
     </g>
