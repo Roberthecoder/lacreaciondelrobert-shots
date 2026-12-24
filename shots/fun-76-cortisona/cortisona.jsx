@@ -95,7 +95,7 @@ function Cuerpo({ x, y, s = 1, brillo = 0, T = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <defs><radialGradient id="cxCuerpo" cx=".35" cy=".3" r=".85"><stop offset="0" stopColor="#ffe8da" /><stop offset=".55" stopColor="#f6c9ad" /><stop offset="1" stopColor="#cf9677" /></radialGradient></defs>
     <ellipse cx={0} cy={330} rx={200} ry={26} fill="#000" opacity=".3" />
-    {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 118} -330 Q ${sd * 215} -200 ${sd * 212} -10 L ${sd * 214} 60`} fill="none" stroke={KC.ink} strokeWidth={72} strokeLinecap="round" />)}
+    {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 118} -330 Q ${sd * 215} -200 ${sd * 212} -10 L ${sd * 214} 60`} fill="none" stroke="#10172a" strokeWidth={72} strokeLinecap="round" />)}
     {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 118} -330 Q ${sd * 215} -200 ${sd * 212} -10 L ${sd * 214} 60`} fill="none" stroke="#f0bfa0" strokeWidth={56} strokeLinecap="round" />)}
     <path d="M -40 -420 L 40 -420 L 44 -340 L -44 -340 Z" fill="#e3ab8a" stroke={KC.ink} strokeWidth={8} />
     <path d="M -150 -345 Q -80 -385 0 -385 Q 80 -385 150 -345 Q 150 -190 122 -60 Q 118 0 128 70 L 118 310 L 22 310 L 6 130 L -6 130 L -22 310 L -118 310 L -128 70 Q -118 0 -122 -60 Q -150 -190 -150 -345 Z" fill="url(#cxCuerpo)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
