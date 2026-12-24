@@ -21,8 +21,7 @@ function Rosal({ x, y, s = 1, T }) {
 function Mano({ x, y, s = 1, rot = 0, guante = 0, gota = 0, manga = 0 }) {
   const c = guante > 0.5 ? SP.guante : SP.piel;
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <rect x={120} y={-70} width={320} height={140} rx={30} fill={manga > 0.5 ? '#2346ff' : SP.piel} stroke={KC.ink} strokeWidth={8} />
-    <path d="M 140 -80 Q 0 -90 -40 -60 L -200 -60 Q -240 -40 -200 -20 L -40 -20 Q -50 20 -30 40 L 60 70 Q 120 90 150 70 Z" fill={c} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+    <window.CineMano x={17} y={-87} s={0.95} rot={-90} pose="senala" piel={c} brazo={460} manga={manga > 0.5 ? '#2346ff' : null} />
     {gota > 0 && guante < 0.5 && <circle cx={-205} cy={-28 + 30 * gota} r={9 + 4 * gota} fill={KC.red} stroke={KC.ink} strokeWidth={3} />}
   </g>;
 }
@@ -50,7 +49,7 @@ function Brazo({ x, y, s = 1, n = 0, linfa = 0 }) {
     <defs><linearGradient id="gBrazoEsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f9d6b8" /><stop offset="0.5" stopColor={SP.piel} /><stop offset="1" stopColor="#c98a63" /></linearGradient></defs>
     <path d="M -470 -60 Q -500 0 -470 60 L 300 90 Q 420 90 440 0 Q 420 -90 300 -100 Z" fill="url(#gBrazoEsp)" stroke={KC.ink} strokeWidth={9} />
     <path d="M -440 -40 Q 0 -70 300 -80" stroke="rgba(255,255,255,.35)" strokeWidth={8} fill="none" strokeLinecap="round" />
-    <path d="M -520 -40 Q -600 -50 -620 -10 Q -600 30 -520 40 Z" fill={SP.piel} stroke={KC.ink} strokeWidth={8} />
+    <window.CineMano x={-440} y={0} s={1.3} rot={-90} pose="abierta" piel={SP.piel} brazo={20} />
     {linfa > 0 && <path d="M -440 20 Q -200 -10 60 -24 T 380 -40" pathLength={1} stroke={SP.linfa} strokeWidth={10} fill="none" strokeDasharray={`${linfa} 2`} strokeLinecap="round" opacity=".85" />}
     {B.map(([bx, by], i) => { const on = kclamp(n - i, 0, 1); return on > 0 ? <g key={i}><circle cx={bx} cy={by} r={30 * on} fill={SP.bulto} stroke={KC.ink} strokeWidth={5} /><circle cx={bx - 8} cy={by - 8} r={8 * on} fill="#ffd0c4" /></g> : null; })}
   </g>;

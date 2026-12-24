@@ -202,11 +202,11 @@ if (typeof document !== 'undefined' && CINE_OPC.volumen && !document.getElementB
     + '<feComponentTransfer in="SourceAlpha" result="solido"><feFuncA type="linear" slope="2.6"/></feComponentTransfer><feGaussianBlur in="solido" stdDeviation="8" result="b1"/><feComponentTransfer in="b1" result="flaco"><feFuncA type="linear" slope="14" intercept="-12.6"/></feComponentTransfer>'
     + '<feGaussianBlur in="flaco" stdDeviation="8" result="h"/><feComponentTransfer in="h" result="gordo"><feFuncA type="linear" slope="14" intercept="-0.35"/></feComponentTransfer>'
     + '<feComposite in="gordo" in2="SourceAlpha" operator="in" result="abierto"/>'
-    + '<feFlood flood-color="#dfe7ff" flood-opacity="' + CINE_VOL.filoFuerza + '"/><feComposite in2="gordo" operator="in" result="filo"/>'
+    + '<feFlood flood-color="#dfe7ff" flood-opacity="' + CINE_VOL.filoFuerza + '"/><feComposite in2="gordo" operator="in" result="filo0"/><feComposite in="filo0" in2="solido" operator="out" result="filo"/>'
     + '<feDiffuseLighting in="h" surfaceScale="' + CINE_VOL.relieve + '" diffuseConstant="1.22" lighting-color="#ffffff" result="dif"><feDistantLight azimuth="232" elevation="56"/></feDiffuseLighting>'
     + '<feComposite in="dif" in2="abierto" operator="in" result="difC"/><feFlood flood-color="#ffffff" result="bl"/><feMerge result="difIn"><feMergeNode in="bl"/><feMergeNode in="difC"/></feMerge>'
-    + '<feBlend in="SourceGraphic" in2="difIn" mode="multiply" result="sombra"/>'
-    + '<feComposite in="sombra" in2="SourceAlpha" operator="in" result="luz"/>'
+    // producto directo (no «multiply», que mezclaba blanco en lo semitransparente y volvía grises las sombras y los fondos atenuados)
+    + '<feComposite in="SourceGraphic" in2="difIn" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="luz"/>'
     + '<feGaussianBlur in="SourceGraphic" stdDeviation="' + CINE_VOL.halo + '" result="g"/>'
     + '<feColorMatrix in="g" type="matrix" values="1.2 0 0 0 0  0 1.2 0 0 0  0 0 1.2 0 0  0 0 0 ' + CINE_VOL.haloFuerza + ' 0" result="haloC"/>'
     + '<feMerge><feMergeNode in="haloC"/><feMergeNode in="filo"/><feMergeNode in="luz"/></feMerge>'
@@ -616,6 +616,7 @@ function cineTinta() {
       const cf = own != null && own <= 0.2 ? cs.fill.match(/\d+/g) : null, calido = cf && +cf[0] > +cf[2] + 8;   // pelo, tierra, madera, boca: oscuros cálidos, con contorno oscuro (el azul noche de las tarjetas conserva su borde claro)
       if (sInk && (calido || own != null ? calido || own > 0.2 : B != null && B > 0.34)) el.style.stroke = CINE_TINTA;
       if (fInk && B != null && B > 0.34) el.style.fill = CINE_TINTA;
+      else if (fInk) { const R = raiz.getBoundingClientRect(); if (r.width > R.width * 0.92 && r.height > R.height * 0.4) el.style.fill = '#0a0f1c'; }   // sombra o fondo que cubre la pantalla: se queda oscuro
     }
     cineTintaHecha.set(el, clave);
   });
@@ -633,7 +634,9 @@ function cineTinta() {
       if (!el.closest('[data-cine-fijo]')) minimo(el, c, 1); }
     const L = cineLum(getComputedStyle(el).color); if (L == null) return;
     let B = null, img = false;
-    for (let q = el; q && q !== raiz && B == null; q = q.parentElement) { const c = getComputedStyle(q); if (c.backgroundImage !== 'none' && q !== el.closest('[data-cine-fondo]')) { img = !q.dataset.cineFijo && !/radial-gradient\(90% 60%/.test(c.backgroundImage); if (img) break; } B = cineLum(c.backgroundColor); }
+    const re = el.getBoundingClientRect(), mx = re.left + re.width / 2, my = re.top + re.height / 2;
+    for (let q = el; q && q !== raiz && B == null; q = q.parentElement) { if (q !== el) { const rq = q.getBoundingClientRect(); if (rq.width > 0 && (my < rq.top || my > rq.bottom || mx < rq.left || mx > rq.right)) continue; }   // un letrero que cuelga fuera de su caja no está sobre ella
+      const c = getComputedStyle(q); if (c.backgroundImage !== 'none' && q !== el.closest('[data-cine-fondo]')) { img = !q.dataset.cineFijo && !/radial-gradient\(90% 60%/.test(c.backgroundImage); if (img) break; } B = cineLum(c.backgroundColor); }
     if (!img) {
       if (B == null) { const r = el.getBoundingClientRect(); if (r.width < 2) return; B = debajo(hojas.length, r.left + r.width / 2, r.top + r.height / 2, el.closest('[data-cine-esc]')); if (B == null) B = 0.06; }
       if (L < 0.3 && B < 0.3) el.style.color = CINE.texto; else if (L < 0.46 && B < 0.2) el.style.color = '#b9c2d8'; else if (L > 0.72 && B > 0.72) el.style.color = CINE_TINTA;

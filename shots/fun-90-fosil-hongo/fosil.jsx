@@ -14,6 +14,8 @@ function ManoRoca({ T, x, y, s = 1, frota = 0, brillo = 0, hilos = 0, rot = 0 })
   const dedo = 0;
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     {/* palma (detrás de la roca) */}
+    <path d="M -150 330 L -160 470 L 150 470 L 140 330 Z" fill={FO.piel} stroke={KC.ink} strokeWidth={8} />
+    <path d="M -190 440 Q 0 400 180 440 L 200 760 L -210 760 Z" fill="#2f5bd8" stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
     <path d="M -330 200 Q -340 60 -230 40 L 230 40 Q 340 60 330 200 Q 300 330 120 350 L -140 350 Q -310 330 -330 200 Z" fill={FO.piel} stroke={KC.ink} strokeWidth={8} />
     {/* roca: lutita en capas, bordes rotos */}
     <path d="M -250 30 L -210 -140 L -60 -190 L 120 -170 L 250 -110 L 270 20 L 120 60 L -120 55 Z" fill={FO.roca} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
@@ -23,7 +25,7 @@ function ManoRoca({ T, x, y, s = 1, frota = 0, brillo = 0, hilos = 0, rot = 0 })
     {hilos > 0 && <g opacity={hilos} transform="translate(75 -88) scale(.23)" style={{ filter:`drop-shadow(0 0 ${30 * hilos}px ${KC.gold2})` }}><Filamentos T={T} p={1} color={KC.gold2} grosor={26} /></g>}
     {/* cuatro dedos que abrazan la roca por delante */}
     {[-170, -70, 30, 130].map((fx, i) => <g key={i} transform="translate(0 60)">
-      <path d={`M ${fx} 150 L ${fx} ${20 - (i === 1 || i === 2 ? 14 : 0)} Q ${fx} ${-18 - (i === 1 || i === 2 ? 14 : 0)} ${fx + 42} ${-18 - (i === 1 || i === 2 ? 14 : 0)} Q ${fx + 84} ${-18 - (i === 1 || i === 2 ? 14 : 0)} ${fx + 84} ${20 - (i === 1 || i === 2 ? 14 : 0)} L ${fx + 84} 150 Z`} fill={FO.piel} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
+      <path d={`M ${fx} 150 L ${fx} ${20 - (i === 1 || i === 2 ? 14 : 0)} Q ${fx} ${-18 - (i === 1 || i === 2 ? 14 : 0)} ${fx + 42} ${-18 - (i === 1 || i === 2 ? 14 : 0)} Q ${fx + 84} ${-18 - (i === 1 || i === 2 ? 14 : 0)} ${fx + 84} ${20 - (i === 1 || i === 2 ? 14 : 0)} L ${fx + 84} 150`} fill={FO.piel} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
       <path d={`M ${fx + 18} ${-2 - (i === 1 || i === 2 ? 14 : 0)} Q ${fx + 42} ${-14 - (i === 1 || i === 2 ? 14 : 0)} ${fx + 66} ${-2 - (i === 1 || i === 2 ? 14 : 0)}`} stroke={FO.piel2} strokeWidth={5} fill="none" />
       <path d={`M ${fx + 14} 70 Q ${fx + 42} 80 ${fx + 70} 70`} stroke={FO.piel2} strokeWidth={4} fill="none" />
     </g>)}
@@ -86,7 +88,7 @@ function Escarabajo({ x, y, s = 1, rot = 0, brillo = 0 }) {
 // Persona esquemática (para el árbol hongos-animales).
 function Persona({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-150} r={36} fill={FO.piel} stroke={KC.ink} strokeWidth={7} />
+    <window.CineCara cx={0} cy={-150} r={34} piel={FO.piel} seed={2} gesto="normal" />
     <path d="M -50 -100 Q 0 -120 50 -100 L 60 0 L -60 0 Z" fill={KC.cyan} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
     <path d="M -36 0 L -40 90 M 36 0 L 40 90" stroke={KC.ink} strokeWidth={14} strokeLinecap="round" />
   </g>;

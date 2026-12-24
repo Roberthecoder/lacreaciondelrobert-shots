@@ -116,11 +116,7 @@ function BotonAlarma({ x, y, r = 80, hunde = 0 }) {
 }
 // Mano que aprieta (dedo índice hacia la izquierda).
 function ManoDedo({ x, y, s = 1 }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x={0} y={-50} width={150} height={110} rx={44} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />
-    <rect x={-90} y={-46} width={120} height={36} rx={18} fill={CPIEL} stroke={KC.ink} strokeWidth={7} />
-    <rect x={120} y={-40} width={260} height={90} rx={30} fill={KC.cyan} stroke={KC.ink} strokeWidth={8} />
-  </g>;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}><window.CineMano x={105} y={-67} s={0.8} rot={-90} pose="senala" piel={CPIEL} brazo={340} manga={KC.cyan} /></g>;
 }
 // Sello de goma «¿MITO?» que cae y se estampa.
 function Sello({ T, at, until, texto, x, y, color = KC.red, rot = -10, tam = 120 }) {

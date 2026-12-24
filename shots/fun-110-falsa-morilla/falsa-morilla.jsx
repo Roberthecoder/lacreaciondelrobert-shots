@@ -189,7 +189,7 @@ function MMHChica({ x, y, s = 1 }) {
 function Cuerpo({ T, x, y, higado = 0, revuelto = 0 }) {
   const w = Math.sin(T * 14) * 6 * revuelto;
   return <g transform={`translate(${x} ${y})`}>
-    <circle cx={0} cy={-330} r={92} fill="#f2c9a8" stroke={KC.ink} strokeWidth={7} />
+    <window.CineCara cx={0} cy={-330} r={88} piel="#f2c9a8" seed={3} gesto="triste" />
     <path d="M -190 -210 Q -200 -230 -150 -236 L 150 -236 Q 200 -230 190 -210 L 170 220 Q 0 250 -170 220 Z" fill="#f4efe4" stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
     {/* hígado: lado derecho de la persona (izquierda de la pantalla) */}
     <path d="M -150 -110 Q -60 -150 40 -120 Q 30 -60 -40 -40 Q -120 -30 -150 -60 Z" fill={mixHex('#b4543c', '#4a1c14', higado)} stroke={KC.ink} strokeWidth={6} />

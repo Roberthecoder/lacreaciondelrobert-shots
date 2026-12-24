@@ -107,11 +107,7 @@ function Nervio({ x0, y0, x1, y1, cxq, cyq, T, pulsos = 0, grosor = 70 }) {
 // Dedo que empuja desde la derecha; p 0..1 = cuánto aprieta.
 function Dedo({ x, y, p = 0, rot = -20 }) {
   const ent = 380 * (1 - p);
-  return <g transform={`translate(${x} ${y}) rotate(${rot}) translate(${ent} 0)`}>
-    <rect x={0} y={-58} width={700} height={116} rx={58} fill={CPIEL} stroke={KC.ink} strokeWidth={10} />
-    <rect x={14} y={-40} width={70} height={80} rx={22} fill="#ffe0d0" stroke={KC.ink} strokeWidth={6} />
-    <path d="M 170 -58 Q 182 0 170 58 M 300 -58 Q 312 0 300 58" stroke={CPIEL2} strokeWidth={6} fill="none" />
-  </g>;
+  return <g transform={`translate(${x} ${y}) rotate(${rot}) translate(${ent} 0)`}><window.CineMano x={390} y={-78} s={1.6} rot={-90} pose="senala" piel={CPIEL} brazo={420} manga="#2f5bd8" /></g>;
 }
 // Interior de la Lupa: células de la retina (bastones y conos) que se encienden.
 function CelulasRetina({ t, r, enc = 1 }) {

@@ -150,7 +150,7 @@ function RobertF() { return null; }
 // perdería. Un contorno oscuro fino la deja legible sobre cualquier color.
 if (typeof document !== 'undefined' && !document.getElementById('cine-css')) {
   const st = document.createElement('style'); st.id = 'cine-css';
-  st.textContent = '[data-cine-esc] svg[width="1080"]{overflow:visible} .cine-esc div{font-size:34px !important;font-weight:800 !important} svg text{paint-order:stroke;stroke:rgba(7,10,18,.8);stroke-width:.1em;stroke-linejoin:round}'
+  st.textContent = '[data-cine-esc] svg[width="1080"]{overflow:visible} .cine-esc div{font-size:34px !important;font-weight:800 !important;text-shadow:0 0 3px #070a12,0 0 5px #070a12,0 0 9px #070a12} svg text{paint-order:stroke;stroke:rgba(7,10,18,.8);stroke-width:.1em;stroke-linejoin:round}'
     + (CINE_OPC.resplandor ? ' [data-om-exportable-video-with-duration-secs] svg{filter:' + (CINE_OPC.volumen ? 'url(#cine-vol)' : 'drop-shadow(0 0 7px rgba(150,195,255,.30))') + ' saturate(' + CINE_REF.saturacion + ')}' : '');
   document.head.appendChild(st);
 }
@@ -202,11 +202,11 @@ if (typeof document !== 'undefined' && CINE_OPC.volumen && !document.getElementB
     + '<feComponentTransfer in="SourceAlpha" result="solido"><feFuncA type="linear" slope="2.6"/></feComponentTransfer><feGaussianBlur in="solido" stdDeviation="8" result="b1"/><feComponentTransfer in="b1" result="flaco"><feFuncA type="linear" slope="14" intercept="-12.6"/></feComponentTransfer>'
     + '<feGaussianBlur in="flaco" stdDeviation="8" result="h"/><feComponentTransfer in="h" result="gordo"><feFuncA type="linear" slope="14" intercept="-0.35"/></feComponentTransfer>'
     + '<feComposite in="gordo" in2="SourceAlpha" operator="in" result="abierto"/>'
-    + '<feFlood flood-color="#dfe7ff" flood-opacity="' + CINE_VOL.filoFuerza + '"/><feComposite in2="gordo" operator="in" result="filo"/>'
+    + '<feFlood flood-color="#dfe7ff" flood-opacity="' + CINE_VOL.filoFuerza + '"/><feComposite in2="gordo" operator="in" result="filo0"/><feComposite in="filo0" in2="solido" operator="out" result="filo"/>'
     + '<feDiffuseLighting in="h" surfaceScale="' + CINE_VOL.relieve + '" diffuseConstant="1.22" lighting-color="#ffffff" result="dif"><feDistantLight azimuth="232" elevation="56"/></feDiffuseLighting>'
     + '<feComposite in="dif" in2="abierto" operator="in" result="difC"/><feFlood flood-color="#ffffff" result="bl"/><feMerge result="difIn"><feMergeNode in="bl"/><feMergeNode in="difC"/></feMerge>'
-    + '<feBlend in="SourceGraphic" in2="difIn" mode="multiply" result="sombra"/>'
-    + '<feComposite in="sombra" in2="SourceAlpha" operator="in" result="luz"/>'
+    // producto directo (no «multiply», que mezclaba blanco en lo semitransparente y volvía grises las sombras y los fondos atenuados)
+    + '<feComposite in="SourceGraphic" in2="difIn" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="luz"/>'
     + '<feGaussianBlur in="SourceGraphic" stdDeviation="' + CINE_VOL.halo + '" result="g"/>'
     + '<feColorMatrix in="g" type="matrix" values="1.2 0 0 0 0  0 1.2 0 0 0  0 0 1.2 0 0  0 0 0 ' + CINE_VOL.haloFuerza + ' 0" result="haloC"/>'
     + '<feMerge><feMergeNode in="haloC"/><feMergeNode in="filo"/><feMergeNode in="luz"/></feMerge>'
@@ -375,7 +375,7 @@ function CinePersona({ x = 0, yPies = 0, alto = 600, color = '#ff3d81', brazos =
 }
 // Cabeza de perfil de las piezas «cie» (mismas medidas y argumentos): cara natural, oreja, ceja, cuello completo y cuello de la camisa.
 function CabezaPerfil({ x = 0, y = 0, s = 1, boca = 0, gesto = 'normal', corte = 0, pelo = '#2b2017', piel = '#f0b48c', ojo = 1, camisa = '#2f5bd8', busto = true, children }) {
-  const lum = cineLum(piel), sil = lum != null && lum < 0.3, o = CINE_TINTA, L = { fill: 'none', stroke: o, strokeLinecap: 'round', strokeLinejoin: 'round' }, m = gesto === 'mueca' ? 6 : 0;
+  const hx = /^#(..)(..)(..)$/.exec(piel), sil = !!hx && (parseInt(hx[1], 16) + parseInt(hx[2], 16) + parseInt(hx[3], 16)) / 765 < 0.2, o = sil ? '#dfe7ff' : CINE_TINTA, L = { fill: 'none', stroke: o, strokeLinecap: 'round', strokeLinejoin: 'round' }, m = gesto === 'mueca' ? 6 : 0;
   return <g data-cine-mano="1" transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -92 110 L -84 262 L 74 262 L 62 150 Z" fill={piel} stroke={o} strokeWidth={9} strokeLinejoin="round" />
     {busto && !sil && <path d="M -104 226 Q -10 262 82 222 L 104 262 Q 108 288 84 288 L -110 288 Q -132 288 -126 262 Z" fill={camisa} stroke={o} strokeWidth={9} strokeLinejoin="round" />}
@@ -404,6 +404,36 @@ function CineBrazo({ pts, g = 70, manga = '#2f5bd8', piel = '#f0b48c', mano = 'p
     <path d={d} {...l} stroke={CINE_TINTA} strokeWidth={g + 2 * trazo} /><path d={d} {...l} stroke={manga} strokeWidth={g} />
     <path d={`M ${q[0] + px} ${q[1] + py} L ${q[0] - px} ${q[1] - py}`} {...l} stroke={CINE_TINTA} strokeWidth={22 + 2 * trazo} /><path d={`M ${q[0] + px} ${q[1] + py} L ${q[0] - px} ${q[1] - py}`} {...l} stroke={manga} strokeWidth={22} />
     <path d={`M ${b[0] - g * 0.24} ${b[1] - g * 0.1} q ${g * 0.2} ${g * 0.14} ${g * 0.42} 0`} {...l} stroke="rgba(0,0,0,.28)" strokeWidth={6} />
+  </g>;
+}
+// Persona chica de busto (ícono con cara): cabeza en (0,-62) r 26, hombros de −38 a 38, base en y = 20. gesto: normal | sonrie | triste | o.
+const CINE_PIELES = ['#f2c29b', '#d99a6c', '#b9764a', '#f0b48c', '#8f5a3a'], CINE_PELOS = ['#2b2017', '#1b1512', '#5a3a22', '#3a2a1e', '#20160f'];
+function CineBusto({ x = 0, y = 0, s = 1, color = '#8fb6ff', piel, pelo, gesto = 'normal', largo, seed = 0, o = 1 }) {
+  const t = CINE_TINTA, P = piel || CINE_PIELES[0], H = pelo || CINE_PELOS[seed % 5], L = largo == null ? seed % 2 === 1 : largo;
+  const boca = { sonrie: 'M -8 -50 Q 0 -42 8 -50', triste: 'M -7 -45 Q 0 -52 7 -45', normal: 'M -6 -48 L 6 -48', o: 'M -4 -47 a 4 5 0 1 0 8 0 a 4 5 0 1 0 -8 0' }[gesto] || 'M -6 -48 L 6 -48';
+  return <g data-cine-mano="1" transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {L && <path d="M -30 -66 Q -32 -96 0 -96 Q 32 -96 30 -66 L 33 -30 Q 20 -22 0 -22 Q -20 -22 -33 -30 Z" fill={H} stroke={t} strokeWidth={4.5} strokeLinejoin="round" />}
+    <path d="M -9 -44 L -9 -22 L 9 -22 L 9 -44 Z" fill={P} stroke={t} strokeWidth={4.5} />
+    <path d="M -42 20 Q -44 -14 -22 -22 L -11 -27 Q 0 -14 11 -27 L 22 -22 Q 44 -14 42 20 Z" fill={color} stroke={t} strokeWidth={4.5} strokeLinejoin="round" />
+    {!L && [-1, 1].map((g) => <ellipse key={g} cx={g * 25} cy={-60} rx={5} ry={7} fill={P} stroke={t} strokeWidth={4} />)}
+    <path d="M -24 -66 Q -25 -90 0 -90 Q 25 -90 24 -66 Q 24 -46 11 -38 Q 0 -32 -11 -38 Q -24 -46 -24 -66 Z" fill={P} stroke={t} strokeWidth={4.5} />
+    <path d={L ? 'M -26 -60 Q -30 -94 0 -94 Q 30 -94 26 -60 Q 20 -76 4 -80 Q -12 -74 -26 -60 Z' : 'M -26 -62 Q -32 -95 2 -94 Q 32 -92 26 -62 Q 22 -76 12 -78 Q -4 -72 -18 -78 Q -24 -72 -26 -62 Z'} fill={H} stroke={t} strokeWidth={3.5} strokeLinejoin="round" />
+    {[-9, 9].map((a) => <circle key={a} cx={a} cy={-61} r={3} fill="#241a14" />)}
+    <path d={boca} fill={gesto === 'o' ? '#5a1f22' : 'none'} stroke={t} strokeWidth={3} strokeLinecap="round" />
+  </g>;
+}
+// Cabeza con cara en lugar de un círculo liso: mismo centro y radio que el círculo que reemplaza.
+function CineCara({ cx = 0, cy = 0, r = 26, gesto = 'normal', piel, pelo, seed = 0, largo = false }) {
+  const t = CINE_TINTA, P = piel || CINE_PIELES[0], H = pelo || CINE_PELOS[seed % 5];
+  const boca = { sonrie: 'M -8 12 Q 0 20 8 12', triste: 'M -7 17 Q 0 10 7 17', normal: 'M -6 14 L 6 14', o: 'M -4 15 a 4 5 0 1 0 8 0 a 4 5 0 1 0 -8 0' }[gesto];
+  return <g data-cine-mano="1" transform={`translate(${cx} ${cy}) scale(${r / 26})`}>
+    {largo && <path d="M -30 -4 Q -32 -34 0 -34 Q 32 -34 30 -4 L 33 30 Q 20 38 0 38 Q -20 38 -33 30 Z" fill={H} stroke={t} strokeWidth={3} strokeLinejoin="round" />}
+    {!largo && [-1, 1].map((g) => <ellipse key={g} cx={g * 25} cy={2} rx={5} ry={7} fill={P} stroke={t} strokeWidth={2.6} />)}
+    <path d="M -25 -4 Q -26 -28 0 -28 Q 26 -28 25 -4 Q 25 17 11 25 Q 0 30 -11 25 Q -25 17 -25 -4 Z" fill={P} stroke={t} strokeWidth={3} />
+    <path d="M -26 0 Q -32 -33 2 -32 Q 32 -30 26 0 Q 22 -14 12 -16 Q -4 -10 -18 -16 Q -24 -10 -26 0 Z" fill={H} stroke={t} strokeWidth={2.6} strokeLinejoin="round" />
+    {[-9, 9].map((a) => <g key={a}><ellipse cx={a} cy={1} rx={2.8} ry={3.4} fill="#241a14" /><path d={`M ${a - 5} -7 Q ${a} -9.5 ${a + 5} -7`} fill="none" stroke={H} strokeWidth={2.4} strokeLinecap="round" /></g>)}
+    <path d="M 0 5 q 3 3 -1 4" fill="none" stroke={t} strokeWidth={1.6} strokeLinecap="round" opacity={0.6} />
+    <path d={boca} fill={gesto === 'o' ? '#5a1f22' : 'none'} stroke={t} strokeWidth={2.4} strokeLinecap="round" />
   </g>;
 }
 // Mano que sostiene un celular desde atrás (se dibuja ANTES del celular). (0,0) = base del celular; ancho = medio ancho del celular.
@@ -481,10 +511,11 @@ const CapituloKit = window.Capitulo;
 function Capitulo(p) { const y = p.y == null ? 330 : p.y; return CapituloKit({ ...p, y, x: y < 280 ? Math.max(p.x || 0, CINE_SEG + 100) : Math.max(p.x || 0, CINE_SEG) }); }
 
 function Medidor({ T, at, until, valor, etiqueta, texto, x = CINE_SEG, y = 450, ancho = 888, color = KC.mint }) {
+  const ref = useSeguro();
   if (!kvisible(T, at, until)) return null;
   const e = kentrada(T, at, until, 'sube'), v = kclamp(typeof valor === 'function' ? valor(T) : valor, 0, 1);
   const w = Math.min(ancho, KW - 2 * CINE_SEG), X = kclamp(x, CINE_SEG, KW - CINE_SEG - w);
-  return <div style={{ position:'absolute', left:X, top:y, width:w, zIndex:42, opacity:e.o, transform:`translateY(${e.y * 0.5}px)` }}>
+  return <div ref={ref} style={{ position:'absolute', left:X, top:y, width:w, zIndex:42, opacity:e.o, transform:`translateY(${e.y * 0.5}px)` }}>
     <div style={{ display:'flex', justifyContent:'space-between', gap:20, font:`800 ${w < 420 ? 30 : 36}px/1.15 ${KF.texto}`, color:CINE.texto, marginBottom:12 }}>
       <span>{etiqueta}</span><span style={{ color:cineClaro(color), textAlign:'right' }}>{texto ? texto(v) : Math.round(v * 100) + ' %'}</span>
     </div>
@@ -535,7 +566,7 @@ function cineLum(c) {   // brillo 0–1 de un color CSS o de un degradado; null 
   if (m) { const n = m[1].split(/[ ,/]+/).map(Number); if (n.length < 4 || n[3] > 0.45) v = (0.299 * n[0] + 0.587 * n[1] + 0.114 * n[2]) / 255; }
   return (cineLumCache[c] = v);
 }
-const cineTintaHecha = new WeakMap(), CINE_LEAF = 'path,circle,ellipse,rect,line,polyline,polygon,text';
+const cineTintaPos = new WeakMap(), cineTintaHecha = new WeakMap(), CINE_LEAF = 'path,circle,ellipse,rect,line,polyline,polygon,text';
 const CINE_INKRGB = 'rgb(223, 231, 255)';
 function cineTinta() {
   const raiz = document.querySelector('[data-om-exportable-video-with-duration-secs]'); if (!raiz) return;
@@ -545,6 +576,7 @@ function cineTinta() {
     if (info[j] !== undefined) return info[j];
     const h = hojas[j]; if (h.tagName === 'text') return (info[j] = null);
     const q = getComputedStyle(h);
+    if (q.fill === CINE_INKRGB && q.stroke === 'none') return (info[j] = null);   // tinta lisa (ya aclarada): otra tinta encima es la misma figura, no un fondo claro
     const lf = +q.fillOpacity * +q.opacity > 0.45 && h.tagName !== 'line' ? cineLum(q.fill) : null, ls = parseFloat(q.strokeWidth) >= 14 ? cineLum(q.stroke) : null;
     return (info[j] = lf == null && ls == null ? null : { lf, ls, r: h.getBoundingClientRect() });
   };
@@ -559,12 +591,17 @@ function cineTinta() {
   };
   hojas.forEach((el, i) => {
     const clave = (el.getAttribute('fill') || '') + '|' + (el.getAttribute('stroke') || ''), previa = cineTintaHecha.get(el);
-    if (previa === clave) return;
-    if (previa != null) { el.style.fill = ''; el.style.stroke = ''; }
-    const esTxt = el.tagName === 'text', cs = getComputedStyle(el), sInk = cs.stroke === CINE_INKRGB, fInk = cs.fill === CINE_INKRGB;
+    const esTxt = el.tagName === 'text';
+    if (previa === clave) {   // un texto que viaja (sube con su barra, entra desde afuera) se vuelve a decidir al llegar a su lugar
+      if (!esTxt) return; const q = cineTintaPos.get(el), b = el.getBoundingClientRect(), f = raiz.getBoundingClientRect().width / 1080 || 1;
+      if (!q || Math.hypot(b.left + b.width / 2 - q[0], b.top - q[1]) < 30 * f) return;
+    }
+    if (previa != null) { el.style.fill = ''; el.style.stroke = ''; if (esTxt) { el.style.strokeWidth = ''; el.style.paintOrder = ''; } }
+    const cs = getComputedStyle(el), sInk = cs.stroke === CINE_INKRGB, fInk = cs.fill === CINE_INKRGB;
     if (!esTxt && !sInk && !fInk) { cineTintaHecha.set(el, clave); return; }
     const r = el.getBoundingClientRect(); if (r.width + r.height < 3) return;      // todavía no aparece: se decide después
     if (esTxt) {
+      cineTintaPos.set(el, [r.left + r.width / 2, r.top]);
       const L = cineLum(cs.fill), y = r.top + r.height * 0.55;
       if (L != null) {
         const Bs = [0.06, 0.28, 0.5, 0.72, 0.94].map((q) => debajo(i, r.left + r.width * q, y)), claros = Bs.filter((b) => b != null && b > 0.5).length;
@@ -579,6 +616,7 @@ function cineTinta() {
       const cf = own != null && own <= 0.2 ? cs.fill.match(/\d+/g) : null, calido = cf && +cf[0] > +cf[2] + 8;   // pelo, tierra, madera, boca: oscuros cálidos, con contorno oscuro (el azul noche de las tarjetas conserva su borde claro)
       if (sInk && (calido || own != null ? calido || own > 0.2 : B != null && B > 0.34)) el.style.stroke = CINE_TINTA;
       if (fInk && B != null && B > 0.34) el.style.fill = CINE_TINTA;
+      else if (fInk) { const R = raiz.getBoundingClientRect(); if (r.width > R.width * 0.92 && r.height > R.height * 0.4) el.style.fill = '#0a0f1c'; }   // sombra o fondo que cubre la pantalla: se queda oscuro
     }
     cineTintaHecha.set(el, clave);
   });
@@ -596,7 +634,9 @@ function cineTinta() {
       if (!el.closest('[data-cine-fijo]')) minimo(el, c, 1); }
     const L = cineLum(getComputedStyle(el).color); if (L == null) return;
     let B = null, img = false;
-    for (let q = el; q && q !== raiz && B == null; q = q.parentElement) { const c = getComputedStyle(q); if (c.backgroundImage !== 'none' && q !== el.closest('[data-cine-fondo]')) { img = !q.dataset.cineFijo && !/radial-gradient\(90% 60%/.test(c.backgroundImage); if (img) break; } B = cineLum(c.backgroundColor); }
+    const re = el.getBoundingClientRect(), mx = re.left + re.width / 2, my = re.top + re.height / 2;
+    for (let q = el; q && q !== raiz && B == null; q = q.parentElement) { if (q !== el) { const rq = q.getBoundingClientRect(); if (rq.width > 0 && (my < rq.top || my > rq.bottom || mx < rq.left || mx > rq.right)) continue; }   // un letrero que cuelga fuera de su caja no está sobre ella
+      const c = getComputedStyle(q); if (c.backgroundImage !== 'none' && q !== el.closest('[data-cine-fondo]')) { img = !q.dataset.cineFijo && !/radial-gradient\(90% 60%/.test(c.backgroundImage); if (img) break; } B = cineLum(c.backgroundColor); }
     if (!img) {
       if (B == null) { const r = el.getBoundingClientRect(); if (r.width < 2) return; B = debajo(hojas.length, r.left + r.width / 2, r.top + r.height / 2, el.closest('[data-cine-esc]')); if (B == null) B = 0.06; }
       if (L < 0.3 && B < 0.3) el.style.color = CINE.texto; else if (L < 0.46 && B < 0.2) el.style.color = '#b9c2d8'; else if (L > 0.72 && B > 0.72) el.style.color = CINE_TINTA;
@@ -605,7 +645,11 @@ function cineTinta() {
   });
 }
 
-if (window.CabezaPerfil) window.CabezaPerfil = CabezaPerfil;
+window.CabezaPerfil = CabezaPerfil;
 if (EscalaFijaKit) window.EscalaFija = EscalaFija;
-Object.assign(window, { CineBrazo, Cronometro, CineMano, CinePersona, ManoCelular, CaraPerfil, Chip, Etiqueta, Etq, EtqC, EtqD, NumeroGigante, Capitulo, Medidor, CierreMarca, CINE_REF, CINE_SEG, useSeguro, cineTinta });
+// Personita del kit químico (ícono liso): grande (s ≥ 1.4) se vuelve una persona con cara; chica (pictogramas de conteo) se queda igual.
+if (window.Personita && !window.Personita.cine) { const vieja = window.Personita;
+  window.Personita = (q) => ((q.s == null ? 1 : q.s) >= 1.4 ? <CineBusto x={q.x} y={q.y + 8 * q.s} s={q.s * 0.62} color={q.color || CINE.texto} seed={Math.abs(Math.round((q.x || 0) / 37 + (q.y || 0) / 53)) % 5} piel={CINE_PIELES[Math.abs(Math.round((q.x || 0) / 29)) % 4]} gesto="normal" o={q.o == null ? 1 : q.o} /> : vieja(q));
+  window.Personita.cine = true; }
+Object.assign(window, { CineCara, CineBusto, CINE_PIELES, CineBrazo, Cronometro, CineMano, CinePersona, ManoCelular, CaraPerfil, Chip, Etiqueta, Etq, EtqC, EtqD, NumeroGigante, Capitulo, Medidor, CierreMarca, CINE_REF, CINE_SEG, useSeguro, cineTinta });
 Object.assign(window, CINE_ESCENAS, CINE_MUNDOS, { CINE, CINE_OPC, cineMix, CineCtx, FondoMarca, FondoLunares, Sticker, RobertF, Subtitulo, Robert, MarcaAgua, TarjetaEstudio, MitoTachado, Escala, BarraEscala });

@@ -73,11 +73,7 @@ function Mata({ T, x, y, s = 1, nod = 1, brillo = 0, vainas = 0, tierra = 0, rot
   </g>;
 }
 function Puno({ x, y, s = 1 }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -80 -10 L -240 -60 L -250 40 L -80 50 Z" fill="#f1b48f" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    <rect x={-80} y={-46} width={110} height={100} rx={34} fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
-    {[-22, 6, 34].map((yy) => <path key={yy} d={`M 30 ${yy} q 18 4 0 22`} stroke={KC.ink} strokeWidth={5} fill="none" />)}
-  </g>;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}><window.CineMano x={-70} y={2} s={0.62} rot={90} pose="puno" piel="#f1b48f" brazo={260} manga="#2f5bd8" /></g>;
 }
 
 /* ---------- moléculas ---------- */
@@ -459,8 +455,8 @@ function Rhizobium() {
       <Etq T={T} at={K.G + 1.0} until={K.Ai - 0.3} x={60} y={1520} texto="frijol · Phaseolus vulgaris" it tam={34} color={KC.texto} />
       <NumeroGigante T={T} at={K.Ai + 0.3} until={K.Se - 0.3} valor={78} dur={1.2} sufijo=" %" etiqueta="del aire es nitrógeno (N₂)" x={600} y={800} tam={230} color={KC.yellow} />
       <Chip T={T} at={K.Ai + 2.0} until={K.Se - 0.2} texto="N≡N: la planta sola no lo usa" y={1500} tam={40} borde={AZUL_N} />
-      <Etq T={T} at={K.Se + 0.9} until={K.Re - 0.2} x={60} y={1460} texto="flavonoides (señal de la raíz)" tam={32} color={FLAV} />
-      <Etq T={T} at={K.Se + 2.0} until={K.Tu - 0.2} x={60} y={1510} texto="Rhizobium" it tam={34} color={RIZO} />
+      <Etq T={T} at={K.Se + 0.9} until={K.Re - 0.2} x={60} y={1415} texto="flavonoides (señal de la raíz)" tam={32} color={FLAV} />
+      <Etq T={T} at={K.Se + 2.0} until={K.Tu - 0.2} x={60} y={1458} texto="Rhizobium" it tam={34} color={RIZO} />
       <Etq T={T} at={K.Re + 0.3} until={K.Tu - 0.2} x={60} y={1460} texto="factores Nod (respuesta)" tam={32} color={NOD} />
       <Chip T={T} at={K.Tu + 0.4} until={K.Ba - 0.2} texto="canal de infección" y={1500} tam={42} borde={KC.pink} />
       <Chip T={T} at={K.Ba + 0.5} until={K.Pr - 0.2} texto="bacteroides en su membrana" y={1500} tam={40} borde={KC.mint} />

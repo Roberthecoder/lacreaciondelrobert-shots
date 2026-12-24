@@ -77,9 +77,7 @@ function Globo({ x, y, r }) {
 function Mano({ x, y, s = 1, color = '#f1b48f', guante = false }) {
   const c = guante ? '#3a7bd5' : color;
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {[-54, -18, 18, 54].map((dx, i) => <rect key={i} x={dx - 16} y={-150 + (i === 0 || i === 3 ? 30 : 0)} width={32} height={120} rx={16} fill={c} stroke={KC.ink} strokeWidth={6} />)}
-    <rect x={-104} y={-40} width={30} height={100} rx={15} fill={c} stroke={KC.ink} strokeWidth={6} transform="rotate(-35 -90 10)" />
-    <rect x={-74} y={-60} width={148} height={150} rx={46} fill={c} stroke={KC.ink} strokeWidth={6} />
+    <window.CineMano x={0} y={96} s={1.05} pose="abierta" piel={c} brazo={guante ? 40 : 190} manga={guante ? null : '#e9eef8'} />
     {guante && <rect x={-80} y={70} width={160} height={50} rx={10} fill="#2a5aa0" stroke={KC.ink} strokeWidth={6} />}
   </g>;
 }

@@ -98,11 +98,7 @@ function TroncoBlanco({ x, y, w = 940, h = 240, hunde = 0, T = 0 }) {
 function Dedo({ x, y, p }) {
   if (p <= 0 || p >= 1) return null;
   const baja = Math.sin(Math.PI * p);
-  return <g transform={`translate(${x} ${y - 260 + baja * 230})`}>
-    <rect x={-38} y={-400} width={76} height={400} rx={38} fill="#e9a77e" stroke={KC.ink} strokeWidth={7} />
-    <rect x={-24} y={-70} width={48} height={52} rx={18} fill="#f7d6c2" stroke={KC.ink} strokeWidth={4} />
-    <path d="M -38 -150 Q 0 -138 38 -150" stroke="#c98762" strokeWidth={5} fill="none" />
-  </g>;
+  return <g transform={`translate(${x} ${y - 260 + baja * 230})`}><window.CineMano x={-59} y={-293} s={1.2} rot={180} pose="senala" piel="#e9a77e" brazo={420} manga="#2f5bd8" /></g>;
 }
 // Bomba de fumigar antigua genérica (sin marca). p 0..1 = el émbolo empuja y sale la nube.
 function Bomba({ x, y, s = 1, p = 0, T = 0 }) {

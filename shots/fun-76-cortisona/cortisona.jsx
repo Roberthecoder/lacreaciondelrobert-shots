@@ -95,8 +95,12 @@ function Cuerpo({ x, y, s = 1, brillo = 0, T = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <defs><radialGradient id="cxCuerpo" cx=".35" cy=".3" r=".85"><stop offset="0" stopColor="#ffe8da" /><stop offset=".55" stopColor="#f6c9ad" /><stop offset="1" stopColor="#cf9677" /></radialGradient></defs>
     <ellipse cx={0} cy={330} rx={200} ry={26} fill="#000" opacity=".3" />
-    <circle cx={0} cy={-470} r={78} fill="url(#cxCuerpo)" stroke={KC.ink} strokeWidth={8} />
-    <path d="M -150 -360 Q -175 -100 -120 140 L -60 140 L -40 300 L 40 300 L 60 140 L 120 140 Q 175 -100 150 -360 Q 0 -400 -150 -360 Z" fill="url(#cxCuerpo)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+    {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 118} -330 Q ${sd * 215} -200 ${sd * 212} -10 L ${sd * 214} 60`} fill="none" stroke={KC.ink} strokeWidth={72} strokeLinecap="round" />)}
+    {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 118} -330 Q ${sd * 215} -200 ${sd * 212} -10 L ${sd * 214} 60`} fill="none" stroke="#f0bfa0" strokeWidth={56} strokeLinecap="round" />)}
+    <path d="M -40 -420 L 40 -420 L 44 -340 L -44 -340 Z" fill="#e3ab8a" stroke={KC.ink} strokeWidth={8} />
+    <path d="M -150 -345 Q -80 -385 0 -385 Q 80 -385 150 -345 Q 150 -190 122 -60 Q 118 0 128 70 L 118 310 L 22 310 L 6 130 L -6 130 L -22 310 L -118 310 L -128 70 Q -118 0 -122 -60 Q -150 -190 -150 -345 Z" fill="url(#cxCuerpo)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M -127 60 Q 0 90 127 60 L 122 160 L 16 175 L 6 130 L -6 130 L -16 175 L -122 160 Z" fill="#2f6fd8" stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
+    <window.CineCara cx={0} cy={-470} r={74} seed={1} gesto="normal" />
     {[-1, 1].map((sd) => <g key={sd}>
       <path d={`M ${sd * 50} -80 Q ${sd * 100} -100 ${sd * 95} -30 Q ${sd * 92} 30 ${sd * 52} 10 Q ${sd * 70} -35 ${sd * 50} -80 Z`} fill="#b5523b" stroke={KC.ink} strokeWidth={5} />
       <path d={`M ${sd * 48} -86 L ${sd * 74} -128 L ${sd * 96} -92 Z`} fill={mixHex('#e2b25a', '#fff27a', g)} stroke={KC.ink} strokeWidth={4} style={g > 0 ? { filter:`drop-shadow(0 0 ${16 * g}px ${KC.yellow})` } : null} />

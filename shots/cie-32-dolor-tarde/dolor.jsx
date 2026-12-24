@@ -94,11 +94,7 @@ function Cerebro({ x, y, s = 1, brillo = 0, color = DL_RAP }) {
 }
 // Mano que soba (de canto, desde la derecha).
 function Mano({ x, y, s = 1, rot = 0 }) {
-  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <rect x={120} y={-50} width={260} height={100} rx={20} fill={KC.mint} stroke={KC.ink} strokeWidth={9} />
-    <path d="M 130 -46 C 60 -70 -60 -60 -110 -30 C -140 -10 -130 20 -100 24 L 30 30 C 60 50 110 50 130 40 Z" fill={CPIEL} stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
-    <path d="M -60 -38 L -60 18 M -10 -44 L -10 24 M 40 -46 L 40 28" stroke={CPIEL2} strokeWidth={6} strokeLinecap="round" />
-  </g>;
+  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><window.CineMano x={41} y={-44} s={0.75} rot={-90} pose="senala" piel={CPIEL} brazo={380} manga={KC.mint} /></g>;
 }
 // Fibra nerviosa al microscopio (dentro de un svg de w × h). forro = con mielina en tramos. p = fase de la señal (0..1); grosor del axón.
 function FibraMicro({ w, h, y, forro, p, color, grosor = 20, x0 = -40, x1 }) {

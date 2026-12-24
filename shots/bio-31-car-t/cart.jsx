@@ -29,7 +29,8 @@ function Bolsa({ T, x, y, s = 1, nivel = 0.8, color = '#ffd6e4', etiqueta = 'PAC
 // Brazo horizontal con la vena y el catéter.
 function Brazo({ x, y, s = 1, T }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -560 -110 Q -100 -150 300 -120 Q 420 -110 470 -60 Q 520 0 470 60 Q 420 110 300 110 Q -100 140 -560 110 Z" fill="#e9a57f" stroke={KC.ink} strokeWidth={10} />
+    <window.CineMano x={400} y={0} s={1.5} rot={90} pose="abierta" piel="#e9a57f" brazo={20} />
+    <path d="M -560 -110 Q -100 -150 330 -84 Q 410 -76 420 0 Q 410 76 330 84 Q -100 140 -560 110 Z" fill="#e9a57f" stroke={KC.ink} strokeWidth={10} />
     <path d="M -560 10 Q -200 -20 100 10 Q 300 30 440 0" fill="none" stroke="#6d7fd6" strokeWidth={18} strokeLinecap="round" opacity={0.75} />
     <rect x={-60} y={-30} width={150} height={60} rx={10} fill="rgba(255,255,255,.85)" stroke={KC.ink} strokeWidth={5} transform="rotate(-6)" />
     <circle cx={10} cy={6} r={10 + Math.sin(T * 6) * 2} fill={SANG} opacity={0.6} />

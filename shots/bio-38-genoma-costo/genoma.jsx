@@ -43,7 +43,7 @@ function Pantalla({ T, x, y, w = 470, h = 790, cols = 10, filas = 15, llenado = 
 // Persona esquemática (para "tú")
 function Persona({ x, y, s = 1, color = KC.blue }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-150} r={52} fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
+    <window.CineCara cx={0} cy={-150} r={49} piel="#f1b48f" seed={3} gesto="normal" />
     <path d="M -80 120 Q -90 -60 0 -80 Q 90 -60 80 120 Z" fill={color} stroke={KC.ink} strokeWidth={8} />
   </g>;
 }

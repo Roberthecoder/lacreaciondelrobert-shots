@@ -57,11 +57,7 @@ function Compresa({ x, y, s = 1, rot = 0, frio = 0, corte = 0, rompe = 0, disuel
 }
 // Mano esquemática que aprieta desde arriba.
 function Mano({ x, y, s = 1 }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x={-60} y={-250} width={120} height={150} rx={30} fill={PIEL} stroke={KC.ink} strokeWidth={8} />
-    {[-66, -22, 22, 66].map((dx, i) => <rect key={i} x={dx - 22} y={-120} width={44} height={i % 3 ? 130 : 112} rx={22} fill={PIEL} stroke={KC.ink} strokeWidth={7} />)}
-    <rect x={-80} y={-130} width={160} height={70} rx={30} fill={PIEL} />
-  </g>;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}><window.CineMano x={0} y={-250} s={0.8} rot={180} pose="abierta" piel={PIEL} brazo={260} manga="#2f5bd8" /></g>;
 }
 // Flecha de calor ondulada que sube de (x, y0) a (x, y1).
 function Calor({ T, x, y0, y1, o = 1, ph = 0, ancho = 10 }) {

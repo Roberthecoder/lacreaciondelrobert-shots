@@ -107,7 +107,7 @@ function Resonador({ x, y, s = 1, T = 0, zumba = 0 }) {
 // Personita (para contar a las 3 personas).
 function Persona({ x, y, s = 1, color = KC.pink, o = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
-    <circle cx={0} cy={-70} r={36} fill={PIEL} stroke={KC.ink} strokeWidth={6} />
+    <window.CineCara cx={0} cy={-70} r={34} piel={PIEL} seed={4} gesto="normal" />
     <path d="M -55 40 C -55 -20 55 -20 55 40 Z" fill={color} stroke={KC.ink} strokeWidth={6} />
   </g>;
 }

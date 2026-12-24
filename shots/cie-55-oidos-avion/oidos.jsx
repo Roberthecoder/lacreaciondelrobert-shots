@@ -87,11 +87,7 @@ function Ventanilla({ x, y, w = 300, h = 380, T = 0, suelo = 0, pista = 0 }) {
 }
 // Mano que tapa la oreja.
 function ManoOreja({ x, y, s = 1 }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x={-60} y={-80} width={120} height={150} rx={52} fill={CPIEL} stroke={KC.ink} strokeWidth={9} />
-    {[-40, -13, 14, 41].map((xx) => <rect key={xx} x={xx - 12} y={-138} width={24} height={82} rx={12} fill={CPIEL} stroke={KC.ink} strokeWidth={7} />)}
-    <rect x={-36} y={60} width={72} height={230} rx={28} fill={KC.blue} stroke={KC.ink} strokeWidth={8} />
-  </g>;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}><window.CineMano x={0} y={90} s={0.75} pose="abierta" piel={CPIEL} brazo={260} manga={KC.blue} /></g>;
 }
 // Bebé con biberón en brazos.
 function BebeBiberon({ x, y, s = 1, T = 0, chupa = 1 }) {

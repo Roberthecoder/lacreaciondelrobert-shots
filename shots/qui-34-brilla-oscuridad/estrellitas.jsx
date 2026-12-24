@@ -162,12 +162,19 @@ function Reloj({ x, y, s = 1, T, luz = 1 }) {
 // Pintora esquemática de perfil (respetuosa, sin rasgos): mira a la izquierda.
 function Pintora({ x, y, s = 1, brazo = 0, color = '#6d5a8a' }) {
   // brazo 0 = pincel en la carátula · 1 = pincel en los labios
-  const hx = klerp(-150, -46, brazo), hy = klerp(70, -150, brazo);
+  const hx = klerp(-150, -76, brazo), hy = klerp(70, -22, brazo);
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -90 260 Q -100 40 0 20 Q 110 30 110 260 Z" fill={color} stroke={KC.ink} strokeWidth={8} />
-    <circle cx={0} cy={-150} r={80} fill="#e7c9a7" stroke={KC.ink} strokeWidth={8} />
-    <path d="M -10 -232 Q 90 -240 86 -140 Q 80 -90 40 -80 Q 60 -150 -10 -232 Z" fill="#4a3426" stroke={KC.ink} strokeWidth={6} />
-    <circle cx={88} cy={-170} r={30} fill="#4a3426" stroke={KC.ink} strokeWidth={6} />
+    <g data-cine-mano="1">
+      <path d="M -34 -90 L -40 40 Q 0 66 44 40 L 40 -90 Z" fill="#d9b48f" stroke="#10172a" strokeWidth={8} strokeLinejoin="round" />
+      <g transform="translate(0 46)">
+      <path d="M 58 -232 Q -30 -250 -66 -196 Q -78 -174 -76 -156 L -96 -122 Q -98 -112 -84 -111 L -80 -98 L -82 -88 L -76 -78 Q -74 -56 -44 -58 L 20 -62 Q 86 -90 84 -160 Z" fill="#e7c9a7" stroke="#10172a" strokeWidth={8} strokeLinejoin="round" />
+      <path d="M -72 -178 Q -60 -240 10 -246 Q 92 -240 96 -160 Q 96 -92 46 -72 Q 34 -110 38 -130 Q 0 -140 -8 -180 Q -36 -166 -72 -178 Z" fill="#4a3426" stroke="#10172a" strokeWidth={7} strokeLinejoin="round" />
+      <circle cx={104} cy={-150} r={32} fill="#4a3426" stroke="#10172a" strokeWidth={7} />
+      <path d="M -60 -138 Q -48 -130 -36 -138" fill="none" stroke="#10172a" strokeWidth={6} strokeLinecap="round" />
+      </g>
+      <path d="M -46 34 Q 0 74 50 34 L 40 22 Q 0 48 -38 22 Z" fill="#f4ead6" stroke="#10172a" strokeWidth={6} strokeLinejoin="round" />
+    </g>
     <path d={`M 40 60 Q ${(40 + hx) / 2} ${(60 + hy) / 2 + 60} ${hx} ${hy}`} fill="none" stroke={color} strokeWidth={42} strokeLinecap="round" />
     <path d={`M 40 60 Q ${(40 + hx) / 2} ${(60 + hy) / 2 + 60} ${hx} ${hy}`} fill="none" stroke={KC.ink} strokeWidth={50} strokeLinecap="round" opacity={0} />
     <circle cx={hx} cy={hy} r={24} fill="#e7c9a7" stroke={KC.ink} strokeWidth={6} />
