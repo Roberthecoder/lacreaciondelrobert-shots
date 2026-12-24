@@ -170,7 +170,7 @@ function FrascoTierra({ x, y, texto, color = KC.ink }) {
     <rect x={-80} y={-70} width={160} height={82} rx={14} fill={NX.tierra} />
     <rect x={-70} y={-150} width={140} height={26} rx={8} fill="#9aa4b2" stroke={KC.ink} strokeWidth={5} />
     <rect x={-86} y={-118} width={172} height={40} rx={8} fill="#0b1020" />
-    <text x={0} y={-91} textAnchor="middle" style={{ font:`700 20px ${KF.mono}` }} fill="#f1ead8">{texto}</text>
+    <text x={0} y={-91} textAnchor="middle" textLength={Math.min(160, texto.length * 13)} lengthAdjust="spacingAndGlyphs" style={{ font:`700 20px ${KF.mono}` }} fill="#f1ead8">{texto}</text>
   </g>;
 }
 

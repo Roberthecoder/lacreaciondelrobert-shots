@@ -311,11 +311,11 @@ function CaracolMar() {
       <Escena T={T} a={K.Lugar} b={K.Cierre}>
         <FondoLunares color={KC.orange} />
         <Lienzo><g transform="translate(0 160)">
-          <rect x={0} y={810} width={KW} height={430} fill={cineMix(KC.mint, CINE.fondo, 0.55)} />
+          <rect x={-300} y={810} width={KW + 600} height={1400} fill={cineMix(KC.mint, CINE.fondo, 0.55)} />
           <line x1={0} y1={810} x2={KW} y2={810} stroke={KC.ink} strokeWidth={10} />
           {[[60, 160, 300], [240, 130, 380], [400, 170, 260], [600, 150, 340]].map(([x, w, h], i) => <g key={i}><rect x={x} y={700 - h} width={w} height={h} fill={['#7d6bb5', '#5b8fd6', '#c96b8b', '#6b9b7d'][i]} stroke={KC.ink} strokeWidth={7} />
             {Array.from({ length: 6 }, (_, k) => <rect key={k} x={x + 22 + (k % 2) * (w / 2)} y={700 - h + 30 + Math.floor(k / 2) * 70} width={w / 2 - 40} height={36} fill="#ffe9a8" stroke={KC.ink} strokeWidth={4} />)}</g>)}
-          <rect x={0} y={700} width={KW} height={110} fill="#303541" stroke={KC.ink} strokeWidth={7} />
+          <rect x={-300} y={700} width={KW + 600} height={110} fill="#303541" stroke={KC.ink} strokeWidth={7} />
           {[0, 1, 2].map((i) => <Coche key={i} x={((T - K.Lugar) * (220 + i * 60) + i * 400) % 1400 - 160} y={790 - (i % 2) * 40} s={0.5} T={T} color={[KC.red, KC.blue, KC.yellow][i]} />)}
           <OndasArco x={300} y={760} ang={-60} T={T * 1.4} color={KC.texto} largo={160} n={4} />
           <Cama x={330} y={1180} s={0.95} />
