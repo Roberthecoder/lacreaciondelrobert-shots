@@ -531,7 +531,7 @@ function CierreMarca({ T, at, frase = 'Sígueme para más ciencia', usuario = '@
   logo = logo || klogo(tema);
   if (T < at) return null;
   const osc = kprog(T, at, at + 0.7, kEase.suave), s = klerp(0.5, 1, kprog(T, at + 0.2, at + 0.8, kEase.rebote)), t2 = kprog(T, at + 0.6, at + 1.1, kEase.sale);
-  return <div style={{ position:'absolute', inset:0, zIndex:60, background:`rgba(8,9,12,${0.86 * osc})` }}>
+  return <div data-cine-cierre="1" style={{ position:'absolute', inset:0, zIndex:60, background:`rgba(8,9,12,${0.86 * osc})` }}>
     <div style={{ position:'absolute', left:0, right:0, top:300, display:'flex', flexDirection:'column', alignItems:'center', gap:34 }}>
       <div style={{ background:'#fff', borderRadius:44, padding:22, transform:`scale(${s})`, opacity:osc, boxShadow:'0 30px 70px rgba(0,0,0,.6)' }}>
         <img src={logo} alt="" style={{ width:240, height:240, display:'block' }} />
@@ -627,6 +627,7 @@ function cineTinta() {
     el.dataset.cineMin = 1; minimo(el, getComputedStyle(el), Math.hypot(m.a, m.b)); });
   // Letras sueltas en HTML (tarjetas, notas) que quedaron oscuro sobre oscuro o claro sobre claro.
   raiz.querySelectorAll('div,span').forEach((el) => {
+    if (el.closest('[data-cine-cierre]')) return;   // logo y nombre del cierre: siempre claros sobre su fondo oscuro
     if (el.dataset.cineSeg) { cineRecorre(el, raiz, CINE_SEG - 26); return; }
     if (cineTintaHecha.has(el) && cineTintaHecha.get(el) === el.style.color) return;
     if (![...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())) return;
