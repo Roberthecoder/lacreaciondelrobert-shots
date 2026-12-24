@@ -107,11 +107,7 @@ function VasoOreja({ x, y, s = 1, rot = 0 }) {
 }
 // Mano ahuecada sobre la oreja (vista de lado): una «C» de piel con dedos.
 function ManoCopa({ x, y, s = 1 }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M 10 -95 C -90 -100 -120 -20 -110 30 C -100 90 -40 110 15 95 L 15 70 C -40 78 -78 60 -82 20 C -86 -30 -60 -70 10 -68 Z" fill={CPIEL} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    {[-60, -25, 10].map((yy) => <path key={yy} d={`M -100 ${yy} q -18 6 -16 22`} fill="none" stroke={CPIEL2} strokeWidth={5} strokeLinecap="round" />)}
-    <rect x={-150} y={70} width={70} height={190} rx={30} fill={KC.cyan} stroke={KC.ink} strokeWidth={8} transform="rotate(18 -115 70)" />
-  </g>;
+  return <window.CineMano x={x - 62 * s} y={y + 110 * s} s={s * 1.05} rot={10} pose="abierta" piel={CPIEL} manga={KC.cyan} brazo={110} />;
 }
 function Cama({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>

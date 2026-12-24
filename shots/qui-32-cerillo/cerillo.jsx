@@ -32,11 +32,7 @@ function Cerillo({ T, x, y, rot = 0, s = 1, cabeza = CAB, flama = 0, quema = 0, 
     <ellipse cx={0} cy={-6} rx={28} ry={38} fill={quema > 0.3 ? '#2b1d14' : cabeza} stroke={KC.ink} strokeWidth={6} />
     <ellipse cx={0} cy={-6} rx={25} ry={35} fill="url(#crVol)" />
     <ellipse cx={-9} cy={-20} rx={8} ry={12} fill="#fff" opacity={0.35} />
-    {mano && <g transform="translate(0 300)">
-      <path d="M -60 -30 Q -70 40 -20 70 Q 40 90 70 40 Q 85 0 60 -40 Q 30 -60 -10 -55 Q -50 -52 -60 -30 Z" fill="url(#crPiel)" stroke="#ffd9c2" strokeOpacity={0.8} strokeWidth={5} />
-      <path d="M -20 -50 Q -60 -40 -50 -5" fill="none" stroke={KC.ink} strokeWidth={5} />
-      {[-20, 5, 30].map((d, i) => <path key={i} d={`M ${-40} ${d} Q 10 ${d + 6} 55 ${d - 4}`} fill="none" stroke="#c97f5c" strokeWidth={5} />)}
-    </g>}
+    {mano && <window.CineMano x={8} y={392} s={1.25} pose="puno" piel="#f0b48c" manga={KC.blue} brazo={90} />}
     {flama > 0 && <Flama T={T} x={0} y={-20} s={1} f={flama} />}
   </g>;
 }
@@ -313,7 +309,7 @@ function Cerillo32() {
         <TarjetaEstudio T={T} at={K.Hu + 0.2} until={K.Hu + 2.6} anio="1888" quien="Londres · Bryant & May" revista="The National Archives (Reino Unido)" x={540} y={340} />
       </div>
       <Chip T={T} at={K.Hu + 5.4} until={K.Qu - 0.3} texto="huelga por despidos y multas" x={540} y={1630} tam={38} borde={KC.coral} />
-      <Etq T={T} at={K.Hu + 3.2} until={K.Qu - 0.3} x={60} y={1400} texto="mujeres en huelga" tam={34} color={KC.ink} />
+      <Etq T={T} at={K.Hu + 3.2} until={K.Qu - 0.3} x={60} y={1330} texto="mujeres en huelga" tam={34} color={KC.ink} />
       <Etq T={T} at={K.Qu + 0.6} until={K.Qu + 3.0} x={20} y={715} texto="humo de fósforo blanco" lado="der" tam={26} color={KC.ink} />
       <Etq T={T} at={K.Qu + 1.6} until={K.Be - 0.3} x={768} y={1012} texto="hueso de la quijada" lado="izq" tam={28} color={KC.ink} />
       <Chip T={T} at={K.Qu + 3.4} until={K.Be - 0.3} texto="1882–1897 · murió el 19 % de los casos" x={540} y={1570} tam={32} borde={KC.red} />

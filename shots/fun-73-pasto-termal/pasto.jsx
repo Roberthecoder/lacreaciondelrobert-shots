@@ -35,7 +35,7 @@ function Suelo({ T, y, h = 360, vapor = 1, color = PX.tierra, seed = 3 }) {
   const granos = Array.from({ length: 70 }, () => [g() * KW, y + 20 + g() * (h - 30), 3 + g() * 6]);
   const humos = Array.from({ length: 9 }, (_, i) => ({ x: 60 + i * 120 + g() * 40, f: g() }));
   return <g>
-    <rect x={-20} y={y} width={KW + 40} height={h} fill={color} stroke={KC.ink} strokeWidth={8} />
+    <rect x={-300} y={y} width={KW + 600} height={2400 - y} fill={color} stroke={KC.ink} strokeWidth={8} />
     {granos.map(([a, b, r], i) => <circle key={i} cx={a} cy={b} r={r} fill={PX.tierra2} opacity=".6" />)}
     {vapor > 0 && humos.map((q, i) => { const u = ((T * 0.35 + q.f) % 1); const yy = y - u * 260;
       return <path key={'v' + i} d={`M ${q.x} ${yy} q 18 -30 0 -60 q -18 -30 0 -60`} stroke={PX.vapor} strokeWidth={10} fill="none" strokeLinecap="round" opacity={vapor * Math.sin(u * Math.PI) * 0.8} />; })}

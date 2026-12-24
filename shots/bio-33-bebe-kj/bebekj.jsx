@@ -60,6 +60,7 @@ function NinoParado({ T, x, y, s = 1, camina = 0 }) {
     <path d="M -64 -270 Q -130 -220 -120 -150" fill="none" stroke={PIEL} strokeWidth={18} strokeLinecap="round" />
     <path d="M 64 -270 Q 140 -300 150 -360" fill="none" stroke={KC.ink} strokeWidth={30} strokeLinecap="round" />
     <path d="M 64 -270 Q 140 -300 150 -360" fill="none" stroke={PIEL} strokeWidth={18} strokeLinecap="round" />
+    <window.CineMano x={-120} y={-146} s={0.36} brazo={8} rot={176} pose="puno" piel={PIEL} /><window.CineMano x={151} y={-364} s={0.4} brazo={8} rot={12} flip pose="abierta" piel={PIEL} />
     <circle cx={0} cy={-370} r={78} fill={PIEL} stroke={KC.ink} strokeWidth={8} />
     <circle cx={-26} cy={-380} r={9} fill={OSC} /><circle cx={26} cy={-380} r={9} fill={OSC} />
     <path d="M -28 -340 q 28 26 56 0" fill="none" stroke={OSC} strokeWidth={6} strokeLinecap="round" />

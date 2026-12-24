@@ -95,7 +95,8 @@ function PersonaSentada({ x, y, s = 1, T = 0, cara = 'normal', color = KC.cyan }
     <rect x={-150} y={-230} width={55} height={170} rx={26} fill={color} stroke={KC.ink} strokeWidth={8} /><rect x={95} y={-230} width={55} height={170} rx={26} fill={color} stroke={KC.ink} strokeWidth={8} />
     <rect x={-95} y={-75} width={85} height={70} rx={24} fill="#3a3f5c" stroke={KC.ink} strokeWidth={8} /><rect x={10} y={-75} width={85} height={70} rx={24} fill="#3a3f5c" stroke={KC.ink} strokeWidth={8} />
     <rect x={-90} y={-20} width={60} height={200} rx={24} fill="#3a3f5c" stroke={KC.ink} strokeWidth={8} /><rect x={30} y={-20} width={60} height={200} rx={24} fill="#3a3f5c" stroke={KC.ink} strokeWidth={8} />
-    <ellipse cx={-70} cy={190} rx={50} ry={22} fill={KC.ink} /><ellipse cx={70} cy={190} rx={50} ry={22} fill={KC.ink} />
+    <path d="M -34 176 L -34 206 L -122 206 Q -124 180 -84 172 Z M 34 176 L 34 206 L 122 206 Q 124 180 84 172 Z" fill="#e8ecf5" stroke="#10172a" strokeWidth={7} strokeLinejoin="round" />
+    {[-1, 1].map((k) => <window.CineMano key={k} x={k * 118} y={-66} s={0.5} brazo={12} rot={180 + k * 18} flip={k > 0} pose="puno" piel={CPIEL} />)}
     <circle cx={0} cy={cy} r={78} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />
     <path d={`M -78 ${cy - 10} Q -76 ${cy - 95} 0 ${cy - 92} Q 76 ${cy - 95} 78 ${cy - 10} Q 36 ${cy - 50} -78 ${cy - 10} Z`} fill={CPELO} stroke={KC.ink} strokeWidth={6} />
     <ellipse cx={-28} cy={cy + 4} rx={9} ry={9 * parp} fill={KC.ink} /><ellipse cx={28} cy={cy + 4} rx={9} ry={9 * parp} fill={KC.ink} />

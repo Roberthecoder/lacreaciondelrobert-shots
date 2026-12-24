@@ -243,9 +243,9 @@ function PezDiabloShot() {
       <Escena T={T} a={K.Tu} b={K.H}>
         <FondoLunares color={KC.orange} />
         {svg(<>
-          <rect x={0} y={620} width={KW} height={600} fill={mixHex('#1c5876', '#5c4a30', derrumbe * 0.6)} />
-          <path d={`M 380 620 L 1080 620 L 1080 1220 L 260 1220 Q 300 900 380 620 Z`} fill="#6a4426" stroke={KC.ink} strokeWidth={7} />
-          <rect x={380} y={590} width={700} height={34} fill="#3f7a34" stroke={KC.ink} strokeWidth={5} />
+          <rect x={-300} y={620} width={KW + 600} height={1780} fill={mixHex('#1c5876', '#5c4a30', derrumbe * 0.6)} />
+          <path d={`M 380 620 L 1400 620 L 1400 2400 L 180 2400 Q 240 1100 380 620 Z`} fill="#6a4426" stroke={KC.ink} strokeWidth={7} />
+          <rect x={380} y={590} width={1020} height={34} fill="#3f7a34" stroke={KC.ink} strokeWidth={5} />
           {/* túneles */}
           {[[330, 760, 0], [300, 900, 0.25]].map(([x0, y0, d], i) => { const p = kclamp((cava - d) / 0.75, 0, 1); return <g key={i}>
             <path d={`M ${x0} ${y0} Q ${x0 + 200 * p} ${y0 + 20 * p} ${x0 + 380 * p} ${y0 + 60 * p}`} stroke="#2a190c" strokeWidth={70} fill="none" strokeLinecap="round" />

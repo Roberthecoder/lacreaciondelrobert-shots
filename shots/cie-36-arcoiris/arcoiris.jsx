@@ -110,6 +110,7 @@ function PersonaEspalda({ x, yPies = PIES, alto = PALTO, color = KC.pink, o = 1 
     <rect x={-70} y={-240} width={60} height={240} rx={24} fill="#3a3f5c" stroke={KC.ink} strokeWidth={9} />
     <rect x={10} y={-240} width={60} height={240} rx={24} fill="#3a3f5c" stroke={KC.ink} strokeWidth={9} />
     <rect x={-150} y={-470} width={60} height={200} rx={26} fill={color} stroke={KC.ink} strokeWidth={9} transform="rotate(14 -120 -450)" />
+    {[-1, 1].map((k) => <g key={k} transform={`rotate(${-k * 14} ${k * 120} -450)`}><window.CineMano x={k * 120} y={-284} s={0.58} brazo={14} rot={180} flip={k > 0} pose="puno" piel={CPIEL} /></g>)}
     <rect x={90} y={-470} width={60} height={200} rx={26} fill={color} stroke={KC.ink} strokeWidth={9} transform="rotate(-14 120 -450)" />
     <ArDefs />
     <rect x={-95} y={-480} width={190} height={260} rx={46} fill={color} stroke={KC.ink} strokeWidth={9} />
