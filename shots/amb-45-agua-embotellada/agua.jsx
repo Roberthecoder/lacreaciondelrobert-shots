@@ -139,7 +139,7 @@ function BarraEdo({ T, at, y, nombre, valor, color, max = 50, x0 = 360, ancho = 
     <text x={x0 - 20} y={y + 22} textAnchor="end" style={{ font:`900 40px ${KF.texto}` }} fill={KC.ink}>{nombre}</text>
     <rect x={x0} y={y - 26} width={ancho} height={64} rx={14} fill="rgba(255,255,255,.55)" stroke={KC.ink} strokeWidth={5} />
     <rect x={x0} y={y - 26} width={Math.max(0, w)} height={64} rx={14} fill={color} stroke={KC.ink} strokeWidth={5} />
-    <text x={x0 + Math.max(w, 0) + 14} y={y + 20} style={{ font:`700 38px ${KF.mono}` }} fill={KC.ink} opacity={p}>{kformato(valor * p, 1)} %</text>
+    <text x={valor > 40 ? x0 + 24 : x0 + Math.max(w, 0) + 14} y={y + 20} style={{ font:`700 38px ${KF.mono}` }} fill={KC.ink} opacity={p}>{kformato(valor * p, 1)} %</text>
   </g>;
 }
 

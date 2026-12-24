@@ -301,7 +301,7 @@ function EspumaShot() {
         <div style={{ position:'absolute', inset:0, background:'linear-gradient(#111a29, #1a2433)' }}></div>
         {fsvg(<>
           {Array.from({ length: 40 }, (_, i) => { const x0 = (i * 97) % KW, y0 = ((T * 900 + i * 173) % 1500) + 300; return <line key={i} x1={x0} y1={y0} x2={x0 - 8} y2={y0 + 40} stroke="#e6f6ff" strokeWidth={4} opacity=".45" />; })}
-          <rect x={0} y={1270} width={KW} height={80} fill={ES.agua} stroke={KC.ink} strokeWidth={6} />
+          <rect x={-300} y={1270} width={KW + 600} height={80} fill={ES.agua} stroke={KC.ink} strokeWidth={6} />
           <ArbolLluvia T={T} x={300} y={1280} s={0.95} />
           {(() => { const g = kprog(T, K.L + 1.2, K.L + 2.0, kEase.rebote); return <g transform={`translate(800 ${1030}) scale(${g * 1.4})`}>
             <path d="M 0 -200 Q 150 0 140 70 Q 120 170 0 170 Q -120 170 -140 70 Q -150 0 0 -200 Z" fill="rgba(170,225,255,.85)" stroke={KC.ink} strokeWidth={8} />

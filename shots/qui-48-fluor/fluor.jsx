@@ -237,7 +237,7 @@ function Fluor() {
           {[[160, 900, 240], [460, 900, 330], [820, 900, 280]].map(([x, y, h], i) => <g key={i}>
             <path d={`M ${x - h * 0.9} ${y} L ${x} ${y - h} L ${x + h * 0.9} ${y} Z`} fill="#6a707c" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
             <path d={`M ${x - h * 0.25} ${y - h * 0.72} L ${x} ${y - h} L ${x + h * 0.25} ${y - h * 0.72} Q ${x} ${y - h * 0.62} ${x - h * 0.25} ${y - h * 0.72} Z`} fill="#fff" /></g>)}
-          <rect x={0} y={900} width={KW} height={400} fill="#24402a" stroke={KC.ink} strokeWidth={6} />
+          <rect x={-300} y={900} width={KW + 600} height={1500} fill="#24402a" stroke={KC.ink} strokeWidth={6} />
           <g transform={`translate(400 1230) scale(${klerp(0.6, 2.3, kprog(T, mitadM, mitadM + 0.8, kEase.sale))})`}>
             <VasoAgua x={0} y={0} s={1} nivel={0.8} />
             {Array.from({ length: 9 }, (_, i) => <IonF key={i} T={T} ph={i} x={-44 + (i % 3) * 44} y={-40 - Math.floor(i / 3) * 50 + Math.sin(T * 2 + i) * 6} r={13} />)}

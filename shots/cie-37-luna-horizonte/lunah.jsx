@@ -53,14 +53,13 @@ function ArbolLH({ x, y, s = 1, T = 0, color = '#2f9e5b' }) {
 // Mano con el meñique levantado: (x, y) = centro de la uña. El brazo baja hacia abajo a la derecha.
 function ManoMenique({ x, y }) {
   return <g transform={`translate(${x} ${y})`}>
-    <defs><linearGradient id="mangaLH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={KC.pink} /><stop offset="0.2" stopColor={KC.pink} /><stop offset="0.6" stopColor="#2a0f22" /></linearGradient></defs>
-    <path d="M 60 300 L 360 1500 L 652 1500 L 250 280 Z" fill="url(#mangaLH)" />
-    <rect x={-30} y={-30} width={62} height={270} rx={30} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />
-    <rect x={-60} y={170} width={290} height={230} rx={70} fill={CPIEL} stroke={KC.ink} strokeWidth={9} />
-    {[0, 1, 2].map((k) => <path key={k} d={`M ${40 + k * 62} 200 q 30 -10 50 20`} stroke={CPIEL2} strokeWidth={7} fill="none" strokeLinecap="round" />)}
-    <path d="M 200 230 C 260 220 280 300 230 330" fill={CPIEL} stroke={KC.ink} strokeWidth={8} />
-    <ellipse cx={0} cy={0} rx={24} ry={28} fill="#f7d0c6" stroke={KC.ink} strokeWidth={6} />
-    <path d="M -12 -14 Q 0 -22 12 -14" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" opacity=".8" />
+    <g transform="rotate(-12) scale(1.5) translate(-52 236)">
+      <path d="M 40 -110 L 48 -180 L 52 -232" fill="none" stroke="#10172a" strokeWidth={46} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 40 -110 L 48 -180 L 52 -232" fill="none" stroke={CPIEL} strokeWidth={32} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 41 -238 Q 52 -254 63 -238 L 62 -224 Q 52 -218 42 -224 Z" fill="#ffe9e0" stroke="rgba(90,35,20,.42)" strokeWidth={3} />
+      <path d="M 36 -178 q 12 5 24 -1" fill="none" stroke="rgba(90,35,20,.42)" strokeWidth={4} strokeLinecap="round" />
+      <window.CineMano x={0} y={0} s={1} pose="puno" piel={CPIEL} brazo={1100} manga={KC.pink} trazo={7} />
+    </g>
   </g>;
 }
 // Visto bueno que salta.

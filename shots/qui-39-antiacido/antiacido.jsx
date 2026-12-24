@@ -47,6 +47,8 @@ function Torso({ T, x, y, s = 1, acido = 0, sube = 0, ardor = 0, pastilla = -1, 
   const pp = pastilla >= 0 && pastilla <= 1 ? posPastilla(pastilla) : null;
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     {[-1, 1].map((d) => <g key={d}><path d={`M ${d * 215} -250 Q ${d * 318} -120 ${d * 316} 60 L ${d * 312} 440`} fill="none" stroke="#10172a" strokeWidth={104} strokeLinecap="butt" /><path d={`M ${d * 215} -250 Q ${d * 318} -120 ${d * 316} 60 L ${d * 312} 440`} fill="none" stroke={PIEL} strokeWidth={84} strokeLinecap="butt" /></g>)}
+    {[-1, 1].map((d) => <window.CineMano key={'m' + d} x={d * 312} y={424} s={1} rot={180} flip={d > 0} pose="puno" piel={PIEL} brazo={18} trazo={10} />)}
+    <path d="M -206 400 L -226 1700 L -14 1700 L 0 640 L 14 1700 L 226 1700 L 206 400 Z" fill="#2f4f9a" stroke="#10172a" strokeWidth={10} strokeLinejoin="round" />
     <path d="M -52 -350 L -58 -300 L 58 -300 L 52 -350 Z" fill={PIEL} stroke={KC.ink} strokeWidth={10} />
     <path d="M -210 420 L -214 60 Q -222 -60 -262 -190 Q -262 -290 -150 -312 Q -90 -322 -56 -334 L 56 -334 Q 90 -322 150 -312 Q 262 -290 262 -190 Q 222 -60 214 60 L 210 420 Z" fill={PIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     <path d="M -46 -338 L 46 -338 L 46 -322 L -46 -322 Z" fill={PIEL} />

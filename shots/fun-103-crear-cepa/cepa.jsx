@@ -29,10 +29,7 @@ const TX = {
 // Mano que sostiene algo desde abajo (palma + pulgar), centro de la palma en (x, y).
 function Mano({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -166 1400 L -150 260 L -120 40 Q -110 -10 -60 -20 L 80 -24 Q 130 -20 140 20 L 150 260 L 166 1400 Z" fill={CP.piel} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    {[-70, -20, 30, 80].map((dx, i) => <path key={i} d={`M ${dx - 26} -14 Q ${dx - 30} -78 ${dx} -84 Q ${dx + 30} -78 ${dx + 24} -14`} fill={CP.piel} stroke={KC.ink} strokeWidth={7} />)}
-    <path d="M -110 60 Q -190 20 -200 -40 Q -196 -76 -160 -60 Q -120 -20 -70 10" fill={CP.piel} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    <path d="M -60 120 Q 10 140 90 112" stroke={CP.piel2} strokeWidth={6} fill="none" />
+    <window.CineMano x={0} y={270} s={2.5} pose="puno" piel={CP.piel} brazo={520} trazo={4} />
   </g>;
 }
 // Semilla de caricatura.

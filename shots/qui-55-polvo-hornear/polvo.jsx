@@ -18,10 +18,10 @@ function Lata({ x, y, s = 1, rot = 0 }) {
     <rect x={-115} y={-170} width={230} height={330} rx={18} fill="#e23b3b" stroke={KC.ink} strokeWidth={9} />
     <ellipse cx={0} cy={-170} rx={115} ry={24} fill="#d8dde3" stroke={KC.ink} strokeWidth={8} />
     <rect x={-95} y={-110} width={190} height={190} rx={14} fill={KC.paper} stroke={KC.ink} strokeWidth={6} />
-    <text x={0} y={-62} textAnchor="middle" style={{ font:`400 40px ${KF.titulo}` }} fill={KC.ink}>POLVO PARA</text>
+    <text x={0} y={-62} textAnchor="middle" textLength={148} lengthAdjust="spacingAndGlyphs" style={{ font:`400 40px ${KF.titulo}` }} fill={KC.ink}>POLVO PARA</text>
     <text x={0} y={-18} textAnchor="middle" style={{ font:`400 40px ${KF.titulo}` }} fill={KC.ink}>HORNEAR</text>
     <rect x={-82} y={8} width={164} height={50} rx={25} fill={KC.yellow} stroke={KC.ink} strokeWidth={5} />
-    <text x={0} y={42} textAnchor="middle" style={{ font:`900 25px ${KF.texto}` }} fill={KC.ink}>doble acción</text>
+    <text x={0} y={42} textAnchor="middle" textLength={136} lengthAdjust="spacingAndGlyphs" style={{ font:`900 25px ${KF.texto}` }} fill={KC.ink}>doble acción</text>
   </g>;
 }
 function Cuchara({ x, y, rot = 0, s = 1, carga = 1 }) {

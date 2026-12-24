@@ -165,9 +165,7 @@ function Hielera({ x, y, w = 560 }) {
 function Paciente({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <rect x={-120} y={-30} width={240} height={30} rx={8} fill="#cfd8e0" stroke={KC.ink} strokeWidth={7} />
-    <rect x={-60} y={-250} width={120} height={230} rx={50} fill={KC.lilac} stroke={KC.ink} strokeWidth={8} />
-    <window.CineCara cx={0} cy={-300} r={55} piel="#e0a27c" seed={1} gesto="normal" />
-    <path d="M -58 -312 Q -50 -372 0 -366 Q 54 -372 60 -310 Q 30 -340 -58 -312 Z" fill="#3a2a22" />
+    <window.CinePersona x={0} yPies={-24} alto={400} color={KC.lilac} brazos={0} piel="#e0a27c" pelo="#3a2a22" />
     <line x1={150} y1={-420} x2={150} y2={0} stroke="#8b96a0" strokeWidth={10} />
     <rect x={118} y={-410} width={64} height={90} rx={14} fill="#fff1bf" stroke={KC.ink} strokeWidth={5} />
     <path d="M 150 -320 Q 150 -200 50 -170" fill="none" stroke="rgba(255,255,255,.9)" strokeWidth={8} />

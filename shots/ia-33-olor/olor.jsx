@@ -35,12 +35,7 @@ function HojaMolecula({ x, y, s = 1, T, o = 1 }) {
 function Nariz({ x, y, s = 1, T, inhala = 1 }) {
   const f = 1 + 0.12 * inhala * Math.max(0, Math.sin(T * 3.2));
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={-260} cy={-30} r={250} fill={PIEL} stroke={KC.ink} strokeWidth={9} />
-    <path d="M -40 -210 C -10 -130 50 -50 115 30 C 145 70 125 112 78 110 C 60 132 25 134 2 116 L -60 116 L -60 -210 Z" fill={PIEL} stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
-    <rect x={-70} y={-205} width={30} height={318} fill={PIEL} />
-    <ellipse cx={52} cy={100} rx={22 * f} ry={11 * f} fill="#7a3b2a" />
-    <path d="M -120 -150 q 30 -26 60 0" stroke={KC.ink} strokeWidth={8} fill="none" strokeLinecap="round" />
-    <path d="M -40 190 q 40 18 80 0" stroke={KC.ink} strokeWidth={8} fill="none" strokeLinecap="round" />
+    <window.CabezaPerfil x={-140} y={48} s={1.3} ojo={0} piel={PIEL} gesto="sonrie" />
   </g>;
 }
 // Ramita de hierbabuena (hojas aserradas opuestas).

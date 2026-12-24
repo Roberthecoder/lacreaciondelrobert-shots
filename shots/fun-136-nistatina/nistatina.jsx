@@ -15,8 +15,8 @@ function Frasquito({ T = 0, x, y, s = 1, rot = 0, etiqueta2 = 0 }) {
     <rect x={-52} y={-360} width={104} height={50} rx={12} fill="#f4f1ea" stroke={KC.ink} strokeWidth={7} />
     <path d="M -26 -360 Q -30 -430 0 -436 Q 30 -430 26 -360 Z" fill="#ff8a8a" stroke={KC.ink} strokeWidth={7} />
     <rect x={-84} y={-205} width={168} height={130} rx={12} fill={KC.paper} stroke={KC.ink} strokeWidth={6} />
-    <text x={0} y={-150} textAnchor="middle" style={{ font:`400 40px ${KF.titulo}` }} fill={KC.ink}>NISTATINA</text>
-    <text x={0} y={-112} textAnchor="middle" style={{ font:`700 19px ${KF.mono}` }} fill="#5a524a">suspensión oral</text>
+    <text x={0} y={-150} textAnchor="middle" textLength={136} lengthAdjust="spacingAndGlyphs" style={{ font:`400 40px ${KF.titulo}` }} fill={KC.ink}>NISTATINA</text>
+    <text x={0} y={-112} textAnchor="middle" textLength={136} lengthAdjust="spacingAndGlyphs" style={{ font:`700 19px ${KF.mono}` }} fill="#5a524a">suspensión oral</text>
     {etiqueta2 > 0 && <g opacity={etiqueta2} transform={`translate(0 ${-140}) rotate(-5) scale(${klerp(1.3, 1, etiqueta2)})`}>
       <rect x={-104} y={-74} width={208} height={150} rx={12} fill="#fffbe8" stroke={KC.ink} strokeWidth={6} />
       {['tierra', 'correo', 'Hazen y Brown'].map((t, i) => <text key={i} x={0} y={-30 + i * 44} textAnchor="middle" style={{ font:`700 ${i === 2 ? 21 : 32}px ${KF.mono}` }} fill={i === 2 ? KC.red : KC.ink}>{t}</text>)}
@@ -232,7 +232,7 @@ function NistatinaShot() {
         {fsvg(<>
           {(() => { const llega = kprog(T, K.Er + 0.3, K.Er + 1.8, kEase.sale), poro = kprog(T, K.Er + 1.9, K.Er + 2.6, kEase.sale), sale = kprog(T, K.Er + 2.5, K.Er + 4.2);
             const pc = KW / 2, ym = 1010; return <g transform={MEM}>
-            <rect x={-300} y={ym + 80} width={KW + 600} height={260} fill="rgba(243,234,210,.10)" />
+            <rect x={-300} y={ym + 80} width={KW + 600} height={1500} fill="rgba(243,234,210,.10)" />
             <Membrana T={T} y={ym} esterol={NX.ergo} poro={poro} x0={-216} w={KW + 432} />
             {[-1, 1].map((sgn) => [0, 1].map((k) => { const fx = pc + sgn * (34 + k * 22), fy = klerp(760 + k * 40, ym, llega); return <Nist key={sgn + '' + k} x={klerp(pc + sgn * (240 + k * 120), fx, llega)} y={fy} rot={klerp(30 * sgn, 90, llega)} s={1.1} />; }))}
             {Array.from({ length: 12 }, (_, i) => { const u = kclamp(sale * 1.6 - i * 0.07, 0, 1); if (u <= 0 || u >= 1) return null;
@@ -246,7 +246,7 @@ function NistatinaShot() {
         <div style={{ position:'absolute', inset:0, background:'#101a2e' }}></div>
         <Ambiente T={T} n={14} />
         {fsvg(<g transform={MEM}>
-          <rect x={-300} y={1090} width={KW + 600} height={260} fill="rgba(255,210,196,.10)" />
+          <rect x={-300} y={1090} width={KW + 600} height={1500} fill="rgba(255,210,196,.10)" />
           <Membrana T={T} y={1010} esterol={KC.coles} cabeza="#ffc2b0" x0={-216} w={KW + 432} />
           {[[260, 0], [460, 1], [700, 2], [880, 3], [580, 4]].map(([nx, k]) => { const u = kprog(T, K.Co + 0.2 + k * 0.15, K.Co + 1.6 + k * 0.15, kEase.suave), pega = k === 1;
             const y = pega ? klerp(620, 930, u) : klerp(620, 900, Math.sin(u * Math.PI * 0.9)) - u * 60; return <Nist key={k} x={nx + (pega ? 0 : u * (k % 2 ? 60 : -60))} y={y} rot={pega ? klerp(40, 90, u) : 40 + u * 200} s={1.1} o={pega ? 1 : 1 - u * 0.4} />; })}

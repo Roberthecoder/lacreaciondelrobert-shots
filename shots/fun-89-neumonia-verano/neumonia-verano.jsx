@@ -6,7 +6,7 @@
 const NV = { muro:'#75684c', muro2:'#615640', madera:'#a8743f', madera2:'#7d5229', tatami:'#8c7f54', tatami2:'#766b46', heri:'#2f3a2a',
   shoji:'#cfc6ad', cielo:'#8fd8ff', lluvia:'#8796a8', piel:'#f2c29b', pelo:'#2a1d15', camisa:'#4aa3ff', pants:'#2b3b5c',
   hongo:'#fffaf0', hongo2:'#e9dcc0', humedad:'#b89d6e', hifa:'rgba(220,240,255,.22)', hifaB:'#cfe6ff', pulmon:'#ff9fb0', pulmon2:'#e8718a' };
-const CUARTO = { x0: 60, x1: 1020, y0: 360, y1: 1220, piso: 960 };
+const CUARTO = { x0: 60, x1: 1020, y0: 360, y1: 2400, piso: 960 };
 // Encuadres del pase a mano (estilo cine): cada dibujo se agranda para llenar el cuadro; su barra de escala crece igual.
 const ZQ = 1.45, ZQT = `translate(540 955) scale(${ZQ}) translate(-540 -790)`;     // el cuarto (1 m: 320 → 464 px)
 const ZR = 1.3, ZRT = `translate(540 960) scale(${ZR}) translate(-540 -800)`;      // el rincón (10 cm: 120 → 156 px)
@@ -31,19 +31,21 @@ function Persona({ T, x = 360, y = 1130, tos = 0, calma = 0 }) {
   return <g transform={`translate(${x} 0)`}>
     <ellipse cx={0} cy={y - 10} rx={170} ry={40} fill={NV.pants} stroke={KC.ink} strokeWidth={6} />
     <path d={`M -130 ${y - 20} L -95 ${hy + 90} Q 0 ${hy + 60} 95 ${hy + 90} L 130 ${y - 20} Z`} fill={NV.camisa} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
+    <window.CineBrazo pts={[[96, hy + 122], [142, hy + 215], [66, y - 78]]} g={44} manga={NV.camisa} piel={NV.piel} mano="puno" flip trazo={6} />
+    {tos <= 0.3 && <window.CineBrazo pts={[[-96, hy + 122], [-142, hy + 215], [-66, y - 78]]} g={44} manga={NV.camisa} piel={NV.piel} mano="puno" trazo={6} />}
     <rect x={-22} y={hy + 62} width={44} height={30} fill={NV.piel} stroke={KC.ink} strokeWidth={5} />
     <circle cx={0} cy={hy} r={78} fill={NV.piel} stroke={KC.ink} strokeWidth={6} />
     <path d={`M -80 ${hy - 6} Q -84 ${hy - 96} 0 ${hy - 92} Q 84 ${hy - 96} 80 ${hy - 6} Q 50 ${hy - 56} -10 ${hy - 50} Q -60 ${hy - 46} -80 ${hy - 6} Z`} fill={NV.pelo} stroke={KC.ink} strokeWidth={5} />
     {tos > 0.3 ? <>
       <path d={`M -36 ${hy - 2} L -14 ${hy + 4} M 14 ${hy + 4} L 36 ${hy - 2}`} stroke={KC.ink} strokeWidth={6} strokeLinecap="round" />
       <ellipse cx={0} cy={hy + 36} rx={16} ry={12 + golpe * 6} fill="#7a2e2e" stroke={KC.ink} strokeWidth={4} />
-      <g transform={`translate(${-40} ${hy + 60 - golpe * 6}) rotate(-20)`}><rect x={-40} y={-30} width={80} height={56} rx={26} fill={NV.piel} stroke={KC.ink} strokeWidth={5} /></g>
     </> : <>
       <circle cx={-26} cy={hy - 2} r={7} fill={KC.ink} /><circle cx={26} cy={hy - 2} r={7} fill={KC.ink} />
       <path d={calma > 0.5 ? `M -26 ${hy + 30} Q 0 ${hy + 52} 26 ${hy + 30}` : `M -22 ${hy + 36} Q 0 ${hy + 32} 22 ${hy + 36}`} stroke={KC.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
     </>}
     {/* ondas de la tos */}
     {golpe > 0.15 && [0, 1, 2].map((k) => <path key={k} d={`M ${-70 - k * 26} ${hy + 20} Q ${-90 - k * 26} ${hy + 46} ${-70 - k * 26} ${hy + 72}`} stroke={KC.ink} strokeWidth={5} fill="none" strokeLinecap="round" opacity={golpe} />)}
+    {tos > 0.3 && <window.CineBrazo pts={[[-96, hy + 122], [-150, hy + 190], [-52, hy + 78 - golpe * 6]]} g={44} manga={NV.camisa} piel={NV.piel} mano="puno" trazo={6} />}
   </g>;
 }
 
@@ -95,9 +97,9 @@ function Cuarto({ T, id, abierto = 0, lluvia = 0, humedo = 0, hongo = 0, sombra 
       <rect x={x1 - 34} y={y0} width={34} height={piso - y0} fill={NV.madera} stroke={KC.ink} strokeWidth={5} />
       {/* piso de tatami en perspectiva */}
       <rect x={x0} y={piso} width={x1 - x0} height={y1 - piso} fill={NV.tatami} />
-      {Array.from({ length: 13 }, (_, k) => <line key={'t' + k} x1={x0} y1={piso + 8 + k * 20} x2={x1} y2={piso + 8 + k * 20} stroke={NV.tatami2} strokeWidth={3} />)}
+      {Array.from({ length: 72 }, (_, k) => <line key={'t' + k} x1={x0} y1={piso + 8 + k * 20} x2={x1} y2={piso + 8 + k * 20} stroke={NV.tatami2} strokeWidth={3} />)}
       <path d={`M 540 ${piso} L 540 ${y1}`} stroke={NV.heri} strokeWidth={16} />
-      <path d={`M ${x0} ${piso + 140} L ${x1} ${piso + 140}`} stroke={NV.heri} strokeWidth={14} />
+      {[140, 420, 760, 1160].map((q) => <path key={q} d={`M ${x0} ${piso + q} L ${x1} ${piso + q}`} stroke={NV.heri} strokeWidth={14} />)}
       <ellipse cx={230} cy={piso + 30} rx={200} ry={36} fill={NV.humedad} opacity={0.35 * humedo} />
       <rect x={x0} y={piso - 22} width={x1 - x0} height={24} fill={NV.madera2} stroke={KC.ink} strokeWidth={4} />
       {/* el hongo: motitas discretas (a simple vista casi no se ve) */}
@@ -115,15 +117,15 @@ function Cuarto({ T, id, abierto = 0, lluvia = 0, humedo = 0, hongo = 0, sombra 
 function Rincon({ T, hongo = 1 }) {
   const g = krng(31), pts = Array.from({ length: 110 }, () => ({ x: 110 + g() * 340, y: 770 + Math.pow(g(), 1.6) * 170, r: 3 + g() * 7, u: g() }));
   return <g>
-    <rect x={60} y={360} width={960} height={880} rx={10} fill={NV.muro} stroke={KC.ink} strokeWidth={8} />
+    <rect x={60} y={360} width={960} height={2040} rx={10} fill={NV.muro} stroke={KC.ink} strokeWidth={8} />
     <ellipse cx={330} cy={700} rx={320} ry={200} fill={NV.humedad} opacity=".35" />
     {/* zoclo de madera con veta */}
     <rect x={60} y={720} width={960} height={70} fill={NV.madera2} stroke={KC.ink} strokeWidth={5} />
     {[735, 752, 770].map((yy, k) => <path key={k} d={`M 60 ${yy} Q 300 ${yy - 8} 540 ${yy + 4} T 1020 ${yy}`} stroke="#5f3c1d" strokeWidth={3} fill="none" />)}
     {/* tatami de cerca: hilera de tallos tejidos */}
-    <rect x={60} y={790} width={960} height={450} fill={NV.tatami} stroke={KC.ink} strokeWidth={6} />
+    <rect x={60} y={790} width={960} height={1610} fill={NV.tatami} stroke={KC.ink} strokeWidth={6} />
     <rect x={60} y={790} width={960} height={44} fill={NV.heri} />
-    {Array.from({ length: 20 }, (_, f) => <g key={f}>
+    {Array.from({ length: 78 }, (_, f) => <g key={f}>
       <line x1={60} y1={846 + f * 20} x2={1020} y2={846 + f * 20} stroke={NV.tatami2} strokeWidth={4} />
       {Array.from({ length: 12 }, (_, c) => <line key={c} x1={110 + c * 80 + (f % 2) * 40} y1={836 + f * 20} x2={110 + c * 80 + (f % 2) * 40} y2={846 + f * 20} stroke="#a8955a" strokeWidth={3} />)}
     </g>)}

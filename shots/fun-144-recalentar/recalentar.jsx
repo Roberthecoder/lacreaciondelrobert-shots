@@ -65,10 +65,10 @@ function Abuela({ T, x, y, s = 1 }) {
     <path d="M -24 -352 Q 0 -336 24 -352" stroke={KC.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
     <circle cx={-52} cy={-370} r={10} fill={KC.pink} opacity=".45" /><circle cx={52} cy={-370} r={10} fill={KC.pink} opacity=".45" />
     {/* brazo levantado con el dedo (advierte) */}
-    <path d={`M 70 -260 Q 140 -300 150 ${-370 + m * 2}`} stroke={KC.lilac} strokeWidth={34} fill="none" strokeLinecap="round" />
-    <path d={`M 70 -260 Q 140 -300 150 ${-370 + m * 2}`} stroke={KC.ink} strokeWidth={6} fill="none" strokeLinecap="round" opacity=".0" />
-    <circle cx={150} cy={-378 + m * 2} r={20} fill="#f1c9a5" stroke={KC.ink} strokeWidth={6} />
-    <rect x={143} y={-428 + m * 2} width={14} height={40} rx={7} fill="#f1c9a5" stroke={KC.ink} strokeWidth={5} />
+    <g data-cine-mano="1">
+      <CineBrazo pts={[[-66, -248], [-122, -160], [-62, -96]]} g={34} manga="#b48cf0" piel="#f1c9a5" mano="puno" flip trazo={7} />
+      <CineBrazo pts={[[66, -248], [150, -190], [172, -300 + m * 2]]} g={34} manga="#b48cf0" piel="#f1c9a5" mano="senala" trazo={7} />
+    </g>
   </g>;
 }
 // Globo de diálogo (HTML).

@@ -141,11 +141,7 @@ function Perro({ x, y, s = 1, T = 0 }) {
 }
 function Persona({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-300} r={60} fill={PX.piel} stroke={KC.ink} strokeWidth={7} />
-    <path d="M -50 -330 Q 0 -390 55 -330 Q 30 -350 -50 -330 Z" fill="#3a2418" stroke={KC.ink} strokeWidth={5} />
-    <circle cx={-20} cy={-300} r={7} fill={KC.ink} /><circle cx={20} cy={-300} r={7} fill={KC.ink} />
-    <path d="M -70 -230 Q 0 -255 70 -230 L 80 -60 L -80 -60 Z" fill={KC.cyan} stroke={KC.ink} strokeWidth={7} />
-    <rect x={-64} y={-62} width={56} height={62} fill="#3a3a6a" stroke={KC.ink} strokeWidth={6} /><rect x={8} y={-62} width={56} height={62} fill="#3a3a6a" stroke={KC.ink} strokeWidth={6} />
+    <window.CinePersona x={0} yPies={0} alto={390} color={KC.cyan} brazos={0} piel={PX.piel} pelo="#3a2418" />
   </g>;
 }
 function Playera({ x, y, s = 1 }) {

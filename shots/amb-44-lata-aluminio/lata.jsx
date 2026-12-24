@@ -231,7 +231,7 @@ function LataShot() {
       <Etq T={T} at={K.E + 1.2} until={K.M - 0.2} x={735} y={965} texto="ánodos" tam={28} />
       <Etq T={T} at={K.E + 1.8} until={K.M - 0.2} x={80} y={1335} texto="criolita fundida + alúmina" tam={28} color={KC.orange} />
       <Etq T={T} at={K.E + 3.0} until={K.M - 0.2} x={80} y={1385} texto="aluminio líquido (fondo)" tam={28} />
-      <Chip T={T} at={K.E + 2.4} until={K.M - 0.2} texto="O + carbón del ánodo → CO₂" x={320} y={440} tam={30} borde={KC.cyan} />
+      <Chip T={T} at={K.E + 2.4} until={K.M - 0.2} texto="O + carbón del ánodo → CO₂" x={330} y={1420} tam={30} borde={KC.cyan} />
       <Chip T={T} at={K.M + 1.2} until={K.P - 0.2} texto="IAI" x={840} y={700} tam={34} borde={KC.ink} />
       <Chip T={T} at={K.M + 5.8} until={K.P - 0.2} texto="≈ 5 % de la energía" x={620} y={1400} tam={34} borde={KC.leaf} />
       <Chip T={T} at={K.I + 1.0} until={K.Es - 0.2} texto="sin cambiar sus propiedades" x={330} y={440} tam={30} borde={KC.ink} />

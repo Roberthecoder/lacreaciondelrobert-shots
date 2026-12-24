@@ -25,17 +25,9 @@ function Olote({ x, y, s = 1, rot = 0, granos = 0, burbujas = 0, T = 0, seed = 2
   </g>;
 }
 // Mano que sostiene algo (los dedos se dibujan encima: usar <Mano dedos/> después del objeto). (x, y) = centro de la palma.
-function Mano({ x, y, rot = 0, s = 1, dedos = false }) {
+function Mano({ x, y, rot = 0, s = 1, dedos = false, abre = false }) {
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    {!dedos && <>
-      <path d="M -60 40 L -260 260 L -170 330 L 10 90 Z" fill={OL.manga} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
-      <ellipse cx={0} cy={20} rx={70} ry={62} fill={OL.piel} stroke={KC.ink} strokeWidth={7} />
-    </>}
-    {dedos && <>
-      {[-36, -8, 20, 46].map((dx, i) => <rect key={i} x={dx - 14} y={-40 + Math.abs(i - 1.5) * 6} width={28} height={70} rx={14} fill={OL.piel} stroke={KC.ink} strokeWidth={6} />)}
-      <path d="M 50 40 Q 96 20 92 -14" stroke={KC.ink} strokeWidth={34} fill="none" strokeLinecap="round" />
-      <path d="M 50 40 Q 96 20 92 -14" stroke={OL.piel} strokeWidth={22} fill="none" strokeLinecap="round" />
-    </>}
+    {(dedos || abre) && <g transform="rotate(38) translate(0 96)"><window.CineMano x={0} y={0} s={1.15} pose={dedos ? 'puno' : 'abierta'} piel={OL.piel} manga={OL.manga} brazo={420} trazo={7} /></g>}
   </g>;
 }
 // Bote de basura. Base en (x, y).
@@ -279,7 +271,7 @@ function OloteShot() {
           <Bote x={830} y={1200} />
           {txt(830, 1060, 'BASURA', 40, '#fff', 'middle', 1, 400, KF.titulo)}
           {frena > 0 && <circle cx={oX} cy={oY} r={240 * frena} fill="#fff" opacity={0.35 * frena} />}
-          <Mano x={260} y={900} rot={manoRot} />
+          <Mano x={260} y={900} rot={manoRot} abre={lanza > 0} />
           <Olote x={oX} y={oY} s={1.05} rot={oR} />
           {lanza <= 0 && <Mano x={260} y={900} rot={manoRot} dedos />}
         </>))}

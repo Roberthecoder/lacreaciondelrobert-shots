@@ -381,7 +381,7 @@ function MohoRefriShot() {
         <div style={{ position:'absolute', inset:0, background:KC.noche }}></div>
         <Ambiente T={T} n={18} />
         {fsvg(<><g transform="translate(360 1170) scale(1.2) translate(-360 -1110)">
-          <path d="M -200 1110 Q 280 1090 540 1112 T 1300 1105 L 1300 1300 L -200 1300 Z" fill="#7a4b2a" stroke={KC.ink} strokeWidth={6} />
+          <path d="M -200 1110 Q 280 1090 540 1112 T 1300 1105 L 1300 2400 L -200 2400 Z" fill="#7a4b2a" stroke={KC.ink} strokeWidth={6} />
           {Array.from({ length: 9 }, (_, i) => <ellipse key={i} cx={60 + i * 120} cy={1160 + (i % 2) * 30} rx={44} ry={26} fill="#946039" stroke="#5e3a1f" strokeWidth={3} />)}
           <Escarcha T={T} o={0.6} n={10} seed={8} area={[40, 520, 640, 800]} />
           {/* esporas quietas que esperan; luego germinan y salen los pinceles */}
@@ -425,7 +425,7 @@ function MohoRefriShot() {
         <Ambiente T={T} n={16} />
         {fsvg(<g transform="translate(540 1150) scale(1.4) translate(-540 -1150)">
           <Escarcha T={T} o={0.8} n={16} seed={5} area={[40, 820, 1040, 1110]} />
-          <path d="M -200 1150 Q 300 1130 540 1150 T 1300 1145 L 1300 1320 L -200 1320 Z" fill="#6e5547" stroke={KC.ink} strokeWidth={6} />
+          <path d="M -200 1150 Q 300 1130 540 1150 T 1300 1145 L 1300 2400 L -200 2400 Z" fill="#6e5547" stroke={KC.ink} strokeWidth={6} />
           <Cladosporium T={T} x={200} y={1152} s={0.8} crece={kprog(T, K.Cl + 0.1, K.Cl + 3.0)} seed={2} />
           <Cladosporium T={T} x={850} y={1156} s={0.75} crece={kprog(T, K.Cl + 0.8, K.Cl + 3.6)} seed={9} />
           {/* una espora suelta saca su tubo germinativo */}

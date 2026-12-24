@@ -37,7 +37,7 @@ function Calle({ T, tono = 0, nube = 1 }) {
   const ed = [[0, 520, 170, '#7a8bb0'], [160, 600, 150, '#94a3c4'], [300, 450, 190, '#6e7fa6'], [480, 640, 130, '#a6b3cf'], [600, 500, 170, '#7f90b5'], [760, 580, 150, '#95a4c6'], [900, 470, 180, '#7083a9']];
   const cielo = mixHex('#14304f', '#34383f', tono), osc = (c) => mixHex(c, '#0b1020', 0.42);
   return <g>
-    <rect x={0} y={0} width={KW} height={KH} fill={cielo} />
+    <rect x={-400} y={-500} width={KW + 800} height={KH + 1000} fill={cielo} />
     <g transform="translate(540 1250) scale(1.2) translate(-540 -1100)">
     <Sol T={T} x={235} y={405} r={70} />
     {ed.map(([x, top, w, c], i) => <g key={i}><rect x={x} y={top} width={w} height={1100 - top} fill={osc(c)} stroke={KC.ink} strokeWidth={6} />
@@ -194,10 +194,10 @@ function Celular({ T, x, y, s = 1, nivel = 1, o = 1 }) {
     <rect x={-40} y={-345} width={80} height={12} rx={6} fill="#444" />
     <text x={0} y={-262} textAnchor="middle" style={{ font:`900 34px ${KF.texto}` }} fill="#0b1020">Aire y Salud</text>
     <circle cx={0} cy={-150} r={78} fill={IAS[n][1]} stroke={KC.ink} strokeWidth={6} />
-    <text x={0} y={-138} textAnchor="middle" style={{ font:`900 ${n === 4 ? 20 : 30}px ${KF.texto}` }} fill="#0b1020">{n === 4 ? 'Extrem. mala' : IAS[n][0]}</text>
+    <text x={0} y={-138} textAnchor="middle" {...(n === 4 ? { textLength:128, lengthAdjust:"spacingAndGlyphs" } : {})} style={{ font:`900 ${n === 4 ? 18 : 25}px ${KF.texto}` }} fill="#0b1020">{n === 4 ? 'Extrem. mala' : IAS[n][0]}</text>
     {IAS.map(([t, c], i) => <g key={i} transform={`translate(-140 ${-30 + i * 64})`}>
       <rect width={280} height={50} rx={12} fill={c} stroke={KC.ink} strokeWidth={i === n ? 7 : 3} opacity={i === n ? 1 : 0.55} />
-      <text x={140} y={34} textAnchor="middle" style={{ font:`900 ${i === 4 ? 22 : 27}px ${KF.texto}` }} fill="#0b1020">{t}</text></g>)}
+      <text x={140} y={34} textAnchor="middle" {...(i === 4 ? { textLength:256, lengthAdjust:"spacingAndGlyphs" } : {})} style={{ font:`900 ${i === 4 ? 20 : 27}px ${KF.texto}` }} fill="#0b1020">{t}</text></g>)}
   </g>;
 }
 // Ventana que se cierra (cierre 0..1) con partículas que se quedan afuera.
@@ -321,7 +321,7 @@ function ParticulasShot() {
 
       {/* 8 · 1 de enero de 2023: contingencia por cohetes y fogatas */}
       <Escena T={T} a={K.A} b={K.S} fondo="#0d1424">
-        {svg(<><rect x={0} y={0} width={KW} height={KH} fill="#0c1220" />
+        {svg(<><rect x={-400} y={-500} width={KW + 800} height={KH + 1000} fill="#0c1220" />
           {Array.from({ length: 40 }, (_, i) => { const q = krng(i + 3); return <circle key={i} cx={q() * KW} cy={q() * 800} r={2 + q() * 2} fill="#fff" opacity={0.3 + 0.4 * Math.abs(Math.sin(T * 2 + i))} />; })}
           <g transform="translate(540 1350) scale(1.2) translate(-540 -1150)">
           <g opacity={0.8}><Skyline T={T} y={1150} estaciones={0} /></g>
