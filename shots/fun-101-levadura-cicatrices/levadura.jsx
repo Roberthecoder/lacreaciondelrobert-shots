@@ -188,7 +188,7 @@ function Letrero({ T, at, until, texto, etiqueta, x, y, tam = 150, color = KC.ye
     <div style={{ font:`400 ${tam}px/0.95 ${KF.titulo}`, color, WebkitTextStroke:`${tam / 30}px ${KC.ink}`, textShadow:`${tam / 24}px ${tam / 24}px 0 ${KC.ink}`, whiteSpace:'nowrap' }}>{texto}</div>
   </div>;
 }
-function Fondo({ color }) { return <div style={{ position:'absolute', inset:0, background:color }}></div>; }
+function Fondo({ color }) { return <div style={{ position:'absolute', inset:-260, background:color }}></div>; }
 
 function LevaduraShot() {
   const { T, CUES } = useComposition();

@@ -99,19 +99,17 @@ function Vapor({ T, x, y, w = 200, h = 400, n = 30, seed = 3, vel = 60, o = 1, c
 }
 // Persona de lado (adulto o niño gateando).
 function Adulto({ x, y, s = 1, color = KC.blue }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-560} r={60} fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
-    <path d="M -70 -480 Q 0 -500 70 -480 L 80 -220 L -80 -220 Z" fill={color} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    <path d="M -60 -220 L -50 0 M 50 -220 L 50 0" stroke={KC.ink} strokeWidth={34} strokeLinecap="round" />
-  </g>;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}><window.CinePersona x={0} yPies={0} alto={620} color={color} brazos={0} piel="#f1b48f" /></g>;
 }
 function Nino({ x, y, s = 1, T = 0, color = KC.orange }) {
-  const p = Math.sin(T * 5) * 8;
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d={`M -90 -40 L -110 ${0} M 60 -40 L ${70 + p} 0`} stroke={KC.ink} strokeWidth={22} strokeLinecap="round" />
-    <ellipse cx={-10} cy={-70} rx={100} ry={45} fill={color} stroke={KC.ink} strokeWidth={8} />
-    <circle cx={120} cy={-70} r={42} fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
-    <circle cx={140} cy={-80} r={6} fill={KC.ink} />
+  const p = Math.sin(T * 5) * 8, l = { fill:'none', strokeLinecap:'round', strokeLinejoin:'round' }, o = '#10172a';
+  const pierna = (q, c) => <g><path d={`M -78 -66 L ${-70 + q} -16 L ${-130 + q} -12`} {...l} stroke={o} strokeWidth={46} /><path d={`M -78 -66 L ${-70 + q} -16 L ${-130 + q} -12`} {...l} stroke={c} strokeWidth={32} /><circle cx={-140 + q} cy={-12} r={15} fill="#f1b48f" stroke={o} strokeWidth={7} /></g>;
+  const brazo = (q, c) => <g><path d={`M 62 -84 L ${76 + q} -10`} {...l} stroke={o} strokeWidth={38} /><path d={`M 62 -84 L ${76 + q} -10`} {...l} stroke="#f1b48f" strokeWidth={24} /><path d={`M 62 -84 L ${70 + q * 0.5} -46`} {...l} stroke={c} strokeWidth={28} /></g>;
+  return <g data-cine-mano="1" transform={`translate(${x} ${y}) scale(${s})`}>
+    {pierna(-p, '#3a4566')}{brazo(-p, '#d9701c')}
+    <path d="M -112 -70 Q -104 -122 -30 -120 L 60 -122 Q 98 -112 90 -76 Q 60 -44 -20 -40 Q -110 -34 -112 -70 Z" fill={color} stroke={o} strokeWidth={8} strokeLinejoin="round" />
+    {pierna(p, '#46527a')}{brazo(p, color)}
+    <window.CineCara cx={124} cy={-128} r={50} piel="#f1b48f" seed={1} gesto="normal" />
   </g>;
 }
 // Perrito esquemático (de lado).
@@ -223,6 +221,10 @@ function Mercurio() {
         <SvgCapa><HgDefs />
           <g transform="translate(300 860) scale(1.2)">
             <path d="M -120 -260 Q -150 -420 0 -440 Q 150 -440 150 -300 L 180 -250 L 150 -230 L 150 -170 Q 120 -140 60 -150 L 60 -90 L 230 -40 L 230 420 L -230 420 L -230 -40 L -60 -90 L -60 -150 Q -120 -170 -120 -260 Z" fill="#f1b48f" stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
+            <g data-cine-mano="1"><path d="M -122 -270 Q -152 -424 0 -446 Q 128 -446 150 -340 Q 96 -384 30 -372 Q -18 -362 -30 -300 L -50 -262 L -84 -262 L -96 -200 Q -118 -224 -122 -270 Z" fill="#2b2017" stroke="#10172a" strokeWidth={8} strokeLinejoin="round" />
+              <path d="M -62 -262 C -92 -284 -104 -232 -78 -212 C -62 -202 -50 -216 -54 -232" fill="#f1b48f" stroke="#10172a" strokeWidth={7} strokeLinecap="round" />
+              <ellipse cx={104} cy={-302} rx={13} ry={17} fill="#fff" stroke="#10172a" strokeWidth={5} /><circle cx={109} cy={-301} r={7} fill="#10172a" />
+              <path d="M 82 -338 Q 104 -350 128 -338" fill="none" stroke="#2b2017" strokeWidth={9} strokeLinecap="round" /><path d="M 116 -198 L 148 -200" stroke="#10172a" strokeWidth={7} strokeLinecap="round" /></g>
             <path d="M -20 -40 Q -170 0 -160 220 Q -140 300 -40 260 Q -20 120 -20 -40 Z" fill="#ff8fa3" stroke={KC.ink} strokeWidth={7} />
             <path d="M 20 -40 Q 170 0 160 220 Q 140 300 40 260 Q 20 120 20 -40 Z" fill="#ff8fa3" stroke={KC.ink} strokeWidth={7} />
             <path d="M 0 -150 L 0 -40" stroke={KC.ink} strokeWidth={14} />
@@ -380,7 +382,7 @@ function Mercurio() {
       {['que salgan todos (y las mascotas)', 'abre las ventanas', 'ponte guantes', 'cartón y gotero', 'ventila al menos 24 h'].map((t, k) =>
         <Chip key={k} T={T} at={PS[k]} until={(PS[k + 1] || K.D) - 0.15} texto={`${k + 1} · ${t}`} y={1445} tam={k === 0 ? 36 : 42} borde={KC.blue} />)}
       <Chip T={T} at={K.D + 1.6} until={K.Ci - 0.2} texto="↓ más pesado que el aire" y={1500} tam={42} borde="#bfe8ff" />
-      <Etq T={T} at={K.D + 2.2} until={K.Ci - 0.2} x={1060} y={1175} texto="nariz del niño" lado="izq" tam={28} color={KC.ink} />
+      <Etq T={T} at={K.D + 2.2} until={K.Ci - 0.2} x={1060} y={1065} texto="nariz del niño" lado="izq" tam={28} color={KC.ink} />
       <Chip T={T} at={K.Ci + 0.6} until={K.Ou} texto="bolsa hermética · nunca de vidrio" y={1545} tam={34} borde={KC.blue} />
 
       {/* subtítulos (idx = línea de narracion.json) */}

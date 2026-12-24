@@ -73,7 +73,7 @@ function Blister({ T, x, y, s = 1, sale = 0, pril = 0 }) {
 // Mano (de la abuela) que sostiene el blíster por abajo: palma, pulgar encima y arrugas.
 function Mano({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -330 260 Q -360 120 -250 70 L 120 60 Q 200 70 200 130 Q 190 190 110 190 L -60 200 Q -40 300 -90 420 L -330 420 Z" fill={CP.piel} stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
+    <path d="M -330 260 Q -360 120 -250 70 L 120 60 Q 200 70 200 130 Q 190 190 110 190 L -60 200 Q -40 300 -84 420 L -92 1000 L -326 1000 L -330 420 Z" fill={CP.piel} stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
     {[[-250, 150], [-230, 230], [-180, 300]].map(([a, b], i) => <path key={i} d={`M ${a} ${b} q 30 -10 60 0`} stroke={CP.pielO} strokeWidth={5} fill="none" strokeLinecap="round" />)}
   </g>;
 }

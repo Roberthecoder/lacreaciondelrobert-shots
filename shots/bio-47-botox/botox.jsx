@@ -129,15 +129,9 @@ function Brazo({ T, flex = 0, ex = 330, ey = 1080 }) {
   const a = klerp(196, 102, flex) * Math.PI / 180, L = 470;
   const hx = ex + Math.cos(a) * L, hy = ey - Math.sin(a) * L;
   return <g>
-    <line x1={ex} y1={ey} x2={1200} y2={ey + 30} stroke={KC.ink} strokeWidth={232} strokeLinecap="round" />
-    <line x1={ex} y1={ey} x2={1200} y2={ey + 30} stroke={PIEL} strokeWidth={214} strokeLinecap="round" />
-    <ellipse cx={720} cy={ey - 80 - flex * 30} rx={250} ry={60 + flex * 60} fill={PIEL} stroke={KC.ink} strokeWidth={9} />
-    <rect x={720} y={ey - 120} width={500} height={240} fill={PIEL} />
-    <line x1={ex} y1={ey} x2={hx} y2={hy} stroke={KC.ink} strokeWidth={192} strokeLinecap="round" />
-    <line x1={ex} y1={ey} x2={hx} y2={hy} stroke={PIEL} strokeWidth={174} strokeLinecap="round" />
-    <circle cx={hx} cy={hy} r={100} fill={PIEL} stroke={KC.ink} strokeWidth={9} />
-    <path d={`M ${hx - 60} ${hy - 40} q 30 -30 60 0 M ${hx - 40} ${hy + 10} q 30 -30 60 0`} fill="none" stroke={PIEL2} strokeWidth={8} strokeLinecap="round" />
-    <path d={`M 940 ${ey - 170} L 1090 ${ey - 170} L 1090 ${ey + 170} L 940 ${ey + 170} Q 900 ${ey} 940 ${ey - 170} Z`} fill={KC.blue} stroke={KC.ink} strokeWidth={9} />
+    <window.CineBrazo pts={[[1240, ey + 30], [ex, ey], [hx, hy]]} g={176} manga={PIEL} piel={PIEL} mano="puno" flip />
+    <path data-cine-mano="1" d={`M 560 ${ey - 84} Q 720 ${ey - 100 - flex * 90} 900 ${ey - 76}`} fill={PIEL} stroke="#10172a" strokeWidth={9} strokeLinecap="round" />
+    <path data-cine-mano="1" d={`M 950 ${ey - 112} L 1240 ${ey - 104} L 1240 ${ey + 150} L 950 ${ey + 136} Q 915 ${ey + 10} 950 ${ey - 112} Z`} fill={KC.blue} stroke="#10172a" strokeWidth={9} strokeLinejoin="round" />
   </g>;
 }
 
@@ -261,11 +255,9 @@ function CabezaDolor({ T, x, y, s = 1, o = 1 }) {
 function TorsoSudor({ T, x, y, s = 1, o = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
     <path d="M -130 220 L -130 20 Q -130 -60 -40 -70 L 60 -70 Q 140 -60 140 20 L 140 220 Z" fill={KC.cyan} stroke={KC.ink} strokeWidth={9} />
-    <path d="M 80 -40 Q 150 -120 170 -330" stroke={KC.ink} strokeWidth={92} fill="none" strokeLinecap="round" />
-    <path d="M 80 -40 Q 150 -120 170 -330" stroke={PIEL} strokeWidth={76} fill="none" strokeLinecap="round" />
-    <circle cx={0} cy={-150} r={78} fill={PIEL} stroke={KC.ink} strokeWidth={9} />
-    <path d="M -78 -170 Q -60 -240 0 -232 Q 60 -240 78 -170 Q 40 -200 0 -196 Q -40 -200 -78 -170 Z" fill="#3b2a20" />
-    <ellipse cx={105} cy={-30} rx={34} ry={22} fill={PIEL2} />
+    <window.CineCara cx={0} cy={-150} r={78} piel={PIEL} seed={1} gesto="triste" />
+    <window.CineBrazo pts={[[98, -20], [196, -130], [170, -290]]} g={76} manga={KC.cyan} piel={PIEL} mano="abierta" />
+    <ellipse cx={104} cy={24} rx={26} ry={36} fill="#0a86a8" opacity={0.75} />
     {Array.from({ length: 4 }, (_, i) => { const u = ((T * 0.9 + i * 0.25) % 1); return <path key={i} d="M 0 -16 Q 12 0 0 10 Q -12 0 0 -16 Z" transform={`translate(${100 + (i % 2) * 24} ${-10 + u * 150}) scale(1.4)`} fill="#7fc8ff" stroke={KC.ink} strokeWidth={2.5} opacity={1 - u} />; })}
   </g>;
 }

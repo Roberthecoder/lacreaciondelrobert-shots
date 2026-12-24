@@ -298,8 +298,8 @@ function Moken() {
           <Burbujas T={T} x={880} y={1200} alto={800} n={8} seed={5} />
           {/* párpados que se abren */}
           {(() => { const ab = kprog(T, K.Borroso - 0.2, K.Borroso + 0.6, kEase.sale); return <g>
-            <path d={`M -20 -20 L 1100 -20 L 1100 ${klerp(980, 120, ab)} Q 540 ${klerp(1000, 40, ab)} -20 ${klerp(980, 120, ab)} Z`} fill="#0b0b10" />
-            <path d={`M -20 1940 L 1100 1940 L 1100 ${klerp(980, 1840, ab)} Q 540 ${klerp(960, 1900, ab)} -20 ${klerp(980, 1840, ab)} Z`} fill="#0b0b10" /></g>; })()}
+            <path d={`M -200 -300 L 1300 -300 L 1300 ${klerp(980, 120, ab)} Q 540 ${klerp(1000, 40, ab)} -200 ${klerp(980, 120, ab)} Z`} fill="#0b0b10" />
+            <path d={`M -200 2300 L 1300 2300 L 1300 ${klerp(980, 1840, ab)} Q 540 ${klerp(960, 1900, ab)} -200 ${klerp(980, 1840, ab)} Z`} fill="#0b0b10" /></g>; })()}
         </Lienzo>
         <Chip T={T} at={K.Borroso + 1.0} until={K.Cornea - 0.1} texto="todo borroso" x={540} y={470} tam={56} borde={KC.cyan} />
       </Escena>

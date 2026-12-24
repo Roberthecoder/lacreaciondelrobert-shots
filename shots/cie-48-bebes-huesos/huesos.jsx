@@ -134,11 +134,7 @@ function CraneoArriba({ x, y, s = 1, T = 0, aprieta = 0, cerebro = 0, cierraAtra
     </g>
     {/* dedo que toca (con cuidado) la fontanela de arriba */}
     {toque > 0 && <g transform={`translate(${klerp(420, 46, toque)} ${klerp(260, -40, toque)}) rotate(-32)`}>
-      <rect x={-34} y={0} width={68} height={300} rx={34} fill={CPIEL} stroke={KC.ink} strokeWidth={9} />
-      <path d="M -20 30 q 20 -18 40 0" fill="none" stroke={CPIEL2} strokeWidth={6} strokeLinecap="round" />
-      <path d="M -20 150 q 20 -14 40 0 M -20 180 q 20 -14 40 0" fill="none" stroke={CPIEL2} strokeWidth={6} strokeLinecap="round" />
-      <rect x={-70} y={240} width={150} height={190} rx={60} fill={CPIEL} stroke={KC.ink} strokeWidth={9} />
-      <rect x={-22} y={8} width={44} height={40} rx={16} fill="#ffe4dc" stroke={KC.ink} strokeWidth={4} opacity=".8" />
+      <window.CineMano x={52} y={372} s={1.13} pose="senala" piel={CPIEL} manga="#2f5bd8" brazo={150} />
     </g>}
   </g>;
 }

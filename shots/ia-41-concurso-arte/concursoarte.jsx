@@ -384,7 +384,7 @@ function ConcursoArte() {
         <ManoHumana T={T} at={K.C + 2.0} x={PB[0]} y={338} w={380} partes={[{ v: 1, c: KC.leaf }]} etiqueta="a mano" />
         <ManoHumana T={T} at={K.C + 2.6} x={915} y={1240} w={240} partes={[{ v: 0.75, c: '#9aa6bd', rayas: true }, { v: 0.25, c: AZUL }]} etiqueta="IA + retoques" />
       </Escena>
-      <Chip T={T} at={K.C + 0.4} until={K.Ou} texto="¿cuánto puso la mano humana?" x={540} y={200} tam={42} borde={KC.pink} />
+      <Chip T={T} at={K.C + 0.4} until={K.Ou} texto="¿cuánto puso la mano humana?" x={540} y={300} tam={42} borde={KC.pink} />
 
       {/* subtítulos (idx = línea de narracion.json) */}
       <Subtitulo T={T} idx={0} at={K.G + 0.1} until={K.R - 0.1} texto="Reto: ¿cuál *se hizo con IA?*" />

@@ -194,7 +194,7 @@ function BarraEscala({ T, at, until, texto, largo, x = 60, y = 1430 }) {
     <div style={{ width:largo, height:8, background:KC.texto, borderRadius:4, boxShadow:'0 3px 0 rgba(0,0,0,.7)' }}></div>
   </div>;
 }
-function Noche() { return <div style={{ position:'absolute', inset:0, background:`radial-gradient(circle at 50% 45%, #1b2742 0%, ${KC.noche} 60%, #070a12 100%)` }}></div>; }
+function Noche() { return <div style={{ position:'absolute', inset:-260, background:`radial-gradient(circle at 50% 45%, #1b2742 0%, ${KC.noche} 60%, #070a12 100%)` }}></div>; }
 
 function LapizShot() {
   const { T, CUES } = useComposition();

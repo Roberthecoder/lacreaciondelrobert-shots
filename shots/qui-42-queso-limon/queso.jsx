@@ -46,9 +46,7 @@ function Limon({ x, y, s = 1, aprieta = 0, rot = 0 }) {
     <ellipse cx={0} cy={0} rx={110} ry={26} fill={LIMA_IN} stroke={KC.ink} strokeWidth={7} />
     {[-70, -35, 0, 35, 70].map((dx) => <line key={dx} x1={0} y1={0} x2={dx} y2={dx === 0 ? 22 : 16} stroke="#c3df6e" strokeWidth={4} />)}
     {/* dedos */}
-    <ellipse cx={-80} cy={-110} rx={40} ry={56} fill="#e9a77e" stroke={KC.ink} strokeWidth={6} transform={`rotate(${-20 - aprieta * 10} -80 -110)`} />
-    <ellipse cx={20} cy={-130} rx={42} ry={60} fill="#f1b48f" stroke={KC.ink} strokeWidth={6} />
-    <ellipse cx={110} cy={-100} rx={36} ry={52} fill="#e9a77e" stroke={KC.ink} strokeWidth={6} transform={`rotate(${20 + aprieta * 10} 110 -100)`} />
+    <window.CineMano x={34 + aprieta * 4} y={-246 + aprieta * 10} s={2.1} rot={186} pose="puno" piel="#f1b48f" manga="#2f5bd8" brazo={150} />
   </g>;
 }
 // Micela de caseína: esfera de subunidades + "pelitos" de κ-caseína con carga negativa en la punta.

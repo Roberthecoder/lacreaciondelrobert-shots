@@ -46,12 +46,12 @@ function Torso({ T, x, y, s = 1, acido = 0, sube = 0, ardor = 0, pastilla = -1, 
   const col = mixHex(ACIDO, NEUTRO, acido), ola = Math.sin(T * 4) * 6;
   const pp = pastilla >= 0 && pastilla <= 1 ? posPastilla(pastilla) : null;
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -250 -270 Q -250 -320 -150 -330 L -55 -335 L -55 -300 L 55 -300 L 55 -335 L 150 -330 Q 250 -320 250 -270 L 262 420 L -262 420 Z" fill={PIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-    <rect x={-50} y={-360} width={100} height={70} fill={PIEL} />
-    <circle cx={0} cy={-440} r={112} fill={PIEL} stroke={KC.ink} strokeWidth={10} />
-    <circle cx={-38} cy={-462} r={11} fill={KC.ink} /><circle cx={38} cy={-462} r={11} fill={KC.ink} />
-    <path d="M -34 -398 Q 0 -372 34 -398" stroke={KC.ink} strokeWidth={8} fill="none" strokeLinecap="round" />
-    <path d="M -95 -560 Q -40 -600 30 -585 Q 100 -575 108 -500 Q 70 -545 0 -548 Q -60 -548 -95 -500 Z" fill="#3b2a20" />
+    {[-1, 1].map((d) => <g key={d}><path d={`M ${d * 215} -250 Q ${d * 318} -120 ${d * 316} 60 L ${d * 312} 440`} fill="none" stroke="#10172a" strokeWidth={104} strokeLinecap="butt" /><path d={`M ${d * 215} -250 Q ${d * 318} -120 ${d * 316} 60 L ${d * 312} 440`} fill="none" stroke={PIEL} strokeWidth={84} strokeLinecap="butt" /></g>)}
+    <path d="M -52 -350 L -58 -300 L 58 -300 L 52 -350 Z" fill={PIEL} stroke={KC.ink} strokeWidth={10} />
+    <path d="M -210 420 L -214 60 Q -222 -60 -262 -190 Q -262 -290 -150 -312 Q -90 -322 -56 -334 L 56 -334 Q 90 -322 150 -312 Q 262 -290 262 -190 Q 222 -60 214 60 L 210 420 Z" fill={PIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
+    <path d="M -46 -338 L 46 -338 L 46 -322 L -46 -322 Z" fill={PIEL} />
+    <path d="M -150 -282 Q -80 -256 -26 -278 M 150 -282 Q 80 -256 26 -278" stroke="#c98a66" strokeWidth={7} fill="none" strokeLinecap="round" opacity=".7" />
+    <window.CineCara cx={0} cy={-440} r={112} piel={PIEL} seed={0} gesto="normal" />
     {organos > 0 && <g opacity={organos}>
       <circle cx={70} cy={-60} r={330} fill="rgba(13,20,36,.10)" stroke={KC.ink} strokeWidth={4} strokeDasharray="14 12" />
       <path d="M 0 -380 L 0 -330 Q 4 -200 14 -70" stroke="#e87f8f" strokeWidth={46} fill="none" strokeLinecap="round" />
