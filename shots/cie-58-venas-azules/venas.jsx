@@ -26,12 +26,7 @@ function Rayo({ d, color, p = 1, grosor = 12, o = 1 }) {
 function Antebrazo({ x, y, s = 1, venas = 1, T = 0 }) {
   const late = 0.85 + 0.15 * Math.sin(T * 5);
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -760 -140 L -20 -112 C 0 -110 0 110 -20 112 L -760 150 Z" fill={CPIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-    <path d="M 60 -150 C 110 -210 160 -250 200 -240 C 235 -230 225 -195 195 -160 L 150 -110 Z" fill={CPIEL} stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
-    {[-118, -58, 2, 62].map((fy, i) => <rect key={i} x={200} y={fy} width={[170, 205, 195, 160][i]} height={54} rx={27} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />)}
-    <rect x={-20} y={-140} width={270} height={280} rx={80} fill={CPIEL} stroke={KC.ink} strokeWidth={10} />
-    <path d="M 20 -60 Q 110 -20 150 70 M 30 40 Q 110 50 210 20" fill="none" stroke={CPIEL2} strokeWidth={6} strokeLinecap="round" />
-    <path d="M -40 -90 Q -30 0 -40 90 M -70 -80 Q -60 0 -70 80" fill="none" stroke={CPIEL2} strokeWidth={5} strokeLinecap="round" />
+    <window.CineMano x={10} y={0} s={1.95} rot={90} flip pose="abierta" piel={CPIEL} brazo={400} anchoBrazo={104} trazo={5} />
     <g opacity={venas * late} strokeLinecap="round" fill="none">
       <path d="M -760 -40 C -560 -62 -340 -12 -150 -30 C -80 -38 -40 -52 -10 -60" stroke={VENA_VISTA} strokeWidth={17} />
       <path d="M -720 55 C -520 35 -300 66 -120 34 C -60 24 -30 30 -8 38" stroke={VENA_VISTA} strokeWidth={14} />

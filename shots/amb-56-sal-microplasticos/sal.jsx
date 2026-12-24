@@ -69,8 +69,8 @@ function Salina({ T, nivel = 1, cristales = 0 }) {
   const charcos = [[380, 600], [640, 860], [900, 1060]];
   const G = 960, D = 250;   // nivel del suelo y fondo de los estanques (dibujo alto: ocupa media pantalla)
   return <g>
-    <rect x={-10} y={G} width={KW + 20} height={560} fill="#4a3b2a" stroke={KC.ink} strokeWidth={6} />
-    <path d={`M 0 ${G - 170} ${Array.from({ length: 9 }, (_, i) => `Q ${i * 40 + 20} ${G - 182 + Math.sin(T * 3 + i) * 12} ${i * 40 + 40} ${G - 170}`).join(' ')} L 360 ${G - 170} L 360 ${G + 560} L -10 ${G + 560} L -10 ${G - 170} Z`} fill="#1c5f96" stroke={KC.ink} strokeWidth={6} />
+    <rect x={-300} y={G} width={KW + 600} height={1500} fill="#4a3b2a" stroke={KC.ink} strokeWidth={6} />
+    <path d={`M 0 ${G - 170} ${Array.from({ length: 9 }, (_, i) => `Q ${i * 40 + 20} ${G - 182 + Math.sin(T * 3 + i) * 12} ${i * 40 + 40} ${G - 170}`).join(' ')} L 360 ${G - 170} L 360 ${G + 1500} L -300 ${G + 1500} L -300 ${G - 170} Z`} fill="#1c5f96" stroke={KC.ink} strokeWidth={6} />
     <text x={170} y={G + 20} textAnchor="middle" style={{ font:`900 60px ${KF.texto}` }} fill="#fff" stroke="#0b1020" strokeWidth={8} paintOrder="stroke">mar</text>
     {charcos.map(([a, b], i) => <g key={i}>
       <path d={`M ${a} ${G} L ${a + 14} ${G + D} L ${b - 14} ${G + D} L ${b} ${G} Z`} fill="#6b4f2c" stroke={KC.ink} strokeWidth={6} />

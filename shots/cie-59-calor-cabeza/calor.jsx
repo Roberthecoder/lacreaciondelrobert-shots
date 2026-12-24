@@ -23,7 +23,7 @@ function Persona({ x, yPies, s = 1, T = 0, ropa = 'chamarra', gorro = 0, bufanda
     ['pies', (f, st, w) => <g><ellipse cx={-46} cy={-8} rx={44} ry={20} fill={f} stroke={st} strokeWidth={w} /><ellipse cx={46} cy={-8} rx={44} ry={20} fill={f} stroke={st} strokeWidth={w} /></g>],
     ['brazos', (f, st, w) => <g><rect x={-138} y={-432} width={46} height={215} rx={23} fill={f} stroke={st} strokeWidth={w} transform="rotate(10 -115 -425)" />
       <rect x={92} y={-432} width={46} height={215} rx={23} fill={f} stroke={st} strokeWidth={w} transform="rotate(-10 115 -425)" /></g>],
-    ['manos', (f, st, w) => <g><circle cx={-78} cy={-205} r={29} fill={f} stroke={st} strokeWidth={w} /><circle cx={78} cy={-205} r={29} fill={f} stroke={st} strokeWidth={w} /></g>],
+    ['manos', (f, st, w) => <g>{[-1, 1].map((g) => <g key={g} transform={`translate(${g * 153} -200) rotate(${g * -8}) scale(${g} 1)`}><ellipse cx={-17} cy={-4} rx={10} ry={19} fill={f} stroke={st} strokeWidth={w} transform="rotate(24 -17 -4)" /><rect x={-20} y={-26} width={42} height={58} rx={20} fill={f} stroke={st} strokeWidth={w} />{w < 20 && [-6, 8].map((k) => <line key={k} x1={k} y1={12} x2={k} y2={27} stroke={st} strokeWidth={3} strokeLinecap="round" />)}</g>)}</g>],
     ['torso', (f, st, w) => <rect x={-96} y={-448} width={192} height={258} rx={50} fill={f} stroke={st} strokeWidth={w} />],
     ['cuello', (f, st, w) => <rect x={-24} y={-478} width={48} height={42} fill={f} stroke={st} strokeWidth={w} />],
     ['cabeza', (f, st, w) => <g><circle cx={-68} cy={-525} r={16} fill={f} stroke={st} strokeWidth={w} /><circle cx={68} cy={-525} r={16} fill={f} stroke={st} strokeWidth={w} />

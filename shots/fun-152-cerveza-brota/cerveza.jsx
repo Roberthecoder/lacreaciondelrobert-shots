@@ -343,7 +343,7 @@ function CervezaShot() {
       <EtqB T={T} at={K.G + 3.0} until={K.Ca - 0.3} x={555} y={860} texto="también hay causas del proceso" tam={22} />
       <EtqB T={T} at={K.G + 3.0} until={K.Ca - 0.3} x={555} y={900} texto="(gushing secundario)" tam={22} />
       <Chip T={T} at={K.Ca + 1.4} until={K.Ca + 2.6} texto={<i>Fusarium</i>} x={540} y={470} tam={52} borde={CV.salmon} />
-      <EtqB T={T} at={K.Ca + 1.8} until={K.Ca + 2.6} x={150} y={545} texto="F. graminearum · F. culmorum · F. poae" it tam={22} />
+      <EtqB T={T} at={K.Ca + 1.8} until={K.Ca + 2.45} x={150} y={560} texto="F. graminearum · F. culmorum · F. poae" it tam={22} />
       <Chip T={T} at={K.Ca + 2.6} until={K.Ca + 3.3} texto={<>cebada · <i>Hordeum vulgare</i></>} x={540} y={470} tam={30} borde={CV.cebada} />
       <Chip T={T} at={K.Ca + 3.3} until={K.M - 0.3} texto="más con lluvia" x={540} y={470} tam={34} borde={KC.cyan} />
       <Chip T={T} at={K.M + 0.2} until={K.Pr - 0.3} texto="malta = cebada germinada y secada" x={540} y={470} tam={30} borde={KC.ink} mono />
@@ -361,8 +361,8 @@ function CervezaShot() {
       <Etq T={T} at={K.Bl + 2.0} until={K.A - 0.3} x={590} y={800} lado="izq" texto="blindada" tam={34} color={KC.gold2} />
       <Medidor T={T} at={K.A + 0.1} until={K.A + 1.9} valor={(t) => 1 - kprog(t, K.A + 0.4, K.A + 0.9, kEase.sale) * 0.75} etiqueta="presión" texto={(v) => v > 0.6 ? 'alta' : '¡baja!'} x={60} y={540} ancho={520} color={KC.pink} />
       <TarjetaEstudio T={T} at={K.E + 0.2} until={K.D - 0.2} anio="2012" quien="VTT, Finlandia" revista="Sarlin et al. · J. Basic Microbiol." x={700} y={520} />
-      <EtqB T={T} at={K.E + 1.4} until={K.D - 0.3} x={440} y={690} texto="hidrofobinas de F. graminearum y F. poae" it tam={22} />
-      <EtqB T={T} at={K.E + 1.6} until={K.D - 0.3} x={440} y={728} texto="(producidas en Trichoderma reesei)" it tam={22} />
+      <EtqB T={T} at={K.E + 1.4} until={K.D - 0.3} x={400} y={690} texto="hidrofobinas de F. graminearum y F. poae" it tam={18} />
+      <EtqB T={T} at={K.E + 1.6} until={K.D - 0.3} x={400} y={728} texto="(producidas en Trichoderma reesei)" it tam={18} />
       <Nota T={T} at={K.E + 2.4} until={K.D + 0.1} x={565} y={900} w={440} tam={28} borde={KC.pink} texto="prueba de laboratorio: se agitan 3 días, reposan, se voltean 3 veces y se abren" />
       <NumeroGigante T={T} at={K.D + 0.2} until={K.PQ - 0.3} valor={1} dur={0.4} sufijo=" µg" x={270} y={370} tam={150} color={KC.yellow} />
       <Chip T={T} at={K.D + 1.4} until={K.PQ - 0.3} texto="una millonésima de gramo" x={290} y={490} tam={30} borde={KC.yellow} />
@@ -377,8 +377,8 @@ function CervezaShot() {
       <EtqB T={T} at={K.Ag + 0.9} until={K.C - 0.3} x={600} y={900} texto="en la misma prueba" tam={24} />
       <Chip T={T} at={K.C + 1.0} until={K.Ou} texto="gushing primario: viene del grano" x={540} y={470} tam={30} borde={KC.gold} />
       <Chip T={T} at={K.C + 1.0} until={K.Ou} texto="hipótesis" x={820} y={560} tam={24} borde={KC.yellow} />
-      <EtqB T={T} at={K.C + 2.6} until={K.Ou} x={260} y={1530} texto="Divulgación científica: no invita a consumir alcohol." tam={20} />
-      <EtqB T={T} at={K.C + 2.6} until={K.Ou} x={260} y={1568} texto="El dibujo es esquemático." tam={20} />
+      <EtqB T={T} at={K.C + 2.6} until={K.Ou} x={260} y={1530} texto="Divulgación científica: no invita a" tam={20} />
+      <EtqB T={T} at={K.C + 2.6} until={K.Ou} x={260} y={1568} texto="consumir alcohol. Dibujo esquemático." tam={20} />
 
       {/* barras de escala */}
       <BarraEscala T={T} at={K.G} until={K.Ca} texto="5 cm" largo={120} y={1600} />

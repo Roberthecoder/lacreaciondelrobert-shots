@@ -321,7 +321,7 @@ function AntifungicosShot() {
       <Etq T={T} at={K.Ce + 0.5} until={K.Fa - 0.3} x={560} y={770} texto="célula del hongo" tam={32} color={AF.lipido} />
       <Chip T={T} at={K.Ce + 0.8} until={K.Po - 0.1} texto="las dos: con núcleo" x={540} y={1280} tam={34} borde={KC.lilac} />
       {[0, 1, 2].map((i) => <Chip key={i} T={T} at={K.Po + 0.75 + i} until={i < 2 ? K.Po + 1.7 + i : K.Fa - 0.3} texto={`${OBJ[i][2]}: ✗ también tú`} x={540} y={1280} tam={34} borde={KC.red} />)}
-      <NumeroGigante T={T} at={K.Fa + 0.2} until={K.Pr - 0.3} valor={5} dur={0.5} etiqueta="familias de antifúngicos" x={850} y={980} tam={220} color={KC.yellow} />
+      <NumeroGigante T={T} at={K.Fa + 0.2} until={K.Pr - 0.3} valor={5} dur={0.5} etiqueta="familias" x={850} y={980} tam={220} color={KC.yellow} />
       <Chip T={T} at={K.Fa + 0.4} until={K.Pr - 0.3} texto="aprobadas para infecciones graves · OMS 2025" x={540} y={470} tam={28} borde={KC.ink} />
       <Chip T={T} at={K.Fa + 2.4} until={K.Pr - 0.3} texto="4 de uso clínico" x={850} y={1210} tam={30} borde={KC.yellow} />
       <Etq T={T} at={K.Me + 0.6} until={K.Az - 0.3} x={60} y={710} texto="tu membrana: colesterol" tam={32} color="#ffb27a" />
