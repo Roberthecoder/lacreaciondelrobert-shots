@@ -314,8 +314,8 @@ function MucorShot() {
       <Escena T={T} a={K.Cn} b={K.C} zoom={0.04}>
         <FondoLunares color={KC.mint} />
         {fsvg(<>
-          <g transform="translate(250 1010) scale(5.5)"><Personita x={0} y={0} color="#8fb6ff" /></g>
-          <g transform="translate(830 1010) scale(5.5)"><Personita x={0} y={0} color="#ffb347" /></g>
+          <window.CineBusto x={250} y={1040} s={3.1} color="#8fb6ff" seed={0} />
+          <window.CineBusto x={830} y={1040} s={3.1} color="#ffb347" seed={1} piel="#d99a6c" />
           {(() => { const p = kprog(T, K.Cn + 0.3, K.Cn + 0.9, kEase.sale), x = kprog(T, K.Cn + 1.0, K.Cn + 1.3, kEase.rebote); return <g>
             <path d={`M 390 950 L ${klerp(390, 690, p)} 950`} stroke={KC.ink} strokeWidth={14} strokeDasharray="26 16" strokeLinecap="round" />
             {p > 0.95 && <path d="M 690 920 L 720 950 L 690 980" stroke={KC.ink} strokeWidth={14} fill="none" strokeLinecap="round" />}

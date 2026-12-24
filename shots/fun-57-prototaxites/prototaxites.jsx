@@ -286,7 +286,7 @@ function ProtoShot() {
               {(() => { const q = kprog(T, K.L + 1.0, K.L + 1.8, kEase.sale); return q > 0 && <g>
                 <path d={`M 0 -120 Q 200 -180 ${klerp(0, 330, q)} ${klerp(-120, -400, q)}`} stroke="#7a5a2a" strokeWidth={14} fill="none" strokeLinecap="round" strokeDasharray={kprog(T, K.L + 2.0, K.L + 2.4) > 0 ? '30 14' : 'none'} />
                 <text x={330} y={-440} textAnchor="middle" style={{ font:`italic 900 40px ${KF.texto}` }} fill={KC.texto} stroke={KC.ink} strokeWidth={6} paintOrder="stroke" opacity={q}>Prototaxites</text>
-                <text x={340} y={-310} textAnchor="middle" style={{ font:`400 60px ${KF.titulo}` }} fill={KC.red} stroke={KC.ink} strokeWidth={4} opacity={kprog(T, K.L + 2.0, K.L + 2.4)}>✝ extinto</text>
+                <text x={340} y={-310} textAnchor="middle" style={{ font:`400 60px ${KF.titulo}` }} fill="#ff6a5c" opacity={kprog(T, K.L + 2.0, K.L + 2.4)}>✝ extinto</text>
               </g>; })()}
             </g>; })()}
         </>)}
@@ -307,7 +307,7 @@ function ProtoShot() {
       </Escena>
 
       {/* textos */}
-      <MitoTachado T={T} at={K.G + 0.4} tacharEn={K.G + 1.6} until={K.D + 0.4} texto="¿árbol?" x={200} y={370} tam={44} />
+      <MitoTachado T={T} at={K.G + 0.4} tacharEn={K.G + 1.6} until={K.D + 0.4} texto="¿árbol?" x={200} y={440} tam={44} />
       <Chip T={T} at={K.G + 2.2} until={K.D + 0.4} texto="¿hongo?" x={200} y={490} tam={44} borde={KC.yellow} />
       <Etq T={T} at={K.D + 0.3} until={K.Pl - 0.3} x={640} y={1300} texto="Prototaxites" it tam={40} color={KC.ink} />
       <NumeroGigante T={T} at={K.D + 1.2} until={K.Pl - 0.3} valor={400} dur={1.2} etiqueta="hace unos" x={220} y={660} tam={160} color={KC.yellow} />

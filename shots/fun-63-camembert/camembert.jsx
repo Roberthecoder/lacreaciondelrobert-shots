@@ -263,7 +263,7 @@ function CamembertShot() {
             const ln = (x1, y1, x2, y2, p) => <line x1={x1} y1={y1} x2={klerp(x1, x2, p)} y2={klerp(y1, y2, p)} stroke={KC.ink} strokeWidth={10} strokeLinecap="round" />;
             const tx = (x, y, t, p, it = true, tam = 26) => p > 0 ? <text x={x} y={y} textAnchor="middle" opacity={p} style={{ font:`700 ${tam}px ${KF.mono}`, fontStyle: it ? 'italic' : 'normal' }} fill={KC.ink}>{t}</text> : null;
             return <>
-              {ln(400, 1150, 400, 1090, p1)}{ln(400, 1090, 270, 920, p1)}{ln(400, 1090, 680, 1060, p2)}{ln(680, 1060, 540, 920, p2)}{ln(680, 1060, 825, 920, p3)}
+              {ln(400, 1220, 400, 1160, p1)}{ln(400, 1160, 270, 1010, p1)}{ln(400, 1160, 680, 1120, p2)}{ln(680, 1120, 540, 980, p2)}{ln(680, 1120, 825, 1010, p3)}
               <ColoniaCaja x={270} y={860} r={50} color={CB.fusco} p={kprog(T, K.Es + 1.9, K.Es + 2.3)} seed={2} />
               <ColoniaCaja x={540} y={860} r={50} color={CB.biforme} p={kprog(T, K.Es + 2.4, K.Es + 2.8)} seed={3} />
               {[0, 1, 2].map((k) => <ColoniaCaja key={k} x={770 + k * 55} y={860 - k * 6} r={40} color="#fbfbf6" p={kprog(T, K.Es + 2.9 + k * 0.2, K.Es + 3.2 + k * 0.2)} seed={7} />)}

@@ -149,7 +149,7 @@ function YartsaShot() {
         <FondoLunares color={KC.yellow} />
         {/* pase cine: mano y ramita en primer plano (x1.25 → x1.375 con la cámara), centradas en el cuadro */}
         {fsvg(<g transform={`translate(560 960) scale(${1.25 * (1 + 0.1 * pista)}) translate(-560 -900)`}>
-          <Mano x={560} y={1130} s={1.2} />
+          <window.CineMano x={560} y={1410} s={2.35} piel={YC.piel} brazo={150} anchoBrazo={78} trazo={4} />
           <g transform={`rotate(${klerp(-35, 0, giro)} 560 820)`}>
             <Yartsa T={T} x={560} y={820} angCuerpo={35} angTallo={-125} largo={380} ancho={88} tallo={480} />
           </g>
@@ -293,7 +293,7 @@ function YartsaShot() {
           <g opacity={kprog(T, K.C + 0.3, K.C + 1.2)}><Montanas T={T} y0={1000} pasto={false} />
             {[[120, 760], [860, 790]].map(([x, y], i) => <Recolector key={i} T={T} x={x} y={y} s={0.5} fase={i} color={[KC.coral, KC.blue][i]} espejo={i === 1} />)}</g>
           <g transform="translate(560 960) scale(1.375) translate(-560 -900)">
-            <Mano x={560} y={1130} s={1.2} />
+            <window.CineMano x={560} y={1410} s={2.35} piel={YC.piel} brazo={150} anchoBrazo={78} trazo={4} />
             <Yartsa T={T} x={560} y={820} angCuerpo={35} angTallo={-125} largo={380} ancho={88} tallo={480} />
           </g>
         </>)}

@@ -126,11 +126,9 @@ function Monton({ T, x, y, s = 1, crece = 1 }) {
 // Silueta de persona con una bolsa de basura electrónica.
 function PersonaBolsa({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-150} r={42} fill={KC.ink} />
-    <path d="M -55 -95 Q 0 -110 55 -95 L 60 40 L 30 40 L 25 150 L -25 150 L -30 40 L -60 40 Z" fill={KC.ink} />
+    <window.CinePersona x={0} yPies={150} alto={350} color="#2ea39a" brazos={0.12} trazo={7} />
     <path d="M 70 -20 Q 80 -60 110 -60 Q 140 -60 150 -20 Q 175 60 110 70 Q 45 60 70 -20 Z" fill="#2b2b2b" stroke={KC.ink} strokeWidth={4} />
     <path d="M 98 -60 L 110 -78 L 122 -60" stroke={KC.ink} strokeWidth={6} fill="none" />
-    <line x1={60} y1={-20} x2={90} y2={-60} stroke={KC.ink} strokeWidth={14} strokeLinecap="round" />
     <Celular x={110} y={0} s={0.3} rot={20} />
   </g>;
 }
@@ -191,7 +189,7 @@ function CajaAcopio({ T, x, y, s = 1, brilla = 0 }) {
     <rect x={-240} y={-150} width={480} height={36} rx={8} fill="#1a35c9" stroke={KC.ink} strokeWidth={7} />
     <rect x={-120} y={-146} width={240} height={20} rx={8} fill={KC.ink} />
     <text y={-20} textAnchor="middle" style={{ font:`400 64px ${KF.titulo}` }} fill="#fff">ACOPIO DE</text>
-    <text y={60} textAnchor="middle" style={{ font:`400 64px ${KF.titulo}` }} fill={KC.yellow}>ELECTRÓNICOS</text>
+    <text y={60} textAnchor="middle" style={{ font:`400 54px ${KF.titulo}` }} fill={KC.yellow}>ELECTRÓNICOS</text>
   </g>;
 }
 
@@ -223,7 +221,7 @@ function BasuraShot() {
       <Escena T={T} a={K.Mo} b={K.Me} zoom={-0.04}>
         <FondoLunares color={KC.orange} />
         {svg(<><Monton T={T} x={460} y={1330} s={1.45} crece={0.35 + 0.65 * kprog(T, K.Mo, K.Mo + 3.0, kEase.suave)} />
-          <g opacity={kprog(T, K.Mo + 3.2, K.Mo + 3.7)}><PersonaBolsa x={830} y={1230} s={1.15} /></g></>)}
+          <g opacity={kprog(T, K.Mo + 3.2, K.Mo + 3.7)}><PersonaBolsa x={800} y={1230} s={1.15} /></g></>)}
         <EscalaFija texto="esquema (no a escala)" largo={0} y={1480} color={KC.ink} />
       </Escena>
       {/* 3 · los metales adentro: USD 91 mil millones */}
@@ -274,7 +272,7 @@ function BasuraShot() {
           <g transform="translate(880 650)">
             <rect x={-90} y={-100} width={180} height={190} rx={12} fill="#fff" stroke={KC.ink} strokeWidth={6} />
             <rect x={-90} y={-100} width={180} height={50} rx={12} fill={KC.red} stroke={KC.ink} strokeWidth={6} />
-            <text x={0} y={50} textAnchor="middle" style={{ font:`400 90px ${KF.titulo}` }} fill={KC.ink}>{2022 + Math.min(4, Math.floor(kprog(T, K.C + 0.8, K.C + 4.0) * 4.99))}</text>
+            <text x={0} y={50} textAnchor="middle" style={{ font:`400 74px ${KF.titulo}` }} fill={KC.ink}>{2022 + Math.min(4, Math.floor(kprog(T, K.C + 0.8, K.C + 4.0) * 4.99))}</text>
           </g></>)}
       </Escena>
       {/* 9 · la batería de litio en el camión */}

@@ -171,7 +171,7 @@ function Estatua22() {
       <Escena T={T} a={K.P} b={K.Ca}>
         <FondoLunares color={KC.yellow} />
         <SvgCapa>
-          <g transform="translate(540 960) scale(1.08) translate(-550 -800)">
+          <g transform="translate(540 960) scale(0.96) translate(-522 -800)">
           <rect x={140} y={760} width={600} height={120} fill={COBRE} stroke={KC.ink} strokeWidth={8} />
           <path d="M 140 760 L 200 700 L 800 700 L 740 760 Z" fill="#f0a27a" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
           <path d="M 740 760 L 800 700 L 800 820 L 740 880 Z" fill="#b8683e" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
@@ -188,7 +188,7 @@ function Estatua22() {
           <line x1={820} y1={760} x2={1020} y2={760} stroke={KC.ink} strokeWidth={4} strokeDasharray="10 8" opacity={kprog(T, K.P + 2.6, K.P + 3.0)} />
           </g>
         </SvgCapa>
-        <Escala T={T} pxPorMm={54} x={97} y={1262} color={KC.ink} />
+        <Escala T={T} pxPorMm={48} x={97} y={1262} color={KC.ink} />
       </Escena>
       {/* 2 · en 1886: color centavo */}
       <Escena T={T} a={K.Ca} b={K.Cu} zoom={0.04} origen="35% 50%">

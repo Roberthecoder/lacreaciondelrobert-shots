@@ -238,12 +238,12 @@ function NarizBlancaShot() {
           {ESPECIES.map(([n, x], i) => { const cae = kprog(T, K.Mi + 3.0 + i * 0.4, K.Mi + 4.2 + i * 0.4, kEase.suave);
             return <g key={'m' + i} opacity={klerp(1, 0.3, cae)}><Murcielago T={T} x={x} y={554} s={0.62} hongo={1} ojos={0} flaco={cae * 0.7} seed={i + 11} /></g>; })}
           {T > K.Mi + 2.2 && <g opacity={kprog(T, K.Mi + 2.2, K.Mi + 2.6)}>
-            <text x={540} y={1300} textAnchor="middle" style={{ font:`700 24px ${KF.mono}` }} fill={KC.ink}>conteos hasta 2018 · Cheng et al. 2021</text>
+            <text x={540} y={1318} textAnchor="middle" style={{ font:`700 24px ${KF.mono}` }} fill={KC.ink}>conteos hasta 2018 · Cheng et al. 2021</text>
             <line x1={70} y1={1200} x2={1010} y2={1200} stroke={KC.ink} strokeWidth={6} />
             {ESPECIES.map(([n, x], i) => { const h = 250 * klerp(1, 0.08, kprog(T, K.Mi + 3.0 + i * 0.4, K.Mi + 4.2 + i * 0.4, kEase.suave));
               return <g key={i}><rect x={x - 70} y={1200 - h} width={140} height={h} fill={KC.coral} stroke={KC.ink} strokeWidth={6} />
                 <rect x={x - 70} y={950} width={140} height={250} fill="none" stroke={KC.ink} strokeWidth={3} strokeDasharray="12 10" />
-                <text x={x} y={1238} textAnchor="middle" style={{ font:`italic 700 23px ${KF.mono}` }} fill={KC.ink}>{n}</text></g>; })}
+                <text x={x} y={1232} textAnchor="middle" style={{ font:`italic 800 27px ${KF.texto}` }} fill={KC.ink}>{n.split(' ').map((w, j) => <tspan key={j} x={x} dy={j ? 29 : 0}>{w}</tspan>)}</text></g>; })}
           </g>}
         </>)}
       </Escena>

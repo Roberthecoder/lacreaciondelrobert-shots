@@ -128,9 +128,8 @@ function Persona({ T = 0, x, y, s = 1, fiebre = 0 }) {
   const cara = mixHex('#f1b48f', '#ff6b6b', fiebre);
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -150 330 Q -150 120 0 110 Q 150 120 150 330 Z" fill={KC.blue} stroke={KC.ink} strokeWidth={9} />
-    <circle cx={0} cy={-10} r={110} fill={cara} stroke={KC.ink} strokeWidth={9} />
-    <path d="M -50 -30 l 30 10 M 50 -30 l -30 10" stroke={KC.ink} strokeWidth={8} strokeLinecap="round" />
-    <path d="M -40 50 Q 0 30 40 50" stroke={KC.ink} strokeWidth={8} fill="none" strokeLinecap="round" />
+    <rect x={-34} y={80} width={68} height={56} rx={14} fill={cara} stroke="#10172a" strokeWidth={8} />
+    <window.CineCara cx={0} cy={-10} r={106} piel={cara} gesto="triste" pelo="#2b2017" />
     {fiebre > 0.4 && [0, 1, 2].map((i) => <path key={i} d={`M ${-130 + i * 20} ${-90 + ((T * 60 + i * 30) % 80)} q 8 12 0 22 q -8 -10 0 -22`} fill="#7fd0ff" stroke={KC.ink} strokeWidth={3} />)}
   </g>;
 }

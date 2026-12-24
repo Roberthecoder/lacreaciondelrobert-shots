@@ -180,7 +180,7 @@ function Limones() {
       <Escena T={T} a={K.Z} b={K.Ca} zoom={0.04}>
         <div style={{ position:'absolute', inset:0, background:KC.noche }}></div>
         <SvgCapa>
-          <rect x={0} y={0} width={KW} height={KH} fill={LIMON} opacity={0.07} />
+          <rect x={-300} y={-300} width={KW + 600} height={KH + 600} fill={LIMON} opacity={0.07} />
           <g transform="translate(0 960) scale(1.4) translate(0 -960)">
           <rect x={0} y={700} width={250} height={520} fill="#3d434b" />
           {Array.from({ length: 24 }, (_, i) => { const c = i % 3, f = Math.floor(i / 3); return <Atomo key={i} x={50 + c * 80} y={735 + f * 64} r={28} color="#8a929c" />; })}

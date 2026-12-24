@@ -221,7 +221,7 @@ function MicorrizasShot() {
         {fsvg(<g transform="translate(540 930) scale(1.45) translate(-400 -870)">
           <rect x={170} y={520} width={460} height={700} rx={50} fill={KC.ink} />
           <rect x={192} y={560} width={416} height={620} rx={22} fill="#16324d" />
-          <svg x={192} y={560} width={416} height={620} viewBox="0 0 416 620"><BosqueViral T={T} x0={208} y0={420} s={0.42} corona={kprog(T, K.V + 1.2, K.V + 1.6, kEase.rebote)} /></svg>
+          <clipPath id="mzPant"><rect x={192} y={560} width={416} height={620} rx={22} /></clipPath><g clipPath="url(#mzPant)"><BosqueViral T={T} x0={400} y0={980} s={0.42} corona={kprog(T, K.V + 1.2, K.V + 1.6, kEase.rebote)} /></g>
           <rect x={360} y={530} width={80} height={12} rx={6} fill="#333" />
           <path d="M 560 1130 l 0 -30 l 26 15 Z" fill="#fff" opacity=".85" />
           {[0, 1, 2].map((i) => <circle key={i} cx={575} cy={760 + i * 90} r={26} fill="rgba(255,255,255,.85)" stroke={KC.ink} strokeWidth={3} />)}
@@ -323,7 +323,7 @@ function MicorrizasShot() {
       <Etq T={T} at={K.R + 1.2} until={K.Si - 0.3} x={PARCELA.x + PARCELA.l * 0.48 + 30} y={PARCELA.y + PARCELA.l * 0.55 + 4} texto="Rhizopogon" it tam={28} color={KC.white} />
       <NumeroGigante T={T} at={K.R + 2.0} until={K.Si - 0.3} valor={19} dur={1.0} etiqueta="hasta" x={905} y={880} tam={170} color={KC.orange} />
       <Chip T={T} at={K.R + 2.4} until={K.Si - 0.3} texto="mismo ADN" x={905} y={1050} tam={30} borde={KC.orange} />
-      <SelloRect T={T} at={K.R + 3.0} until={K.Si - 0.3} x={890} y={1170} titulo="COMPROBADO" sub="comparten hongo" color={KC.leaf} rot={-8} tam={46} />
+      <SelloRect T={T} at={K.R + 3.0} until={K.Si - 0.3} x={850} y={1170} titulo="COMPROBADO" sub="comparten hongo" color={KC.leaf} rot={-8} tam={46} />
       <Chip T={T} at={K.R + 0.9} until={K.Si - 0.3} texto="Canadá · Beiler et al., 2010" x={400} y={548} tam={26} borde={KC.ink} mono />
       <TarjetaEstudio T={T} at={K.Si + 0.2} until={K.Si + 3.4} anio="1997" quien="oeste de Canadá" revista="Simard et al., Nature" x={610} y={400} />
       <Etq T={T} at={K.Si + 2.0} until={K.De + 0.4} x={40} y={1220} texto="abedul de papel" tam={28} color={KC.white} />

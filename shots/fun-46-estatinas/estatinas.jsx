@@ -50,7 +50,7 @@ function CuerpoHigado({ T, x, y, s = 1, luz = 0 }) {
       <radialGradient id="estCara" cx=".38" cy=".32" r=".75"><stop offset="0" stopColor="#ffdcbc" /><stop offset=".6" stopColor="#f2c29b" /><stop offset="1" stopColor="#c58f68" /></radialGradient>
     </defs>
     <ellipse cx={10} cy={135} rx={170} ry={22} fill="#000" opacity=".3" />
-    <circle cx={0} cy={-330} r={80} fill="url(#estCara)" stroke={KC.ink} strokeWidth={8} />
+    <rect x={-30} y={-270} width={60} height={60} fill="#f2c29b" stroke="#10172a" strokeWidth={8} /><window.CineCara cx={0} cy={-330} r={80} />
     <path d="M -150 -230 Q -170 -150 -150 120 L 150 120 Q 170 -150 150 -230 Q 0 -260 -150 -230 Z" fill="url(#estCuerpo)" stroke={KC.ink} strokeWidth={8} />
     <path d="M -128 -205 Q -146 -120 -132 60" stroke="#6f8ab8" strokeWidth={6} fill="none" strokeLinecap="round" opacity=".4" />
     <path d="M -110 -80 Q -120 -150 -20 -150 Q 100 -160 110 -110 Q 90 -60 30 -50 Q -60 -30 -110 -80 Z" fill={mixHex('#a0442e', '#e2603f', luz)} stroke={KC.ink} strokeWidth={6}

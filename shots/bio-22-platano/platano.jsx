@@ -453,9 +453,9 @@ function Platano22() {
       <Etq T={T} at={K.Cu + 0.4} until={K.Ci - 0.3} x={90} y={470} texto="genes parecidos a RGA2" tam={32} color={KC.gold2} />
       <Chip T={T} at={K.Cu + 1.0} until={K.Ci - 0.3} texto="≈10 veces menos activos que en la mejor línea" y={1500} tam={30} borde={KC.gold2} />
       <Chip T={T} at={K.Ci + 1.4} until={K.Ou} texto="clon + un gen de defensa" y={1500} tam={46} borde={KC.gold2} />
-      <EscalaFija T={T} at={K.G + 0.6} until={K.Cv - 0.3} px={285} texto="10 cm (aprox.)" color={KC.ink} />
+      <EscalaFija T={T} at={K.G + 0.6} until={K.Cv - 0.3} x={400} px={285} texto="10 cm (aprox.)" color={KC.ink} />
       <EscalaFija T={T} at={K.Hi + 0.3} until={K.Ho - 0.3} px={110} texto="1 m (aprox.)" color={KC.ink} />
-      <EscalaFija T={T} at={K.Ci + 0.3} until={K.Ou - 0.1} px={285} texto="10 cm (aprox.)" color={KC.ink} />
+      <EscalaFija T={T} at={K.Ci + 0.3} until={K.Ou - 0.1} x={400} px={285} texto="10 cm (aprox.)" color={KC.ink} />
 
       {/* subtítulos (idx = línea de narracion.json) */}
       <Subtitulo T={T} idx={0} at={K.G + 0.1} until={K.Cv - 0.1} texto="No es único: *es un clon.*" />

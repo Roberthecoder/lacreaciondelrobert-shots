@@ -283,8 +283,8 @@ function ReishiShot() {
       <Etq T={T} at={K.L + 3.2} until={K.C - 0.3} x={60} y={1240} texto="● G. lingzhi: Asia" it tam={28} color={KC.ink} />
       <Chip T={T} at={K.L + 4.2} until={K.C - 0.3} texto="en esos: falla el nombre, no el hongo" x={420} y={700} tam={36} borde={KC.gold} />
       <Chip T={T} at={K.C + 1.4} until={K.Ou} texto="no siempre trae lo que dice" x={540} y={400} tam={32} borde={KC.red} />
-      <Etq T={T} at={K.C + 2.8} until={K.Ou} x={285} y={1490} texto="No es consejo médico. Si tomas medicamentos o" tam={22} color={KC.ink} />
-      <Etq T={T} at={K.C + 2.8} until={K.Ou} x={285} y={1525} texto="estás en tratamiento, platícalo con tu médico." tam={22} color={KC.ink} />
+      <Etq T={T} at={K.C + 2.8} until={K.Ou} x={285} y={1420} texto="No es consejo médico. Si tomas medicamentos o" tam={24} color={KC.ink} />
+      <Etq T={T} at={K.C + 2.8} until={K.Ou} x={285} y={1460} texto="estás en tratamiento, platícalo con tu médico." tam={24} color={KC.ink} />
 
       {/* barras de escala */}
       <BarraEscala T={T} at={K.G} until={K.H} texto="5 cm" largo={209} />

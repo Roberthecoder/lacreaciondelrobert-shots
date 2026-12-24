@@ -21,7 +21,7 @@ function Hoja({ x, y, s = 1, rot = 0, titulo, colorTit = KC.cyan, lineas = [], c
       {lineas.map((l, i) => { const vis = l.slice(0, Math.max(0, Math.min(l.length, resto))); resto -= l.length;
         return <text key={i} x={-192} y={-160 + i * 40} style={{ font:`700 ${tam}px ${KF.mono}` }} fill={tinta}>{vis}</text>; })}
       {children}
-      {pie && <text x={0} y={262} textAnchor="middle" style={{ font:`italic 700 19px ${KF.mono}` }} fill={mixHex('#7a6f63', '#888888', gris)}>{pie}</text>}
+      {pie && <text x={0} y={262} textAnchor="middle" style={{ font:`italic 700 ${pie.length > 30 ? 15 : 19}px ${KF.mono}` }} fill="#4a4238">{pie}</text>}
     </g>
     {gris > 0.05 && Array.from({ length: Math.round(70 * gris) }, (_, i) => <circle key={i} cx={-210 + r() * 420} cy={-270 + r() * 540} r={1.5 + r() * 4} fill="#3a3a3a" opacity={0.25 + r() * 0.4} />)}
   </g>;

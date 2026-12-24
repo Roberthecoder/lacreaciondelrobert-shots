@@ -173,7 +173,7 @@ function Hospital({ T, x, y, s = 1 }) {
     <rect x={-420} y={-120} width={820} height={60} rx={14} fill="#c8d3de" stroke={KC.ink} strokeWidth={7} />
     <rect x={-420} y={-60} width={20} height={150} fill="#9aa3ad" stroke={KC.ink} strokeWidth={4} /><rect x={380} y={-60} width={20} height={150} fill="#9aa3ad" stroke={KC.ink} strokeWidth={4} />
     <rect x={-390} y={-200} width={170} height={80} rx={30} fill="#fff" stroke={KC.ink} strokeWidth={6} />
-    <circle cx={-250} cy={-210} r={60} fill={BC.piel} stroke={KC.ink} strokeWidth={7} />
+    <g transform="rotate(-72 -250 -212)"><window.CineCara cx={-250} cy={-212} r={58} gesto="triste" /></g>
     <path d="M -190 -200 Q 0 -260 360 -190 L 360 -120 L -200 -120 Z" fill="#7fb8e6" stroke={KC.ink} strokeWidth={7} />
     <circle cx={60} cy={-170} r={10} fill={KC.red} stroke={KC.ink} strokeWidth={3} />
   </g>;
@@ -219,9 +219,8 @@ function BoulardiiShot() {
       <Escena T={T} a={K.G} b={K.E} zoom={0.04}>
         <FondoLunares color={KC.mint} />
         {fsvg(<DZ k={1.55} de={[330, 950]} a={[360, 960]}>
-          <ManoAtras x={330} y={960} />
+          <window.ManoCelular x={330} y={880} s={1} ancho={152} largo={720} piel={BC.piel} />
           <Sobre T={T} x={330} y={820} s={1} abre={abre} rot={-4} />
-          <PulgarDelante x={330} y={960} />
           <Polvo T={T} x={330} y0={640} y1={1170} desde={K.G + 0.6} />
           <Monton x={330} y={1190} k={kprog(T, K.G + 1.2, K.G + 2.6)} />
         </DZ>)}
@@ -254,7 +253,7 @@ function BoulardiiShot() {
       <Escena T={T} a={K.Ca} b={K.Ac}>
         <FondoLunares color={KC.cyan} />
         {fsvg(<DZ k={1.2} de={[560, 950]} a={[540, 1010]}>
-          <Silueta x={240} y={1150} s={0.95} />
+          <window.CineBusto x={240} y={1160} s={3.4} color="#ff3d81" seed={1} gesto="sonrie" />
           <Termometro x={420} y={1120} valor={0.8 * kprog(T, K.Ca + 0.3, K.Ca + 1.6, kEase.sale)} marca={T > K.Ca + 1.4 ? '37 °C' : null} />
           <Bolillo x={790} y={1100} s={0.75} />
           <Termometro x={930} y={1120} alto={360} valor={0.6 * kprog(T, K.Ca + 1.4, K.Ca + 2.6, kEase.sale)} color={KC.orange} />
@@ -318,7 +317,7 @@ function BoulardiiShot() {
         <FondoLunares color="#bfe9ff" />
         {fsvg(<>
           <DZ k={1.2} de={[560, 800]} a={[540, 1000]}><Hospital T={T} x={560} y={1040} s={0.95} /></DZ>
-          {[[130, 670], [300, 670]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y}) scale(1.2)`}><ellipse rx={62} ry={44} fill={BC.piel} stroke={KC.ink} strokeWidth={6} />
+          {[[130, 670], [300, 670]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y}) scale(1.2)`}><window.CineMano x={i ? 12 : -12} y={104} s={0.95} rot={i ? -10 : 10} flip={!!i} pose="puno" piel={BC.piel} manga="#e9eef8" brazo={70} />
             {T > K.R + 3.0 && [0, 1, 2, 3].map((k) => <circle key={k} cx={-26 + k * 17} cy={-10 + (k % 2) * 14} r={7} fill={BC.levadura2} stroke={KC.ink} strokeWidth={2} opacity={kprog(T, K.R + 3.0 + k * 0.2, K.R + 3.3 + k * 0.2)} />)}</g>)}
           <g transform={`translate(215 480) rotate(-6)`}><Sobre T={T} x={0} y={0} s={0.66} abre={kprog(T, K.R + 2.2, K.R + 2.8, kEase.sale)} /></g>
           {T > K.R + 2.6 && Array.from({ length: 20 }, (_, i) => { const gg = krng(i + 40); const u = kprog(T, K.R + 2.6 + gg() * 0.8, K.R + 4.4 + gg() * 0.8, kEase.suave);
@@ -336,9 +335,8 @@ function BoulardiiShot() {
         <FondoLunares color={KC.mint} />
         {fsvg(<>
           <DZ k={1.55} de={[330, 950]} a={[360, 960]}>
-          <ManoAtras x={330} y={960} />
+          <window.ManoCelular x={330} y={880} s={1} ancho={152} largo={720} piel={BC.piel} />
           <Sobre T={T} x={330} y={820} s={1} abre={1} extra={kprog(T, K.C + 0.8, K.C + 1.6, kEase.rebote)} rot={-4} />
-          <PulgarDelante x={330} y={960} />
           <Monton x={330} y={1190} k={1} />
           </DZ>
           <Levadura x={750} y={1040} s={1.8} yema={0.8} brillo={1} />

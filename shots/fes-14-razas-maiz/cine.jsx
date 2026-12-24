@@ -218,7 +218,7 @@ function MarcaAgua({ T, num, hasta, tema, logo }) {
   if (!CINE_OPC.logo) return null;
   logo = logo || klogo(tema);
   if (hasta != null && T >= hasta) return null;
-  return <div style={{ position:'absolute', left:CINE_SEG, top:190, zIndex:50, opacity:.85 }}>
+  return <div data-cine-marca="1" style={{ position:'absolute', left:CINE_SEG, top:190, zIndex:50, opacity:.85 }}>
     <div style={{ background:'#fff', borderRadius:16, padding:6 }}><img src={logo} alt="La Creación del Robert" style={{ width:66, height:66, display:'block' }} /></div>
   </div>;
 }
@@ -236,9 +236,10 @@ function TarjetaEstudio({ T, at, until, anio, quien, revista, x = KW / 2, y = 60
 }
 
 function MitoTachado({ T, at, tacharEn, until, texto, x = KW / 2, y = 760, tam = 46 }) {
+  const ref = useSeguro();
   if (!kvisible(T, at, until)) return null;
   const e = kentrada(T, at, until, 'pop'), raya = kprog(T, tacharEn, tacharEn + 0.35, kEase.sale);
-  return <div style={{ position:'absolute', left:x, top:y, zIndex:42, transform:`translate(-50%,-50%) scale(${e.s}) rotate(${raya * -3}deg)`, opacity:e.o }}>
+  return <div ref={ref} style={{ position:'absolute', left:x, top:y, zIndex:42, transform:`translate(-50%,-50%) scale(${e.s}) rotate(${raya * -3}deg)`, opacity:e.o }}>
     <div style={{ position:'relative', background:'rgba(16,23,40,.9)', color:CINE.texto, border:'3px solid rgba(223,231,255,.5)', borderRadius:18, padding:'12px 30px', font:`800 ${tam}px ${KF.texto}`, whiteSpace:'nowrap', opacity:1 - raya * 0.35 }}>
       {texto}
       <div style={{ position:'absolute', left:-12, top:'50%', height:10, width:`calc(${raya * 100}% + 24px)`, background:KC.red, borderRadius:6, transform:'translateY(-50%) rotate(-4deg)' }}></div>
@@ -267,6 +268,8 @@ function BarraEscala(p) {
 }
 
 // Chips, etiquetas y números grandes al estilo de la referencia (22 nov 2026).
+const EscalaFijaKit = window.EscalaFija;   // amb-kit: la nota de escala también respeta el borde que recorta el celular
+function EscalaFija(p) { return EscalaFijaKit && !(p.o === 0) ? cineEsc(EscalaFijaKit({ ...p, x: Math.max(p.x == null ? 60 : p.x, CINE_SEG) })) : null; }
 function cineClaro(c) {   // un color de texto oscuro se vuelve claro sobre el fondo oscuro
   const m = /^#([0-9a-f]{6})$/i.exec(String(c || ''));
   if (!m) return CINE.texto;
@@ -302,9 +305,9 @@ function cineSepara(el, st) {
   if (el._dy == null) {
     const y = mide(el); if (y.r - y.l < 4) return;
     let dy = 0;
-    for (const q of [...CINE_LETREROS]) {
+    for (const q of [...CINE_LETREROS, ...[...st.querySelectorAll('.cine-esc > *')], ...st.querySelectorAll('[data-cine-marca]')]) {
       if (!q.isConnected) { CINE_LETREROS.delete(q); continue; }
-      if (q === el || q.closest('[data-cine-esc]') !== el.closest('[data-cine-esc]')) continue;
+      if (q === el || q.contains(el) || (CINE_LETREROS.has(q) && q.closest('[data-cine-esc]') !== el.closest('[data-cine-esc]'))) continue;
       const z = mide(q), a = { t: y.t + dy, b: y.b + dy };
       if (Math.min(y.r, z.r) - Math.max(y.l, z.l) < 4 || Math.min(a.b, z.b) - Math.max(a.t, z.t) < 3) continue;
       const baja = z.b + 8 - a.t, sube = z.t - 8 - a.b, d = (a.t + a.b >= z.t + z.b) ? (baja <= 90 ? baja : sube) : (-sube <= 90 ? sube : baja);
@@ -368,6 +371,39 @@ function CinePersona({ x = 0, yPies = 0, alto = 600, color = '#ff3d81', brazos =
     <path d={`M -60 ${cy + 2} Q -70 ${cy - 76} 4 ${cy - 76} Q 70 ${cy - 74} 60 ${cy + 2} Q 54 ${cy - 26} 34 ${cy - 34} Q -8 ${cy - 24} -40 ${cy - 34} Q -54 ${cy - 24} -60 ${cy + 2} Z`} fill={pelo} stroke={o} strokeWidth={6} strokeLinejoin="round" />
     {[-1, 1].map((g) => <g key={g}><ellipse cx={g * 21} cy={cy + 4} rx={7} ry={9} fill="#241a14" /><circle cx={g * 21 + 2} cy={cy} r={2.4} fill="#fff" /><path d={`M ${g * 12} ${cy - 13 - (cara === 'o' ? 5 : 0)} L ${g * 31} ${cy - 14 - (cara === 'o' ? 5 : 0)}`} stroke={pelo} strokeWidth={5} strokeLinecap="round" /></g>)}
     <path d={cara === 'sonrie' ? `M -18 ${cy + 28} Q 0 ${cy + 46} 18 ${cy + 28}` : cara === 'o' ? `M -8 ${cy + 34} a 8 10 0 1 0 16 0 a 8 10 0 1 0 -16 0` : `M -14 ${cy + 34} L 14 ${cy + 34}`} fill={cara === 'o' ? '#5a1f22' : 'none'} stroke={o} strokeWidth={5} strokeLinecap="round" />
+  </g>;
+}
+// Cabeza de perfil de las piezas «cie» (mismas medidas y argumentos): cara natural, oreja, ceja, cuello completo y cuello de la camisa.
+function CabezaPerfil({ x = 0, y = 0, s = 1, boca = 0, gesto = 'normal', corte = 0, pelo = '#2b2017', piel = '#f0b48c', ojo = 1, camisa = '#2f5bd8', busto = true, children }) {
+  const lum = cineLum(piel), sil = lum != null && lum < 0.3, o = CINE_TINTA, L = { fill: 'none', stroke: o, strokeLinecap: 'round', strokeLinejoin: 'round' }, m = gesto === 'mueca' ? 6 : 0;
+  return <g data-cine-mano="1" transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M -92 110 L -84 262 L 74 262 L 62 150 Z" fill={piel} stroke={o} strokeWidth={9} strokeLinejoin="round" />
+    {busto && !sil && <path d="M -104 226 Q -10 262 82 222 L 104 262 Q 108 288 84 288 L -110 288 Q -132 288 -126 262 Z" fill={camisa} stroke={o} strokeWidth={9} strokeLinejoin="round" />}
+    <path d="M -150 -40 C -150 -155 -56 -206 40 -198 C 124 -190 162 -134 162 -82 C 162 -64 168 -54 176 -38 L 202 22 C 207 34 198 41 184 43 L 177 45 C 187 58 188 66 177 74 C 188 84 186 95 173 99 C 180 124 172 158 136 163 C 96 168 52 170 14 160 C -88 158 -150 66 -150 -40 Z" fill={piel} stroke={o} strokeWidth={10} strokeLinejoin="round" />
+    {corte > 0 && <g opacity={corte}>
+      <path d="M -125 -40 C -125 -150 -40 -185 35 -168 C 110 -152 145 -95 140 -30 L 100 40 L -60 80 C -110 60 -125 20 -125 -40 Z" fill="#f4ecd8" stroke={o} strokeWidth={7} />
+      <path d="M -105 -40 C -105 -130 -35 -158 30 -145 C 95 -132 120 -85 116 -35 L 80 25 L -55 58 C -95 42 -105 10 -105 -40 Z" fill="#f7b7c8" stroke={o} strokeWidth={5} />
+    </g>}
+    <path d={corte > 0 ? 'M -150 -40 C -160 -140 -60 -225 50 -200 C 120 -185 160 -140 160 -100 C 100 -130 20 -120 -40 -90 C -80 -70 -110 -60 -120 0 Z' : 'M -157 22 C -182 -124 -84 -224 40 -214 C 114 -208 158 -172 163 -122 C 114 -146 50 -136 0 -112 C -20 -98 -26 -68 -30 -38 C -56 -46 -82 -32 -86 -2 C -88 32 -96 58 -114 70 C -140 64 -152 46 -157 22 Z'} fill={pelo} stroke={o} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M -24 -14 C -56 -40 -88 -10 -76 26 C -68 58 -36 62 -30 36" fill={piel} stroke={o} strokeWidth={8} strokeLinecap="round" /><path d="M -42 0 C -60 4 -62 24 -50 32" {...L} strokeWidth={5} opacity={0.6} />
+    {ojo > 0 && !sil && <g>{gesto === 'sonrie' || ojo < 0.4 ? <path d="M 90 -28 Q 114 -46 142 -28" {...L} strokeWidth={8} />
+      : <g><path d="M 90 -34 Q 114 -62 146 -40 Q 140 -14 114 -12 Q 96 -16 90 -34 Z" fill="#fff" stroke={o} strokeWidth={6} /><circle cx={125} cy={-34} r={10.5} fill="#3b2414" /><circle cx={129} cy={-38} r={3.4} fill="#fff" /></g>}
+      <path d={gesto === 'mueca' ? 'M 82 -88 Q 116 -84 152 -66' : 'M 82 -76 Q 114 -96 152 -80'} {...L} stroke={pelo} strokeWidth={12} /></g>}
+    {!sil && <path d="M 168 26 q 10 2 16 -4" {...L} strokeWidth={5} />}
+    {boca > 0.05 ? <path d={`M 175 ${72 + m - boca * 8} Q 126 ${68 + m - boca * 10} 130 ${82 + m + boca * 8} Q 136 ${94 + m + boca * 22} 173 ${86 + m + boca * 14} Z`} fill="#5a1f22" stroke={o} strokeWidth={6} strokeLinejoin="round" />
+      : <path d={gesto === 'sonrie' ? 'M 178 70 Q 156 96 128 80' : gesto === 'mueca' ? 'M 177 80 Q 152 70 132 86' : 'M 177 74 L 134 79'} {...L} stroke={sil ? '#dfe7ff' : o} strokeWidth={7} />}
+    {children}
+  </g>;
+}
+// Brazo que se dobla (hombro → codo → muñeca) con manga y mano de verdad. pts = [hombro, codo, muñeca]; g = grosor; mano = pose de CineMano o null.
+function CineBrazo({ pts, g = 70, manga = '#2f5bd8', piel = '#f0b48c', mano = 'puno', flip = false, trazo = 8, giro = 0 }) {
+  const [a, b, c] = pts, an = Math.atan2(c[1] - b[1], c[0] - b[0]), q = [c[0] - Math.cos(an) * g * 0.5, c[1] - Math.sin(an) * g * 0.5], s = g / 86;
+  const l = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' }, d = `M ${a} L ${b} L ${q}`, px = -Math.sin(an) * g * 0.55, py = Math.cos(an) * g * 0.55;
+  return <g data-cine-mano="1">
+    {mano && <CineMano x={c[0]} y={c[1]} s={s} rot={an * 180 / Math.PI + 90 + giro} flip={flip} pose={mano} piel={piel} brazo={g * 0.7 / s} anchoBrazo={64} trazo={trazo / s} />}
+    <path d={d} {...l} stroke={CINE_TINTA} strokeWidth={g + 2 * trazo} /><path d={d} {...l} stroke={manga} strokeWidth={g} />
+    <path d={`M ${q[0] + px} ${q[1] + py} L ${q[0] - px} ${q[1] - py}`} {...l} stroke={CINE_TINTA} strokeWidth={22 + 2 * trazo} /><path d={`M ${q[0] + px} ${q[1] + py} L ${q[0] - px} ${q[1] - py}`} {...l} stroke={manga} strokeWidth={22} />
+    <path d={`M ${b[0] - g * 0.24} ${b[1] - g * 0.1} q ${g * 0.2} ${g * 0.14} ${g * 0.42} 0`} {...l} stroke="rgba(0,0,0,.28)" strokeWidth={6} />
   </g>;
 }
 // Mano que sostiene un celular desde atrás (se dibuja ANTES del celular). (0,0) = base del celular; ancho = medio ancho del celular.
@@ -569,5 +605,7 @@ function cineTinta() {
   });
 }
 
-Object.assign(window, { Cronometro, CineMano, CinePersona, ManoCelular, CaraPerfil, Chip, Etiqueta, Etq, EtqC, EtqD, NumeroGigante, Capitulo, Medidor, CierreMarca, CINE_REF, CINE_SEG, useSeguro, cineTinta });
+if (window.CabezaPerfil) window.CabezaPerfil = CabezaPerfil;
+if (EscalaFijaKit) window.EscalaFija = EscalaFija;
+Object.assign(window, { CineBrazo, Cronometro, CineMano, CinePersona, ManoCelular, CaraPerfil, Chip, Etiqueta, Etq, EtqC, EtqD, NumeroGigante, Capitulo, Medidor, CierreMarca, CINE_REF, CINE_SEG, useSeguro, cineTinta });
 Object.assign(window, CINE_ESCENAS, CINE_MUNDOS, { CINE, CINE_OPC, cineMix, CineCtx, FondoMarca, FondoLunares, Sticker, RobertF, Subtitulo, Robert, MarcaAgua, TarjetaEstudio, MitoTachado, Escala, BarraEscala });

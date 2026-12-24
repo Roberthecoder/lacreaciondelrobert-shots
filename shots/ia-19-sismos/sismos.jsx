@@ -52,7 +52,7 @@ function Sello({ x, y, t, l1, l2, color = KC.red, rot = -12 }) {
   if (t <= 0) return null;
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${klerp(2.2, 1, t)})`} opacity={Math.min(1, t * 2)}>
     <rect x={-250} y={-90} width={500} height={180} rx={22} fill="rgba(255,255,255,.88)" stroke={color} strokeWidth={12} />
-    <text y={-14} textAnchor="middle" style={{ font:`400 64px ${KF.titulo}` }} fill={color}>{l1}</text>
+    <text y={-14} textAnchor="middle" style={{ font:`400 ${l1.length > 14 ? 50 : 64}px ${KF.titulo}` }} fill={color}>{l1}</text>
     <text y={62} textAnchor="middle" style={{ font:`400 64px ${KF.titulo}` }} fill={color}>{l2}</text>
   </g>;
 }
@@ -63,7 +63,7 @@ function Casilla({ T, at, x, y, icono, texto, tacha }) {
   return <g transform={`translate(${x} ${y}) scale(${e})`}>
     <rect x={-270} y={-90} width={540} height={180} rx={28} fill={KC.paper} stroke={KC.ink} strokeWidth={8} />
     <g transform="translate(-180 0)">{icono}</g>
-    <text x={-90} y={22} style={{ font:`400 ${texto.length > 6 ? 60 : 74}px ${KF.titulo}` }} fill={KC.ink}>{texto}</text>
+    <text x={-90} y={22} style={{ font:`400 ${texto.length > 6 ? 48 : 74}px ${KF.titulo}` }} fill={KC.ink}>{texto}</text>
     {xx > 0 && <g transform="translate(200 0)" opacity={xx}><circle r={56} fill={KC.red} stroke={KC.ink} strokeWidth={6} />
       <path d={`M -24 -24 L ${-24 + 48 * xx} ${-24 + 48 * xx} M 24 -24 L ${24 - 48 * xx} ${-24 + 48 * xx}`} stroke="#fff" strokeWidth={13} strokeLinecap="round" /></g>}
   </g>;
@@ -293,11 +293,11 @@ function Sismos() {
       {/* 7 · réplicas: Harvard y Google, 2018 */}
       <Escena T={T} a={K.R} b={K.N}>
         <FondoLunares color={KC.pink} />
-        {svg(<MapaReplicas T={T} x={540} y={klerp(900, 600, rm)} celda={klerp(74, 42, rm)} on={kprog(T, K.R + 0.6, K.R + 2.4)} />)}
+        {svg(<MapaReplicas T={T} x={540} y={klerp(900, 545, rm)} celda={klerp(74, 34, rm)} on={kprog(T, K.R + 0.6, K.R + 2.4)} />)}
       </Escena>
       <Chip T={T} at={K.R + 0.2} until={K.R + 2.2} texto="2018 · Harvard + Google · Nature" x={540} y={400} tam={36} borde={KC.ink} />
       <Etq T={T} at={K.R + 1.0} until={K.R + 2.3} x={945} y={1180} texto="réplicas" lado="izq" color={KC.ink} tam={34} />
-      <Comparativa T={T} at={K.R + 2.7} until={K.N - 0.2} y={860} alto={420} max={1}
+      <Comparativa T={T} at={K.R + 2.7} until={K.N - 0.2} y={890} alto={380} max={1}
         izq={{ valor: 0.849, texto: '0.85', etiqueta: 'red neuronal', color: KC.yellow }}
         der={{ valor: 0.583, texto: '0.58', etiqueta: 'método clásico', color: '#9aa3b5' }} />
       <Chip T={T} at={K.R + 3.4} until={K.N - 0.2} texto="qué tanto atina (AUC)" x={540} y={1490} tam={30} borde={KC.ink} />

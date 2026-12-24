@@ -38,7 +38,7 @@ function Globo({ x, y, r = 100, T = 0, des = 0, color = KC.pink, etiqueta = 'He'
       <ellipse cx={0} cy={0} rx={r} ry={r * 1.12} fill={color} stroke={KC.ink} strokeWidth={9} />
       <ellipse cx={-r * 0.38} cy={-r * 0.45} rx={r * 0.18} ry={r * 0.3} fill="#fff" opacity=".45" transform={`rotate(-25 ${-r * 0.38} ${-r * 0.45})`} />
       <path d={`M -14 ${r * 1.1} L 14 ${r * 1.1} L 0 ${r * 1.1 + 18} Z`} fill={color} stroke={KC.ink} strokeWidth={5} />
-      {etiqueta && <text x={0} y={r * 0.18} textAnchor="middle" style={{ font:`400 ${r * 0.62}px ${KF.titulo}` }} fill="#fff" stroke={KC.ink} strokeWidth={6} paintOrder="stroke">{etiqueta}</text>}
+      {etiqueta && <text x={0} y={r * 0.18} textAnchor="middle" style={{ font:`400 ${Math.min(r * 0.62, (r - 30) * 2 / (Math.max(3, String(texto).length) * 0.5))}px ${KF.titulo}` }} fill="#fff" stroke={KC.ink} strokeWidth={6} paintOrder="stroke">{etiqueta}</text>}
     </g>
   </g>;
 }

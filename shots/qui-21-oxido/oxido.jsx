@@ -31,9 +31,8 @@ function Reja({ T, oxido = 0, x = 0, y = 0, s = 1 }) {
 // Dedo que pasa por el barrote y se lleva polvo naranja.
 function Dedo({ x, y, polvo = 0 }) {
   return <g transform={`translate(${x} ${y}) rotate(-20)`}>
-    <rect x={-40} y={-10} width={80} height={260} rx={40} fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
-    <path d="M -24 20 Q 0 4 24 20 L 24 60 Q 0 72 -24 60 Z" fill="#ffe0d0" stroke={KC.ink} strokeWidth={4} />
-    <ellipse cx={0} cy={6} rx={36} ry={20} fill={OXI2} opacity={polvo} />
+    <window.CineMano x={55} y={262} s={1.1} pose="senala" piel="#f1b48f" brazo={330} manga="#2f5bd8" />
+    <ellipse cx={0} cy={-6} rx={15} ry={13} fill={OXI2} opacity={polvo} />
   </g>;
 }
 // Roca de hematita.
