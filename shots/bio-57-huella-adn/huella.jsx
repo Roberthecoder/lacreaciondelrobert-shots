@@ -215,8 +215,7 @@ function Huella() {
         <FondoLunares color={KC.cyan} />
         <SvgH><Zm c={[225, 970]} a={[230, 1170]} k={1.5}>
           <g transform={`translate(230 1040) rotate(-20)`}>
-            <rect x={-70} y={-40} width={140} height={230} rx={70} fill={PIEL} stroke={KC.ink} strokeWidth={10} />
-            <path d="M -40 -10 Q 0 -30 40 -10" stroke="#d98f6b" strokeWidth={6} fill="none" />
+            <window.CineMano x={60} y={330} s={1.4} pose="senala" piel={PIEL} manga="#2f5bd8" brazo={90} />
           </g>
           <path d="M 225 920 Q 180 980 225 1010 Q 270 980 225 920 Z" fill="#c81d3a" stroke={KC.ink} strokeWidth={6} />
         </Zm></SvgH>

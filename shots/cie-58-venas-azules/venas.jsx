@@ -76,12 +76,8 @@ function VenaCorte({ x, y, rx = 120, ry = 78, T = 0 }) {
 function ManoDorso({ x, y, s = 1, T = 0, venas = 1 }) {
   const late = 0.85 + 0.15 * Math.sin(T * 5);
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -130 0 L -140 170 L 140 170 L 130 0 Z" fill={CPIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-    <rect x={-170} y={150} width={340} height={60} rx={16} fill={KC.blue} stroke={KC.ink} strokeWidth={9} />
-    <path d="M -150 -150 C -200 -200 -250 -250 -260 -300 C -268 -335 -230 -350 -205 -320 L -120 -220 Z" fill={CPIEL} stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
-    {[-115, -40, 35, 105].map((fx, i) => <rect key={i} x={fx - 34} y={-330 - [40, 90, 70, 10][i]} width={68} height={200 + [40, 90, 70, 10][i]} rx={34} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />)}
-    <path d="M -165 -170 C -170 -80 -150 -10 -130 10 L 130 10 C 160 -40 165 -120 150 -190 L -165 -190 Z" fill={CPIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-    <g opacity={venas * late} fill="none" strokeLinecap="round">
+    <window.CineMano x={0} y={30} s={1.62} pose="abierta" piel={CPIEL} manga={KC.blue} brazo={100} />
+    <g opacity={venas * late} transform="translate(0 -24) scale(0.7 0.84)" fill="none" strokeLinecap="round">
       <path d="M -60 160 C -70 90 -50 30 -90 -40 C -110 -80 -100 -120 -115 -170" stroke={VENA_VISTA} strokeWidth={14} />
       <path d="M 50 160 C 45 100 70 40 40 -20 C 25 -60 40 -110 35 -170" stroke={VENA_VISTA} strokeWidth={14} />
       <path d="M -90 -40 C -40 -60 0 -40 40 -20 C 70 -10 90 -60 105 -170" stroke={VENA_VISTA} strokeWidth={11} />
