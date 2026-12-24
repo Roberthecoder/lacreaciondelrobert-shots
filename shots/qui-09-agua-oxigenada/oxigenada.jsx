@@ -175,7 +175,7 @@ function Oxigenada() {
                 {h > 30 && <ellipse cx={x} cy={1380 - h} rx={170} ry={16} fill="#fff" opacity={0.22} />}
                 <rect x={x - 180} y={820} width={360} height={570} rx={24} fill="url(#oxVidrio)" stroke="#e6eef9" strokeWidth={6} />
                 <rect x={x - 150} y={850} width={22} height={500} rx={11} fill="#fff" opacity={0.22} />
-                <text x={x} y={1330} textAnchor="middle" style={{ font:`700 46px ${KF.mono}` }} fill="#0b1020">{t}</text></g>; })}
+                <text x={x} y={1330} textAnchor="middle" textLength={t.length * 24} lengthAdjust="spacingAndGlyphs" style={{ font:`700 46px ${KF.mono}` }} fill="#0b1020">{t}</text></g>; })}
             </g>}
         </SvgCapa>
       </Escena>

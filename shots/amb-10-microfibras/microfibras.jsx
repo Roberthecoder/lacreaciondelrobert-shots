@@ -107,8 +107,10 @@ function Tractor({ T, x, y }) {
 function Persona({ T, x, y, s = 1 }) {
   const p = Math.sin(T * 6), bob = Math.abs(Math.cos(T * 6)) * 8;
   return <g transform={`translate(${x} ${y - bob}) scale(${s})`}>
-    <line x1={-30} y1={110} x2={-30 - 30 * p} y2={300} stroke="#2346ff" strokeWidth={46} strokeLinecap="round" />
-    <line x1={30} y1={110} x2={30 + 30 * p} y2={300} stroke="#2346ff" strokeWidth={46} strokeLinecap="round" />
+    {[-1, 1].map((g) => { const xx = g * (42 + 26 * p); return <g key={g} data-cine-mano="1">
+      <path d={`M ${g * 36} 100 L ${xx} 290`} stroke="#10172a" strokeWidth={60} fill="none" /><path d={`M ${g * 36} 100 L ${xx} 292`} stroke="#2f4fd0" strokeWidth={46} fill="none" />
+      <path d={`M ${xx - 34} 318 L ${xx - 34} 296 Q ${xx} 276 ${xx + 34} 296 L ${xx + 34} 318 Z`} fill="#f4f1ea" stroke="#10172a" strokeWidth={7} strokeLinejoin="round" />
+      <window.CineMano x={g * 139} y={72} s={0.42} rot={180 - g * 14} flip={g > 0} pose="abierta" piel="#f1b48f" brazo={0} trazo={14} /></g>; })}
     <Sueter x={0} y={10} s={0.85} />
     <circle cx={0} cy={-150} r={62} fill="#f1b48f" stroke={KC.ink} strokeWidth={7} />
     <path d="M -60 -170 Q -50 -230 0 -222 Q 56 -230 62 -165 Q 30 -195 -60 -170 Z" fill="#3a2a1e" stroke={KC.ink} strokeWidth={6} />
