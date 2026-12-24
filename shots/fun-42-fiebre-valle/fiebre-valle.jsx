@@ -278,10 +278,10 @@ function FiebreValleShot() {
       </Escena>
       {/* 8 · dos vidas: hilos en la tierra, esferas en ti */}
       <Escena T={T} a={K.D} b={K.Et}>
-        <div style={{ position:'absolute', left:0, top:0, width:KW / 2, height:KH, background:'#2a1a10' }}></div>
-        <div style={{ position:'absolute', left:KW / 2, top:0, width:KW / 2, height:KH, background:FV.pulmon }}></div>
+        <div style={{ position:'absolute', left:-260, top:-260, width:KW / 2 + 260, height:KH + 520, background:'#2a1a10' }}></div>
+        <div style={{ position:'absolute', left:KW / 2, top:-260, width:KW / 2 + 260, height:KH + 520, background:FV.pulmon }}></div>
         {fsvg(<>
-          <line x1={540} y1={0} x2={540} y2={KH} stroke={KC.gold2} strokeWidth={8} />
+          <line x1={540} y1={-260} x2={540} y2={KH + 260} stroke={KC.gold2} strokeWidth={8} />
           {/* belleza: cinco hilos reparten la mitad de la tierra de arriba abajo; las esferas crecen ×1.23 (barra igual) y ocupan su mitad */}
           <HifaParte T={T} y={720} p={0} n={7} x0={70} />
           <HifaParte T={T} y={870} p={1} n={7} x0={70} seed={4} />

@@ -138,7 +138,7 @@ function Frasco({ x, y, s = 1, texto = 'fungicida' }) {
     <rect x={-70} y={-220} width={140} height={220} rx={24} fill="#c7f0ff" stroke={KC.ink} strokeWidth={7} />
     <rect x={-34} y={-270} width={68} height={54} rx={10} fill={KC.violet} stroke={KC.ink} strokeWidth={6} />
     <rect x={-60} y={-160} width={120} height={70} rx={10} fill="#fff" stroke={KC.ink} strokeWidth={4} />
-    <text x={0} y={-114} textAnchor="middle" style={{ font:`700 22px ${KF.mono}` }} fill={KC.ink}>{texto}</text>
+    <text x={0} y={-114} textAnchor="middle" style={{ font:`700 20px ${KF.mono}` }} textLength={104} lengthAdjust="spacingAndGlyphs" fill={KC.ink}>{texto}</text>
   </g>;
 }
 // Matraz con extracto amarillo.

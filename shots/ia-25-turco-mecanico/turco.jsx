@@ -115,7 +115,7 @@ function Escondido({ T, s = 1, varios = false }) {
   if (varios) return <svg width={400 * s} height={400 * s} viewBox="0 0 400 400">
     <rect width={400} height={400} fill="#0b1626" />
     {[[90, 220, KC.pink], [200, 250, KC.mint], [310, 220, KC.yellow]].map(([x, y, c], i) => <g key={i}>
-      <circle cx={x} cy={y - 70} r={28} fill={PIEL} stroke={KC.ink} strokeWidth={5} />
+      <CineCara cx={x} cy={y - 68} r={29} seed={i} />
       <path d={`M ${x - 40} ${y + 50} Q ${x - 40} ${y - 30} ${x} ${y - 36} Q ${x + 40} ${y - 30} ${x + 40} ${y + 50} Z`} fill={c} stroke={KC.ink} strokeWidth={5} />
       <rect x={x - 46} y={y + 10} width={92} height={56} rx={6} fill="#2b3445" stroke={KC.ink} strokeWidth={5} />
       <rect x={x - 38} y={y + 17} width={76} height={40} fill={KC.cyan} opacity={0.5 + 0.3 * Math.sin(T * 3 + i)} />

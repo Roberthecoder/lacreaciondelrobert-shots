@@ -97,7 +97,7 @@ function Cabina({ T, carroX, golpe }) {
       <path d="M 250 1110 L 250 1060 L 450 1060 L 460 1030 L 270 1030 L 250 860 Q 245 840 225 842 L 210 846 Q 196 850 200 870 L 222 1060 L 230 1110 Z" fill="#3c5cc4" stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
       {/* pasajero */}
       <path d="M 300 1030 L 280 900 Q 278 880 300 878 L 360 876 Q 384 876 386 900 L 400 1030 Z" fill={KC.orange} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
-      <circle cx={334} cy={842} r={40} fill="#c98a5e" stroke={KC.ink} strokeWidth={6} />
+      <circle cx={334} cy={842} r={40} fill="#c98a5e" stroke={KC.ink} strokeWidth={6} /><g data-cine-mano="1"><circle cx={342} cy={842} r={4.5} fill="#241a14" /><circle cx={362} cy={842} r={4.5} fill="#241a14" /></g><path d="M 342 862 q 10 5 18 -2" stroke="#241a14" strokeWidth={4} fill="none" strokeLinecap="round" />
       <path d="M 296 828 Q 310 792 352 800 Q 378 806 374 832 Q 350 818 320 828 Z" fill="#2a1d14" />
       <path d="M 340 1000 L 560 1000 L 560 1040 L 340 1040 Z" fill="#2b3a8a" stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
       <path d="M 528 1020 L 528 1100 L 582 1100 L 582 1020 Z" fill="#2b3a8a" stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />

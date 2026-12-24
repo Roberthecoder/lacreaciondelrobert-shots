@@ -290,7 +290,7 @@ function Tierra() {
               return <g transform={`translate(${nx} ${ny}) scale(1.5)`}>
                 <path d="M 0 -70 A 70 70 0 1 1 -66 -24" fill="none" stroke={KC.ink} strokeWidth={18} strokeLinecap="round" transform={`rotate(${-giro * 0.5})`} />
                 <path d="M 0 -70 A 70 70 0 1 1 -66 -24" fill="none" stroke={KC.yellow} strokeWidth={10} strokeLinecap="round" transform={`rotate(${-giro * 0.5})`} />
-                <g transform={`scale(${Math.cos(giro * Math.PI / 180) * 0.9} 0.9)`}><circle cy={-38} r={16} fill={CPIEL} stroke={KC.ink} strokeWidth={5} /><rect x={-14} y={-24} width={28} height={36} rx={10} fill={KC.pink} stroke={KC.ink} strokeWidth={5} /></g>
+                <g transform={`scale(${Math.cos(giro * Math.PI / 180) * 0.9} 0.9)`}><CineCara cx={0} cy={-38} r={18} gesto="sonrie" seed={1} /><rect x={-14} y={-24} width={28} height={36} rx={10} fill={KC.pink} stroke={KC.ink} strokeWidth={5} /></g>
               </g>; }}
           </Globo>
           <CajaG T={T} at={K.Polos + 0.6} x={640} y={330} l1="polo norte" l2="casi nada" px={612} py={640} color={KC.mint} />

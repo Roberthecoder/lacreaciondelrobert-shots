@@ -51,10 +51,10 @@ function Tele({ x, y, s = 1, T = 0, sub = '', habla = 1 }) {
     <rect x={-250} y={-160} width={500} height={320} rx={22} fill="#1d1d22" stroke={KC.ink} strokeWidth={9} />
     <rect x={-228} y={-140} width={456} height={262} rx={10} fill="#7fd1ff" />
     <rect x={-228} y={40} width={456} height={82} fill="#4aa86b" />
-    <circle cx={-90} cy={-30 + b * 0.3} r={34} fill="#f1b48f" stroke={KC.ink} strokeWidth={5} />
+    <circle cx={-90} cy={-30 + b * 0.3} r={34} fill="#f1b48f" stroke={KC.ink} strokeWidth={5} /><g data-cine-mano="1"><circle cx={-102} cy={-36} r={4.5} fill="#241a14" /><circle cx={-78} cy={-36} r={4.5} fill="#241a14" /></g>
     <path d="M -140 70 Q -90 -10 -40 70 Z" fill={KC.pink} stroke={KC.ink} strokeWidth={5} />
     <ellipse cx={-90} cy={-14} rx={10} ry={3 + Math.abs(b)} fill={KC.ink} />
-    <circle cx={90} cy={-24} r={34} fill="#c98a5e" stroke={KC.ink} strokeWidth={5} />
+    <circle cx={90} cy={-24} r={34} fill="#c98a5e" stroke={KC.ink} strokeWidth={5} /><g data-cine-mano="1"><circle cx={78} cy={-30} r={4.5} fill="#241a14" /><circle cx={102} cy={-30} r={4.5} fill="#241a14" /></g>
     <path d="M 40 70 Q 90 -10 140 70 Z" fill={KC.yellow} stroke={KC.ink} strokeWidth={5} />
     <rect x={-60} y={160} width={120} height={28} fill="#1d1d22" stroke={KC.ink} strokeWidth={6} />
     {sub && <g><rect x={-200} y={80} width={400} height={40} rx={6} fill="rgba(0,0,0,.75)" />

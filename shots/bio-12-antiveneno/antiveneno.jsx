@@ -152,7 +152,7 @@ function Cama({ x, y, s = 1, sano = 0, grupo = AC_H }) {
     <rect x={-70} y={-20} width={140} height={34} rx={8} fill="#f6f3ec" stroke={KC.ink} strokeWidth={6} />
     <line x1={-66} y1={14} x2={-66} y2={46} stroke={KC.ink} strokeWidth={7} /><line x1={66} y1={14} x2={66} y2={46} stroke={KC.ink} strokeWidth={7} />
     <rect x={-74} y={-60} width={14} height={80} rx={5} fill={grupo} stroke={KC.ink} strokeWidth={5} />
-    <circle cx={-34} cy={-36} r={22} fill="#f1b48f" stroke={KC.ink} strokeWidth={5} />
+    <g transform="rotate(-80 -34 -36)"><CineCara cx={-34} cy={-36} r={23} gesto="triste" seed={Math.abs(Math.round(x || 0))} /></g>
     <rect x={-12} y={-40} width={78} height={26} rx={10} fill={c} stroke={KC.ink} strokeWidth={5} />
   </g>;
 }

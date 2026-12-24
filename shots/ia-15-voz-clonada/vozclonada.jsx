@@ -41,8 +41,8 @@ function Telefono({ x, y, s = 1, T = 0, vibra = 0, modo = 'llamada', contacto = 
     {modo === 'llamada' && <>
       <circle cx={0} cy={-120} r={78} fill={KC.lilac} stroke={KC.ink} strokeWidth={7} />
       <circle cx={0} cy={-120} r={78} fill="url(#vc-esfera)" />
-      <circle cx={0} cy={-140} r={30} fill="#f1b48f" stroke={KC.ink} strokeWidth={6} />
-      <path d="M -50 -62 Q 0 -110 50 -62" fill="#f1b48f" stroke={KC.ink} strokeWidth={6} />
+      <path d="M -50 -62 Q 0 -120 50 -62" fill={KC.pink} stroke={KC.ink} strokeWidth={6} />
+      <CineCara cx={0} cy={-138} r={32} gesto="sonrie" seed={1} />
       <text x={0} y={10} textAnchor="middle" style={{ font:`900 54px ${KF.texto}` }} fill={KC.texto}>{contacto}</text>
       <text x={0} y={58} textAnchor="middle" style={{ font:`700 28px ${KF.mono}` }} fill="rgba(246,243,236,.7)">llamando…</text>
       <circle cx={-72} cy={200} r={44} fill={KC.red} stroke={KC.ink} strokeWidth={6} />
