@@ -6031,5 +6031,20 @@
   "unipost_id": "211682f8-c288-40e3-b8d3-b35509ee37ee",
   "nota": "publicado en TikTok con UniPost como «Todos»",
   "url": "https://www.tiktok.com/@lacreaciondelrobert"
+ },
+ {
+  "clave": "doc-001-esterilizacion",
+  "red": "youtube",
+  "modo": "real",
+  "fecha": "2026-12-24T03:22:47Z",
+  "run": "51499524904",
+  "autorizo": "Chat de Claude Code del 23 dic 2026, Robert: «publicalo en todas mis redes excepto rednote»",
+  "largo": true,
+  "ok": true,
+  "id": "XRH_Mr6QgJc",
+  "url": "https://youtu.be/XRH_Mr6QgJc",
+  "nota": "público · portada OK",
+  "privacidad": "public",
+  "idioma": "es-419"
  }
 ]
