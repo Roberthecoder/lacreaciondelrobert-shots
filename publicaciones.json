@@ -6046,5 +6046,70 @@
   "nota": "público · portada OK",
   "privacidad": "public",
   "idioma": "es-419"
+ },
+ {
+  "clave": "doc-001-esterilizacion",
+  "red": "facebook",
+  "modo": "real",
+  "fecha": "2026-12-24T03:25:47Z",
+  "run": "51499524904",
+  "autorizo": "Chat de Claude Code del 23 dic 2026, Robert: «publicalo en todas mis redes excepto rednote»",
+  "largo": true,
+  "ok": true,
+  "id": "1171090695569240",
+  "url": "https://www.facebook.com/1472728315916821/videos/1171090695569240",
+  "nota": "ready"
+ },
+ {
+  "clave": "doc-001-esterilizacion",
+  "red": "instagram",
+  "modo": "real",
+  "fecha": "2026-12-24T03:28:25Z",
+  "run": "51499524904",
+  "autorizo": "Chat de Claude Code del 23 dic 2026, Robert: «publicalo en todas mis redes excepto rednote»",
+  "largo": true,
+  "ok": true,
+  "id": "18124055758977164",
+  "url": "https://www.instagram.com/reel/DhUPUdCqFJU/"
+ },
+ {
+  "clave": "doc-001-esterilizacion",
+  "red": "linkedin",
+  "modo": "real",
+  "fecha": "2026-12-24T03:31:32Z",
+  "run": "51499524904",
+  "autorizo": "Chat de Claude Code del 23 dic 2026, Robert: «publicalo en todas mis redes excepto rednote»",
+  "largo": true,
+  "ok": true,
+  "id": "urn:li:ugcPost:7541707587034116096",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541707587034116096/"
+ },
+ {
+  "clave": "doc-001-esterilizacion",
+  "red": "tiktok",
+  "modo": "real",
+  "fecha": "2026-12-24T03:33:27Z",
+  "run": "51499524904",
+  "autorizo": "Chat de Claude Code del 23 dic 2026, Robert: «publicalo en todas mis redes excepto rednote»",
+  "largo": true,
+  "ok": true,
+  "id": "v_pub_file~v2-1.7722708175888173064",
+  "via": "unipost",
+  "unipost_id": "d7993d30-a7a9-4be5-8e34-c0962487cfa1",
+  "nota": "publicado en TikTok con UniPost como «Todos»",
+  "url": "https://www.tiktok.com/@lacreaciondelrobert"
+ },
+ {
+  "clave": "doc-001-esterilizacion",
+  "red": "threads",
+  "modo": "real",
+  "fecha": "2026-12-24T03:34:16Z",
+  "run": "51499524904",
+  "autorizo": "Chat de Claude Code del 23 dic 2026, Robert: «publicalo en todas mis redes excepto rednote»",
+  "largo": true,
+  "ok": true,
+  "id": "18150089392587610",
+  "url": "https://www.threads.com/@lacreaciondelrobert/post/DhUP4hUkYdA",
+  "nota": "texto con enlace a https://youtu.be/XRH_Mr6QgJc"
  }
 ]
