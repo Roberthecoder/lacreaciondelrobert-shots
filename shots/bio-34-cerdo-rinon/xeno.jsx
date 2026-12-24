@@ -61,9 +61,8 @@ function Charola({ x, y, s = 1 }) {
 function Persona({ x, y, s = 1, color = '#f1b48f', o = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
     <window.CineCara cx={0} cy={-330} r={91} piel={color} seed={1} gesto="normal" />
+    {[-1, 1].map((k) => <window.CineBrazo key={k} pts={[[k * 160, -172], [k * 226, -60], [k * 216, 52]]} g={52} manga={color} piel={color} mano="puno" flip={k > 0} trazo={9} />)}
     <path d="M -170 -200 Q 0 -250 170 -200 L 200 140 Q 0 180 -200 140 Z" fill={color} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-    <path d="M -170 -190 L -250 120" stroke={KC.ink} strokeWidth={60} strokeLinecap="round" /><path d="M -170 -190 L -250 120" stroke={color} strokeWidth={44} strokeLinecap="round" />
-    <path d="M 170 -190 L 250 120" stroke={KC.ink} strokeWidth={60} strokeLinecap="round" /><path d="M 170 -190 L 250 120" stroke={color} strokeWidth={44} strokeLinecap="round" />
   </g>;
 }
 function MiniPersona({ x, y, s = 1, color }) {

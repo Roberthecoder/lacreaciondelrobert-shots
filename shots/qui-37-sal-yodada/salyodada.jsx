@@ -109,11 +109,12 @@ function Tiroxina({ x, y, s = 1, on = 4, resto = 1, rot = 0 }) {
 // Silueta de una embarazada de perfil (esquemática).
 function Embarazada({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -40 -250 Q 40 -260 40 -170 L 30 -100 Q 150 -40 150 80 Q 140 170 40 180 L 40 420 L -60 420 L -70 180 Q -90 40 -60 -100 L -70 -170 Q -100 -250 -40 -250 Z" fill={KC.lilac} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-    <circle cx={-10} cy={-330} r={80} fill={PIEL} stroke={KC.ink} strokeWidth={10} />
-    <path d="M -90 -340 Q -80 -430 10 -415 Q 70 -400 60 -360 Q 0 -390 -50 -350 Q -60 -260 -110 -250 Q -120 -300 -90 -340 Z" fill="#3a2618" stroke={KC.ink} strokeWidth={6} />
-    <circle cx={40} cy={-340} r={8} fill={KC.ink} />
-    <path d="M -20 -40 Q 40 -10 60 60" stroke={PIEL} strokeWidth={26} fill="none" strokeLinecap="round" />
+    <path d="M -34 -270 L -40 -196 L 34 -196 L 30 -270 Z" fill={PIEL} stroke="#10172a" strokeWidth={10} strokeLinejoin="round" />
+    {[-34, 34].map((k) => <g key={k}><path d={`M ${k - 26} 380 L ${k - 26} 446 L ${k + 72} 446 Q ${k + 74} 418 ${k + 28} 410 L ${k + 26} 380 Z`} fill="#4a3f63" stroke="#10172a" strokeWidth={9} strokeLinejoin="round" /></g>)}
+    <path d="M -46 -214 Q 0 -190 40 -214 Q 66 -190 66 -140 Q 150 -50 150 70 Q 144 170 92 200 L 96 396 L -84 396 L -88 190 Q -108 40 -86 -120 Q -84 -194 -46 -214 Z" fill={KC.lilac} stroke="#10172a" strokeWidth={10} strokeLinejoin="round" />
+    <path d="M -76 -352 Q -120 -260 -84 -196 Q -50 -200 -40 -270 Z" fill="#3a2618" stroke="#10172a" strokeWidth={8} strokeLinejoin="round" />
+    <window.CineCara cx={0} cy={-330} r={80} piel={PIEL} pelo="#3a2618" seed={1} gesto="sonrie" />
+    <window.CineBrazo pts={[[-34, -156], [-52, -6], [78, 78]]} g={42} manga="#8f74e0" piel={PIEL} mano="abierta" trazo={8} />
   </g>;
 }
 // Bebé en el vientre (esquemático) con su cerebro que se enciende (luz 0..1).

@@ -253,16 +253,14 @@ function Tubo({ x, y, s = 1, color = TG.yodo, nivel = 0.6 }) {
 function Persona({ T, x, y, s = 1, color = KC.teal, seed = 1, carga = true }) {
   const p = Math.sin(T * 5 + seed) * 10;
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <line x1={-12} y1={-80} x2={-16 - p} y2={0} stroke={KC.ink} strokeWidth={18} strokeLinecap="round" />
-    <line x1={12} y1={-80} x2={16 + p} y2={0} stroke={KC.ink} strokeWidth={18} strokeLinecap="round" />
+    {[-1, 1].map((k) => <g key={k}><line x1={k * 14} y1={-84} x2={k * (17 + p)} y2={-8} stroke="#10172a" strokeWidth={27} strokeLinecap="round" /><line x1={k * 14} y1={-84} x2={k * (17 + p)} y2={-8} stroke="#e9e2d0" strokeWidth={18} strokeLinecap="round" /><ellipse cx={k * (20 + p)} cy={-2} rx={15} ry={8} fill="#7a4b2a" stroke="#10172a" strokeWidth={4} /></g>)}
     <defs><linearGradient id="persTes" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity=".25" /><stop offset=".45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".28" /></linearGradient></defs>
     <ellipse cx={0} cy={4} rx={48} ry={9} fill="#000" opacity=".3" />
     <rect x={-36} y={-200} width={72} height={130} rx={30} fill={color} stroke={KC.ink} strokeWidth={6} />
     <rect x={-32} y={-196} width={64} height={122} rx={27} fill="url(#persTes)" />{/* belleza: volumen del cuerpo */}
-    {carga ? <><line x1={-26} y1={-180} x2={-20} y2={-250} stroke={KC.ink} strokeWidth={14} strokeLinecap="round" /><line x1={26} y1={-180} x2={22} y2={-250} stroke={KC.ink} strokeWidth={14} strokeLinecap="round" /></>
-      : <><line x1={-28} y1={-180} x2={-46} y2={-110} stroke={KC.ink} strokeWidth={14} strokeLinecap="round" /><line x1={28} y1={-180} x2={46} y2={-110} stroke={KC.ink} strokeWidth={14} strokeLinecap="round" /></>}
     <window.CineCara cx={0} cy={-232} r={28} piel="#8a5a3a" seed={2} gesto="sonrie" largo />
     <path d="M -30 -240 Q 0 -275 30 -240 Q 0 -252 -30 -240 Z" fill="#1b1410" />
+    {[-1, 1].map((k) => <window.CineBrazo key={k} pts={carga ? [[k * 32, -178], [k * 58, -204], [k * 46, -250]] : [[k * 32, -178], [k * 50, -145], [k * 46, -108]]} g={17} manga={color} piel="#8f5a3a" mano="puno" flip={k > 0} trazo={4} />)}
   </g>;
 }
 // Sobre de correo con estampilla.
@@ -452,7 +450,7 @@ function TesguinoShot() {
       <Escena T={T} a={K.Te} b={K.R} zoom={0.04}>
         <FondoLunares color={KC.yellow} />
         {fsvg(<>
-          <Zg {...ZT}><rect x={-200} y={1010} width={1480} height={260} fill="#5a4628" opacity=".85" />
+          <Zg {...ZT}><rect x={-400} y={1010} width={1880} height={1400} fill="#5a4628" opacity=".85" />
           {[0, 1, 2, 3, 4, 5].map((i) => <g key={i}><line x1={620 + i * 70} y1={1020} x2={620 + i * 70} y2={870} stroke="#6b3d1a" strokeWidth={14} strokeLinecap="round" /></g>)}
           <line x1={600} y1={900} x2={1000} y2={900} stroke="#6b3d1a" strokeWidth={12} /><line x1={600} y1={960} x2={1000} y2={960} stroke="#6b3d1a" strokeWidth={12} />
           {(() => { const avz = 40 + kprog(T, K.Te, K.Te + 3.5, kEase.suave) * 140; return <g transform={`translate(${avz} 0)`}>

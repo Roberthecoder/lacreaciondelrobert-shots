@@ -48,7 +48,7 @@ function NarizGrande({ T, x, y, s = 1, fl = 0, fr = 0, tl = 0, tr = 0, dl = 0, d
         {parpa > 0 && <path d={`M ${k * 190 - 62} -410 L ${k * 190 - 62} -456 L ${k * 190 + 62} -456 L ${k * 190 + 62} -410 Z`} transform={`translate(0 ${-4 + 44 * (1 - parpa) * -1})`} fill={NZ_PIEL} stroke={KC.ink} strokeWidth={7} />}
         <path d={`M ${k * 120} -485 Q ${k * 190} ${cansado > 0 ? -490 : -515} ${k * 255} -480`} fill="none" stroke={CPELO} strokeWidth={14} strokeLinecap="round" />
       </g>)}
-      <path d="M -120 330 Q 0 380 120 330" fill="none" stroke={NZ_HOYO} strokeWidth={12} strokeLinecap="round" />
+      <path d="M -105 222 Q 0 272 105 222" fill="none" stroke={NZ_HOYO} strokeWidth={12} strokeLinecap="round" />
     </>}
     <path d="M -60 -470 C -70 -330 -110 -200 -150 -60" fill="none" stroke={NZ_PIEL2} strokeWidth={11} strokeLinecap="round" />
     <path d="M 60 -470 C 70 -330 110 -200 150 -60" fill="none" stroke={NZ_PIEL2} strokeWidth={11} strokeLinecap="round" />

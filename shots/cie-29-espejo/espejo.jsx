@@ -33,8 +33,7 @@ function Figura({ x = 0, pies = 0, alto = 600, vista = 'frente', brazoD = 0, bra
     return <g transform={`rotate(${a} ${bx} -452)`}>
       <rect x={bx - 30} y={-470} width={60} height={196} rx={28} fill={color} stroke={KC.ink} strokeWidth={8} />
       <rect x={bx - 30} y={-470} width={60} height={196} rx={28} fill="url(#ej-brillo)" />
-      <circle cx={bx} cy={-262} r={34} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />
-      <circle cx={bx} cy={-262} r={34} fill="url(#ej-esf)" />
+      <window.CineMano x={bx} y={-284} s={0.6} brazo={16} rot={180} flip={lado === 'D'} pose="puno" piel={CPIEL} />
     </g>; };
   const dot = (lado, r) => { const [hx, hy] = manoPos(lado, r);
     return <g><circle cx={hx} cy={hy} r={30} fill={EROJO} stroke={KC.ink} strokeWidth={7} /><circle cx={hx - 9} cy={hy - 9} r={8} fill="#fff" opacity=".7" /></g>; };
@@ -132,7 +131,7 @@ function Hoja({ x, y, w = 360, h = 250, cara = 'texto', sx = 1, palabra = 'HOLA'
   return <g transform={`translate(${x} ${y}) scale(${sx} 1)`}>
     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill={cara === 'texto' ? '#fffdf5' : '#e9e3d4'} stroke={KC.ink} strokeWidth={8} />
     {cara === 'texto' && <text x={0} y={h * 0.2} textAnchor="middle" style={{ font:`400 ${h * 0.55}px ${KF.titulo}` }} fill={KC.blue}>{palabra}</text>}
-    {manos && <><circle cx={-w / 2 + 6} cy={h / 2 - 20} r={34} fill={CPIEL} stroke={KC.ink} strokeWidth={7} /><circle cx={w / 2 - 6} cy={h / 2 - 20} r={34} fill={CPIEL} stroke={KC.ink} strokeWidth={7} /></>}
+    {manos && [-1, 1].map((m) => <window.CineMano key={m} x={m * (w / 2 + 8)} y={h / 2 + 30} s={0.8} flip={m > 0} pose="puno" piel={CPIEL} brazo={70} manga={KC.pink} />)}
   </g>;
 }
 

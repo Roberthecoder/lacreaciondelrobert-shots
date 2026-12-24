@@ -143,7 +143,7 @@ function PieGrande({ x, y, s = 1, gris = 0, corte = 0, T = 0, chispas = 0, baja 
     <ellipse cx={130} cy={150 - baja / s} rx={250} ry={22} fill="rgba(0,0,0,.18)" />
     <rect x={-78} y={-480} width={156} height={500} rx={60} fill={piel} stroke={KC.ink} strokeWidth={10} />
     <path d={PIEPATH} fill={piel} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-    <circle cx={330} cy={78} r={34} fill={piel} stroke={KC.ink} strokeWidth={8} />
+    <circle cx={330} cy={78} r={34} fill={piel} stroke={KC.ink} strokeWidth={8} /><path d="M 332 50 Q 356 52 360 72 Q 344 74 330 66 Z" fill="#ffe9e0" stroke={KC.ink} strokeWidth={5} strokeLinejoin="round" /><path d="M -22 40 Q -4 14 20 34" fill="none" stroke="#c98a6a" strokeWidth={8} strokeLinecap="round" />
     <path d="M -82 -480 L 82 -480 L 90 -330 L -90 -330 Z" fill={PANT} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     {gris > 0.4 && <path d={PIEPATH} fill="none" stroke="#fff" strokeWidth={6} strokeDasharray="18 16" opacity={(gris - 0.4) * 1.6} />}
     {corte > 0 && <g opacity={corte}><Linea pts={nerv} ancho={14} brillo={chispas} />

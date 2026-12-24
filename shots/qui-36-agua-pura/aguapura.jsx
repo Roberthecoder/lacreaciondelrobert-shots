@@ -13,10 +13,10 @@ function Conductimetro({ T, x, y, v = 0, s = 1, lectura, color = KC.mint, tiembl
     {[0, 0.25, 0.5, 0.75, 1].map((k) => { const a = (-80 + 160 * k - 90) * Math.PI / 180; return <line key={k} x1={Math.cos(a) * 82} y1={30 + Math.sin(a) * 82} x2={Math.cos(a) * 100} y2={30 + Math.sin(a) * 100} stroke={KC.ink} strokeWidth={5} />; })}
     <g transform={`translate(0 30) rotate(${ang})`}><path d="M -7 0 L 0 -100 L 7 0 Z" fill={KC.red} stroke={KC.ink} strokeWidth={3} /></g>
     <circle cx={0} cy={30} r={14} fill={KC.ink} />
-    <text x={0} y={66} textAnchor="middle" style={{ font:`700 20px ${KF.mono}` }} fill="#6b6255">µS/cm · escala log</text>
+    <text x={0} y={66} textAnchor="middle" style={{ font:`700 20px ${KF.mono}` }} fill="#c9d3ea" textLength={256} lengthAdjust="spacingAndGlyphs">µS/cm · escala log</text>
     {lectura && <g><rect x={-130} y={92} width={260} height={56} rx={14} fill={KC.dark} stroke={color} strokeWidth={5} />
       <text x={0} y={132} textAnchor="middle" style={{ font:`700 30px ${KF.mono}` }} fill={color}>{lectura}</text></g>}
-    {nombre && <g><rect x={-130} y={lectura ? 160 : 92} width={260} height={52} rx={12} fill={KC.ink} />
+    {nombre && <g><rect x={-130} y={lectura ? 160 : 92} width={260} height={52} rx={12} fill="#10172a" stroke="rgba(255,255,255,.35)" strokeWidth={3} />
       <text x={0} y={(lectura ? 160 : 92) + 36} textAnchor="middle" style={{ font:`700 28px ${KF.mono}` }} fill={KC.texto}>{nombre}</text></g>}
   </g>;
 }
@@ -33,7 +33,7 @@ function VasoElectrodos({ x, y, s = 1, liquido, baja = 1, iones = 0, T, seed = 3
       <rect x={ex - 9} y={-300 + dy} width={18} height={260} rx={6} fill="#b9c0cc" stroke={KC.ink} strokeWidth={5} />
       <path d={`M ${ex} ${-300 + dy} Q ${ex + (i ? 160 : -160)} ${-380 + dy} ${i ? 150 : -150} ${-120} L ${i ? 150 : -150} 60 Q ${i ? 140 : -140} 110 ${i ? 40 : -40} 120`} fill="none" stroke={i ? KC.red : KC.ink} strokeWidth={8} strokeLinecap="round" />
     </g>)}
-    {rotulo && <g><rect x={-120} y={18} width={240} height={52} rx={12} fill={KC.ink} />
+    {rotulo && <g><rect x={-120} y={18} width={240} height={52} rx={12} fill="#10172a" stroke="rgba(255,255,255,.35)" strokeWidth={3} />
       <text x={0} y={54} textAnchor="middle" style={{ font:`700 28px ${KF.mono}` }} fill={KC.texto}>{rotulo}</text></g>}
   </g>;
 }
