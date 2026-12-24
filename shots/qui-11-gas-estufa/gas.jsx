@@ -162,9 +162,9 @@ function Gas() {
         <SvgCapa>
           <Piso y={1270} />
           <g transform="translate(540 1010) scale(1.3) translate(-575 -1000)">
-          <Estufa x={400} y={860} s={1} perilla={perilla} />
+          <Estufa x={385} y={860} s={0.94} perilla={perilla} />
           <Manguera x0={610} y0={940} x1={880} y1={850} />
-          <Cilindro x={900} y={1200} s={0.85} />
+          <Cilindro x={852} y={1200} s={0.82} />
           <Olor T={T} x={290} y={820} f={olor0} alto={300} />
           <g transform={`translate(560 ${640}) rotate(${Math.sin(T * 30) * 12 * kprog(T, K.G + 1.9, K.G + 2.3)})`} opacity={kprog(T, K.G + 1.9, K.G + 2.3)}>
             <path d="M -44 30 Q -44 -40 0 -46 Q 44 -40 44 30 L 56 44 L -56 44 Z" fill={KC.red} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
@@ -342,9 +342,9 @@ function Gas() {
         <SvgCapa>
           <Piso y={1270} />
           <g transform="translate(540 1010) scale(1.3) translate(-575 -1000)">
-          <Estufa x={400} y={860} s={1} perilla={90} />
+          <Estufa x={385} y={860} s={0.94} perilla={90} />
           <Manguera x0={610} y0={940} x1={880} y1={850} />
-          <Cilindro x={900} y={1200} s={0.85} />
+          <Cilindro x={852} y={1200} s={0.82} />
           <Olor T={T} x={290} y={820} f={1} alto={300} />
           <MercaptanoBrilla T={T} x={300} y={560} s={0.6} rot={Math.sin(T) * 15} o={kprog(T, K.Ci + 0.4, K.Ci + 1.0)} />
           </g>

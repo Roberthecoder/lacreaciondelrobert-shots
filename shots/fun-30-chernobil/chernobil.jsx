@@ -93,10 +93,8 @@ function Hifa({ T, x = 0, y = 0, s = 1, crece = 1, conidios = 1, seed = 4 }) {
 // Antebrazo (piel) con gránulos de melanina.
 function Brazo({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -60 260 Q -80 40 -50 -150 Q -30 -230 20 -240 Q 80 -235 80 -170 Q 90 40 70 260 Z" fill={CH.piel} stroke={KC.ink} strokeWidth={8} />
-    <path d="M -30 -230 Q -70 -300 -40 -330 Q -10 -340 0 -300 L 10 -250" fill={CH.piel} stroke={KC.ink} strokeWidth={8} />
-    <path d="M 20 -240 Q 30 -330 60 -330 Q 85 -320 70 -230" fill={CH.piel} stroke={KC.ink} strokeWidth={8} />
-    {Array.from({ length: 22 }, (_, i) => { const g = krng(30 + i); return <circle key={i} cx={-40 + g() * 100} cy={-120 + g() * 340} r={4 + g() * 4} fill={CH.piel2} opacity=".8" />; })}
+    <window.CineMano pose="abierta" y={60} s={1.25} piel={CH.piel} brazo={160} anchoBrazo={92} />
+    {Array.from({ length: 22 }, (_, i) => { const g = krng(30 + i); return <circle key={i} cx={-40 + g() * 80} cy={-80 + g() * 330} r={4 + g() * 4} fill={CH.piel2} opacity=".8" />; })}
   </g>;
 }
 // Hoja de planta.

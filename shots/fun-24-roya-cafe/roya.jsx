@@ -347,14 +347,14 @@ function RoyaShot() {
         <FondoLunares color={KC.mint} />
         {fsvg(<>
           {/* modo cine (pase a mano): el cafeto está desde el inicio y va grande (antes s 0.62, a los 1.6 s); suelo oscuro sin marco */}
-          <Tarjeta x={245} y={470} texto="híbrido de Timor" w={430} k={kprog(T, K.Ti + 0.2, K.Ti + 0.6, kEase.rebote)} />
-          <text x={260} y={612} textAnchor="middle" style={{ font:`400 70px ${KF.titulo}` }} fill={KC.ink} opacity={kprog(T, K.Ti + 0.6, K.Ti + 0.8)}>×</text>
-          <Tarjeta x={260} y={700} texto="Caturra" w={300} k={kprog(T, K.Ti + 0.7, K.Ti + 1.1, kEase.rebote)} />
-          {T > K.Ti + 1.2 && <path d="M 260 770 L 260 850" stroke={KC.ink} strokeWidth={10} strokeLinecap="round" opacity={kprog(T, K.Ti + 1.2, K.Ti + 1.5)} />}
-          <Tarjeta x={260} y={900} texto="Catimor" w={300} color={KC.yellow} k={kprog(T, K.Ti + 1.4, K.Ti + 1.8, kEase.rebote)} />
+          <Tarjeta x={290} y={470} texto="híbrido de Timor" w={400} k={kprog(T, K.Ti + 0.2, K.Ti + 0.6, kEase.rebote)} />
+          <text x={290} y={612} textAnchor="middle" style={{ font:`400 70px ${KF.titulo}` }} fill={KC.ink} opacity={kprog(T, K.Ti + 0.6, K.Ti + 0.8)}>×</text>
+          <Tarjeta x={290} y={700} texto="Caturra" w={300} k={kprog(T, K.Ti + 0.7, K.Ti + 1.1, kEase.rebote)} />
+          {T > K.Ti + 1.2 && <path d="M 290 770 L 290 850" stroke={KC.ink} strokeWidth={10} strokeLinecap="round" opacity={kprog(T, K.Ti + 1.2, K.Ti + 1.5)} />}
+          <Tarjeta x={290} y={900} texto="Catimor" w={300} color={KC.yellow} k={kprog(T, K.Ti + 1.4, K.Ti + 1.8, kEase.rebote)} />
           <rect x={0} y={1330} width={KW} height={800} fill="#2a1f19" /><line x1={0} y1={1330} x2={KW} y2={1330} stroke="#5a4636" strokeWidth={8} />
-          <g opacity={kprog(T, K.Ti + 0.05, K.Ti + 0.45)}><Cafeto T={T} x={760} y={1345} s={1.0} roya={kprog(T, K.Ti + 3.8, K.Ti + 4.8)} cerezas={1} /></g>
-          {T > K.Ti + 2.0 && <g transform={`translate(760 ${760}) scale(${1.5 * kprog(T, K.Ti + 2.0, K.Ti + 2.4, kEase.rebote)})`} opacity={1 - 0.6 * kprog(T, K.Ti + 3.8, K.Ti + 4.4)}>
+          <g opacity={kprog(T, K.Ti + 0.05, K.Ti + 0.45)}><Cafeto T={T} x={785} y={1345} s={0.92} roya={kprog(T, K.Ti + 3.8, K.Ti + 4.8)} cerezas={1} /></g>
+          {T > K.Ti + 2.0 && <g transform={`translate(785 ${760}) scale(${1.5 * kprog(T, K.Ti + 2.0, K.Ti + 2.4, kEase.rebote)})`} opacity={1 - 0.6 * kprog(T, K.Ti + 3.8, K.Ti + 4.4)}>
             <path d="M 0 -110 L 90 -80 Q 95 30 0 110 Q -95 30 -90 -80 Z" fill="rgba(47,224,168,.35)" stroke={KC.ink} strokeWidth={8} />
             <path d="M -36 0 L -8 30 L 42 -34" stroke={KC.ink} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </g>}

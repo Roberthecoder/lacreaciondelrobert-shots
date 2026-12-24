@@ -70,8 +70,12 @@ function Brazo({ x, y, s = 1, rayas = 0, rasca = 0, T = 0 }) {
   const RB = [[-170, -30, -60, 40, 18], [-110, -46, 20, 30, -16], [-20, -40, 90, 34, 14], [60, -44, 160, 20, -10]];
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -280 -56 Q -60 -76 200 -50 Q 250 -46 250 0 Q 250 46 200 50 Q -60 70 -280 56 Z" fill={SH.piel} stroke={KC.ink} strokeWidth={7} />
-    <path d="M 220 -52 Q 330 -80 350 -20 Q 372 40 300 58 Q 250 62 220 48 Z" fill={SH.piel2} stroke={KC.ink} strokeWidth={7} />
-    <path d="M 320 -40 Q 370 -60 380 -30" stroke={KC.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
+    {/* 23 dic 2026: mano de verdad (palma, cuatro dedos con uña y pulgar); antes era un bloque con un gancho */}
+    {[[256, -44, 312, -96, 30], [322, -36, 412, -52, 25], [330, -12, 432, -18, 26], [328, 14, 424, 18, 25], [316, 38, 398, 50, 22]].map(([a, b, c, d, w], i) => <g key={i}>
+      <line x1={a} y1={b} x2={c} y2={d} stroke={KC.ink} strokeWidth={w + 13} strokeLinecap="round" /><line x1={a} y1={b} x2={c} y2={d} stroke={SH.piel} strokeWidth={w} strokeLinecap="round" /></g>)}
+    <path d="M 196 -50 Q 262 -66 318 -52 Q 346 -40 346 0 Q 346 46 312 54 Q 262 64 196 50 Z" fill={SH.piel} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
+    <path d="M 180 -46 L 210 -46 L 210 46 L 180 46 Z" fill={SH.piel} /><path d="M 322 -36 L 352 -41 M 330 -12 L 356 -14 M 328 14 L 354 15 M 316 38 L 340 42 M 256 -44 L 276 -62" stroke={SH.piel} strokeWidth={21} strokeLinecap="round" />
+    {[[318, -100, -43], [416, -53, -10], [437, -18, -3], [429, 18, 3], [402, 51, 8]].map(([a, b, r], i) => <rect key={i} x={-9} y={-8} width={16} height={15} rx={6} transform={`translate(${a - 4} ${b}) rotate(${r})`} fill="#ffe3d3" />)}
     <Rayas lista={RB} p={rayas} ancho={11} seed={3} />
     {rasca > 0 && [0, 1, 2].map((i) => <path key={i} d={`M ${-120 + i * 70} ${-90 - Math.abs(Math.sin(T * 14 + i)) * 16} l 14 -22 l 14 22`} stroke={KC.ink} strokeWidth={6} fill="none" opacity={rasca} strokeLinecap="round" />)}
   </g>;

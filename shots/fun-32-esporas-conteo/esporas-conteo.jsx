@@ -158,7 +158,7 @@ function EsporasConteoShot() {
       </Escena>
       {/* comparación del gancho: fuera del zoom de la escena para que no baje de y≈1500 */}
       {T > K.G + 3.7 && T < K.So + 0.4 && fsvg(<>
-          {(() => { const g = kprog(T, K.G + 3.9, K.G + 5.0, kEase.sale), o = kprog(T, K.G + 3.8, K.G + 4.1) * (1 - kprog(T, K.So - 0.2, K.So + 0.35)); return o > 0 ? <g opacity={o} transform="translate(80 250) scale(0.95) translate(-540 -590)">
+          {(() => { const g = kprog(T, K.G + 3.9, K.G + 5.0, kEase.sale), o = kprog(T, K.G + 3.8, K.G + 4.1) * (1 - kprog(T, K.So - 0.2, K.So + 0.35)); return o > 0 ? <g opacity={o} transform="translate(210 225) scale(0.95) translate(-540 -590)">
             <text x={540} y={590} style={{ font:`700 28px ${KF.mono}` }} fill={KC.ink}>esporas: 16,000 millones</text>
             <rect x={540} y={606} width={480 * g} height={58} rx={12} fill={EC.cafe2} stroke={KC.ink} strokeWidth={6} />
             <text x={540} y={730} style={{ font:`700 28px ${KF.mono}` }} fill={KC.ink}>personas en la Tierra:</text>

@@ -402,8 +402,8 @@ function PapaShot() {
       <Etq T={T} at={K.H1 + 3.2} until={K.M - 0.3} x={zp(mxX - 40, mxY + 70, ...ZA)[0]} y={zp(mxX - 40, mxY + 70, ...ZA)[1]} texto="México" tam={28} color={KC.ink} lado="izq" />
       <Etq T={T} at={K.H1 + 3.4} until={K.M - 0.3} x={zp(anX + 60, anY - 60, ...ZA)[0]} y={zp(anX + 60, anY - 60, ...ZA)[1]} texto="Sudamérica" tam={28} color={KC.ink} />
       <Chip T={T} at={K.H1 + 3.6} until={K.M - 0.3} texto="Martin et al., Mol Biol Evol, 2014" x={540} y={1490} tam={24} borde={KC.ink} mono />
-      <MiniEstudio T={T} at={K.M + 1.2} until={K.C - 0.3} x={300} y={255} anio="2014" quien="Goss, PNAS: México" />
-      <MiniEstudio T={T} at={K.M + 2.0} until={K.C - 0.3} x={820} y={1430} anio="2025" quien="Coomber, PLoS ONE: Andes" color={KC.cyan} />
+      <MiniEstudio T={T} at={K.M + 1.2} until={K.C - 0.3} x={420} y={255} anio="2014" quien="Goss, PNAS: México" />
+      <MiniEstudio T={T} at={K.M + 2.0} until={K.C - 0.3} x={770} y={1430} anio="2025" quien="Coomber, PLoS ONE: Andes" color={KC.cyan} />
       <Etq T={T} at={K.M + 1.4} until={K.C - 0.3} x={30} y={zp(0, mxY + 70, ...ZA)[1]} texto="valle de Toluca" tam={24} color={KC.ink} />
       <Etq T={T} at={K.M + 1.6} until={K.C - 0.3} x={zp(tlX + 20, tlY - 40, ...ZA)[0]} y={zp(tlX + 20, tlY - 40, ...ZA)[1]} texto="Tlaxcala" tam={24} color={KC.ink} />
       <Etq T={T} at={K.M + 2.2} until={K.C - 0.3} x={zp(anX - 40, anY + 70, ...ZA)[0]} y={zp(anX - 40, anY + 70, ...ZA)[1]} texto="Andes" tam={28} color={KC.ink} lado="izq" />

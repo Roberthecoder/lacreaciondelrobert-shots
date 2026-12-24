@@ -330,7 +330,7 @@ function PlantasShot() {
       <Palomita T={T} at={K.Si + 2.6} until={K.C - 0.2} texto="abrir ventanas" x={50} y={540} />
       <Palomita T={T} at={K.Si + 3.8} until={K.C - 0.2} texto="campana con salida afuera" x={50} y={640} />
       <Chip T={T} at={K.C + 0.5} until={K.Ou - 0.1} texto="bonita: sí · purificador: no" y={470} x={380} tam={34} borde={KC.ink} />
-      <EscalaFija T={T} texto="esquema (no a escala)" largo={0} y={1530} color={KC.ink} o={T < K.Ca || (T > K.P + 1.8 && T < K.E) || T > K.L ? 1 : 0} />
+      <EscalaFija T={T} texto="esquema (no a escala)" largo={0} x={100} y={1530} color={KC.ink} o={T < K.Ca || (T > K.P + 1.8 && T < K.E) || T > K.L ? 1 : 0} />
 
       {/* subtítulos (idx = línea de narracion.json) */}
       <Subtitulo T={T} idx={0} at={K.G + 0.1} until={K.M - 0.1} texto="No es purificador: *hasta 1,000 por m².*" />

@@ -48,10 +48,9 @@ function Ecualizador({ T, x, y, refuerzo = 0 }) {
 }
 // Mano que tapa la oreja.
 function ManoOreja({ x, y, s = 1 }) {
+  const CineMano = window.CineMano;
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x={-70} y={-90} width={140} height={170} rx={60} fill={CPIEL} stroke={KC.ink} strokeWidth={9} />
-    {[-45, -15, 15, 45].map((xx) => <rect key={xx} x={xx - 14} y={-150} width={28} height={90} rx={14} fill={CPIEL} stroke={KC.ink} strokeWidth={7} />)}
-    <rect x={-40} y={70} width={80} height={200} rx={30} fill={KC.pink} stroke={KC.ink} strokeWidth={8} />
+    <CineMano pose="abierta" y={70} rot={-6} piel={CPIEL} manga={KC.pink} brazo={210} />
   </g>;
 }
 
@@ -96,7 +95,7 @@ function VozGrabada() {
         <Lupa T={T} at={K.Hueso + 2.4} until={K.Graves - 0.3} x={740} y={380} r={180} fx={OREJA[0] + 40} fy={OREJA[1] - 14} tinte={VHUESO} etiqueta="POR DENTRO · OÍDO INTERNO"
           interior={(t, r) => <svg width={r * 2} height={r * 2}><rect width={r * 2} height={r * 2} fill="#0b1a2c" /><Coclea x={r} y={r} s={1.9} T={t} vibra={1} />
             {[0, 1, 2].map((i) => <circle key={i} cx={r} cy={r} r={((t * 60 + i * 50) % 150) + 20} fill="none" stroke={VHUESO} strokeWidth={5} opacity={1 - ((t * 60 + i * 50) % 150) / 150} />)}</svg>} />
-        <Etq T={T} at={K.Hueso + 0.8} until={K.Hueso + 2.3} x={GARGANTA[0] + 60} y={GARGANTA[1] + 30} texto="vibra el hueso" lado="der" color={VHUESO} />
+        <Etq T={T} at={K.Hueso + 0.8} until={K.Hueso + 2.3} x={GARGANTA[0] + 190} y={GARGANTA[1] + 120} texto="vibra el hueso" lado="der" color={VHUESO} />
       </Escena>
       {/* 4 · los graves */}
       <Escena T={T} a={K.Graves} b={K.Micro} fondo={KC.dark}>
@@ -134,7 +133,7 @@ function VozGrabada() {
           {T > K.Estudio + 0.2 && T < K.Resultado && Array.from({ length: 12 }, (_, i) => { const c = i % 3, f = Math.floor(i / 3), x = 230 + c * 310, y = 640 + f * 230, tu = [1, 6, 11].includes(i);
             const e = kprog(T, K.Estudio + 0.2 + i * 0.12, K.Estudio + 0.6 + i * 0.12, kEase.rebote);
             return <g key={i} transform={`translate(${x} ${y}) scale(${1.14 * e})`}><rect x={-120} y={-75} width={240} height={150} rx={30} fill={tu && T > K.Estudio + 4.2 ? KC.yellow : '#fff'} stroke={KC.ink} strokeWidth={8} />
-              <Celular x={-60} y={0} s={0.3} T={T + i} /><text x={30} y={18} style={{ font:`400 70px ${KF.titulo}` }} fill={KC.ink}>{tu && T > K.Estudio + 4.2 ? 'TÚ' : '★?'}</text></g>; })}
+              <Celular x={-60} y={0} s={0.3} T={T + i} /><text x={52} y={18} textAnchor="middle" style={{ font:`400 54px ${KF.titulo}` }} fill={KC.ink}>{tu && T > K.Estudio + 4.2 ? 'TÚ' : '★?'}</text></g>; })}
           {T >= K.Resultado - 0.3 && <g opacity={kprog(T, K.Resultado - 0.3, K.Resultado + 0.2)}>
             <BarraH x={140} y={470} ancho={800} v={0.86 * kprog(T, K.Resultado + 0.3, K.Resultado + 1.6, kEase.sale)} color={KC.yellow} etiqueta="tu voz · según tú" />
             <BarraH x={140} y={690} ancho={800} v={0.62 * kprog(T, K.Resultado + 1.2, K.Resultado + 2.5, kEase.sale)} color={KC.cyan} etiqueta="tu voz · según los demás" />

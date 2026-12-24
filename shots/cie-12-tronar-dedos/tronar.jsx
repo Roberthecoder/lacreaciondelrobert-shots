@@ -32,11 +32,13 @@ function Mano({ x, y, s = 1, jalon = 0, pinza = 0, burbuja = 0, brillo = 0, espe
         {[0.42, 0.72].map((f) => <path key={f} d={`M ${d.x - 14} ${top + d.l * f} q 14 6 28 0`} stroke={CPIEL2} strokeWidth={5} fill="none" strokeLinecap="round" />)}
       </g>; })}
     {jalon > 0.05 && <rect x={33 - 22} y={-62 + dy} width={44} height={-dy + 6} fill={CPIEL2} opacity=".6" />}
-    <rect x={-136} y={-70} width={272} height={262} rx={74} fill={CPIEL} stroke={KC.ink} strokeWidth={9} />
-    <rect x={-136} y={-70} width={272} height={262} rx={74} fill="url(#tf-vol)" />
-    <ellipse cx={-70} cy={-20} rx={40} ry={18} fill="#fff" opacity=".18" />
-    <rect x={112} y={-40} width={70} height={200} rx={35} fill={CPIEL} stroke={KC.ink} strokeWidth={9} transform="rotate(30 147 150)" />
-    <rect x={112} y={-40} width={70} height={200} rx={35} fill="url(#tf-volH)" transform="rotate(30 147 150)" />
+    <path d="M 70 120 Q 140 80 176 -20" stroke="#0b1020" strokeWidth={80} fill="none" strokeLinecap="round" />
+    <path d="M -92 175 Q -134 90 -134 -10 Q -134 -52 -96 -52 L 98 -52 Q 134 -50 134 -6 Q 132 100 92 175 Z" fill={CPIEL} stroke="#0b1020" strokeWidth={18} strokeLinejoin="round" />
+    <path d="M 60 126 Q 140 80 176 -20" stroke={CPIEL} strokeWidth={62} fill="none" strokeLinecap="round" />
+    <path d="M -92 175 Q -134 90 -134 -10 Q -134 -52 -96 -52 L 98 -52 Q 134 -50 134 -6 Q 132 100 92 175 Z" fill={CPIEL} />
+    {TF_DEDOS.map((d, i) => <rect key={'u' + i} x={d.x - 24.5} y={-76 + (i === 2 ? dy * 0.4 : 0)} width={49} height={60} fill={CPIEL} />)}
+    <path d="M 96 60 Q 60 90 52 140" stroke={CPIEL2} strokeWidth={6} fill="none" strokeLinecap="round" />
+    <path d="M -60 160 Q 0 172 60 160" stroke={CPIEL2} strokeWidth={5} fill="none" strokeLinecap="round" />
     {TF_DEDOS.map((d, i) => <path key={i} d={`M ${d.x - 20} -46 q 20 -16 40 0`} stroke={CPIEL2} strokeWidth={6} fill="none" strokeLinecap="round" />)}
     {brillo > 0 && <circle cx={33} cy={-58} r={34 + 14 * Math.sin(T * 12)} fill="none" stroke={KC.yellow} strokeWidth={9} opacity={brillo} />}
     {burbuja > 0 && <g transform={`translate(33 -58) scale(${burbuja})`}>
@@ -45,10 +47,7 @@ function Mano({ x, y, s = 1, jalon = 0, pinza = 0, burbuja = 0, brillo = 0, espe
       <circle r={44 + 6 * Math.sin(T * 8)} fill="none" stroke={KC.cyan} strokeWidth={5} opacity=".7" />
     </g>}
     {pinza > 0 && <g transform={`translate(33 ${tipY + 40}) translate(0 ${(1 - pinza) * -500})`}>
-      <rect x={-70} y={-560} width={140} height={500} rx={30} fill={KC.orange} stroke={KC.ink} strokeWidth={9} />
-      <rect x={-95} y={-90} width={190} height={150} rx={60} fill={CPIEL} stroke={KC.ink} strokeWidth={9} />
-      {[-55, -18, 19, 56].map((xx) => <path key={xx} d={`M ${xx} -10 q -6 30 0 60`} stroke={CPIEL2} strokeWidth={6} fill="none" strokeLinecap="round" />)}
-      <ellipse cx={-10} cy={-20} rx={70} ry={26} fill={CPIEL} stroke={KC.ink} strokeWidth={7} transform="rotate(-12 -10 -20)" />
+      <window.CineMano pose="puno" y={-150} rot={180} s={1.45} piel={CPIEL} manga={KC.orange} brazo={420} trazo={6} />
     </g>}
   </g>;
 }

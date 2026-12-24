@@ -68,14 +68,7 @@ function Celular({ x, y, s = 1, rot = 0, children }) {
   </g>;
 }
 // Mano esquemática que sostiene el celular desde abajo.
-function Mano({ x, y, s = 1, rot = 0 }) {
-  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <defs><linearGradient id="gManoFC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f3c39b" /><stop offset="0.6" stopColor="#dba277" /><stop offset="1" stopColor="#b77d56" /></linearGradient></defs>
-    <path d="M -150 120 Q -170 -10 -120 -60 L -60 -40 Q -40 40 -20 60 L 120 60 Q 170 70 160 140 L 150 320 L -120 320 Z" fill="url(#gManoFC)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    <path d="M -128 40 Q -138 -20 -112 -44" stroke="rgba(255,255,255,.35)" strokeWidth={10} fill="none" strokeLinecap="round" />
-    {[0, 1, 2].map((i) => <path key={i} d={`M 150 ${-10 + i * 50} q 60 0 60 22 q 0 22 -60 22`} fill="url(#gManoFC)" stroke={KC.ink} strokeWidth={7} />)}
-  </g>;
-}
+const Mano = window.ManoCelular;
 // Abanico de N fotos que salen del celular (abre 0..1).
 function Abanico({ x, y, T, abre, n = 13, w = 170 }) {
   const out = [];
@@ -194,7 +187,7 @@ function FotoCelular() {
         <FondoLunares color={KC.lilac} />
         {svg(<><g transform="translate(470 900) scale(1.3) translate(-330 -870)">
           <Abanico x={330} y={760} T={T} abre={abreG} />
-          <Mano x={300} y={1150} s={0.9} />
+          <Mano x={330} y={1110} s={0.9} ancho={196} rot={-4} />
           <Celular x={330} y={870} s={0.8} rot={-4}>
             <FotoNoche x={0} y={0} w={336} T={T} ruido={0.05} seed={2} marco={false} />
             <rect x={-168} y={-334} width={336} height={668} rx={34} fill="#fff" opacity={0.9 * (1 - kprog(T, K.G, K.G + 0.25))} />
@@ -217,7 +210,7 @@ function FotoCelular() {
       <Escena T={T} a={K.Pu} b={K.R}>
         <FondoLunares color={KC.pink} />
         {svg(<g transform={`translate(${tiembla(10, 3)} ${tiembla(6, 2.3)})`}>
-          <Mano x={510} y={1215} s={1.0} />
+          <Mano x={540} y={1120} s={1.0} ancho={218} />
           <Celular x={540} y={800} s={1.0}>
             <FotoNoche x={0} y={0} w={336} T={T} barrido={kprog(T, K.Pu + 0.4, K.Pu + 1.6)} seed={4} marco={false} />
           </Celular>
@@ -301,7 +294,7 @@ function FotoCelular() {
         <FondoLunares color={KC.yellow} />
         {svg(<>
           <g transform={`translate(${tiembla(7, 10)} ${tiembla(4, 7)})`}>
-            <Mano x={240} y={1210} s={0.9} />
+            <Mano x={260} y={1120} s={0.8} ancho={204} />
             <Celular x={260} y={880} s={0.75}><FotoNoche x={0} y={0} w={336} T={T} seed={2} marco={false} /></Celular>
           </g>
           <g opacity={kprog(T, K.Te + 0.8, K.Te + 1.2)}><RejillaZoom x={560} y={660} T={T} a={K.Te} lado={460} /></g>
@@ -326,7 +319,7 @@ function FotoCelular() {
         <FondoLunares color={KC.lilac} />
         {svg(<><g transform="translate(470 830) scale(1.3) translate(-330 -870)">
           <Abanico x={330} y={760} T={T} abre={abreC * kprog(T, K.C, K.C + 0.8, kEase.sale)} />
-          <Mano x={300} y={1150} s={0.9} />
+          <Mano x={330} y={1110} s={0.9} ancho={196} rot={-4} />
           <Celular x={330} y={870} s={0.8} rot={-4}>
             <FotoNoche x={0} y={0} w={336} T={T} ruido={0.5 * (1 - limpia)} oscuro={0.4 * (1 - limpia)} seed={2} marco={false} />
             <rect x={-168} y={-334} width={336} height={668} rx={34} fill="#fff" opacity={0.85 * (kprog(T, K.C + 2.5, K.C + 2.65) - kprog(T, K.C + 2.65, K.C + 3.1))} />

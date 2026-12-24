@@ -173,7 +173,7 @@ function Botella({ x, y, s = 1, texto }) {
     <path d="M -24 -330 L 24 -330 L 24 -250 Q 90 -220 90 -150 L 90 0 Q 90 20 70 20 L -70 20 Q -90 20 -90 0 L -90 -150 Q -90 -220 -24 -250 Z" fill="rgba(184,104,31,.85)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <rect x={-30} y={-356} width={60} height={30} rx={8} fill={KC.ink} />
     <rect x={-90} y={-130} width={180} height={90} fill={KC.paper} stroke={KC.ink} strokeWidth={6} />
-    {texto && <text x={0} y={-74} textAnchor="middle" style={{ font:`400 40px ${KF.titulo}` }} fill={KC.ink}>{texto}</text>}
+    {texto && <text x={0} y={-78} textAnchor="middle" style={{ font:`400 31px ${KF.titulo}` }} fill={KC.ink}>{texto}</text>}
     <path d="M -24 -330 L 24 -330 L 24 -250 Q 90 -220 90 -150 L 90 0 Q 90 20 70 20 L -70 20 Q -90 20 -90 0 L -90 -150 Q -90 -220 -24 -250 Z" fill="url(#ko-lado)" />
     <rect x={-70} y={-230} width={18} height={200} rx={9} fill="#fff" opacity=".35" />
   </g>;
@@ -371,8 +371,8 @@ function KombuchaShot() {
       <TarjetaEstudio T={T} at={K.Es + 0.2} until={K.Re - 0.3} anio="2023" quien="Georgetown · Washington, D. C." revista="Frontiers in Nutrition · diabetes tipo 2" x={540} y={600} />
       <Chip T={T} at={K.Es + 3.0} until={K.Re - 0.3} texto="240 mL al día · 4 semanas · cruzado" x={540} y={880} tam={28} borde={KC.ink} mono />
       <Chip T={T} at={K.Re + 2.4} until={K.Al - 0.3} texto="diferencia no significativa" x={540} y={985} tam={34} borde={KC.red} />
-      <Etq T={T} at={K.Re + 3.2} until={K.Al - 0.2} x={60} y={1170} texto="solo 7 analizados" tam={30} color={KC.ink} />
-      <SelloTexto T={T} at={K.Re + 4.4} until={K.Al - 0.3} x={560} y={1090} texto="PISTA, NO PRUEBA" />
+      <Etq T={T} at={K.Re + 3.2} until={K.Al - 0.2} x={60} y={1185} texto="solo 7 analizados" tam={30} color={KC.ink} />
+      <SelloTexto T={T} at={K.Re + 4.4} until={K.Al - 0.3} x={690} y={1092} texto="PISTA, NO PRUEBA" />
       <NumeroGigante T={T} at={K.Al + 0.3} until={K.C - 0.3} valor={1.5} dec={1} dur={0.6} sufijo=" %" etiqueta="de alcohol en esa kombucha" x={380} y={760} tam={200} color={KC.yellow} />
       <Chip T={T} at={K.C + 1.8} until={K.Ou} texto="tela viva: bacterias + levaduras" x={780} y={620} tam={32} borde={KC.ink} />
 

@@ -289,7 +289,7 @@ function MicrofibrasShot() {
       <Chip T={T} at={K.Fi + 0.3} until={K.C - 0.2} texto="Plymouth · 2020 · el mejor de 6" y={650} x={360} tam={30} borde={KC.ink} />
       <Etq T={T} at={K.Fi + 1.2} until={K.C - 0.2} x={940} y={720} texto="filtro" lado="izq" tam={34} color={KC.ink} />
       <Chip T={T} at={K.C + 0.4} until={K.C + 2.8} texto="también al traerlo puesto" y={440} x={360} tam={34} borde={KC.ink} />
-      <Chip T={T} at={K.C + 3.2} until={K.Ou - 0.1} texto="poco a poco, se va con el agua" y={1470} x={540} tam={36} borde={KC.pink} />
+      <Chip T={T} at={K.C + 3.2} until={K.Ou - 0.1} texto="poco a poco, se va con el agua" y={1590} x={540} tam={36} borde={KC.pink} />
 
       {/* subtítulos (idx = línea de narracion.json) */}
       <Subtitulo T={T} idx={0} at={K.G + 0.1} until={K.N - 0.1} texto="Tu suéter se deshace en *hilitos de plástico.*" />
