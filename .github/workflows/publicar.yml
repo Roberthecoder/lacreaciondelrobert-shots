@@ -126,7 +126,7 @@ jobs:
       - name: Leer el pedido
         run: |
           if jq -e '.archivo' <<<"$PEDIDO" >/dev/null; then P=$(cat "$(jq -r .archivo <<<"$PEDIDO")"); else P="$PEDIDO"; fi
-          for k in clave redes modo confirmar autorizo release repetir tiktok video youtube; do
+          for k in clave redes modo confirmar autorizo release repetir tiktok video youtube repo; do
             v=$(jq -r --arg k "$k" '.[$k] // "" | if type=="array" then join(",") else tostring end' <<<"$P")
             echo "P_${k^^}<<FIN_PEDIDO" >> "$GITHUB_ENV"; echo "$v" >> "$GITHUB_ENV"; echo "FIN_PEDIDO" >> "$GITHUB_ENV"
           done
@@ -145,11 +145,13 @@ jobs:
                      | (map(select(.tag=="borradores-voces-v4")) + (sort_by(.f)|reverse)) | .[0].tag // ""')
           fi
           [ -n "$TAG" ] || { echo "::error::No hay $ARCH en ningún Release (¿falta la voz aprobada y el render narrado?)"; exit 1; }
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$ARCH" -D video --clobber
+          # Documentales: su MP4 puede vivir en el Release del repo público de largos ("repo": "largos" en el pedido).
+          R="$GITHUB_REPOSITORY"; [ "$P_REPO" = "largos" ] && R="Roberthecoder/lacreaciondelrobert-largos"
+          gh release download "$TAG" -R "$R" -p "$ARCH" -D video --clobber
           # Portada propia del documental, si el Release la tiene (si no, el publicador saca un cuadro del video).
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "${P_CLAVE}_portada.jpg" -D video --clobber 2>/dev/null || true
           echo "VIDEO=video/$ARCH" >> "$GITHUB_ENV"
-          echo "VIDEO_URL=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ARCH" >> "$GITHUB_ENV"
+          echo "VIDEO_URL=https://github.com/$R/releases/download/$TAG/$ARCH" >> "$GITHUB_ENV"
           echo "Video: $TAG / $ARCH"
       # Repo privado (1 nov 2026): Instagram y Threads bajan el video de una URL pública. Se sube una copia temporal al Release
       # «publicar-tmp» del repo público Roberthecoder/roberthecoder.github.io y se borra al terminar (paso «Borrar copia pública»).

@@ -338,6 +338,81 @@ def revisar_video_largo(iv):
     return problemas
 
 
+# Documentales fuera de YouTube: solo si largos/<clave>/youtube.json lista esas redes en "redes" (Robert, 23 dic 2026).
+LIMITES_LARGO = {'facebook': (1200, 1024), 'instagram': (900, 300), 'linkedin': (1800, 500), 'tiktok': (600, 1024)}   # s, MB
+
+
+def revisar_video_largo_red(red, iv):
+    if red not in LIMITES_LARGO:   # threads: va texto con el enlace de YouTube (acepta videos de hasta 5 min)
+        return []
+    seg, mb = LIMITES_LARGO[red]
+    p = [f'dura {iv["dur"]:.0f} s (máximo {seg})'] if iv['dur'] > seg else []
+    if iv['bytes'] > mb * 1000 * 1000:
+        p.append(f'pesa {iv["bytes"] / 1e6:.0f} MB (máximo {mb})')
+    return p
+
+
+def subir_facebook_largo(video, r, titulo):
+    """Video horizontal en la página, subido por partes (los Reels por API solo admiten 90 s verticales)."""
+    pt, _ = pagina_token()
+    url = f'{G.replace("graph.", "graph-video.")}/{ENV("META_PAGE_ID")}/videos'
+    d = ok(requests.post(url, data={'upload_phase': 'start', 'file_size': str(os.path.getsize(video)), 'access_token': pt},
+                         timeout=60), 'Facebook iniciar')
+    ses, vid, ini, fin = d['upload_session_id'], d['video_id'], int(d['start_offset']), int(d['end_offset'])
+    with open(video, 'rb') as f:
+        while ini < fin:
+            f.seek(ini)
+            t = ok(requests.post(url, data={'upload_phase': 'transfer', 'upload_session_id': ses, 'start_offset': str(ini),
+                                            'access_token': pt}, files={'video_file_chunk': ('parte.mp4', f.read(fin - ini))},
+                                 timeout=600), 'Facebook subir parte')
+            ini, fin = int(t['start_offset']), int(t['end_offset'])
+    ok(requests.post(url, data={'upload_phase': 'finish', 'upload_session_id': ses, 'access_token': pt, 'title': titulo[:255],
+                                'description': r['facebook']['texto']}, timeout=120), 'Facebook terminar')
+    # Desde aquí el video ya quedó entregado: si tarda en procesar se anota como publicado, para no repetirlo.
+    nota = 'entregado; sigue procesando'
+    try:
+        st = esperar('Facebook procesar',
+                     lambda: j(requests.get(f'{G}/{vid}', params={'fields': 'status', 'access_token': pt}, timeout=30)),
+                     lambda x: (x.get('status') or {}).get('video_status') == 'ready',
+                     lambda x: (x.get('status') or {}).get('video_status') == 'error' and json.dumps(x.get('status'))[:300])
+        nota = (st.get('status') or {}).get('video_status')
+    except Falla as e:
+        if 'no terminó de procesar' not in str(e):
+            raise
+    return {'id': vid, 'url': f'https://www.facebook.com/{ENV("META_PAGE_ID")}/videos/{vid}', 'nota': nota}
+
+
+def subir_threads_enlace(r, enlace):
+    t, _, _ = threads_token()
+    d = ok(requests.post(f'{TH}/me/threads', data={'media_type': 'TEXT', 'text': r['threads']['texto'],
+                                                   'link_attachment': enlace, 'access_token': t}, timeout=60),
+           'Threads contenedor')
+    time.sleep(10)
+    p = ok(requests.post(f'{TH}/me/threads_publish', data={'creation_id': d['id'], 'access_token': t}, timeout=60),
+           'Threads publicar')
+    link = j(requests.get(f'{TH}/{p["id"]}', params={'fields': 'permalink', 'access_token': t}, timeout=30)).get('permalink')
+    return {'id': p['id'], 'url': link, 'nota': f'texto con enlace a {enlace}'}
+
+
+def subir_largo_red(red, a, r, titulo, tt):
+    """Publica un documental horizontal en una red distinta de YouTube (solo modo real)."""
+    if a.modo != 'real':
+        raise Falla('fuera de YouTube los documentales solo tienen modo prueba y real')
+    if red == 'facebook':
+        return subir_facebook_largo(a.video, r, titulo)
+    if red == 'instagram':
+        return subir_instagram(a.video, r, 'real', titulo, a.video_url)
+    if red == 'linkedin':
+        return subir_linkedin(a.video, r, 'real', titulo)
+    if red == 'tiktok':   # sin plan B: si UniPost falla no se manda borrador, se revisa a mano
+        return subir_tiktok_unipost(a.video, r, 'real', titulo, dict(tt, _clave=a.clave))
+    yt = [x for x in bitacora() if x.get('clave') == a.clave and x.get('red') == 'youtube' and x.get('modo') == 'real'
+          and x.get('ok') and x.get('privacidad') == 'public']
+    if not yt:
+        raise Falla('Threads lleva el enlace de YouTube: publica primero en YouTube')
+    return subir_threads_enlace(r, yt[-1]['url'])
+
+
 def hacer_portada(video, clave, meta, iv):
     """Portada 1280×720: la del Release (<clave>_portada.jpg) si el workflow la bajó; si no, un cuadro del video."""
     for c in (os.path.join(os.path.dirname(video), f'{clave}_portada.jpg'), os.path.join(os.path.dirname(video), 'portada.jpg')):
@@ -1045,6 +1120,10 @@ def publicar_largo(a, redes):
         yt = json.loads(a.youtube) if a.youtube and a.youtube.strip() not in ('', 'null') else {}
     except ValueError:
         raise SystemExit('Las opciones de YouTube no son JSON válido')
+    try:
+        tt = json.loads(a.tiktok) if a.tiktok and a.tiktok.strip() not in ('', 'null') else {}
+    except ValueError:
+        raise SystemExit('Las opciones de TikTok no son JSON válido')
     r, titulo, meta = textos_largo(a.clave)
     iv = info_video(a.video)
     ya = {(x['clave'], x['red']) for x in bitacora() if x.get('modo') == 'real' and x.get('ok')}
@@ -1056,7 +1135,8 @@ def publicar_largo(a, redes):
         fila = {'clave': a.clave, 'red': red, 'modo': a.modo, 'fecha': ahora(), 'run': ENV('GITHUB_RUN_ID'),
                 'autorizo': a.autorizo or None, 'largo': True}
         try:
-            if red != 'youtube':
+            extra = red != 'youtube' and red in (meta.get('redes') or [])
+            if red != 'youtube' and not extra:
                 if a.redes in ('todas', ''):
                     continue
                 raise Falla('los documentales horizontales solo van a YouTube; sus cortes verticales se publican como shots')
@@ -1064,16 +1144,20 @@ def publicar_largo(a, redes):
                 lineas.append(f'| {red} | ⏭️ | ya estaba publicado (no se repite) |')
                 print(f'{red}: ya estaba publicado; se salta', flush=True)
                 continue
-            prob = revisar_video_largo(iv) + revisar_texto('youtube', r)
+            prob = revisar_video_largo(iv) + revisar_texto(red, r, tt) + (revisar_video_largo_red(red, iv) if extra else [])
             if prob:
                 raise Falla('; '.join(prob))
-            if a.modo == 'prueba':
+            if extra:
+                fila.update(ok=True, **({'nota': probar(red)} if a.modo == 'prueba' else subir_largo_red(red, a, r, titulo, tt)))
+            elif a.modo == 'prueba':
                 fila.update(ok=True, nota=probar('youtube') + f' · {iv["dur"] / 60:.1f} min 16:9 · título y descripción OK')
             else:
                 fila.update(ok=True, **subir_youtube_largo(a.video, r, a.modo, a.clave, meta, yt, iv))
         except (Falla, requests.RequestException, KeyError) as e:
             fallas += 1
             fila.update(ok=False, error=str(e) if not isinstance(e, KeyError) else f'respuesta inesperada (falta {e})')
+            if getattr(e, 'unipost_id', None):
+                fila['unipost_id'] = e.unipost_id
         filas.append(fila)
         detalle = fila.get('error') or ' '.join(str(fila[k]) for k in ('url', 'nota') if fila.get(k)) or fila.get('id', '')
         lineas.append(f'| {red} | {"✅" if fila["ok"] else "❌"} | {detalle} |')
