@@ -144,13 +144,11 @@ function Oftalmologo({ x, y, s = 1, T = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -150 330 Q -150 120 0 110 Q 150 120 150 330 Z" fill="#fffdf7" stroke={KC.ink} strokeWidth={8} />
     <path d="M -30 112 L 0 190 L 30 112" fill="none" stroke={KC.ink} strokeWidth={6} />
-    <circle cx={0} cy={10} r={100} fill={PIEL} stroke={KC.ink} strokeWidth={8} />
-    <path d="M -100 -10 Q -90 -110 0 -105 Q 90 -110 100 -10 Q 60 -60 0 -60 Q -60 -60 -100 -10 Z" fill="#3b2a20" stroke={KC.ink} strokeWidth={6} />
-    <circle cx={-36} cy={10} r={13} fill={KC.ink} /><circle cx={36} cy={10} r={13} fill={KC.ink} />
-    <path d="M -30 60 Q 0 45 30 60" stroke={KC.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
-    <path d={`M 120 200 Q 170 60 ${110 + rasca} -60`} stroke={KC.ink} strokeWidth={30} fill="none" strokeLinecap="round" />
-    <path d={`M 120 200 Q 170 60 ${110 + rasca} -60`} stroke="#fffdf7" strokeWidth={20} fill="none" strokeLinecap="round" />
-    <g transform={`translate(-170 160) rotate(-25)`}><line x1={0} y1={60} x2={0} y2={150} stroke={KC.ink} strokeWidth={18} strokeLinecap="round" /><circle r={64} fill="rgba(170,225,255,.5)" stroke={KC.ink} strokeWidth={12} /></g>
+    <rect x={-32} y={80} width={64} height={60} rx={14} fill={PIEL} stroke="#10172a" strokeWidth={8} />
+    <window.CineCara cx={0} cy={10} r={100} gesto="triste" piel={PIEL} pelo="#3b2a20" />
+    <window.CineBrazo pts={[[118, 190], [215 + rasca, 60], [112 + rasca, -62]]} g={56} manga="#fffdf7" piel={PIEL} mano="puno" trazo={7} />
+    <g transform={`translate(-170 160) rotate(-25)`}><line x1={0} y1={60} x2={0} y2={170} stroke={KC.ink} strokeWidth={20} strokeLinecap="round" /><circle r={64} fill="rgba(170,225,255,.5)" stroke={KC.ink} strokeWidth={12} /></g>
+    <window.CineBrazo pts={[[-118, 200], [-196, 330], [-112, 288]]} g={56} manga="#fffdf7" piel={PIEL} mano="puno" trazo={7} />
   </g>;
 }
 // Cámara de retina de consultorio.
@@ -174,7 +172,7 @@ function Expediente({ x, y, s = 1, sello = 0 }) {
     {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={-120} y1={-20 + i * 46} x2={120 - (i % 2) * 60} y2={-20 + i * 46} stroke="#9aa1b3" strokeWidth={10} strokeLinecap="round" />)}
     {sello > 0 && <g transform={`translate(20 60) rotate(-16) scale(${klerp(2, 1, sello)})`} opacity={Math.min(1, sello * 2)}>
       <rect x={-170} y={-50} width={340} height={100} rx={14} fill="rgba(255,59,47,.12)" stroke={KC.red} strokeWidth={9} />
-      <text y={18} textAnchor="middle" style={{ font:`400 54px ${KF.titulo}` }} fill={KC.red}>FALTAN PRUEBAS</text>
+      <text y={18} textAnchor="middle" style={{ font:`400 42px ${KF.titulo}` }} fill={KC.red}>FALTAN PRUEBAS</text>
     </g>}
   </g>;
 }

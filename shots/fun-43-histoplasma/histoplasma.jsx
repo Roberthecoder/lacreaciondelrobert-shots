@@ -120,15 +120,7 @@ function Macrofago({ T, cx, cy, r = 160, seed = 2, children }) {
   </g>;
 }
 // Persona simple (ícono). mal 0..1 = cara verdosa.
-function PersonaH({ x, y, s = 1, color = '#8fb6ff', mal = 0 }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <defs><radialGradient id="hp-esf" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.42" /><stop offset="0.6" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></radialGradient></defs>
-    <circle cx={0} cy={-62} r={26} fill={mixHex('#f2c29b', '#b9cf8e', mal)} stroke={KC.ink} strokeWidth={5} />
-    <circle cx={0} cy={-62} r={26} fill="url(#hp-esf)" />
-    <path d="M -38 20 Q -40 -26 0 -28 Q 40 -26 38 20 Z" fill={color} stroke={KC.ink} strokeWidth={5} />
-    <path d="M -38 20 Q -40 -26 0 -28 Q 40 -26 38 20 Z" fill="url(#hp-esf)" />
-  </g>;
-}
+function PersonaH({ mal = 0, ...p }) { return <window.CineBusto {...p} piel={mixHex('#f2c29b', '#b9cf8e', mal)} gesto={mal > 0.3 ? 'triste' : 'normal'} />; }
 // Cenote en corte: suelo con selva arriba, bóveda de piedra caliza con una boca, agua turquesa y murciélagos en el techo.
 function Cenote({ T, x = 0, y = 0, nadadores = 0, cerrado = 0, seed = 5 }) {
   return <g transform={`translate(${x} ${y})`}>
@@ -253,7 +245,7 @@ function HistoplasmaShot() {
         {fsvg(<>
           {Array.from({ length: 20 }, (_, i) => { const on = kprog(T, K.S + 0.2 + i * 0.05, K.S + 0.5 + i * 0.05, kEase.rebote); const x = 140 + (i % 5) * 200, y = 790 + Math.floor(i / 5) * 185;
             const leve = i === 6 || i === 13 || i === 17; const mk = kprog(T, K.S + 1.4 + i * 0.04, K.S + 1.7 + i * 0.04, kEase.rebote);
-            return on > 0 ? <g key={i}><PersonaH x={x} y={y} s={on * 1.25} mal={leve ? 0.6 : 0} color={leve ? '#ffb38a' : '#8fb6ff'} />
+            return on > 0 ? <g key={i}><PersonaH seed={i} x={x} y={y} s={on * 1.25} mal={leve ? 0.6 : 0} color={leve ? '#ffb38a' : '#8fb6ff'} />
               {mk > 0 && !leve && <path d={`M ${x + 30} ${y - 70} l 12 14 l 24 -30`} stroke="#1f9e3a" strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" transform={`translate(0 0) scale(1)`} opacity={mk} />}
               {mk > 0 && leve && <g transform={`translate(${x + 52} ${y - 80}) scale(${mk})`}>
                 {i === 6 && <><rect x={-6} y={-30} width={12} height={40} rx={6} fill="#fff" stroke={KC.ink} strokeWidth={3} /><rect x={-3} y={-12} width={6} height={22} fill={KC.red} /><circle cy={14} r={11} fill={KC.red} stroke={KC.ink} strokeWidth={3} /></>}
@@ -279,7 +271,7 @@ function HistoplasmaShot() {
               <text x={x + 35} y={y + 46} textAnchor="middle" style={{ font:`700 28px ${KF.mono}` }} fill={marca ? '#fff' : KC.ink}>{i + 1}</text></g> : null; })}
           {[0, 1, 2, 3].map((i) => { const on = kprog(T, K.En + 2.2 + i * 0.2, K.En + 2.5 + i * 0.2, kEase.rebote); const x = 230 + i * 207, y = 970; const conf = i < 3;
             const tag = kprog(T, K.En + 3.0 + i * 0.3, K.En + 3.3 + i * 0.3, kEase.rebote);
-            return on > 0 ? <g key={i}><PersonaH x={x} y={y} s={on * 1.3} mal={0.7} color="#8fb6ff" />
+            return on > 0 ? <g key={i}><PersonaH seed={i} x={x} y={y} s={on * 1.3} mal={0.7} color="#8fb6ff" />
               {tag > 0 && <g transform={`translate(${x} ${y + 70}) scale(${tag}) rotate(-6)`}>
                 <rect x={-100} y={-26} width={200} height={52} rx={12} fill={conf ? KC.red : KC.paper} stroke={KC.ink} strokeWidth={5} />
                 <text y={10} textAnchor="middle" style={{ font:`900 28px ${KF.texto}` }} fill={conf ? '#fff' : KC.ink}>{conf ? 'confirmado' : 'sospechoso'}</text></g>}
@@ -306,8 +298,7 @@ function HistoplasmaShot() {
         {fsvg(<g transform="translate(540 950) scale(1.45) translate(-540 -725)">
           <Cueva T={T} pisa={K.C + 0.3} esporas={1} seed={3} hacia={{ at: K.C + 1.6, x: 800, y: 905 }} />
           <g opacity={kprog(T, K.C + 0.8, K.C + 1.3)} transform="translate(-105 0)">
-            <path d="M 1100 760 Q 980 770 960 860 Q 920 880 905 905 Q 930 930 955 935 Q 950 1010 1010 1060 L 1100 1060 Z" fill="#f2c29b" stroke={KC.ink} strokeWidth={7} />
-            <circle cx={1000} cy={840} r={8} fill={KC.ink} />
+            <g transform="translate(1062 850) scale(-0.78 0.78)"><window.CabezaPerfil piel="#f2c29b" /></g>
           </g>
         </g>)}
       </Escena>

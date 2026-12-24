@@ -247,7 +247,7 @@ function NaranjaShot() {
           {[[-110, 60, -10], [-30, 40, 5], [60, 70, 12]].map(([dx, dy, rot], j) => <g key={j}>
             {Array.from({ length: 5 }, (_, q) => <Espora key={q} x={300 + dx + q * 6} y={620 + dy - q * 46} s={0.8} rot={90 + rot} />)}
           </g>)}
-          <text x={300} y={790} textAnchor="middle" style={{ font:`700 26px ${KF.mono}` }} fill={KC.texto}>AL MICROSCOPIO</text>
+          <text x={300} y={770} textAnchor="middle" style={{ font:`700 21px ${KF.mono}` }} fill={KC.texto}>AL MICROSCOPIO</text>
         </g>)}
       </Escena>
       {/* 2 · la herida: golpe → corte de la cáscara */}

@@ -306,7 +306,7 @@ function ArenaShot() {
       {/* 10 · 18 kg por persona al día */}
       <Escena T={T} a={K.Ki} b={K.C}>
         <FondoLunares color={KC.pink} />
-        {svg(<><Persona x={400} y={1350} s={2.0} /><Monton x={790} y={1350} w={(120 + dias * 22) * 1.6} h={(40 + dias * 12) * 1.6} />
+        {svg(<><window.CinePersona x={400} yPies={1350} alto={600} color={KC.pink} cara="normal" /><Monton x={790} y={1350} w={(120 + dias * 22) * 1.6} h={(40 + dias * 12) * 1.6} />
           <g transform="translate(790 990) scale(1.3)"><rect x={-70} y={-70} width={140} height={110} rx={12} fill="#f4efe4" stroke={KC.ink} strokeWidth={6} /><rect x={-70} y={-70} width={140} height={32} rx={8} fill={KC.red} stroke={KC.ink} strokeWidth={6} />
             <text y={26} textAnchor="middle" style={{ font:`400 56px ${KF.titulo}` }} fill={KC.ink}>día {dias + 1}</text></g></>)}
       </Escena>

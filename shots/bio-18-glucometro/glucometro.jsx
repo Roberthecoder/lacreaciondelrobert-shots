@@ -325,7 +325,7 @@ function Glucometro18() {
       <MitoTachado T={T} at={K.G + 0.3} tacharEn={K.G + 1.8} until={K.G + 2.1} texto="¿mide tu sangre?" x={540} y={1530} tam={46} />
       <Chip T={T} at={K.G + 2.0} until={K.Go - 0.1} texto="mide electrones" x={540} y={1530} tam={40} borde={ELEC} />
       <Chip T={T} at={K.En + 0.6} until={K.Pr - 0.2} texto="glucosa oxidasa" x={790} y={1530} tam={36} borde={GOX} />
-      <Etq T={T} at={K.En + 2.4} until={K.Pr - 0.3} x={90} y={1085} texto="Aspergillus niger" it tam={26} color={KC.ink} />
+      <Etq T={T} at={K.En + 2.4} until={K.Pr - 0.3} x={90} y={1035} texto="Aspergillus niger" it tam={26} color={KC.ink} />
       <Chip T={T} at={K.Pr + 0.4} until={K.El - 0.2} texto="o glucosa deshidrogenasa" x={540} y={1530} tam={36} borde={GDH} />
 
       {/* subtítulos (idx = línea de narracion.json) */}

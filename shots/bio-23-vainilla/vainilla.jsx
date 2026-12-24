@@ -14,8 +14,9 @@ function Cono({ T, x, y, s = 1, gota = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s}) rotate(${Math.sin(T * 1.3) * 2})`}>
     <ellipse cx={0} cy={430} rx={150} ry={20} fill="rgba(0,0,0,.15)" />
     <path d="M -140 0 L 0 420 L 140 0 Z" fill={GALLETA} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-    {[-100, -40, 20, 80].map((a) => <line key={a} x1={a} y1={0} x2={a + 90} y2={270} stroke="#a8743a" strokeWidth={6} />)}
-    {[-60, 0, 60, 120].map((a) => <line key={a} x1={a} y1={0} x2={a - 120} y2={270} stroke="#a8743a" strokeWidth={6} />)}
+    <clipPath id="conoGalleta"><path d="M -136 0 L 0 412 L 136 0 Z" /></clipPath><g clipPath="url(#conoGalleta)">
+    {[-220, -160, -100, -40, 20, 80].map((a) => <line key={a} x1={a} y1={0} x2={a + 90} y2={270} stroke="#a8743a" strokeWidth={6} />)}
+    {[-60, 0, 60, 120, 180, 240].map((a) => <line key={a} x1={a} y1={0} x2={a - 90} y2={270} stroke="#a8743a" strokeWidth={6} />)}</g>
     <path d="M -140 0 L 0 420 L 140 0" fill="none" stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     <path d={`M -170 10 Q -190 -150 -60 -190 Q 0 -260 70 -190 Q 200 -150 170 10 Q 120 40 90 20 L 90 ${30 + g} Q 90 ${55 + g} 70 ${30 + g} L 70 30 Q 0 50 -60 30 Q -120 50 -170 10 Z`} fill={CREMA} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     <path d="M -110 -120 Q -80 -170 -30 -175" stroke="#fff" strokeWidth={14} fill="none" strokeLinecap="round" />
@@ -385,7 +386,7 @@ function Vainilla() {
       {/* textos */}
       <NumeroGigante T={T} at={K.G + 0.05} until={K.O - 0.3} valor={1} desde={1} dur={0.1} prefijo="< " sufijo=" %" x={790} y={600} tam={200} color={KC.paper} />
       <MitoTachado T={T} at={K.G + 1.0} tacharEn={K.G + 2.4} until={K.O - 0.3} texto="sale de la vaina" x={790} y={860} tam={44} />
-      <Etiqueta T={T} at={K.G + 2.8} until={K.O - 0.3} x={1050} y={740} lado="izq" texto="de la vainillina del mundo" tam={26} color={KC.ink} />
+      <Etiqueta T={T} at={K.G + 2.8} until={K.O - 0.3} x={1050} y={740} lado="izq" texto="de la vainillina del mundo" tam={22} color={KC.ink} />
       <Chip T={T} at={K.O + 0.6} until={K.M - 0.3} texto="México · Papantla, Veracruz" x={790} y={700} tam={40} borde={KC.red} />
       <Etiqueta T={T} at={K.O + 1.8} until={K.M - 0.3} x={60} y={1440} texto="Vanilla planifolia · orquídea" it tam={34} color={KC.ink} />
       <Chip T={T} at={K.M + 1.0} until={K.E - 0.3} texto="vainillina: su aroma principal" y={1380} tam={40} borde={KC.gold2} />

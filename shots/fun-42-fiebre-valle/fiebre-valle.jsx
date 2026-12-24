@@ -86,15 +86,7 @@ function FvDefs() {
   </defs>;
 }
 // Persona (ícono). mal = tono enfermo.
-function Persona({ x, y, s = 1, color = '#8fb6ff', cara = '#f2c29b' }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <FvDefs />
-    <circle cx={0} cy={-62} r={26} fill={cara} stroke={KC.ink} strokeWidth={5} />
-    <circle cx={0} cy={-62} r={26} fill="url(#fv-esfera)" />
-    <path d="M -38 20 Q -40 -26 0 -28 Q 40 -26 38 20 Z" fill={color} stroke={KC.ink} strokeWidth={5} />
-    <path d="M -38 20 Q -40 -26 0 -28 Q 40 -26 38 20 Z" fill="url(#fv-brillo)" />
-  </g>;
-}
+function Persona(p) { return <><FvDefs /><window.CineBusto {...p} piel={p.cara} /></>; }
 // Perro de perfil (mirando a la izquierda).
 function Perro({ x, y, s = 1, T }) {
   const cola = Math.sin(T * 10) * 14;
@@ -320,7 +312,7 @@ function FiebreValleShot() {
         {/* belleza: las personas están en el mismo desierto (atenuado) y crecen 1.7 → 2.3 (barra 1 m igual) */}
         <div style={{ position:'absolute', inset:0, opacity:0.3 }}><Desierto T={T} /></div>
         {fsvg(<>{Array.from({ length: 10 }, (_, i) => { const on = kprog(T, K.Cl + 0.3 + i * 0.1, K.Cl + 0.6 + i * 0.1, kEase.rebote), sin = i < 6;
-          return on > 0 ? <Persona key={i} x={150 + (i % 5) * 195} y={880 + Math.floor(i / 5) * 320} s={2.3 * on} color={sin ? '#3fbf4a' : KC.orange} /> : null; })}</>)}
+          return on > 0 ? <Persona key={i} seed={i} gesto={sin ? "sonrie" : "triste"} x={150 + (i % 5) * 195} y={880 + Math.floor(i / 5) * 320} s={2.3 * on} color={sin ? '#3fbf4a' : KC.orange} /> : null; })}</>)}
       </Escena>
       {/* 11 · síntomas, no se contagia entre personas, y los perros también */}
       <Escena T={T} a={K.Si} b={K.C}>
@@ -329,14 +321,14 @@ function FiebreValleShot() {
         {fsvg(<>
           {T < K.Si + 2.9 && <g opacity={1 - kprog(T, K.Si + 2.5, K.Si + 2.9)} transform="translate(540 980) scale(1.25) translate(-548 -660)">
             <g transform={`translate(200 640) scale(${kprog(T, K.Si + 0.2, K.Si + 0.5, kEase.rebote)})`}>
-              <Persona x={0} y={60} s={1.6} />{[0, 1, 2].map((k) => <circle key={k} cx={60 + k * 34 + kprog(T, K.Si + 0.4, K.Si + 1.2) * 20} cy={-40 - k * 12} r={16 + k * 4} fill="#fff" stroke={KC.ink} strokeWidth={4} opacity={0.9 - k * 0.2} />)}</g>
+              <Persona x={0} y={60} s={1.6} gesto="o" />{[0, 1, 2].map((k) => <circle key={k} cx={60 + k * 34 + kprog(T, K.Si + 0.4, K.Si + 1.2) * 20} cy={-40 - k * 12} r={16 + k * 4} fill="#fff" stroke={KC.ink} strokeWidth={4} opacity={0.9 - k * 0.2} />)}</g>
             <g transform={`translate(540 680) scale(${kprog(T, K.Si + 0.7, K.Si + 1.0, kEase.rebote)})`}><TermoMini x={0} y={0} s={1.4} nivel={0.3 + 0.6 * kprog(T, K.Si + 0.8, K.Si + 1.8)} /></g>
             <g transform={`translate(860 640) scale(${kprog(T, K.Si + 1.2, K.Si + 1.5, kEase.rebote)})`}>
               <rect x={-90} y={-45} width={170} height={90} rx={14} fill="#fff" stroke={KC.ink} strokeWidth={7} /><rect x={82} y={-18} width={16} height={36} rx={4} fill={KC.ink} />
               <rect x={-78} y={-33} width={36} height={66} rx={6} fill={KC.red} /></g>
           </g>}
           {T > K.Si + 2.4 && <g opacity={kprog(T, K.Si + 2.4, K.Si + 2.8)} transform="translate(410 880) scale(1.35) translate(-410 -860)">
-            <Persona x={230} y={940} s={1.8} /><Persona x={590} y={940} s={1.8} color="#ffd36b" />
+            <Persona x={230} y={940} s={1.8} /><Persona x={590} y={940} s={1.8} seed={1} color="#ffd36b" />
             <path d="M 300 830 L 500 830" stroke={KC.ink} strokeWidth={12} strokeLinecap="round" /><path d="M 480 806 L 512 830 L 480 854" stroke={KC.ink} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M 360 780 L 450 880 M 450 780 L 360 880" stroke={KC.red} strokeWidth={16} strokeLinecap="round" opacity={kprog(T, K.Si + 3.0, K.Si + 3.3)} />
           </g>}

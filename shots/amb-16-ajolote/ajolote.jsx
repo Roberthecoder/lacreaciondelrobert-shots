@@ -382,12 +382,12 @@ function AjoloteShot() {
       {/* barra: 0.5 % de los canales */}
       {(() => { if (T < K.R + 4.0 || T > K.Rd + 0.4) return null; const e = kprog(T, K.R + 4.0, K.R + 4.5, kEase.sale), o = 1 - kprog(T, K.Rd - 0.1, K.Rd + 0.3);
         return <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0, zIndex:38, opacity:e * o }}>
-          <rect x={40} y={420} width={620} height={190} rx={24} fill="rgba(14,15,18,.85)" stroke={KC.ink} strokeWidth={5} />
-          <text x={70} y={470} style={{ font:`900 32px ${KF.texto}` }} fill={KC.texto}>canales de Xochimilco</text>
-          <rect x={70} y={500} width={560} height={60} rx={10} fill="#3aa6c9" stroke={KC.texto} strokeWidth={4} />
-          <rect x={70} y={500} width={2.8 * kprog(T, K.R + 4.4, K.R + 5.0)} height={60} fill={KC.yellow} />
-          <line x1={72} y1={560} x2={72} y2={590} stroke={KC.yellow} strokeWidth={5} />
-          <text x={90} y={598} style={{ font:`700 28px ${KF.mono}` }} fill={KC.yellow}>← refugios: 0.5 %</text>
+          <rect x={96} y={420} width={620} height={206} rx={24} fill="rgba(14,15,18,.85)" stroke={KC.ink} strokeWidth={5} />
+          <text x={126} y={470} style={{ font:`900 32px ${KF.texto}` }} fill={KC.texto}>canales de Xochimilco</text>
+          <rect x={126} y={500} width={560} height={60} rx={10} fill="#3aa6c9" stroke={KC.texto} strokeWidth={4} />
+          <rect x={126} y={500} width={2.8 * kprog(T, K.R + 4.4, K.R + 5.0)} height={60} fill={KC.yellow} />
+          <line x1={128} y1={560} x2={128} y2={592} stroke={KC.yellow} strokeWidth={5} />
+          <text x={146} y={600} style={{ font:`700 28px ${KF.mono}` }} fill={KC.yellow}>← refugios: 0.5 %</text>
         </svg>; })()}
       {/* 10 · redes vacías, ADN en el agua */}
       <Escena T={T} a={K.Rd} b={K.C}>

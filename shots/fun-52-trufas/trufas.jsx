@@ -38,13 +38,19 @@ function Trufa({ x, y, s = 1, rot = 0, corte = 0, seed = 2, r = 110 }) {
   </g>;
 }
 // Mano (palma hacia arriba) que sostiene algo. Coordenadas: centro de la palma.
-function Mano({ x, y, s = 1 }) {
-  const piel = '#f2c29b';
+function Mano({ x, y, s = 1, abre = 1 }) {
+  const piel = '#f2c29b', piel2 = '#d99a72';
+  const giro = klerp(-70, 8, abre);
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -60 40 L -60 260 L 90 260 L 90 40 Z" fill="#3a6fd8" stroke={KC.ink} strokeWidth={7} />
-    <path d="M -150 -10 Q -170 -60 -120 -70 L 150 -60 Q 190 -40 170 10 Q 130 70 20 70 Q -120 70 -150 -10 Z" fill={piel} stroke={KC.ink} strokeWidth={7} />
-    {[0, 1, 2, 3].map((i) => <rect key={i} x={-150 + i * 72} y={-118} width={56} height={92} rx={28} fill={piel} stroke={KC.ink} strokeWidth={6} />)}
-    <path d="M 150 -40 Q 220 -110 200 -150 Q 180 -170 150 -130 Q 130 -90 120 -60 Z" fill={piel} stroke={KC.ink} strokeWidth={6} />
+    <defs><linearGradient id="manoPiel" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stopColor="#f8d3b2" /><stop offset="0.6" stopColor={piel} /><stop offset="1" stopColor="#c98a62" /></linearGradient></defs>
+    <path d="M -260 40 Q -270 170 -40 190 Q 190 185 230 60 L 250 20 Q 120 70 -40 70 Q -180 70 -260 40 Z" fill="url(#manoPiel)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M -260 40 Q -330 90 -420 120 L -420 230 Q -300 210 -180 175" fill="url(#manoPiel)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M -150 140 Q -40 160 90 140" stroke={piel2} strokeWidth={6} fill="none" strokeLinecap="round" />
+    {[0, 1, 2, 3].map((k) => <g key={k} transform={`translate(${210 - k * 8} ${40 + k * 22}) rotate(${giro - k * 4})`}>
+      <rect x={-10} y={-34 + k * 2} width={150 - k * 14} height={44} rx={22} fill={piel} stroke={KC.ink} strokeWidth={7} />
+      <rect x={4} y={-28 + k * 2} width={110 - k * 14} height={10} rx={5} fill="#fff" opacity={0.22} />
+    </g>)}
+    <g transform={`translate(-230 30) rotate(${klerp(60, -18, abre)})`}><rect x={-20} y={-30} width={130} height={50} rx={25} fill={piel} stroke={KC.ink} strokeWidth={7} /></g>
   </g>;
 }
 // Tierra con superficie (y = nivel del suelo) y piedritas.
@@ -238,7 +244,7 @@ function TrufasShot() {
         <FondoLunares color={KC.yellow} />
         {fsvg(<Zg k={1.5} cx={380} cy={800} tx={520} ty={900}>
           <g transform={`translate(0 ${(1 - sube) * 420})`}>
-            <Mano x={380} y={900} s={1.05} />
+            <Mano x={398} y={808} s={0.9} />
             <Trufa x={380} y={740} s={1.45} corte={corte} rot={-6} />
           </g>
           <Suelo y={1150} />
@@ -383,7 +389,7 @@ function TrufasShot() {
         <FondoLunares color={KC.yellow} />
         {fsvg(<>
           <Zg k={1.5} cx={380} cy={800} tx={520} ty={900}>
-            <Mano x={380} y={900} s={1.05} />
+            <Mano x={398} y={808} s={0.9} />
             <Suelo y={1150} />
             <Trufa x={380} y={740} s={1.45} rot={-6} />
             <Olor T={T} x={380} y={640} alto={210} n={3} o={kprog(T, K.C + 0.3, K.C + 0.9)} color={KC.orange} />

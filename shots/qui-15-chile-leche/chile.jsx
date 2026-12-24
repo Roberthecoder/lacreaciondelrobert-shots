@@ -261,7 +261,7 @@ function Chile() {
             {VAL.map((v, i) => { const x = 90 + i * 126, h = H * v * crece, gana = i >= 5;
               return <g key={i}>
                 <rect x={x - 41} y={base - h} width={82} height={h} fill={COL[i]} stroke={gana && brilla > 0 ? KC.mint : KC.ink} strokeWidth={gana ? 7 + brilla * 5 : 7} />
-                <text x={x} y={base + 40} textAnchor="middle" style={{ font:`700 26px ${KF.mono}` }} fill={KC.ink}>{NOM[i].split('\n').map((l, j) => <tspan key={j} x={x} dy={j ? 28 : 0}>{l}</tspan>)}</text>
+                <text x={x} y={base + 40} textAnchor="middle" style={{ font:`800 20px ${KF.texto}` }} fill={KC.ink}>{NOM[i].split('\n').map((l, j) => <tspan key={j} x={x} dy={j ? 28 : 0}>{l}</tspan>)}</text>
               </g>; })}
             <line x1={40} x2={1040} y1={yAgua} y2={yAgua} stroke={KC.blue} strokeWidth={5} strokeDasharray="16 12" opacity={kprog(T, K.Re + 1.6, K.Re + 2.0)} />
             <text x={60} y={base - H - 30} style={{ font:`700 30px ${KF.mono}` }} fill={KC.ink}>ardor total (2 min)</text>

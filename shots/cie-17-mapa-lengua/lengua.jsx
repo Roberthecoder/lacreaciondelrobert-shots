@@ -55,7 +55,7 @@ function Lengua({ id, x, y, s = 1, T = 0, mapa = 0, fronteras = 0, gruesa = fals
     <path d={LG_PATH} fill="none" stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     {brillo > 0.01 && <path d={LG_PATH} fill="none" stroke={KC.gold2} strokeWidth={22} opacity={brillo * (0.4 + 0.3 * Math.sin(T * 5))} />}
     {etiquetas > 0.01 && LG_ETQ.map(([t, ex, ey, k], i) => <text key={i} x={ex} y={ey} textAnchor="middle" opacity={etiquetas * (zonasOn ? zonasOn(k) : 1)}
-      style={{ font:`400 ${t === 'AMARGO' || t === 'DULCE' ? 46 : 34}px ${KF.titulo}` }} fill={KC.ink} stroke="#fff" strokeWidth={6} paintOrder="stroke">{t}</text>)}
+      style={{ font:`400 ${t === 'AMARGO' || t === 'DULCE' ? 46 : 28}px ${KF.titulo}` }} fill={KC.ink} stroke="#fff" strokeWidth={6} paintOrder="stroke">{t}</text>)}
     {children}
   </g>;
 }
@@ -366,7 +366,7 @@ function Lengua17() {
             return <g opacity={o}><line x1={xs[0]} y1={700} x2={xs[0]} y2={1240} stroke={KC.red} strokeWidth={6} strokeDasharray="12 8" />
               <line x1={xs[1]} y1={700} x2={xs[1]} y2={1240} stroke={KC.red} strokeWidth={6} strokeDasharray="12 8" />
               <path d={`M ${xs[0]} 1260 L ${xs[1]} 1260`} stroke={KC.red} strokeWidth={8} /><circle cx={(xs[0] + xs[1]) / 2} cy={1260} r={60 + 6 * Math.sin(T * 6)} fill="none" stroke={KC.red} strokeWidth={7} /></g>; })()}
-          <text x={540} y={1380} textAnchor="middle" style={{ font:`700 28px ${KF.mono}` }} fill={KC.ink}>(barras ilustrativas)</text>
+          <text x={540} y={1380} textAnchor="middle" style={{ font:`700 28px ${KF.mono}` }} fill="#e8edf7">(barras ilustrativas)</text>
           </g>
         </Lienzo>
         <Chip T={T} at={K.Diferencias + 2.0} until={K.Cierre - 0.1} texto="sí existen, pero pequeñitas" x={540} y={470} tam={42} borde={KC.red} />

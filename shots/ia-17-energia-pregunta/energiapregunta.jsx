@@ -12,7 +12,7 @@ function Celu({ x, y, s = 1, env = 1, resp = 1, T = 0, brillo = 0 }) {
     <rect x={-55} y={-288} width={110} height={22} rx={11} fill={KC.ink} />
     <g opacity={env} transform={`translate(0 ${(1 - env) * 40})`}>
       <rect x={-110} y={-230} width={240} height={110} rx={26} fill={KC.cyan} />
-      <text x={10} y={-185} textAnchor="middle" style={{ font:`800 28px ${KF.texto}` }} fill={KC.ink}>¿Por qué el cielo</text>
+      <text x={10} y={-185} textAnchor="middle" style={{ font:`800 25px ${KF.texto}` }} fill={KC.ink}>¿Por qué el cielo</text>
       <text x={10} y={-148} textAnchor="middle" style={{ font:`800 28px ${KF.texto}` }} fill={KC.ink}>es azul?</text>
     </g>
     {resp > 0 && <g>

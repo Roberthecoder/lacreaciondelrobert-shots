@@ -289,7 +289,7 @@ function Mentos() {
           <Arco T={T} x0={mmx} y0={G1 - mdy} x1={X0 + 4.66 * pxm} yg={G1} alto={150} f={kprog(T, K.Mo + 0.3, K.Mo + 1.1)} grosor={16} />
           <BotellaPet T={T} x={mbx} y={G1} s={ms} rot={mrot} tapa={false} nivel={klerp(0.9, 0.3, kprog(T, K.Mo + 0.3, K.Mo + 1.5))} id="m1" />
           <Pastilla x={45} y={G1 - 40} s={0.32} />
-          <text x={X0 + 4.66 * pxm} y={G1 - 40} textAnchor="middle" style={{ font:`400 54px ${KF.titulo}` }} fill={KC.ink} opacity={kprog(T, K.Mo + 1.1, K.Mo + 1.4)}>4.7 m</text>
+          <text x={X0 + 4.55 * pxm} y={G1 - 150} textAnchor="middle" style={{ font:`400 54px ${KF.titulo}` }} fill={KC.ink} opacity={kprog(T, K.Mo + 1.1, K.Mo + 1.4)}>4.7 m</text>
           <g opacity={lane2}>
             <rect x={0} y={G2} width={KW} height={14} fill={CINE.borde} />
             <Cinta x0={X0} y={G2} pxm={pxm} />
@@ -313,7 +313,7 @@ function Mentos() {
           <circle cx={130} cy={860} r={110} fill="#2f7a3a" stroke={KC.ink} strokeWidth={7} />
           <Fuente T={T} x={420} y={1150 - 600 * 0.5} alto={260} f={1} ancho={20} seed={9} />
           <BotellaPet T={T} x={420} y={1150} s={0.5} tapa={false} nivel={0.5} id="se" />
-          <Personita x={880} y={1080} s={3.2} color={KC.pink} />
+          <Personita x={870} y={1080} s={4} color={KC.pink} />
           <path d="M 540 1000 L 760 1000 M 540 1000 l 24 -16 M 540 1000 l 24 16 M 760 1000 l -24 -16 M 760 1000 l -24 16" stroke={KC.ink} strokeWidth={8} strokeLinecap="round" opacity={kprog(T, K.Se + 1.0, K.Se + 1.3)} />
           <text x={650} y={970} textAnchor="middle" style={{ font:`900 36px ${KF.texto}` }} fill={KC.ink} opacity={kprog(T, K.Se + 1.0, K.Se + 1.3)}>lejos</text>
           <Marca x={420} y={760} ok={true} s={0.8} o={kprog(T, K.Se + 0.3, K.Se + 0.6)} />
