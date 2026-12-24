@@ -184,7 +184,7 @@ function Oros({ T, p = 1, sube = 0 }) {
 // Salón del examen (gancho y cierre): tú y la IA en pupitres que llenan el cuadro, reloj de pared y piso.
 function Salon({ T, cierre = false, brillo = 0 }) {
   return <g transform="translate(0 60)">
-    <rect x={-300} y={1345} width={1680} height={800} fill="#0c1322" />
+    <rect x={-300} y={1345} width={1680} height={1055} fill="#0c1322" />
     <line x1={-300} y1={1345} x2={1380} y2={1345} stroke="rgba(223,231,255,.2)" strokeWidth={5} />
     <Reloj x={540} y={455} s={1.2} T={T} vueltas={0.15} />
     <Estudiante x={262} y={842} s={1.9} T={cierre ? T : T * 0.5} medalla={null} playera={KC.pink} />

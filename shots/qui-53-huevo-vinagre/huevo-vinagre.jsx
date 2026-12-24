@@ -252,7 +252,7 @@ function HuevoVinagre() {
         <FondoLunares color={KC.mint} />
         <SvgCapa>
           <Acerca k={2.1} de={[540, 1150]} a={[540, 1250]}>
-          <rect x={0} y={1150} width={KW} height={240} fill="#6a4d36" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1150} width={1680} height={1250} fill="#6a4d36" stroke={KC.ink} strokeWidth={8} />
           <ellipse cx={540} cy={1158} rx={100 * (1 - (SUELO - yR) / 600)} ry={14} fill="rgba(0,0,0,.25)" />
           <Huevo x={540} y={yR} s={0.9} cas={0} sq={sqR} />
           </Acerca>

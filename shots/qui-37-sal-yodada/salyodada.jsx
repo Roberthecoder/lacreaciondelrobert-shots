@@ -204,7 +204,7 @@ function SalYodada() {
       <Escena T={T} a={K.G} b={K.Ti} zoom={0.05}>
         <FondoLunares color={KC.yellow} />
         <SvgCapa>
-          <rect x={0} y={1380} width={KW} height={540} fill="#3b2d20" />
+          <rect x={-300} y={1380} width={1680} height={1020} fill="#3b2d20" />
           <rect x={0} y={1380} width={KW} height={540} fill="url(#mesaSal)" />
           <defs><linearGradient id="mesaSal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.10" /><stop offset="0.3" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.5" /></linearGradient></defs>
           {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M -20 ${1420 + i * 70} q 300 ${i % 2 ? 16 : -16} 560 0 t 560 0`} stroke="#4c3a29" strokeWidth={5} fill="none" opacity={0.7} />)}
@@ -315,7 +315,7 @@ function SalYodada() {
       <Escena T={T} a={K.Ci} b={FIN} zoom={0.04}>
         <FondoLunares color={KC.yellow} />
         <SvgCapa>
-          <rect x={0} y={1380} width={KW} height={540} fill="#3b2d20" />
+          <rect x={-300} y={1380} width={1680} height={1020} fill="#3b2d20" />
           <rect x={0} y={1380} width={KW} height={540} fill="url(#mesaSal)" />
           <defs><linearGradient id="mesaSal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.10" /><stop offset="0.3" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.5" /></linearGradient></defs>
           {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M -20 ${1420 + i * 70} q 300 ${i % 2 ? 16 : -16} 560 0 t 560 0`} stroke="#4c3a29" strokeWidth={5} fill="none" opacity={0.7} />)}

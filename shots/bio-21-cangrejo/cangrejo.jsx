@@ -194,7 +194,7 @@ function Matraz({ T = 0, x, y, s = 1, brillo = 0 }) {
   </g>;
 }
 // Olas (franja de mar).
-function Mar({ T, y, color = MAR, alto = 400 }) {
+function Mar({ T, y, color = MAR, alto = 1400 }) {
   const d = Array.from({ length: 13 }, (_, i) => `Q ${i * 90 + 45} ${y - 24 + Math.sin(T * 2 + i) * 10} ${i * 90 + 90} ${y}`).join(' ');
   return <g><path d={`M 0 ${y} ${d} L 1080 ${y + alto} L 0 ${y + alto} Z`} fill={color} stroke={KC.ink} strokeWidth={7} />
     <path d={`M 0 ${y + 40} ${Array.from({ length: 13 }, (_, i) => `Q ${i * 90 + 45} ${y + 24 + Math.cos(T * 2 + i) * 8} ${i * 90 + 90} ${y + 40}`).join(' ')}`} stroke="rgba(255,255,255,.3)" strokeWidth={6} fill="none" /></g>;
@@ -229,7 +229,7 @@ function Cangrejo21() {
       <Escena T={T} a={K.A} b={K.Az} zoom={0.04}>
         <FondoLunares color={KC.yellow} />
         <SvgCapa>
-          <rect x={0} y={1180} width={KW} height={740} fill={ARENA} />
+          <rect x={-300} y={1180} width={1680} height={1220} fill={ARENA} />
           <Cangrejo T={T} x={klerp(180, 540, kprog(T, K.A - 0.45, K.A + 1.4, kEase.sale))} y={760} s={1.0} rot={8 * Math.sin(T * 2)} patas={1 - kprog(T, K.A + 1.4, K.A + 1.8)} />
           <g opacity={kprog(T, K.A + 1.6, K.A + 2.1)}>
             <Arana T={T} x={150} y={1220} s={1.05} />
@@ -322,7 +322,7 @@ function Cangrejo21() {
       <Escena T={T} a={K.Sa} b={K.Mo} zoom={0.03}>
         <FondoLunares color={KC.mint} />
         <SvgCapa>
-          <Mar T={T} y={klerp(1960, 1220, kprog(T, K.Sa + 2.1, K.Sa + 3.0, kEase.suave))} alto={300} />
+          <Mar T={T} y={klerp(1960, 1220, kprog(T, K.Sa + 2.1, K.Sa + 3.0, kEase.suave))} />
           <Cangrejo T={T} x={klerp(340, 400, kprog(T, K.Sa + 2.4, K.Sa + 3.6))} y={klerp(860, 1060, kprog(T, K.Sa + 2.4, K.Sa + 3.8, kEase.suave))} s={0.82} rot={-6}
             aguja={1 - kprog(T, K.Sa + 2.1, K.Sa + 2.4)} patas={kprog(T, K.Sa + 2.4, K.Sa + 2.6)} />
           {T < K.Sa + 2.4 && <path d={`M 340 903 C 500 990 560 780 690 790`} stroke={AZUL} strokeWidth={10} fill="none" strokeDasharray="18 12" strokeDashoffset={-T * 60} />}
@@ -335,7 +335,7 @@ function Cangrejo21() {
         <FondoLunares color={KC.cyan} />
         <SvgCapa>
           <rect x={0} y={480} width={KW} height={790} fill={ARENA} />
-          <Mar T={T} y={1270} alto={300} />
+          <Mar T={T} y={1270} />
           {crias.map(([x, y], i) => <Cangrejo key={i} T={T} x={x} y={y + (muertos.includes(i) ? 0 : 30 * kprog(T, K.Mo + 0.4, K.Mo + 3.5))} s={0.21} rot={180}
             patas={muertos.includes(i) && T > K.Mo + 1.4 ? 0 : 1} gris={muertos.includes(i) ? kprog(T, K.Mo + 1.3, K.Mo + 1.9) : 0} />)}
         </SvgCapa>

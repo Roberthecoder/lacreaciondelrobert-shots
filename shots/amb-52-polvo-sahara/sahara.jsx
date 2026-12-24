@@ -64,7 +64,7 @@ function Atardecer({ T, rojo = 0, solY = 0.3, hilo = 0, seed = 2 }) {
     {motas.map((m, i) => <circle key={i} cx={(m.x - T * m.v + KW * 4) % KW} cy={m.y} r={m.s} fill="#b9772c" opacity={0.15 + 0.45 * rojo} />)}
     <rect x={0} y={960} width={KW} height={200} fill={mixHex('#1c6f9a', '#4d2f5e', rojo * 0.7)} />
     {Array.from({ length: 6 }, (_, i) => <rect key={i} x={560 - 140 + i * 12 + Math.sin(T * 3 + i) * 10} y={990 + i * 26} width={280 - i * 24} height={8} rx={4} fill={mixHex('#fff6c2', '#ffb067', rojo)} opacity={0.75} />)}
-    <path d="M 0 1130 Q 300 1080 600 1120 Q 860 1150 1080 1100 L 1080 1920 L 0 1920 Z" fill={mixHex('#8c6a44', '#5a4032', rojo)} stroke={KC.ink} strokeWidth={7} />
+    <path d="M 0 1130 Q 300 1080 600 1120 Q 860 1150 1080 1100 L 1080 2400 L 0 2400 Z" fill={mixHex('#8c6a44', '#5a4032', rojo)} stroke={KC.ink} strokeWidth={7} />
     {[1300, 1480, 1680].map((yy, i) => <path key={i} d={`M 0 ${yy} Q 320 ${yy - 36} 620 ${yy} Q 880 ${yy + 30} 1080 ${yy - 10}`} stroke="rgba(0,0,0,.18)" strokeWidth={6} fill="none" />)}
     <g transform={`translate(190 1170) rotate(${Math.sin(T * 1.2) * 2}) scale(1.5)`}>
       <path d="M 0 0 Q 30 -200 80 -380" stroke="#7a4a22" strokeWidth={34} fill="none" strokeLinecap="round" />
@@ -80,8 +80,8 @@ function DesiertoLado({ T, t0 }) {
   const u = kprog(T, t0, t0 + 3.5), r = krng(11);
   const gr = Array.from({ length: 90 }, () => ({ x: 80 + r() * 900, d: r(), s: 3 + r() * 6, f: r() * 6 }));
   return <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-    <path d="M 0 1060 Q 200 960 380 1040 Q 560 940 760 1030 Q 920 970 1080 1020 L 1080 1920 L 0 1920 Z" fill="#8f6531" stroke={KC.ink} strokeWidth={7} />
-    <path d="M 0 1130 Q 260 1060 520 1120 Q 800 1060 1080 1110 L 1080 1920 L 0 1920 Z" fill="#6f4a22" stroke={KC.ink} strokeWidth={6} />
+    <path d="M 0 1060 Q 200 960 380 1040 Q 560 940 760 1030 Q 920 970 1080 1020 L 1080 2400 L 0 2400 Z" fill="#8f6531" stroke={KC.ink} strokeWidth={7} />
+    <path d="M 0 1130 Q 260 1060 520 1120 Q 800 1060 1080 1110 L 1080 2400 L 0 2400 Z" fill="#6f4a22" stroke={KC.ink} strokeWidth={6} />
     {[0, 1, 2].map((i) => { const x = ((T - t0) * 260 + i * 380) % 1300 - 160; return <g key={i} transform={`translate(${x} ${980 - i * 40})`} opacity={0.8}>
       <path d="M -120 0 Q -40 -20 20 0 Q 70 30 40 50 Q 0 60 -10 30" stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" /></g>; })}
     {gr.map((g, i) => { const k = kclamp(u * 1.4 - g.d * 0.4, 0, 1); return <circle key={i} cx={g.x + Math.sin(T * 2 + g.f) * 14 - k * 60} cy={1020 - k * (220 + g.d * 520)} r={g.s * 1.9} fill="#e0a54a" opacity={k > 0 ? 0.9 : 0} />; })}
@@ -209,7 +209,7 @@ function SaharaShot() {
       <Escena T={T} a={K.F} b={K.H}>
         <FondoLunares color={KC.mint} />
         {svg(<g transform="translate(0 180)">
-          <rect x={0} y={1000} width={KW} height={920} fill="#422c1f" />
+          <rect x={-300} y={1000} width={1680} height={1400} fill="#422c1f" />
           <path d="M 0 1000 L 1080 1000" stroke={KC.ink} strokeWidth={7} />
           {[185, 385, 585].map((x, i) => <g key={i} transform={`translate(${x} 1000) scale(1.3)`}>
             <rect x={-16} y={-260} width={32} height={260} fill="#5b3a1e" stroke={KC.ink} strokeWidth={5} />

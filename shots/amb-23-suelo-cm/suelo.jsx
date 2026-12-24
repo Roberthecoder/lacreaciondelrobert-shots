@@ -18,7 +18,7 @@ function Granos({ w, h, n = 60, seed = 3, color = SU.grano, o = 1, tam = [10, 34
 // Franja de suelo en corte (de y0 a y1) con pasto arriba.
 function FranjaSuelo({ T, y0, y1, seed = 5, pasto = true }) {
   return <g>
-    <rect x={-20} y={y0} width={KW + 40} height={y1 - y0} fill={SU.tierra} stroke={KC.ink} strokeWidth={8} />
+    <rect x={-300} y={y0} width={KW + 600} height={2400 - y0} fill={SU.tierra} stroke={KC.ink} strokeWidth={8} />
     <g transform={`translate(0 ${y0 + 10})`}><Granos w={KW} h={y1 - y0 - 20} n={70} seed={seed} color={SU.grano} tam={[6, 18]} o={0.7} /></g>
     {pasto && Array.from({ length: 46 }, (_, i) => { const x = i * 24 + 6, m = mece(T, i, 0.4) * 6;
       return <path key={i} d={`M ${x} ${y0 + 2} q ${4 + m} -26 ${10 + m * 1.5} -44 M ${x + 10} ${y0 + 2} q ${-2 + m} -18 ${-8 + m} -30`} stroke={KC.ink} strokeWidth={9} fill="none" strokeLinecap="round" />; })}

@@ -177,7 +177,7 @@ function ProtoShot() {
       <Escena T={T} a={K.Pl} b={K.Tu} zoom={0.04} origen="50% 80%">
         <FondoLunares color={KC.mint} />
         {fsvg(<g transform="translate(0 320)">
-          <rect x={-20} y={1180} width={KW + 40} height={760} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-20} y={1180} width={KW + 40} height={1220} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
           <rect x={-20} y={1180} width={KW + 40} height={18} fill={TIERRA2} />
           <Tronco x={830} y={1190} alto={2400} ancho={300} />
           <Silueta x={520} y={1184} h={510 * kprog(T, K.Pl - 0.2, K.Pl + 0.5, kEase.sale)} />
@@ -207,7 +207,7 @@ function ProtoShot() {
       <Escena T={T} a={K.Ca} b={K.P} zoom={0.05}>
         <FondoLunares color={KC.yellow} />
         {fsvg(<>
-          <rect x={-20} y={1500} width={KW + 40} height={440} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-20} y={1500} width={KW + 40} height={900} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
           <g transform={`translate(190 700) rotate(${T * 20})`}>{Array.from({ length: 10 }, (_, i) => <line key={i} x1={0} y1={-90} x2={0} y2={-130} stroke={KC.orange} strokeWidth={12} strokeLinecap="round" transform={`rotate(${i * 36})`} />)}<circle r={72} fill={KC.orange} stroke={KC.ink} strokeWidth={7} /></g>
           <Rhynia x={300} y={1504} h={330} />
           <Tronco x={800} y={1510} alto={1000} ancho={210} />
@@ -222,7 +222,7 @@ function ProtoShot() {
       {/* 7 · ¿un hongo de ocho metros? */}
       <Escena T={T} a={K.P} b={K.E} zoom={0.1}>
         <FondoLunares color={KC.lilac} />
-        {fsvg(<><rect x={-20} y={1500} width={KW + 40} height={440} fill={TIERRA} stroke={KC.ink} strokeWidth={8} /><Tronco x={330} y={1510} alto={1000} ancho={180} /><Interrogacion T={T} x={680} y={960} tam={460} /></>)}
+        {fsvg(<><rect x={-20} y={1500} width={KW + 40} height={900} fill={TIERRA} stroke={KC.ink} strokeWidth={8} /><Tronco x={330} y={1510} alto={1000} ancho={180} /><Interrogacion T={T} x={680} y={960} tam={460} /></>)}
       </Escena>
       {/* 8 · 2026: fósiles de Rhynie, Escocia, en piedra */}
       <Escena T={T} a={K.E} b={K.Q} zoom={0.05}>

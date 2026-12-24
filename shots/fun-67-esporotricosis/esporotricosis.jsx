@@ -117,7 +117,7 @@ function EsporoShot() {
       {/* 0 · gancho: la espina pica el dedo */}
       <Escena T={T} a={K.G} b={K.N} zoom={0.05}>
         <FondoLunares color={KC.pink} />
-        {fsvg(<g transform="translate(560 1010) scale(1.5) translate(-500 -950)"><path d="M -60 1340 Q 120 1250 400 1262 Q 700 1250 900 1330 L 900 1380 L -60 1380 Z" fill="#4a3019" stroke="#9a6c40" strokeWidth={6} />{[[150, 1300], [610, 1296], [760, 1318]].map(([px, py], i) => <ellipse key={i} cx={px} cy={py} rx={16} ry={9} fill="#7a5a3a" />)}<Rosal x={380} y={900} s={1.25} T={T} /><Mano x={manoX} y={960} s={0.9} gota={kprog(T, K.G + 0.6, K.G + 1.6)} />
+        {fsvg(<g transform="translate(560 1010) scale(1.5) translate(-500 -950)"><path d="M -60 1340 Q 120 1250 400 1262 Q 700 1250 900 1330 L 1300 1420 L 1300 2200 L -260 2200 L -60 1340 Z" fill="#4a3019" stroke="#9a6c40" strokeWidth={6} />{[[150, 1300], [610, 1296], [760, 1318]].map(([px, py], i) => <ellipse key={i} cx={px} cy={py} rx={16} ry={9} fill="#7a5a3a" />)}<Rosal x={380} y={900} s={1.25} T={T} /><Mano x={manoX} y={960} s={0.9} gota={kprog(T, K.G + 0.6, K.G + 1.6)} />
           <HifaFlor x={522} y={934} s={0.42} rot={8} p={kprog(T, K.G + 2.0, K.G + 3.3)} /></g>)}
       </Escena>
       {/* 1 · dónde vive: tierra, musgo, paja, rosales */}
@@ -208,7 +208,7 @@ function EsporoShot() {
       {/* 11 · cierre: el mismo rosal, ahora con guante y manga larga */}
       <Escena T={T} a={K.C} b={FIN} zoom={0.05}>
         <FondoLunares color={KC.pink} />
-        {fsvg(<g transform="translate(560 1010) scale(1.5) translate(-500 -950)"><path d="M -60 1340 Q 120 1250 400 1262 Q 700 1250 900 1330 L 900 1380 L -60 1380 Z" fill="#4a3019" stroke="#9a6c40" strokeWidth={6} />{[[150, 1300], [610, 1296], [760, 1318]].map(([px, py], i) => <ellipse key={i} cx={px} cy={py} rx={16} ry={9} fill="#7a5a3a" />)}<Rosal x={380} y={900} s={1.25} T={T} /><Mano x={klerp(980, 700, kprog(T, K.C + 0.6, K.C + 1.2, kEase.sale))} y={960} s={0.9} guante={1} manga={1} /></g>)}
+        {fsvg(<g transform="translate(560 1010) scale(1.5) translate(-500 -950)"><path d="M -60 1340 Q 120 1250 400 1262 Q 700 1250 900 1330 L 1300 1420 L 1300 2200 L -260 2200 L -60 1340 Z" fill="#4a3019" stroke="#9a6c40" strokeWidth={6} />{[[150, 1300], [610, 1296], [760, 1318]].map(([px, py], i) => <ellipse key={i} cx={px} cy={py} rx={16} ry={9} fill="#7a5a3a" />)}<Rosal x={380} y={900} s={1.25} T={T} /><Mano x={klerp(980, 700, kprog(T, K.C + 0.6, K.C + 1.2, kEase.sale))} y={960} s={0.9} guante={1} manga={1} /></g>)}
         <Lupa T={T} at={K.C + 0.8} until={K.Ou} x={820} y={570} r={200} fx={590} fy={988} interior={interiorCierre} tinte={KC.mint} etiqueta="POR DENTRO · guante" />
       </Escena>
 

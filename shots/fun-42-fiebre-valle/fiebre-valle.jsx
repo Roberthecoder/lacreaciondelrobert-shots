@@ -53,7 +53,7 @@ function Desierto({ T }) {
     {fsvg(<>
       <circle cx={860} cy={520} r={90} fill="#fff6b0" stroke={KC.ink} strokeWidth={7} />
       <path d="M 0 1000 L 160 860 L 300 960 L 470 820 L 640 950 L 820 840 L 1080 980 L 1080 1100 L 0 1100 Z" fill="#6b4530" stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
-      <rect x={0} y={1060} width={KW} height={900} fill={FV.arena} stroke={KC.ink} strokeWidth={7} />
+      <rect x={-300} y={1060} width={1680} height={1340} fill={FV.arena} stroke={KC.ink} strokeWidth={7} />
       <path d="M 430 1060 L 650 1060 L 1000 1920 L 140 1920 Z" fill={FV.arena2} />
       {[[140, 1190, 0.8], [940, 1150, 0.65], [980, 1500, 1.0]].map(([x, y, s], i) => <Saguaro key={i} x={x} y={y} s={s} />)}
       {Array.from({ length: 10 }, (_, i) => <circle key={i} cx={(i * 113 + 40) % KW} cy={1130 + (i * 71) % 300} r={8} fill={FV.polvo2} />)}
@@ -149,7 +149,7 @@ function Montes({ T, a, sacude = 0, deslave = 0 }) {
     <path d="M -20 1120 L 180 760 L 330 900 L 520 680 L 720 920 L 880 780 L 1100 1060 L 1100 1150 L -20 1150 Z" fill="#a0764a" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <path d="M 450 760 L 520 680 L 580 760 Z" fill="#7b5532" />
     {deslave > 0 && <path d={`M 470 ${740} Q 520 ${740 + 200 * deslave} ${600 + 40 * deslave} ${760 + 330 * deslave} L ${520} ${760 + 340 * deslave} Q 470 ${760 + 160 * deslave} 440 760 Z`} fill="#6b4a2b" stroke={KC.ink} strokeWidth={6} />}
-    <rect x={-20} y={1140} width={1120} height={800} fill="#4b3a22" stroke={KC.ink} strokeWidth={8} />
+    <rect x={-300} y={1140} width={1680} height={1260} fill="#4b3a22" stroke={KC.ink} strokeWidth={8} />
     {Array.from({ length: 9 }, (_, i) => <g key={i} transform={`translate(${560 + (i % 5) * 95} ${1190 + Math.floor(i / 5) * 80})`}>
       <rect x={-30} y={-30} width={60} height={42} fill="#fff1d6" stroke={KC.ink} strokeWidth={4} /><path d="M -38 -28 L 0 -58 L 38 -28 Z" fill={KC.red} stroke={KC.ink} strokeWidth={4} /></g>)}
   </g>;
@@ -246,7 +246,7 @@ function FiebreValleShot() {
       <Escena T={T} a={K.V} b={K.P}>
         <FondoLunares color={KC.orange} />
         {fsvg(<>
-          <rect x={0} y={1120} width={KW} height={800} fill={FV.arena} stroke={KC.ink} strokeWidth={7} />
+          <rect x={-300} y={1120} width={1680} height={1280} fill={FV.arena} stroke={KC.ink} strokeWidth={7} />
           <Retro x={780} y={1150} s={1.0} T={T} />
           <NubePolvo T={T} x={600} y={1110} p={kprog(T, K.V + 0.2, K.V + 1.4)} ancho={420} n={10} o={0.7} />
           {Array.from({ length: 4 }, (_, i) => { const u = ((T * 0.9 + i / 4) % 1); return <path key={i} d={`M ${1000 - u * 900} ${560 + i * 60} q 40 -20 80 0 t 80 0`} stroke="#fff" strokeWidth={6} fill="none" opacity={Math.sin(u * Math.PI) * 0.8} strokeLinecap="round" />; })}

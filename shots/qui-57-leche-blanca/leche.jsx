@@ -259,7 +259,7 @@ function Leche() {
         <div style={{ position:'absolute', inset:0, background:'linear-gradient(180deg,#142757 0%,#1f3557 34%,#4a3a31 60%,#4a2b24 68.6%,#161624 68.7%,#11121f 100%)' }}></div>
         <SvgCapa>
           <circle cx={540} cy={1320} r={kprog(T, mitadRo + 0.2, mitadRo + 1.2, kEase.sale) * 290} fill="#ff5a2a" stroke="#ffb48a" strokeWidth={6} />
-          <rect x={0} y={1320} width={KW} height={620} fill="#171422" />
+          <rect x={-300} y={1320} width={1680} height={1080} fill="#171422" />
           {[[230, 620], [560, 440], [850, 760]].map(([x, y], i) => <g key={i} transform={`translate(${x + Math.sin(T * 0.3 + i) * 20} ${y}) scale(1.7)`}><ellipse rx={110} ry={34} fill="#fff" opacity={0.8} /><ellipse cx={50} cy={-20} rx={70} ry={30} fill="#fff" opacity={0.8} /></g>)}
         </SvgCapa>
       </Escena>

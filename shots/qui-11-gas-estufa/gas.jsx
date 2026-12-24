@@ -115,7 +115,7 @@ function CocinaLado({ T, nube = 0, color = 'rgba(63,191,74,.45)', borde = OLOR, 
 function Escuela({ T, gas = 0, chispa = 0, flash = 0, gris = 0 }) {
   const muro = mixHex('#8f8a7e', '#5c6068', gris), vidrio = mixHex('#4f8fbf', '#3e434c', gris);
   return <g>
-    <rect x={0} y={1080} width={KW} height={840} fill="#4a3c30" />
+    <rect x={-300} y={1080} width={1680} height={1320} fill="#4a3c30" />
     <rect x={140} y={1000} width={800} height={110} fill="#3b2f25" stroke={KC.ink} strokeWidth={8} />
     {gas > 0 && <rect x={148} y={1110 - 100 * gas} width={784} height={100 * gas} fill="rgba(210,220,235,.35)" stroke="#e6edf7" strokeWidth={5} strokeDasharray="14 12" />}
     <path d={`M 1080 1060 L 900 1060`} stroke={GASGRIS} strokeWidth={26} />

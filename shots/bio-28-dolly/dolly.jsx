@@ -77,7 +77,7 @@ function Pasto({ T, color = '#3fbf4a' }) {
   color = mixHex(color, '#0b1020', 0.68);
   const R = krng(3), matas = Array.from({ length: 26 }, (_, i) => [R() * 1080, 1110 + R() * 760, 0.6 + R() * 0.7]);
   return <g>
-    <path d="M -40 1090 Q 300 1010 600 1060 Q 860 1100 1120 1040 L 1120 1960 L -40 1960 Z" fill={color} stroke={KC.ink} strokeWidth={10} />
+    <path d="M -40 1090 Q 300 1010 600 1060 Q 860 1100 1120 1040 L 1120 2400 L -40 2400 Z" fill={color} stroke={KC.ink} strokeWidth={10} />
     {matas.map(([x, y, k], i) => <path key={i} d={`M ${x - 20 * k} ${y} q ${6 + mece(T, i) * 6} ${-40 * k} ${12} ${-52 * k} M ${x} ${y} q ${mece(T, i + 9) * 8} ${-46 * k} ${4} ${-64 * k} M ${x + 20 * k} ${y} q ${-4 + mece(T, i + 3) * 6} ${-36 * k} ${-12} ${-48 * k}`} fill="none" stroke="#2f6e3c" strokeWidth={7} strokeLinecap="round" />)}
   </g>;
 }

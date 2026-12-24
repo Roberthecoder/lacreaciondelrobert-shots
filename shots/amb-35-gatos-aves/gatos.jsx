@@ -253,7 +253,7 @@ function GatosShot() {
       {/* 5 · cámaras en el collar (KittyCam) */}
       <Escena T={T} a={K.Ca} b={K.R}>
         <FondoLunares color={KC.mint} />
-        {svg(<><rect x={-20} y={1394} width={KW + 40} height={700} fill="#1d3320" />
+        {svg(<><rect x={-20} y={1394} width={KW + 40} height={1006} fill="#1d3320" />
           <rect x={-20} y={1394} width={KW + 40} height={60} fill="#426c3b" stroke={KC.ink} strokeWidth={6} />
           <Gato x={390} y={1400} s={2.0} T={T} collar={KC.red} camara /></>)}
       </Escena>

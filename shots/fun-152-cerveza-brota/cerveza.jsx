@@ -198,7 +198,7 @@ function CervezaShot() {
         <FondoLunares color={KC.mint} />
         {fsvg(<>
           <g transform="translate(540 1330) scale(1.3) translate(-540 -1190)">
-          <rect x={-200} y={1180} width={1480} height={300} fill="#422c1f" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1180} width={1680} height={1220} fill="#422c1f" stroke={KC.ink} strokeWidth={8} />
           {[[120, 1.0, 1], [270, 1.15, 2], [430, 1.05, 3], [590, 1.2, 4], [760, 1.0, 5], [920, 1.1, 6]].map(([ex, s2, sd], i) =>
             <Espiga key={i} T={T} x={ex} y={1190} s={s2 * 0.8} alto={260} seed={sd} mancha={i === 1 || i === 3 || i === 4 ? kprog(T, K.Ca + 1.0 + i * 0.2, K.Ca + 2.6 + i * 0.2) : 0} />)}
           </g>

@@ -146,7 +146,7 @@ function SueloBosque({ y0 = 1130, seed = 4 }) {
   const agujas = Array.from({ length: 70 }, () => [g() * 1080, y0 + 10 + g() * 170, g() * 180, 18 + g() * 26]);
   return <g>
     {/* (vuelta de encuadre: suelo de noche, oscurecido conservando el tinte café, para que no pese más que el sujeto) */}
-    <path d={`M 0 ${y0} Q 270 ${y0 - 18} 540 ${y0} Q 810 ${y0 + 16} 1080 ${y0 - 6} L 1080 1920 L 0 1920 Z`} fill="#3f2a18" stroke={KC.ink} strokeWidth={6} />
+    <path d={`M 0 ${y0} Q 270 ${y0 - 18} 540 ${y0} Q 810 ${y0 + 16} 1080 ${y0 - 6} L 1080 2400 L 0 2400 Z`} fill="#3f2a18" stroke={KC.ink} strokeWidth={6} />
     {agujas.map(([ax, ay, ang, L], i) => <line key={i} x1={ax} y1={ay} x2={ax + Math.cos(ang) * L} y2={ay + Math.sin(ang) * L * 0.3} stroke={i % 3 ? '#5e4126' : '#6a4f30'} strokeWidth={4} strokeLinecap="round" />)}
     {[[140, y0 + 40], [900, y0 + 60], [400, y0 + 120], [760, y0 + 150]].map(([hx, hy], i) => <ellipse key={i} cx={hx} cy={hy} rx={34} ry={12} fill="#553a20" stroke={KC.ink} strokeWidth={3} transform={`rotate(${i * 25 - 20} ${hx} ${hy})`} />)}
   </g>;
@@ -284,7 +284,7 @@ function HongoYemaShot() {
         {/* (vuelta de encuadre: el volcán baja y crece ×1.08 para que llene el cuadro; las etiquetas siguen con VC()) */}
         {fsvg(<g transform={`translate(540 ${VC.dy}) scale(${VC.k}) translate(-540 ${-VC.py})`}>
           <defs><linearGradient id="hyRoca" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="1700"><stop offset="0%" stopColor={HY.roca} /><stop offset="45%" stopColor={HY.roca2} /><stop offset="100%" stopColor="#2c2230" /></linearGradient></defs>
-          <path d="M 0 1250 Q 200 1180 330 940 Q 450 640 520 575 Q 545 556 575 568 Q 650 620 760 920 Q 880 1180 1080 1250 L 1080 1920 L 0 1920 Z" fill="url(#hyRoca)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+          <path d="M 0 1250 Q 200 1180 330 940 Q 450 640 520 575 Q 545 556 575 568 Q 650 620 760 920 Q 880 1180 1080 1250 L 1080 2400 L 0 2400 Z" fill="url(#hyRoca)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
           <path d="M 520 575 Q 545 556 575 568 Q 600 590 620 640 Q 580 620 545 640 Q 510 615 480 640 Q 495 600 520 575 Z" fill="#e9e4ef" />
           {/* franja de bosque en las faldas */}
           {Array.from({ length: 16 }, (_, i) => { const u = i / 15, px = klerp(250, 840, u), py = alt(3000) + 40 + Math.abs(u - 0.5) * 230; return i % 3 === 1 ? <Aile key={i} x={px} y={py} s={0.55} /> : <Pino key={i} x={px} y={py} s={0.55} c={i % 2 ? HY.pino2 : HY.pino} />; })}

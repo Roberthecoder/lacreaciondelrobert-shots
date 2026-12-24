@@ -213,7 +213,7 @@ function KombuchaShot() {
       <Escena T={T} a={K.G} b={K.Le} zoom={0.04}>
         <FondoLunares color={T < K.Te - 0.2 ? KC.yellow : KC.orange} />
         {fsvg(<>
-          <rect x={0} y={1288} width={KW} height={800} fill="#3a2a20" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1288} width={1680} height={1112} fill="#3a2a20" stroke={KC.ink} strokeWidth={8} />
           <g transform="translate(540 1300) scale(1.3) translate(-380 -1200)">
           <Frasco T={T} x={380} y={1200} s={1.05} subeMax={220} te={T < K.Te ? 0.75 : 0.45 + 0.4 * kprog(T, K.Te + 0.3, K.Le)} alza={alza0} capas={2} />
           {T > K.Te - 0.2 && <g transform={`translate(${klerp(300, 330, kprog(T, K.Te, K.Te + 0.6))} ${klerp(200, 740, kprog(T, K.Te - 0.1, K.Te + 0.6, kEase.sale))})`}>
@@ -280,7 +280,7 @@ function KombuchaShot() {
       <Escena T={T} a={malla} b={K.An} zoom={0.04}>
         <FondoLunares color={T < K.P - 0.2 ? KC.mint : KC.lilac} />
         {fsvg(<>
-          <rect x={0} y={1288} width={KW} height={800} fill="#3a2a20" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1288} width={1680} height={1112} fill="#3a2a20" stroke={KC.ink} strokeWidth={8} />
           <g transform="translate(540 1300) scale(1.3) translate(-380 -1200)">
           <Frasco T={T} x={380} y={1200} s={1.05} te={0.8} capa={0.3 + 0.7 * kprog(T, malla, K.P)} capas={2 + Math.round(3 * kprog(T, malla, K.P))} />
           {T > K.P - 0.2 && <Interrogacion T={T} x={300} y={760} tam={420} />}
@@ -321,7 +321,7 @@ function KombuchaShot() {
       <Escena T={T} a={K.C} b={FIN} zoom={0.04}>
         <FondoLunares color={KC.yellow} />
         {fsvg(<>
-          <rect x={0} y={1288} width={KW} height={800} fill="#3a2a20" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1288} width={1680} height={1112} fill="#3a2a20" stroke={KC.ink} strokeWidth={8} />
           <g transform="translate(540 1300) scale(1.3) translate(-380 -1200)">
           <Frasco T={T} x={380} y={1200} s={1.05} te={0.8} capa={1} capas={5} alza={kprog(T, K.C + 0.1, K.C + 1.1)} />
           {(() => { const p = kprog(T, K.C + 1.0, K.C + 1.6, kEase.sale); if (p <= 0) return null; const cx = 380, cy = 500, r = 170 * p;

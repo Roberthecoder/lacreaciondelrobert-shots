@@ -127,7 +127,7 @@ function PastoShot() {
         <FondoLunares color={KC.cyan} />
         {fsvg(<>
           <g transform="translate(540 1000) scale(1.25) translate(-540 -960)">
-          <path d="M -20 820 Q 200 700 420 780 Q 640 860 860 740 Q 980 690 1100 720 L 1100 1500 L -20 1500 Z" fill="#7d6c4e" stroke={KC.ink} strokeWidth={8} />
+          <path d="M -20 820 Q 200 700 420 780 Q 640 860 860 740 Q 980 690 1100 720 L 1100 2400 L -20 2400 Z" fill="#7d6c4e" stroke={KC.ink} strokeWidth={8} />
           {[[300, 960, 150], [760, 1010, 120]].map(([a, b, r], i) => <g key={i}>
             <ellipse cx={a} cy={b} rx={r + 26} ry={(r + 26) * 0.32} fill={KC.orange} stroke={KC.ink} strokeWidth={6} />
             <ellipse cx={a} cy={b} rx={r} ry={r * 0.32} fill="#3fd1e0" stroke={KC.ink} strokeWidth={5} />

@@ -216,7 +216,7 @@ function QuerosenoShot() {
       <Escena T={T} a={K.Ga} b={K.C} zoom={0.03}>
         <FondoLunares color={KC.cyan} />
         {fsvg(<>
-          <rect x={0} y={1560} width={KW} height={400} fill="#343a46" />
+          <rect x={-300} y={1560} width={1680} height={840} fill="#343a46" />
           <rect x={470} y={1560} width={140} height={400} fill="#3c434b" />
           {Array.from({ length: 5 }, (_, i) => <rect key={i} x={532} y={1580 + i * 70} width={16} height={40} fill="#fff" />)}
           {/* pase de belleza: el avión está desde el inicio (atenuado bajo el número) y es más grande */}

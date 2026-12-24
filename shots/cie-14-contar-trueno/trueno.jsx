@@ -46,8 +46,8 @@ function Tormenta({ T, rayos = [], persona = true }) {
     {[[180, 330, 1.5], [560, 260, 1.8], [930, 360, 1.4], [360, 470, 1.2], [780, 500, 1.3]].map(([x, y, s], i) =>
       <Nube key={i} x={x + Math.sin(T * 0.3 + i) * 14} y={y} s={s} color={fl > 0.25 ? '#6b75a0' : TR_NUBE} borde="#121628" />)}
     <defs><linearGradient id="trSuelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#24384f" /><stop offset="1" stopColor="#0d1622" /></linearGradient></defs>
-    <path d="M 0 1470 Q 260 1390 540 1460 T 1080 1440 L 1080 1920 L 0 1920 Z" fill="url(#trSuelo)" stroke={KC.ink} strokeWidth={8} />
-    <path d="M 0 1560 Q 300 1510 620 1560 T 1080 1550 L 1080 1920 L 0 1920 Z" fill="#1d3346" opacity={0.7} />
+    <path d="M 0 1470 Q 260 1390 540 1460 T 1080 1440 L 1080 2400 L 0 2400 Z" fill="url(#trSuelo)" stroke={KC.ink} strokeWidth={8} />
+    <path d="M 0 1560 Q 300 1510 620 1560 T 1080 1550 L 1080 2400 L 0 2400 Z" fill="#1d3346" opacity={0.7} />
     {Array.from({ length: 16 }, (_, i) => <path key={'p' + i} d={`M ${(i * 71) % 1080} ${1600 + (i * 53) % 260} l 8 -26 l 6 24`} fill="none" stroke="#3c5a74" strokeWidth={4} strokeLinecap="round" />)}
     <Casa x={850} y={1560} s={0.78} luz={1} />
     {persona && <PersonaSimple x={430} yPies={1690} alto={430} color={KC.pink} cara="o" />}

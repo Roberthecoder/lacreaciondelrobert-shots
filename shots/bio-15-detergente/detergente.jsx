@@ -139,7 +139,7 @@ function Fabrica({ T, nube = 1, tos = 0 }) {
   const R = krng(9);
   const polvo = Array.from({ length: 40 }, () => [R(), R(), 10 + R() * 30]);
   return <g>
-    <rect x={0} y={1180} width={KW} height={300} fill="#4a4758" />
+    <rect x={-300} y={1180} width={1680} height={1220} fill="#4a4758" />
     <path d="M 120 520 L 520 520 L 420 820 L 220 820 Z" fill="#9aa4ae" stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     <rect x={260} y={820} width={80} height={120} fill="#7a848e" stroke={KC.ink} strokeWidth={8} />
     <rect x={80} y={1060} width={520} height={130} rx={14} fill="#6f7a84" stroke={KC.ink} strokeWidth={9} />

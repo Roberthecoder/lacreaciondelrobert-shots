@@ -277,7 +277,7 @@ function DdtShot() {
           <Bomba x={300} y={520} s={1.0} p={kprog(T, K.D + 0.2, K.D + 1.6)} T={T} />
           <Mosco x={700 - kprog(T, K.D, K.D + 3) * 100} y={590 + Math.sin(T * 5) * 20} s={1.2} T={T} />
           <g opacity={kprog(T, K.D + 1.6, K.D + 2.1)}><MapaMexico x={60} y={700} ancho={820} conCA={false} /></g>
-          <rect x={0} y={1400} width={KW} height={520} fill="#3a2516" />
+          <rect x={-300} y={1400} width={1680} height={1000} fill="#3a2516" />
           {[[120, 1460], [330, 1580], [560, 1490], [780, 1640], [960, 1520], [240, 1700]].map(([mx, my], i) =>
             <g key={i} opacity={kprog(T, K.D + 2.8 + i * 0.1, K.D + 3.1 + i * 0.1)}><Ddt x={mx} y={my} s={0.4} color={KC.yellow} fill="rgba(0,0,0,.25)" T={T + i} /></g>)}
         </>)}

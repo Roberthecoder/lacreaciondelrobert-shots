@@ -47,7 +47,7 @@ function MundoTenis({ T, tt, vapor = 0 }) {
   const sale = kprog(tt, -0.45, 0.9, kEase.sale), rasga = kprog(tt, 1.2, 1.5, kEase.sale);
   const sx = klerp(500, 380, sale), sy = klerp(1020, 760, sale), rot = klerp(-30, -8, sale) + Math.sin(T * 2) * 2;
   return <g>
-    <rect x={0} y={1160} width={KW} height={760} fill="rgba(22,18,15,.12)" />
+    <rect x={-300} y={1160} width={1680} height={1240} fill="rgba(22,18,15,.12)" />
     <Tenis x={720} y={1150} s={0.95} />
     {tt > 1.5 && BOLITAS.map((b, i) => { const t = tt - 1.5 - b.d; if (t < 0) return null; const p = Math.min(1, t / 0.7);
       return <Bolita key={i} x={sx + 60 + b.dx * p} y={kCae(t, 640, b.piso)} r={b.r} />; })}

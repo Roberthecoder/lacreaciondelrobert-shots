@@ -17,6 +17,7 @@ function Cuerpo({ x = 0, y = 0, s = 1, uid = 'c', dentro = 0, baja = 0, cierra =
   const diaf = `M -262 175 Q 0 ${ctrl} 262 175`;
   const sorpresa = boca > 0.3;
   return <g transform={`translate(${x} ${y - salto}) scale(${s})`}>
+    {[-115, 115].map((zx) => <path key={zx} d={`M ${zx - 88} 968 L ${zx - 88} 910 Q ${zx} 868 ${zx + 88} 910 L ${zx + 88} 968 Q ${zx + 88} 984 ${zx + 70} 984 L ${zx - 70} 984 Q ${zx - 88} 984 ${zx - 88} 968 Z`} fill="#eef1f7" stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />)}
     <rect x={-215} y={280} width={200} height={640} rx={40} fill="#3a3f5c" stroke={KC.ink} strokeWidth={9} />
     <rect x={15} y={280} width={200} height={640} rx={40} fill="#3a3f5c" stroke={KC.ink} strokeWidth={9} />
     <g transform="rotate(6 -279 -215)"><rect x={-318} y={-235} width={78} height={470} rx={39} fill={camisa} stroke={KC.ink} strokeWidth={9} /></g>

@@ -175,7 +175,7 @@ function Antiacido() {
       <Escena T={T} a={K.P} b={K.Ag} fondo="#14301f">
         <SvgCapa>
           <defs><GradAcido id="acg1" /></defs>
-          <path d={`M -60 ${850 + Math.sin(T * 3) * 10} Q 270 ${830 - Math.sin(T * 3) * 10} 540 ${850} T 1140 ${845} L 1140 2000 L -60 2000 Z`} fill="url(#acg1)" opacity={0.92} />
+          <path d={`M -60 ${850 + Math.sin(T * 3) * 10} Q 270 ${830 - Math.sin(T * 3) * 10} 540 ${850} T 1140 ${845} L 1140 2400 L -60 2400 Z`} fill="url(#acg1)" opacity={0.92} />
           <g transform={`translate(${540 + Math.sin(T * 2) * 30} ${klerp(330, 890, kprog(T, K.P - 0.2, K.P + 1.2, kEase.sale)) + Math.sin(T * 3) * 6}) rotate(${-20 + Math.sin(T * 2) * 8}) scale(2.2)`}>
             <rect x={-80} y={-34} width={160} height={68} rx={34} fill="#d9dde3" stroke={KC.ink} strokeWidth={5} />
             <circle cx={40} cy={0} r={12} fill={KC.red} opacity={0.5 + 0.5 * Math.sin(T * 10)} />
