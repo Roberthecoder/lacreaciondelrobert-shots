@@ -159,7 +159,7 @@ function Radiactivo() {
         <Etq T={T} at={1.2} until={K.Potasio - 0.3} x={SX + 255} y={920} texto="tú" lado="der" color={KC.texto} tam={40} />
       </Escena>
       {/* contador del gancho: fuera de la Escena para que la cámara (que entra 20 %) no lo saque del cuadro ni lo encime a la silueta */}
-      {T < K.Potasio + 0.3 && <div style={{ position:'absolute', left:0, right:0, top:180, zIndex:41, textAlign:'center', opacity:1 - kprog(T, K.Potasio - 0.3, K.Potasio + 0.2) }}>
+      {T < K.Potasio + 0.3 && <div style={{ position:'absolute', left:0, right:0, top:262, zIndex:41, textAlign:'center', opacity:1 - kprog(T, K.Potasio - 0.3, K.Potasio + 0.2) }}>
         <div style={{ font:`700 32px ${KF.mono}`, color:KC.texto, textShadow:KSOMBRA }}>en ti desde que empezó el video (adulto)</div>
         <div style={{ display:'inline-block', marginTop:8, font:`700 70px ${KF.mono}`, color:RA_CHISPA, background:'rgba(14,15,18,.82)', border:`5px solid ${RA_CHISPA}`, borderRadius:20, padding:'0 30px' }}>{kformato(cuenta)}</div>
       </div>}
