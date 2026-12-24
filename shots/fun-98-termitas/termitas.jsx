@@ -167,7 +167,7 @@ function Persona({ x, y, s = 1, color = KC.coral, piel = '#7a4a2e', T = 0, fase 
   const m = Math.sin(T * 2 + fase) * 2;
   return <g transform={`translate(${x} ${y + m}) scale(${s})`}>
     <path d="M -46 0 L -40 -120 Q 0 -160 40 -120 L 46 0 Z" fill={color} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
-    <circle cx={0} cy={-170} r={38} fill={piel} stroke={KC.ink} strokeWidth={6} />
+    <window.CineCara cx={0} cy={-170} r={36} piel={piel} seed={4} gesto="normal" />
     <path d="M -14 -168 L -14 -160 M 14 -168 L 14 -160" stroke={KC.ink} strokeWidth={5} strokeLinecap="round" />
     <path d="M -12 -146 Q 0 -138 12 -146" stroke={KC.ink} strokeWidth={4} fill="none" strokeLinecap="round" />
   </g>;

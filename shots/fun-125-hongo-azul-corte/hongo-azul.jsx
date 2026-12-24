@@ -93,11 +93,7 @@ function Navaja({ p, x0, y0, x1, y1 }) {
 // Dedo que llega desde la derecha y toca en (x, y). p 0..1 (llega), sale 0..1.
 function Dedo({ x, y, p = 1, sale = 0 }) {
   const dx = (1 - kEase.sale(p)) * 600 + sale * 600;
-  return <g transform={`translate(${x + dx} ${y}) rotate(-8)`}>
-    <rect x={0} y={-34} width={520} height={68} rx={34} fill="#f0b48a" stroke={KC.ink} strokeWidth={7} />
-    <path d="M 14 -24 Q 4 0 14 24 L 60 24 Q 70 0 60 -24 Z" fill="#fde3d2" stroke={KC.ink} strokeWidth={4} />
-    <path d="M 140 -30 Q 150 0 140 30 M 260 -30 Q 270 0 260 30" stroke="#c98a62" strokeWidth={4} fill="none" />
-  </g>;
+  return <g transform={`translate(${x + dx} ${y}) rotate(-8)`}><window.CineMano x={268} y={-54} s={1.1} rot={-90} pose="senala" piel="#f0b48a" brazo={440} manga="#2f5bd8" /></g>;
 }
 
 // Superficie de poros vista desde abajo.

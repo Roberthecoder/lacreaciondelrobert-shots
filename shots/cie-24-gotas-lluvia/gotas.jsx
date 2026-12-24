@@ -242,7 +242,7 @@ function Gotas() {
             const x = x0 + Math.cos(an) * sp * Math.min(dt, 1.2) * 0.8, y = y0 + Math.sin(an) * sp * Math.min(dt, 1.2) * 0.8 + 260 * dt * dt;
             const yy = ((y - 300) % 1000 + 1000) % 1000 + 300;
             return <Gota key={i} x={x} y={dt < 1.4 ? y : yy} r={r0 * klerp(1.4, 1, kprog(dt, 0, 0.3))} grosor={6} brillo={r0 > 26} />; })}
-          <Onomato T={T} at={RB} dur={1.3} x={740} y={600} texto="¡PLOP!" tam={170} color={KC.yellow} />
+          <Onomato T={T} at={RB} dur={1.3} x={600} y={600} texto="¡PLOP!" tam={150} color={KC.yellow} />
         </g></Lienzo>
         <Chip T={T} at={RB + 2.0} until={K.Lagrima - 0.1} texto="gotitas: a caer otra vez" x={540} y={400} tam={40} borde={KC.cyan} />
       </Escena>

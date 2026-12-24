@@ -75,7 +75,7 @@ function Globo({ x, y, r = 300, T, p = 1 }) {
 }
 function Silueta({ x, y, s = 1, p = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-330} r={80} fill={AU.piel} stroke={KC.ink} strokeWidth={8} />
+    <window.CineCara cx={0} cy={-330} r={76} piel={AU.piel} seed={2} gesto="triste" />
     <path d="M -130 -230 L 130 -230 L 220 40 L 170 60 L 110 -120 L 110 120 L 140 420 L 50 420 L 0 160 L -50 420 L -140 420 L -110 120 L -110 -120 L -170 60 L -220 40 Z" fill="#8fb6ff" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     {[[-115, -170], [115, -170], [0, 140]].map(([a, b], i) => { const on = kclamp(p * 3 - i, 0, 1); return on > 0 ? <g key={i} opacity={on}>
       <circle cx={a} cy={b} r={44} fill="none" stroke={KC.gold2} strokeWidth={8} strokeDasharray="12 8" /><circle cx={a} cy={b} r={10} fill={AU.lev2} stroke={KC.ink} strokeWidth={3} /></g> : null; })}

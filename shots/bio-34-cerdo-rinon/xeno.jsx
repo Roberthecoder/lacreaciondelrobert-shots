@@ -60,7 +60,7 @@ function Charola({ x, y, s = 1 }) {
 /* ---------- silueta de persona (de frente); los riñones van en la espalda baja ---------- */
 function Persona({ x, y, s = 1, color = '#f1b48f', o = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
-    <circle cx={0} cy={-330} r={95} fill={color} stroke={KC.ink} strokeWidth={10} />
+    <window.CineCara cx={0} cy={-330} r={91} piel={color} seed={1} gesto="normal" />
     <path d="M -170 -200 Q 0 -250 170 -200 L 200 140 Q 0 180 -200 140 Z" fill={color} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     <path d="M -170 -190 L -250 120" stroke={KC.ink} strokeWidth={60} strokeLinecap="round" /><path d="M -170 -190 L -250 120" stroke={color} strokeWidth={44} strokeLinecap="round" />
     <path d="M 170 -190 L 250 120" stroke={KC.ink} strokeWidth={60} strokeLinecap="round" /><path d="M 170 -190 L 250 120" stroke={color} strokeWidth={44} strokeLinecap="round" />

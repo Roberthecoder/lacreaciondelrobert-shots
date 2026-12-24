@@ -261,7 +261,7 @@ function Persona({ T, x, y, s = 1, color = KC.teal, seed = 1, carga = true }) {
     <rect x={-32} y={-196} width={64} height={122} rx={27} fill="url(#persTes)" />{/* belleza: volumen del cuerpo */}
     {carga ? <><line x1={-26} y1={-180} x2={-20} y2={-250} stroke={KC.ink} strokeWidth={14} strokeLinecap="round" /><line x1={26} y1={-180} x2={22} y2={-250} stroke={KC.ink} strokeWidth={14} strokeLinecap="round" /></>
       : <><line x1={-28} y1={-180} x2={-46} y2={-110} stroke={KC.ink} strokeWidth={14} strokeLinecap="round" /><line x1={28} y1={-180} x2={46} y2={-110} stroke={KC.ink} strokeWidth={14} strokeLinecap="round" /></>}
-    <circle cx={0} cy={-232} r={30} fill="#8a5a3a" stroke={KC.ink} strokeWidth={6} />
+    <window.CineCara cx={0} cy={-232} r={28} piel="#8a5a3a" seed={2} gesto="sonrie" largo />
     <path d="M -30 -240 Q 0 -275 30 -240 Q 0 -252 -30 -240 Z" fill="#1b1410" />
   </g>;
 }

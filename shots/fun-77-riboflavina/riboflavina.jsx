@@ -98,7 +98,7 @@ function Cuerpo({ x, y, T, p1 = 0, p2 = 0, p3 = 0 }) {
       <radialGradient id="rbCara" cx=".38" cy=".32" r=".75"><stop offset="0" stopColor="#ffe8dc" /><stop offset=".6" stopColor="#ebbfa9" /><stop offset="1" stopColor="#b07c68" /></radialGradient>
     </defs>
     <ellipse cx={10} cy={342} rx={200} ry={20} fill="#000" opacity=".3" />
-    <circle cx={0} cy={-470} r={92} fill="url(#rbCara)" stroke={KC.ink} strokeWidth={8} />
+    <window.CineCara cx={0} cy={-470} r={88} seed={1} gesto="normal" />
     <path d="M -150 -350 Q -170 -360 -190 -320 L -230 40 Q -232 70 -200 70 L -170 70 L -150 -150 L -140 330 L -40 330 L 0 20 L 40 330 L 140 330 L 150 -150 L 170 70 L 200 70 Q 232 70 230 40 L 190 -320 Q 170 -360 150 -350 Z" fill="url(#rbPiel)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     {/* intestino (tubo enrollado) */}
     <path d="M -70 -40 Q -90 -90 -40 -90 L 50 -90 Q 90 -90 80 -50 Q 70 -10 20 -20 Q -30 -30 -40 0 Q -50 30 0 30 L 60 30" stroke="#e89a8a" strokeWidth={26} fill="none" strokeLinecap="round" />

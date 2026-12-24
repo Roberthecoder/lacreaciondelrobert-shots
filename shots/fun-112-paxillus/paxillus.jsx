@@ -82,11 +82,7 @@ function Hojarasca({ y }) {
 // Dedo que toca (entra por la derecha).
 function Dedo({ x, y, p = 1 }) {
   const dx = klerp(500, 0, p);
-  return <g transform={`translate(${x + dx} ${y}) rotate(-18)`}>
-    <rect x={0} y={-38} width={420} height={76} rx={38} fill={PX.piel} stroke={KC.ink} strokeWidth={7} />
-    <path d="M 14 -26 Q 40 -30 58 -18 L 58 18 Q 40 30 14 26 Q 4 0 14 -26 Z" fill="#f8dccb" stroke={KC.ink} strokeWidth={4} />
-    <line x1={140} y1={-30} x2={140} y2={30} stroke="#c99a78" strokeWidth={4} />
-  </g>;
+  return <g transform={`translate(${x + dx} ${y}) rotate(-18)`}><window.CineMano x={268} y={-54} s={1.1} rot={-90} pose="senala" piel={PX.piel} brazo={420} manga="#2f5bd8" /></g>;
 }
 // Mapa esquemático de Europa con un punto en Europa central.
 function MapaEuropa({ x, y, s = 1, punto = 1 }) {
@@ -247,7 +243,7 @@ function PaxillusShot() {
         <FondoLunares color={KC.coral} />
         {fsvg(<>
           <Estomago T={T} x={520} y={960} s={1.7} irrita={kprog(T, K.Cr + 0.3, K.Cr + 1.2)} />
-          <rect x={0} y={0} width={KW} height={KH} fill={cineMix(KC.dark, CINE.fondo, 0.55)} opacity={0.7 * kprog(T, K.Cr + 1.9, K.Cr + 2.5)} />
+          <rect x={0} y={0} width={KW} height={KH} fill="#070a14" opacity={0.7 * kprog(T, K.Cr + 1.9, K.Cr + 2.5)} />
           {T > K.Cr + 2.1 && <text x={520} y={1160} textAnchor="middle" style={{ font:`400 ${520 * kprog(T, K.Cr + 2.1, K.Cr + 2.5, kEase.rebote)}px ${KF.titulo}` }} fill={KC.red} stroke={KC.ink} strokeWidth={10}>!</text>}
         </>)}
       </Escena>

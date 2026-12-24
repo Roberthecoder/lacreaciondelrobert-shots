@@ -108,10 +108,7 @@ function TierraMojada({ T, x, y, w = 360 }) {
 }
 // Mano esquemática (palma de frente, pulgar a un lado). espejo = mano izquierda.
 function Mano({ x, y, s = 1, espejo = false, color = '#f2c9a0' }) {
-  return <g transform={`translate(${x} ${y}) scale(${espejo ? -s : s} ${s})`}>
-    <path d="M -60 80 L -60 -40 Q -60 -60 -44 -60 Q -30 -60 -30 -40 L -30 -110 Q -30 -128 -14 -128 Q 2 -128 2 -110 L 2 -126 Q 2 -144 18 -144 Q 34 -144 34 -126 L 34 -110 Q 34 -126 50 -126 Q 66 -126 66 -108 L 66 -90 Q 66 -104 80 -104 Q 96 -104 96 -86 L 96 20 Q 96 60 70 90 L 70 120 L -40 120 L -40 100 Q -60 90 -60 80 Z" fill={color} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
-    <path d="M -60 -10 Q -110 -40 -112 -70 Q -110 -92 -88 -86 Q -60 -60 -50 -40" fill={color} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
-  </g>;
+  return <g transform={`translate(${x} ${y}) scale(${espejo ? -s : s} ${s})`}><window.CineMano x={0} y={90} s={0.75} pose="abierta" piel={color} brazo={40} /></g>;
 }
 // Moho (pelusa) y pasto (iconos de olor).
 function Moho({ x, y, s = 1 }) {

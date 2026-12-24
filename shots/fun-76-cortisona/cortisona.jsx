@@ -95,7 +95,7 @@ function Cuerpo({ x, y, s = 1, brillo = 0, T = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <defs><radialGradient id="cxCuerpo" cx=".35" cy=".3" r=".85"><stop offset="0" stopColor="#ffe8da" /><stop offset=".55" stopColor="#f6c9ad" /><stop offset="1" stopColor="#cf9677" /></radialGradient></defs>
     <ellipse cx={0} cy={330} rx={200} ry={26} fill="#000" opacity=".3" />
-    <circle cx={0} cy={-470} r={78} fill="url(#cxCuerpo)" stroke={KC.ink} strokeWidth={8} />
+    <window.CineCara cx={0} cy={-470} r={74} seed={1} gesto="normal" />
     <path d="M -150 -360 Q -175 -100 -120 140 L -60 140 L -40 300 L 40 300 L 60 140 L 120 140 Q 175 -100 150 -360 Q 0 -400 -150 -360 Z" fill="url(#cxCuerpo)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     {[-1, 1].map((sd) => <g key={sd}>
       <path d={`M ${sd * 50} -80 Q ${sd * 100} -100 ${sd * 95} -30 Q ${sd * 92} 30 ${sd * 52} 10 Q ${sd * 70} -35 ${sd * 50} -80 Z`} fill="#b5523b" stroke={KC.ink} strokeWidth={5} />

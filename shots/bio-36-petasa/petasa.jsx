@@ -161,11 +161,7 @@ function Contenedor({ x, y, s = 1 }) {
   </g>;
 }
 function Mano({ x, y, rot = 0, cierra = 0 }) {
-  return <g transform={`translate(${x} ${y}) rotate(${rot})`}>
-    <rect x={-60} y={-420} width={120} height={300} rx={50} fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
-    <path d={`M -80 -150 Q -100 ${-40 + cierra * 20} -50 ${20 - cierra * 30} L 50 ${20 - cierra * 30} Q 100 ${-40 + cierra * 20} 80 -150 Z`} fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
-    {[-40, -10, 20, 50].map((fx, i) => <path key={i} d={`M ${fx - 10} -10 Q ${fx} ${30 - cierra * 40} ${fx + 6} ${50 - cierra * 50}`} stroke={KC.ink} strokeWidth={5} fill="none" />)}
-  </g>;
+  return <g transform={`translate(${x} ${y}) rotate(${rot})`}><window.CineMano x={0} y={-190} s={0.9} rot={180} pose={cierra > 0.5 ? 'puno' : 'pinza'} piel="#f1b48f" brazo={300} manga="#2f5bd8" /></g>;
 }
 function Calendario({ T, x, y, dias, total = 42 }) {
   const n = Math.floor(kclamp(dias, 0, total));
@@ -329,7 +325,7 @@ function Petasa() {
           {Array.from({ length: 5 }, (_, i) => { const t0 = K.Di + 3.3 + i * 0.25, e = kprog(T, t0, t0 + 0.4, kEase.rebote);
             return e > 0 ? <BotellaPET key={i} x={160 + i * 190} y={1420} s={0.3 * e} nueva={1} T={T + i} etiqueta={[KC.pink, KC.orange, KC.blue, KC.red, KC.teal][i]} /> : null; })}
         </SvgCapa>
-        <Medidor T={T} at={K.Di + 0.2} until={K.Cu - 0.2} valor={(t) => 0.9 * kprog(t, K.Di + 0.3, K.Di + 3.2, kEase.suave)} etiqueta="PET partido" color={ENZ_L} y={222} />
+        <Medidor T={T} at={K.Di + 0.2} until={K.Cu - 0.2} valor={(t) => 0.9 * kprog(t, K.Di + 0.3, K.Di + 3.2, kEase.suave)} etiqueta="PET partido" color={ENZ_L} y={420} />
       </Escena>
       {/* 10 · le ganó */}
       <Escena T={T} a={K.Cu} b={K.Pl} zoom={0.04}>

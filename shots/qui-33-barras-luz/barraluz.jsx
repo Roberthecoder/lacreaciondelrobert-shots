@@ -30,12 +30,7 @@ function BarraLuz({ x, y, largo = 700, ancho = 90, rot = 0, curva = 0, luz = 0, 
 }
 // Puño que agarra la barra (esquemático). flip = mano izquierda.
 function Mano({ x, y, s = 1, flip = false, rot = 0 }) {
-  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${(flip ? -1 : 1) * s} ${s})`}>
-    <path d="M -40 60 L -30 190 L 70 190 L 80 60 Z" fill={PIEL} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    <rect x={-70} y={-80} width={160} height={150} rx={50} fill={PIEL} stroke={KC.ink} strokeWidth={9} />
-    {[-40, -5, 30].map((yy, i) => <path key={i} d={`M -60 ${yy} Q 0 ${yy - 10} 80 ${yy}`} stroke="#c98a6a" strokeWidth={6} fill="none" strokeLinecap="round" />)}
-    <path d="M -70 -20 Q -110 -60 -60 -90 Q -20 -100 0 -76" fill={PIEL} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-  </g>;
+  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${(flip ? -1 : 1) * s} ${s})`}><window.CineMano x={10} y={95} s={1} pose="puno" piel={PIEL} brazo={150} manga="#2f5bd8" /></g>;
 }
 // Átomo chico para los dibujos moleculares propios.
 function A({ x, y, e, r = 34 }) { return <Atomo x={x} y={y} r={r} color={QA[e]} letra={e} />; }
@@ -278,8 +273,7 @@ function BarraLuzShot() {
         <FondoLunares color={KC.cyan} />
         <SvgCapa>
           <g transform="translate(450 1110) scale(1.6)">
-            <path d="M -170 40 Q -190 -60 -120 -90 L 140 -90 Q 200 -60 180 40 Q 150 160 0 170 Q -150 160 -170 40 Z" fill={PIEL} stroke={KC.ink} strokeWidth={9} />
-            {[-110, -40, 30, 100].map((dx, i) => <rect key={i} x={dx - 28} y={-260 + Math.abs(i - 1.5) * 20} width={56} height={200} rx={28} fill={PIEL} stroke={KC.ink} strokeWidth={8} />)}
+            <window.CineMano x={0} y={190} s={1.5} pose="abierta" piel={PIEL} brazo={260} manga="#2f5bd8" />
             {[[-60, 20], [40, 60], [90, -20], [-10, 100]].map(([dx, dy], i) => <g key={i} opacity={kprog(T, K.Se + 0.2 + i * 0.15, K.Se + 0.5 + i * 0.15) * (1 - kprog(T, K.Se + 2.6 + i * 0.2, K.Se + 3.2 + i * 0.2))}>
               <circle cx={dx} cy={dy} r={46} fill={VERDE} opacity={0.3} /><circle cx={dx} cy={dy} r={22} fill={VERDE} stroke={KC.ink} strokeWidth={4} /></g>)}
           </g>
