@@ -254,7 +254,7 @@ function Cirugia() {
             <Vesicula x={155 + (i % 4) * 255} y={i < 4 ? 720 : 1110} s={0.88} clips={Math.min(3, c * 2)} corte={kprog(T, t0 + 0.4, t0 + 0.55)} ok={kprog(T, t0 + 0.55, t0 + 0.8)} />
           </g>; })}</>)}
       </Escena>
-      <TarjetaEstudio T={T} at={K.V + 0.2} until={K.V + 2.9} anio="2025" quien="Johns Hopkins y Stanford · SRT-H" revista="Kim, Finn, Krieger y col. · Science Robotics" y={470} />
+      <TarjetaEstudio T={T} at={K.V + 0.2} until={K.V + 2.9} anio="2025" quien="Johns Hopkins y Stanford · SRT-H" revista="Kim, Finn, Krieger y col. · Science Robotics" y={570} />
       <Chip T={T} at={K.V + 1.6} until={K.V + 2.9} texto="aprendió con ≈ 17 h de demostraciones" x={540} y={1420} tam={32} borde={KC.ink} />
       <Chip T={T} at={K.V + 3.0} until={K.Fa - 0.2} texto="8 vesículas · fuera del cuerpo" x={540} y={480} tam={30} borde={KC.ink} />
       <Chip T={T} at={K.V + 4.0} until={K.V + 7.0} texto="clips + tijera, él solo" x={540} y={1420} tam={36} borde={KC.leaf} />
