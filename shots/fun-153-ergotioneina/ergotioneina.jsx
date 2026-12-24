@@ -92,8 +92,10 @@ function EgFabrica({ x, y, s = 1, tache = 0, ok = 0 }) {
 // Silueta de persona.
 function EgPersona({ x, y, s = 1, color = '#ffd2b8' }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-300} r={62} fill={color} stroke={KC.ink} strokeWidth={8} />
-    <path d="M -95 0 L -95 -170 Q -95 -225 -40 -225 L 40 -225 Q 95 -225 95 -170 L 95 0 Z" fill="#3a55a6" stroke={KC.ink} strokeWidth={8} />
+    <rect data-cine-mano="1" x={-22} y={-296} width={44} height={50} fill={color} stroke="#10172a" strokeWidth={7} />
+    <window.CineCara cx={0} cy={-330} r={62} piel={color} seed={1} gesto="normal" />
+    {[-1, 1].map((g) => <window.CineBrazo key={g} pts={[[g * 78, -218], [g * 116, -120], [g * 100, -20]]} g={42} manga="#3f58a8" piel={color} mano="puno" flip={g > 0} />)}
+    <path data-cine-mano="1" d="M -96 0 L -92 -220 Q -88 -256 -34 -258 Q 0 -244 34 -258 Q 88 -256 92 -220 L 96 0 Z" fill="#3f58a8" stroke="#10172a" strokeWidth={7} strokeLinejoin="round" />
   </g>;
 }
 // Planta de frijol con flor (angiosperma), en maceta.
@@ -155,7 +157,8 @@ function EgCuerpo({ T, x, y, s = 1, on = [0, 0, 0, 0] }) {
   const halo = (k) => (k > 0 ? { filter:`drop-shadow(0 0 ${20 * k}px ${EG.oro})` } : null);
   const col = (k, base) => mixHex(base, EG.oro, k);
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-470} r={110} fill="#ffd2b8" stroke={KC.ink} strokeWidth={9} />
+    <window.CineCara cx={0} cy={-470} r={110} piel="#ffd2b8" seed={1} gesto="normal" />
+    {[-1, 1].map((g) => <window.CineBrazo key={g} pts={[[g * 150, -305], [g * 206, -150], [g * 196, 0]]} g={62} manga="#ffd2b8" piel="#ffd2b8" mano="puno" flip={g > 0} />)}
     <path d="M -170 0 L -170 -290 Q -170 -350 -110 -350 L 110 -350 Q 170 -350 170 -290 L 170 0 Z" fill="#ffd2b8" stroke={KC.ink} strokeWidth={9} />
     {/* ojo */}
     <g style={halo(on[3])}><ellipse cx={42} cy={-480} rx={32} ry={22} fill="#fff" stroke={KC.ink} strokeWidth={5} /><circle cx={42} cy={-480} r={13} fill={col(on[3], '#4a6a9a')} stroke={KC.ink} strokeWidth={3} /></g>
@@ -322,7 +325,7 @@ function ErgotioneinaShot() {
       <Etq T={T} at={K.G + 0.6} until={K.G + 1.8} x={60} y={960} texto="quesadilla de champiñones" tam={32} color={KC.ink} />
       <Etq T={T} at={K.N + 0.5} until={K.NF - 0.3} x={470} y={560} texto="ergotioneína" tam={52} color={KC.ink} />
       <Etq T={T} at={K.N + 1.0} until={K.NF - 0.3} x={470} y={625} texto="aminoácido con azufre (S)" tam={30} color={KC.ink} />
-      <Etq T={T} at={K.NF + 0.4} until={K.S - 0.3} x={120} y={1360} texto="tu cuerpo" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.NF + 0.4} until={K.S - 0.3} x={120} y={1410} texto="tu cuerpo" tam={30} color={KC.ink} />
       <Chip T={T} at={K.NF + 1.8} until={K.S - 0.3} texto="plantas con flor: no la fabrican" x={540} y={470} tam={28} borde={KC.ink} />
       <Etq T={T} at={K.S + 0.8} until={K.Co - 0.3} x={60} y={1280} texto="hongos" tam={32} color={KC.texto} />
       <Etq T={T} at={K.S + 1.4} until={K.Co - 0.3} x={1020} y={1280} lado="izq" texto="bacterias" tam={32} color={KC.texto} />
@@ -336,9 +339,9 @@ function ErgotioneinaShot() {
       <TarjetaEstudio T={T} at={K.R + 0.2} until={K.Te - 0.3} anio="2010" quien="U. de Kanazawa, Japón" revista="Pharm. Res., 2010" x={540} y={430} />
       <Etq T={T} at={K.R + 0.8} until={K.Te - 0.3} x={720} y={760} texto="con OCTN1" tam={24} color={KC.ink} />
       <Etq T={T} at={K.R + 1.2} until={K.Te - 0.3} x={300} y={1420} texto="sin OCTN1 → sin ergotioneína" tam={24} color={KC.ink} />
-      <Etq T={T} at={K.Te + 1.5} until={K.Po - 0.3} x={600} y={1230} texto="glóbulos rojos" tam={30} color={KC.ink} />
-      <Etq T={T} at={K.Te + 2.3} until={K.Po - 0.3} x={600} y={965} texto="hígado" tam={30} color={KC.ink} />
-      <Etq T={T} at={K.Te + 2.9} until={K.Po - 0.3} x={600} y={1120} texto="riñón" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.Te + 1.5} until={K.Po - 0.3} x={648} y={1230} texto="glóbulos rojos" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.Te + 2.3} until={K.Po - 0.3} x={648} y={965} texto="hígado" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.Te + 2.9} until={K.Po - 0.3} x={648} y={1120} texto="riñón" tam={30} color={KC.ink} />
       <Etq T={T} at={K.Te + 3.6} until={K.Po - 0.3} x={520} y={666} texto="cristalino del ojo" tam={30} color={KC.ink} />
       <Etq T={T} at={K.Po + 0.5} until={K.A - 0.3} x={60} y={560} texto="porcini · Boletus edulis" it tam={26} color={KC.ink} />
       <Etq T={T} at={K.Po + 0.8} until={K.A - 0.3} x={60} y={600} texto="champiñón · Agaricus bisporus" it tam={26} color={KC.ink} />

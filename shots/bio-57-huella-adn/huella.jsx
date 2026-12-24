@@ -33,16 +33,9 @@ function Persona({ x, y, s = 1, ropa = KC.blue, pelo = '#1d1612', mece: m = 0, s
     <ellipse cx={8} cy={10} rx={140} ry={18} fill="#000" opacity=".3" />
     <path d="M -120 0 L -110 -250 Q -100 -330 0 -335 Q 100 -330 110 -250 L 120 0 Z" fill={ropa} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     <path d="M -120 0 L -110 -250 Q -100 -330 0 -335 Q 100 -330 110 -250 L 120 0 Z" fill="url(#huRopa)" />
-    <path d="M -110 -250 Q -170 -170 -150 -60" stroke={KC.ink} strokeWidth={34} fill="none" strokeLinecap="round" />
-    <path d="M -110 -250 Q -170 -170 -150 -60" stroke={ropa} strokeWidth={20} fill="none" strokeLinecap="round" />
-    <path d="M 110 -250 Q 170 -170 150 -60" stroke={KC.ink} strokeWidth={34} fill="none" strokeLinecap="round" />
-    <path d="M 110 -250 Q 170 -170 150 -60" stroke={ropa} strokeWidth={20} fill="none" strokeLinecap="round" />
+    {[-1, 1].map((g) => <window.CineBrazo key={g} pts={[[g * 102, -262], [g * 156, -160], [g * 140, -50]]} g={50} manga={ropa} piel={PIEL} mano="puno" flip={g > 0} />)}
     <rect x={-26} y={-370} width={52} height={50} fill={PIEL} stroke={KC.ink} strokeWidth={8} />
-    <circle cx={0} cy={-445} r={88} fill={PIEL} stroke={KC.ink} strokeWidth={10} />
-    <circle cx={0} cy={-445} r={84} fill="url(#huCara)" />
-    <path d="M -88 -460 Q -80 -545 0 -540 Q 85 -545 90 -465 Q 40 -500 -88 -460 Z" fill={pelo} stroke={KC.ink} strokeWidth={6} />
-    <circle cx={-30} cy={-440} r={9} fill="#1d1612" /><circle cx={30} cy={-440} r={9} fill="#1d1612" />
-    {sonrisa && <path d="M -30 -400 Q 0 -378 30 -400" stroke="#1d1612" strokeWidth={7} fill="none" strokeLinecap="round" />}
+    <window.CineCara cx={0} cy={-445} r={88} piel={PIEL} pelo={pelo} gesto={sonrisa ? 'sonrie' : 'normal'} />
   </g>;
 }
 // Carril de un gel / película: bandas horizontales. p = 0..1 cuánto se ha revelado; resalta(i) → dorado.
