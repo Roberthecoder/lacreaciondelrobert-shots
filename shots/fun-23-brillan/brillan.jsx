@@ -365,7 +365,7 @@ function BrillanShot() {
           {/* nombres */}
           {[['ácido cafeico', A[0], A[1] + 125, K.Cf + 0.3, KC.yellow], ['hispidina', B[0], B[1] - 110, K.Cf + 2.6, KC.orange], ['luciferina', Cc[0], Cc[1] + 130, K.Lf + 1.1, LUZ], ['(3-hidroxihispidina)', Cc[0] - 40, Cc[1] - 112, K.Lf + 1.4, KC.texto]].map(([t, x, y, at, col], i) =>
             T > at && (i !== 2 && i !== 3 || T < K.Lc + 1.3) ? <text key={i} x={x} y={y} textAnchor="middle" opacity={kprog(T, at, at + 0.3)} style={{ font:`700 ${i === 3 ? 30 : 46}px ${KF.mono}` }} fill={col} stroke={KC.ink} strokeWidth={7} paintOrder="stroke">{t}</text> : null)}
-          {[['hispidina sintasa', 530, yAB - 88, K.Cf + 2.0], ['H3H', 985, 935, K.Lf + 0.5], ['luciferasa + O₂', 530, 1290, K.Lc + 0.4], ['se recicla', 225, 925, K.Lc + 2.9]].map(([t, x, y, at], i) =>
+          {[['hispidina sintasa', 470, yAB - 150, K.Cf + 2.0], ['H3H', 985, 935, K.Lf + 0.5], ['luciferasa + O₂', 530, 1290, K.Lc + 0.4], ['se recicla', 225, 925, K.Lc + 2.9]].map(([t, x, y, at], i) =>
             T > at ? <text key={i} x={x} y={y} textAnchor="middle" opacity={kprog(T, at, at + 0.3)} style={{ font:`700 30px ${KF.mono}` }} fill={i === 3 ? KC.mint : KC.cyan} stroke={KC.ink} strokeWidth={6} paintOrder="stroke">{t}</text> : null)}
         </>)}
       </Escena>

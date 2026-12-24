@@ -190,6 +190,8 @@ function Gila11() {
             <path d="M -150 1260 L -130 990 Q -120 950 -60 950 L 60 950 Q 120 950 130 990 L 150 1260 Z" fill="#ff6b5a" stroke={KC.ink} strokeWidth={8} />
             <path d="M -80 1170 q 30 -40 60 0 t 60 0 t 60 0 M -80 1210 q 30 -40 60 0 t 60 0 t 60 0" fill="none" stroke="#ffd6a8" strokeWidth={22} strokeLinecap="round" />
             <path d="M 20 1080 q 50 -20 90 0 q -10 30 -90 20 Z" fill="#e88aa6" stroke={KC.ink} strokeWidth={5} />
+            <window.CineBrazo pts={[[-112, 992], [-188, 1070], [-158, 965 + Math.sin(T * 6) * 8]]} g={44} manga="#ff6b5a" piel="#f1b48f" mano="puno" trazo={7} />
+            <window.CineBrazo pts={[[112, 992], [172, 1090], [140, 1180]]} g={44} manga="#ff6b5a" piel="#f1b48f" mano="puno" flip trazo={7} />
             <g transform={`translate(${-150} ${880 + Math.sin(T * 6) * 8}) rotate(-20)`}>
               <path d="M -60 0 A 60 60 0 0 1 60 0 Z" fill="#f2d16b" stroke={KC.ink} strokeWidth={6} /><path d="M -46 -6 q 46 -40 92 0" fill="none" stroke="#3fbf4a" strokeWidth={10} />
             </g>
