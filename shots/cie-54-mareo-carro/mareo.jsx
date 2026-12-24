@@ -38,8 +38,8 @@ function Paisaje({ T, y = 1130, vel = 260, arboles = true }) {
   const xs = [0, 1, 2, 3, 4].map((i) => ((i * 300 - T * vel) % 1500 + 1500) % 1500 - 210);
   return <g>
     {arboles && xs.map((ax, i) => <Arbol key={i} x={ax} y={y - 250} s={0.7 + 0.15 * (i % 2)} />)}
-    <rect x={-20} y={y - 70} width={KW + 40} height={190} fill="#4a4d5c" stroke={KC.ink} strokeWidth={9} />
-    {Array.from({ length: 8 }, (_, i) => { const dx = ((i * 180 - T * vel * 1.6) % 1440 + 1440) % 1440 - 180; return <rect key={i} x={dx} y={y + 18} width={100} height={16} rx={8} fill={KC.yellow} />; })}
+    <rect x={-300} y={y - 70} width={KW + 600} height={190} fill="#4a4d5c" stroke={KC.ink} strokeWidth={9} />
+    {Array.from({ length: 10 }, (_, i) => { const dx = ((i * 180 - T * vel * 1.6) % 1800 + 1800) % 1800 - 360; return <rect key={i} x={dx} y={y + 18} width={100} height={16} rx={8} fill={KC.yellow} />; })}
   </g>;
 }
 // Estómago (frijol rosa).

@@ -323,7 +323,7 @@ function FactorOcho() {
             <Virus key={i} x={vx + Math.sin(T * 1.5 + i) * 12} y={vy + Math.cos(T * 1.2 + i) * 10} r={lab ? 34 : 24} color={c} rot={T * 15 + i * 40} lab={lab} o={kprog(T, K.V + 0.5 + i * 0.25, K.V + 0.9 + i * 0.25)} />)}
         </g></FSvg>
         <Chip T={T} at={K.V + 0.3} until={K.Ci - 0.1} texto="años 80 · concentrados de plasma" y={1500} tam={34} borde={KC.texto} />
-        <Chip T={T} at={K.V + 1.2} until={K.Ci - 0.1} texto="virus: esquema, no a escala" x={340} y={1850} tam={26} mono borde="rgba(255,255,255,.4)" />
+        <Chip T={T} at={K.V + 1.2} until={K.Ci - 0.1} texto="virus: esquema, no a escala" x={340} y={1770} tam={26} mono borde="rgba(255,255,255,.4)" />
       </Escena>
 
       {/* 8 · 1987: 7 de cada 10 personas con hemofilia A analizadas en EE. UU. tenían VIH */}

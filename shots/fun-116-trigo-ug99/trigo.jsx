@@ -308,7 +308,7 @@ function TrigoShot() {
         <FondoMarca patron="oscuro" />
         <Ambiente T={T} n={20} />
         {fsvg(<>
-          <path d="M -40 1290 Q 200 1240 360 1280 L 400 1220 L 440 1280 Q 700 1240 1120 1290 L 1120 2400 L -40 2400 Z" fill="#2c4f20" stroke="#d9f0b4" strokeWidth={6} />
+          <path d="M -40 1290 Q 200 1240 360 1280 L 400 1220 L 440 1280 Q 700 1240 1120 1290 L 1500 1300 L 1500 2500 L -400 2500 L -400 1300 Z" fill="#2c4f20" stroke="#d9f0b4" strokeWidth={6} />
           {/* pase a mano: esporas 1.6× (la barra de 20 µm crece igual); atrás 3 que se lleva el viento, una por una; al frente 4, y la última también vuela */}
           {[[290, 760, 4, 256, 0], [765, 750, -6, 262, 1], [530, 770, 6, 250, 2], [150, 1010, -8, 100, -1], [400, 1000, 5, 106, -1], [650, 1012, -3, 99, 3], [920, 1004, 7, 104, -1]].map(([x0, y0, r, ped, ord], i) => {
             const vuela = ord < 0 ? 0 : kprog(T, K.E + 1.9 + ord * 0.6, K.E + 4.1 + ord * 0.6, kEase.suave);

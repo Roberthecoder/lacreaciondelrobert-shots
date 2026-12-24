@@ -11,7 +11,7 @@ function Frasco({ x, y, s = 1, nivel = 0.86, hueco = 0 }) {
     <rect x={-150} y={-380} width={300} height={380} rx={40} fill="rgba(255,255,255,.22)" stroke={KC.ink} strokeWidth={10} />
     <rect x={-130} y={-440} width={260} height={70} rx={14} fill={KC.blue} stroke={KC.ink} strokeWidth={9} />
     <rect x={-120} y={-250} width={240} height={120} rx={16} fill={KC.paper} stroke={KC.ink} strokeWidth={7} />
-    <text x={0} y={-170} textAnchor="middle" style={{ font:`400 50px ${KF.titulo}` }} fill={KC.ink}>MAYONESA</text>
+    <text x={0} y={-170} textAnchor="middle" style={{ font:`400 41px ${KF.titulo}` }} fill={KC.ink}>MAYONESA</text>
     <rect x={-128} y={-350} width={22} height={300} rx={11} fill="rgba(255,255,255,.55)" />
   </g>;
 }

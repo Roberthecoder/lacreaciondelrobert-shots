@@ -164,8 +164,8 @@ function Calle({ T, y = 1180, corre = 0 }) {
       <rect x={130} y={-h + 50} width={50} height={60} fill="#fff7d0" stroke={KC.ink} strokeWidth={4} />
       <rect x={85} y={-90} width={56} height={90} fill="#6b421c" stroke={KC.ink} strokeWidth={4} />
     </g>))}
-    <rect x={0} y={y} width={KW} height={160} fill="#3b404e" stroke={KC.ink} strokeWidth={6} />
-    {Array.from({ length: 7 }, (_, i) => <rect key={i} x={((i * 200 + off * 1.0) % 1400 + 1400) % 1400 - 160} y={y + 70} width={110} height={14} rx={7} fill="#f4efe4" />)}
+    <rect x={-300} y={y} width={KW + 600} height={1300} fill="#3b404e" stroke={KC.ink} strokeWidth={6} />
+    {Array.from({ length: 9 }, (_, i) => <rect key={i} x={((i * 200 + off * 1.0) % 1800 + 1800) % 1800 - 360} y={y + 70} width={110} height={14} rx={7} fill="#f4efe4" />)}
   </g>;
 }
 // Caja genérica de ampolletas "Delysid · uso experimental" (esquemática, sin logo real).
@@ -232,7 +232,7 @@ function LineaTiempo({ T, at, x = 120, y = 1120, w = 840 }) {
       return q > 0 ? <g key={i} transform={`translate(${cx} ${y})`}>
         <circle r={22 * q} fill={KC.gold2} stroke={KC.ink} strokeWidth={6} />
         <text y={-44} textAnchor="middle" style={{ font:`400 ${54 * q}px ${KF.titulo}` }} fill={KC.ink}>{a}</text>
-        <text y={66} textAnchor="middle" style={{ font:`700 ${22 * q}px ${KF.mono}` }} fill={KC.ink}>{b}</text>
+        <text y={i % 2 ? 118 : 66} textAnchor="middle" style={{ font:`700 ${22 * q}px ${KF.mono}` }} fill={KC.ink}>{b}</text>
       </g> : null; })}
   </g>;
 }

@@ -147,7 +147,7 @@ function Pupila() {
       {/* 2 · luz: con sol se cierra, en la oscuridad se abre */}
       <Escena T={T} a={K.Luz} b={K.Mente} zoom={0.03}>
         <FondoLunares color={KC.yellow} />
-        <div style={{ position:'absolute', left:540, top:0, width:540, height:KH, background:KC.noche, opacity:luna }}></div>
+        <div style={{ position:'absolute', left:540, top:-400, width:1000, height:KH + 800, background:KC.noche, opacity:luna }}></div>
         <Lienzo>
           <g transform={`translate(270 590) scale(${sol * 1.4})`}><SolDibujo x={0} y={0} r={80} T={T} /></g>
           <g transform={`translate(810 590) scale(${luna * 1.4})`}>

@@ -265,7 +265,7 @@ function CafeShot() {
             <Setas T={T} x={540} y={890} s={0.9} abre={klerp(1, 0.38, freno) * kprog(T, K.D + 0.6, K.D + 1.6)} gris={freno * 0.7} seed={8} />
           </g>
           <Sello T={T} at={K.D + 0.15} x={150} y={560} texto="DATO" color="#118a3a" r={90} rot={8} />
-          <g transform="translate(0 290)">
+          <g transform="translate(0 350)">
             <rect x={120} y={1110} width={840} height={38} rx={19} fill="rgba(255,255,255,.6)" stroke={KC.ink} strokeWidth={6} />
             <rect x={126} y={1116} width={(828 * frac / 0.6)} height={26} rx={13} fill={freno > 0 ? KC.red : CF.poso} />
             <line x1={120 + 840 * 0.5} y1={1094} x2={120 + 840 * 0.5} y2={1164} stroke={KC.ink} strokeWidth={6} strokeDasharray="10 6" />

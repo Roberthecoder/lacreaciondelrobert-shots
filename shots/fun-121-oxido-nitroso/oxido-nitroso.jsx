@@ -72,7 +72,7 @@ function Costal({ x, y, rot = 0, s = 1 }) {
     <path d="M -130 -200 Q -152 0 -122 170 Q 0 202 122 170 Q 152 0 130 -200 Q 0 -232 -130 -200 Z" fill={NX.costal} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
     <ellipse cx={0} cy={-205} rx={126} ry={24} fill="#d8c79f" stroke={KC.ink} strokeWidth={6} />
     <rect x={-96} y={-120} width={192} height={170} rx={14} fill="#fff" stroke={KC.ink} strokeWidth={5} />
-    <text x={0} y={-82} textAnchor="middle" style={{ font:`900 25px ${KF.texto}` }} fill={KC.ink}>FERTILIZANTE</text>
+    <text x={0} y={-82} textAnchor="middle" style={{ font:`900 21px ${KF.texto}` }} fill={KC.ink}>FERTILIZANTE</text>
     <text x={0} y={30} textAnchor="middle" style={{ font:`400 110px ${KF.titulo}` }} fill={NX.N} stroke={KC.ink} strokeWidth={3}>N</text>
   </g>;
 }

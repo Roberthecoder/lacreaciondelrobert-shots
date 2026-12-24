@@ -147,6 +147,7 @@ function Persona({ T, x, y, inhala = 0 }) {
     <path d={`M ${cab - 4} ${-H + cab - 6} L ${cab + 16} ${-H + cab + 8} L ${cab - 2} ${-H + cab + 12}`} fill="#e2b38a" stroke={KC.ink} strokeWidth={5} strokeLinejoin="round" />
     <circle cx={14} cy={-H + cab - 10} r={5} fill={KC.ink} />
     <path d={`M ${-cab} ${-H + cab - 6} Q ${-cab + 4} ${-H - 6} ${cab - 6} ${-H + 8}`} stroke="#3a2a1e" strokeWidth={16} fill="none" strokeLinecap="round" />
+    <window.CineBrazo pts={[[4, -H + cab * 2 + 50], [2, -H * 0.56], [14, -H * 0.40]]} g={26} manga="#3b4f8a" piel="#e2b38a" mano="puno" trazo={6} />
     {inhala > 0 && <circle cx={0} cy={-H + cab * 2 + 90} r={30 + Math.sin(T * 3) * 6} fill="#ffb3c7" opacity={0.35 * inhala} />}
   </g>;
 }
@@ -399,7 +400,7 @@ function EsporasLluviaShot() {
       <Chip T={T} at={K.V + 1.6} until={K.Su - 0.3} texto="bajo el sombrero: 1–2 °C más frío" x={540} y={1430} tam={32} borde={EL.frio} />
       <Chip T={T} at={K.V + 3.0} until={K.Su - 0.3} texto="sombrero: hasta 4 °C más frío" x={540} y={1506} tam={26} borde={KC.ink} />
       <Chip T={T} at={K.Su + 0.8} until={K.Ci - 0.3} texto="corre por el suelo, choca y gira" x={540} y={1440} tam={30} borde={EL.frio} />
-      <Nota T={T} at={K.Su + 1.8} until={K.Ci - 0.3} x={540} y={440} tam={24} ancho={520}>medido en setas ostra (<i>Pleurotus ostreatus</i>) y shiitake (<i>Lentinula edodes</i>), 2016</Nota>
+      <Nota T={T} at={K.Su + 1.8} until={K.Ci - 0.3} x={540} y={500} tam={24} ancho={520}>medido en setas ostra (<i>Pleurotus ostreatus</i>) y shiitake (<i>Lentinula edodes</i>), 2016</Nota>
       <Chip T={T} at={K.Ci + 0.3} until={micro - 0.3} texto="AL MICROSCOPIO · una espora" x={540} y={450} tam={30} borde={KC.cyan} mono />
       <Etq T={T} at={K.Ci + 0.7} until={micro - 0.3} x={335} y={700} lado="izq" texto="basidiospora" tam={30} color={KC.texto} />
       <Etq T={T} at={K.Ci + 1.3} until={micro - 0.3} x={405} y={1245} texto="apículo" tam={32} color={KC.yellow} lado="izq" />

@@ -12,7 +12,7 @@ const RMK = 6.06 / 6.06, REU = 2.95 / 6.06;   // agudeza bajo el agua, relativa 
 function AguaFondo({ T, y0 = 0 }) {
   return <g>
     <defs><linearGradient id="agf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={AGUA1} /><stop offset="1" stopColor={AGUA2} /></linearGradient></defs>
-    <rect x={-50} y={y0} width={KW + 100} height={KH - y0 + 50} fill="url(#agf)" />
+    {y0 === 0 && <rect x={-400} y={-600} width={KW + 800} height={620} fill={AGUA1} />}<rect x={-400} y={y0} width={KW + 800} height={KH - y0 + 50} fill="url(#agf)" />
     {[0, 1, 2, 3, 4].map((i) => { const x = 80 + i * 240 + 40 * Math.sin(T * 0.6 + i * 1.3), w = 70 + 30 * Math.sin(T * 0.9 + i);
       return <path key={i} d={`M ${x} ${y0} L ${x + w} ${y0} L ${x + w * 2.4 - 160} ${y0 + 1100} L ${x - 160} ${y0 + 1100} Z`} fill="#fff" opacity={0.09 + 0.04 * Math.sin(T * 1.3 + i)} />; })}
   </g>;
@@ -56,7 +56,7 @@ function Pez({ x, y, s = 1, color = KC.yellow, T = 0, dir = 1 }) {
 // Fondo del mar: arena, rocas, erizos, conchas, estrellas y algas. y = línea de la arena.
 function FondoMar({ T, y = 1150 }) {
   return <g>
-    <path d={`M -40 ${y} C 200 ${y - 40} 380 ${y + 20} 560 ${y - 10} S 900 ${y - 40} 1120 ${y} L 1120 ${KH + 40} L -40 ${KH + 40} Z`} fill={ARENA} stroke={KC.ink} strokeWidth={8} />
+    <path d={`M -400 ${y + 10} L -40 ${y} C 200 ${y - 40} 380 ${y + 20} 560 ${y - 10} S 900 ${y - 40} 1120 ${y} L 1480 ${y + 10} L 1480 2500 L -400 2500 Z`} fill={ARENA} stroke={KC.ink} strokeWidth={8} />
     {Array.from({ length: 22 }, (_, i) => <circle key={i} cx={(i * 211) % 1080} cy={y + 80 + (i * 97) % 600} r={5 + (i % 3) * 3} fill={ARENA2} />)}
     <path d={`M 700 ${y + 10} q 30 -110 130 -100 q 90 10 100 100 Z`} fill="#8d8aa6" stroke={KC.ink} strokeWidth={7} />
     <path d={`M 30 ${y + 5} q 20 -80 100 -80 q 80 0 90 80 Z`} fill="#7d7a96" stroke={KC.ink} strokeWidth={7} />

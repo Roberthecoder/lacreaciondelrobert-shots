@@ -156,10 +156,10 @@ function Precio({ T, x, y, p = 1 }) {
 function Filtro({ T, x, y, at }) {
   return <g transform={`translate(${x} ${y})`}>
     <rect x={-150} y={-330} width={300} height={130} rx={18} fill={PC.negro2} stroke={KC.ink} strokeWidth={8} />
-    <text x={0} y={-252} textAnchor="middle" style={{ font:`700 21px ${KF.mono}` }} fill="#e9dcc6">caldo con melanina</text>
+    <text x={0} y={-252} textAnchor="middle" textLength={190} lengthAdjust="spacingAndGlyphs" style={{ font:`700 21px ${KF.mono}` }} fill="#e9dcc6">caldo con melanina</text>
     <path d="M -170 -180 L 170 -180 L 30 -20 L 30 30 L -30 30 L -30 -20 Z" fill="rgba(255,255,255,.4)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <path d="M -130 -150 L 130 -150 L 70 -80 L -70 -80 Z" fill="#141414" />
-    <text x={0} y={-104} textAnchor="middle" style={{ font:`700 17px ${KF.mono}` }} fill="#ddd">carbón activado</text>
+    <text x={0} y={-104} textAnchor="middle" textLength={118} lengthAdjust="spacingAndGlyphs" style={{ font:`700 17px ${KF.mono}` }} fill="#ddd">carbón activado</text>
     <Goteo T={T} x={-60} y0={-200} y1={-160} cada={0.35} color={PC.negro} desde={at} r={9} />
     <Goteo T={T} x={60} y0={-200} y1={-160} cada={0.42} color={PC.negro} desde={at + 0.15} r={9} />
     <Goteo T={T} x={0} y0={40} y1={250} cada={0.4} color="#c8f2ff" desde={at + 0.5} r={13} />

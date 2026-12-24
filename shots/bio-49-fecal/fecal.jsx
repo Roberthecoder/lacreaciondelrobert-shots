@@ -37,6 +37,9 @@ function CuerpoIntestino({ T, x, y, s = 1, brillo = 0 }) {
     <circle cx={0} cy={-330} r={92} fill="#f1b48f" stroke={KC.ink} strokeWidth={10} />
     <circle cx={-30} cy={-340} r={9} fill={KC.ink} /><circle cx={30} cy={-340} r={9} fill={KC.ink} />
     <path d="M -30 -300 Q 0 -280 30 -300" stroke={KC.ink} strokeWidth={7} fill="none" strokeLinecap="round" />
+    <path d="M -34 -254 L -40 -210 L 40 -210 L 34 -254 Z" fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
+    <path d="M -90 -350 Q -86 -432 0 -430 Q 88 -432 90 -350 Q 40 -392 -90 -350 Z" fill="#3a2418" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+    {[-1, 1].map((d) => <window.CineBrazo key={d} pts={[[d * 176, -160], [d * 252, 40], [d * 236, 236]]} g={74} manga={KC.white} piel="#f1b48f" mano="puno" flip={d > 0} trazo={9} />)}
     <path d="M -190 -200 Q 0 -250 190 -200 L 210 260 Q 0 300 -210 260 Z" fill={KC.white} stroke={KC.ink} strokeWidth={10} />
     {/* colon (marco) e intestino delgado (enredo) */}
     <path d="M -120 220 L -120 20 Q -120 -20 -80 -20 L 80 -20 Q 120 -20 120 20 L 120 200 Q 100 240 40 230" fill="none" stroke={mixHex('#d98a6a', KC.gold2, brillo)} strokeWidth={36} strokeLinecap="round" />

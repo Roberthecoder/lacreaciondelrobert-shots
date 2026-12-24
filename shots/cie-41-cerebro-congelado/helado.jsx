@@ -21,8 +21,7 @@ function Helado({ x, y, s = 1, rot = 0, mordida = 0, mano = true, gotea = 0, T =
     {gotea > 0 && <path d={`M 52 36 C 50 ${50 + 40 * gotea} 66 ${50 + 40 * gotea} 64 36`} fill="#ffb3cf" stroke={KC.ink} strokeWidth={6} />}
     {mordida > 0 && <circle cx={-30} cy={-86} r={36 * mordida} fill="none" />}
     {mordida > 0 && <path d={`M ${-70} ${-60} C ${-60} ${-60 + 40 * mordida} ${-20} ${-50 + 44 * mordida} ${10} ${-90}`} fill="#ffd9e8" stroke={KC.ink} strokeWidth={7} strokeLinecap="round" />}
-    {mano && <g><ellipse cx={0} cy={150} rx={58} ry={50} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />
-      {[-24, 0, 24].map((d) => <line key={d} x1={-40} y1={150 + d} x2={-6} y2={150 + d} stroke={CPIEL2} strokeWidth={5} strokeLinecap="round" />)}</g>}
+    {mano && <window.CineMano x={-18} y={238} s={1.05} rot={12} pose="puno" piel={CPIEL} manga={KC.blue} brazo={150} anchoBrazo={88} trazo={8} />}
   </g>;
 }
 // Manga del brazo que sostiene el helado (en coordenadas de pantalla).

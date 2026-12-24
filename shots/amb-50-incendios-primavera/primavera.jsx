@@ -188,7 +188,7 @@ function PrimaveraShot() {
         <FondoLunares color={KC.paper} punto="rgba(0,0,0,.06)" />
         {svg(<><g transform="translate(0 -50)">
           <rect x={-300} y={860} width={1680} height={1540} fill="#6b4a2e" />
-          <rect x={0} y={840} width={1080} height={24} fill="#2e221c" />
+          <rect x={-300} y={840} width={1680} height={24} fill="#2e221c" />
           <ellipse cx={540} cy={846} rx={420 * kprog(T, K.E + 0.2, K.E + 1.0, kEase.sale)} ry={30} fill="none" stroke={KC.yellow} strokeWidth={6} strokeDasharray="18 12" />
           {/* raíz vieja del pino quemado */}
           <path d="M 120 1010 Q 300 960 540 990 Q 760 1020 960 970" stroke="#c49a6c" strokeWidth={22} fill="none" strokeLinecap="round" />
@@ -209,7 +209,7 @@ function PrimaveraShot() {
       <Escena T={T} a={K.At} b={K.H}>
         <FondoLunares color={KC.mint} />
         {svg(<g transform="translate(0 30)">
-          <rect x={0} y={1150} width={1080} height={110} fill="#4a3320" /><line x1={0} y1={1150} x2={1080} y2={1150} stroke={KC.ink} strokeWidth={6} />
+          <rect x={-300} y={1150} width={1680} height={1400} fill="#4a3320" /><line x1={-300} y1={1150} x2={1380} y2={1150} stroke={KC.ink} strokeWidth={6} />
           <line x1={120} y1={760} x2={960} y2={760} stroke={KC.ink} strokeWidth={5} strokeDasharray="20 14" />
           <text x={960} y={740} textAnchor="end" style={{ font:`900 32px ${KF.texto}` }} fill={KC.ink}>altura para reproducirse</text>
           <PinitoRamoso x={430} y={1150} s={2.6} T={T} brote={1 + 0.03 * Math.sin((T - K.At) * 6)} />
