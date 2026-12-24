@@ -402,7 +402,7 @@ function TermitasShot() {
           <Monticulo T={T} x={MX} y={MY} corte={kprog(T, K.Ti + 2.6, K.Ti + 3.4)} seta={setaTi} setaS={0.75} nod={0.7} />
           {(() => { const k = kprog(T, K.Ti + 3.4, K.Ti + 4.0); const W = 560 * 0.75, x0 = MX + 4 - W / 2, x1 = MX + 4 + W / 2, yy = 340; return k > 0 ? <g opacity={k}>
             <line x1={x0} y1={yy} x2={x1} y2={yy} stroke={KC.ink} strokeWidth={6} /><line x1={x0} y1={yy - 18} x2={x0} y2={yy + 18} stroke={KC.ink} strokeWidth={6} /><line x1={x1} y1={yy - 18} x2={x1} y2={yy + 18} stroke={KC.ink} strokeWidth={6} />
-            <TxtS x={MX} y={yy - 76} t="Termitomyces titanicus" tam={32} it /><TxtS x={MX} y={yy - 30} t="sombrero: 40–80 cm · hasta 1 m" tam={30} />
+            <TxtS x={MX + 60} y={yy - 72} t="Termitomyces titanicus" tam={32} it /><TxtS x={MX + 60} y={yy - 30} t="sombrero: 40–80 cm · hasta 1 m" tam={28} />
           </g> : null; })()}
           </g>
         </>)}

@@ -19,15 +19,7 @@ function HDefs() {
 function Mano({ x, y, s = 1 }) {
   const dedos = [[-120, -250, 64, 230, -8], [-40, -300, 66, 280, -3], [40, -290, 66, 270, 3], [115, -240, 60, 220, 9]];
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {dedos.map(([dx, dy, w, h, r], i) => <g key={i} transform={`rotate(${r} ${dx} ${dy + h})`}><rect x={dx - w / 2} y={dy} width={w} height={h + 40} rx={w / 2} fill={PIEL} stroke={KC.ink} strokeWidth={9} />
-      <rect x={dx - w / 2} y={dy} width={w} height={h + 40} rx={w / 2} fill="url(#hgVolL)" />
-      <path d={`M ${dx - 14} ${dy + 14} q 14 -8 28 0 l -2 26 q -12 6 -24 0 Z`} fill="#f9d6bf" stroke={PIEL2} strokeWidth={3} opacity={0.85} /></g>)}
-    <path d="M -175 -40 Q -270 -130 -300 -60 Q -310 0 -200 90" fill={PIEL} stroke={KC.ink} strokeWidth={9} />
-    <path d="M -190 -60 Q -200 160 -120 300 L 140 300 Q 210 140 175 -60 Q 0 -90 -190 -60 Z" fill={PIEL} stroke={KC.ink} strokeWidth={9} />
-    <path d="M -190 -60 Q -200 160 -120 300 L 140 300 Q 210 140 175 -60 Q 0 -90 -190 -60 Z" fill="url(#hgVol)" />
-    {[[-60, 60], [20, 110], [80, 40], [-110, 170], [60, 200]].map(([px, py], i) => <path key={'v' + i} d={`M ${px} ${py} q 20 -6 34 4`} stroke={PIEL2} strokeWidth={3} fill="none" opacity={0.45} strokeLinecap="round" />)}
-    {[-110, -35, 40, 110].map((dx, i) => <path key={i} d={`M ${dx - 18} -70 q 18 -12 36 0`} stroke={PIEL2} strokeWidth={6} fill="none" strokeLinecap="round" />)}
-    <path d="M -100 220 L -60 300 M 100 220 L 70 300" stroke={PIEL2} strokeWidth={6} />
+    <window.CineMano x={0} y={330} s={1.95} pose="abierta" piel={PIEL} brazo={60} />
   </g>;
 }
 // Gotero de suero: frasco ámbar con pipeta y bulbo. etiqueta = texto de la etiqueta.
@@ -79,18 +71,13 @@ function Gallo({ x, y, s = 1, brillo = 0, gris = 0 }) {
 function Persona({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <ellipse cx={0} cy={440} rx={210} ry={30} fill="url(#hgSombra)" />
-    <circle cx={0} cy={-330} r={95} fill="#ffd9c0" stroke={KC.ink} strokeWidth={10} />
-    <circle cx={0} cy={-330} r={95} fill="url(#hgVol)" />
-    <circle cx={-34} cy={-340} r={16} fill="#fff" stroke={KC.ink} strokeWidth={4} /><circle cx={34} cy={-340} r={16} fill="#fff" stroke={KC.ink} strokeWidth={4} />
-    <circle cx={-34} cy={-340} r={7} fill={KC.ink} /><circle cx={34} cy={-340} r={7} fill={KC.ink} />
-    <path d="M -36 -290 Q 0 -270 36 -290" stroke={KC.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
-    <path d="M -130 -220 Q 0 -250 130 -220 L 150 40 L -150 40 Z" fill={KC.blue} stroke={KC.ink} strokeWidth={10} />
-    <path d="M -130 -220 Q 0 -250 130 -220 L 150 40 L -150 40 Z" fill="url(#hgVol)" />
-    <path d="M -130 -210 Q -220 -80 -230 60" stroke="#ffd9c0" strokeWidth={56} strokeLinecap="round" fill="none" />
-    <path d="M -130 -210 Q -220 -80 -230 60" stroke={KC.ink} strokeWidth={66} strokeLinecap="round" fill="none" opacity={0} />
-    <path d="M 130 -210 Q 220 -80 230 60" stroke="#ffd9c0" strokeWidth={56} strokeLinecap="round" fill="none" />
-    <path d="M -120 40 L -100 420 M 120 40 L 100 420" stroke="#4a5590" strokeWidth={80} strokeLinecap="round" />
-    <path d="M -136 50 L -118 410 M 104 50 L 84 410" stroke="#7d89c4" strokeWidth={12} strokeLinecap="round" opacity={0.55} />
+    <path d="M -128 20 L -122 400 L -22 400 L 0 130 L 22 400 L 122 400 L 128 20 Z" fill="#4a5590" stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
+    {[-1, 1].map((d) => <path key={d} d={`M ${d * 20} 400 L ${d * 124} 400 Q ${d * 170} 412 ${d * 166} 442 L ${d * 20} 442 Z`} fill="#f4f6fb" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />)}
+    <path d="M -34 -262 L -38 -200 Q 0 -176 38 -200 L 34 -262 Z" fill="#f3c3a0" stroke="#10172a" strokeWidth={8} data-cine-mano="1" />
+    <window.CineBrazo pts={[[-112, -168], [-200, -60], [-222, 60]]} g={60} manga="#f3c3a0" piel="#f3c3a0" mano="puno" />
+    <window.CineBrazo pts={[[112, -168], [200, -60], [222, 60]]} g={60} manga="#f3c3a0" piel="#f3c3a0" mano="puno" flip />
+    <path d="M -132 44 L -128 -70 L -150 -140 Q -130 -204 -50 -214 Q 0 -186 50 -214 Q 130 -204 150 -140 L 128 -70 L 132 44 Z" fill={KC.blue} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
+    <window.CineCara cx={0} cy={-330} r={95} seed={2} piel="#f3c3a0" gesto="sonrie" />
   </g>;
 }
 // Punto que late para señalar un sitio del cuerpo.
