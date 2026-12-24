@@ -1,3 +1,4 @@
+// cine:oscurecido — fondos de este archivo ya adaptados por motor/kit/aplicar-cine.py (no volver a oscurecer)
 // Shot bio-07 · Biotecnológico #07 — "El virus que se escribió desde una secuencia".
 // Dos versiones en un mismo archivo: PolioNarradoApp (N4 + N2) y PolioDatosApp (gemelo mudo M1).
 // TONO DE BIOSEGURIDAD: el shot cuenta qué significó y qué reglas dejó. No hay método ni pasos.
@@ -52,14 +53,28 @@ function Capside({ T, x = 0, y = 0, r = 220, rot = 0, o = 1, color = '#c84b6a', 
    quieto: 0..1 — a 1 la silueta deja de moverse y se vuelve gris. */
 function RatonSilueta({ T, x = 0, y = 0, s = 1, quieto = 0 }) {
   const b = mece(T, 3, 0.8) * 7 * (1 - quieto);
-  const col = mixHex('#6f7a84', '#3a4149', quieto);
-  return <g transform={`translate(${x} ${y}) scale(${s}) rotate(${b * 0.5})`} opacity={0.9}>
-    <path d={`M 120 -16 q 70 ${10 + b * 2} 92 -42`} fill="none" stroke={col} strokeWidth={11} strokeLinecap="round" />
-    <ellipse cx={30} cy={-40} rx={104} ry={60} fill={col} />
-    <circle cx={-72} cy={-62} r={46} fill={col} />
-    <circle cx={-74} cy={-106} r={22} fill={col} />
-    <line x1={-20} y1={16} x2={-20} y2={48} stroke={col} strokeWidth={11} strokeLinecap="round" />
-    <line x1={76} y1={16} x2={76} y2={48} stroke={col} strokeWidth={11} strokeLinecap="round" />
+  const col = mixHex('#8d98a3', '#6f7983', quieto);   // modo cine: el gris quieto se sigue viendo sobre el fondo oscuro
+  const osc = mixHex('#5d6670', '#4c545c', quieto), luz = mixHex('#c3cbd3', '#9aa2aa', quieto);
+  const parp = (Math.sin(T * 1.7) > 0.97 && quieto < 0.5) ? 0.15 : 1;
+  return <g transform={`translate(${x} ${y}) scale(${s}) rotate(${b * 0.5})`}>
+    {/* belleza (2.ª pasada): degradado de luz arriba-izquierda, oreja rosada, ojo, nariz, bigotes y patitas */}
+    <defs>
+      <radialGradient id="polioRatonCuerpo" cx="38%" cy="28%" r="78%"><stop offset="0" stopColor={luz} /><stop offset=".55" stopColor={col} /><stop offset="1" stopColor={osc} /></radialGradient>
+      <radialGradient id="polioRatonOreja" cx="45%" cy="40%" r="60%"><stop offset="0" stopColor="#e6a3ad" /><stop offset="1" stopColor="#a86f79" /></radialGradient>
+    </defs>
+    <ellipse cx={30} cy={22} rx={120} ry={12} fill="#000" opacity=".35" />
+    <path d={`M 128 -14 C 175 ${-6 + b * 2}, 205 ${-30 + b}, 220 -64`} fill="none" stroke={osc} strokeWidth={10} strokeLinecap="round" />
+    <path d={`M 128 -14 C 175 ${-6 + b * 2}, 205 ${-30 + b}, 220 -64`} fill="none" stroke="#c9a0a6" strokeWidth={4} strokeLinecap="round" opacity=".55" />
+    {[-30, 6, 60, 92].map((px, i) => <ellipse key={i} cx={px} cy={16} rx={13} ry={7} fill={i % 2 ? osc : col} />)}
+    <ellipse cx={30} cy={-40} rx={108} ry={62} fill="url(#polioRatonCuerpo)" />
+    <path d="M -40 -78 Q 30 -104 110 -70" fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity=".18" />
+    <path d="M -36 -44 Q -110 -52 -128 -62 Q -112 -96 -64 -104 Q -30 -96 -20 -60 Z" fill="url(#polioRatonCuerpo)" />
+    <circle cx={-70} cy={-112} r={26} fill="url(#polioRatonCuerpo)" />
+    <circle cx={-70} cy={-112} r={15} fill="url(#polioRatonOreja)" />
+    <ellipse cx={-88} cy={-76} rx={7} ry={parp * 7} fill="#1a1d22" />
+    <circle cx={-90} cy={-79} r={2.4} fill="#fff" opacity={parp} />
+    <circle cx={-130} cy={-63} r={6} fill="#d98a96" />
+    {[[-8, -6], [0, 0], [8, 6]].map(([a, d], i) => <path key={i} d={`M -124 ${-60 + d * 0.3} q -34 ${a - 4} -58 ${a * 2 - 2}`} fill="none" stroke="#dfe5ea" strokeWidth={1.6} opacity=".55" />)}
   </g>;
 }
 
@@ -88,6 +103,17 @@ function Candado({ T, x = 0, y = 0, s = 1, cierra = 0 }) {
   </g>;
 }
 
+/* ---------- portada de la revista (escena Science y, atenuada, la crítica) ---------- */
+function PortadaScience({ T, t0 }) {
+  return <g transform={`rotate(${mece(T, 4, 0.2) * 1.4} 490 860)`}>
+    <rect x={180} y={520} width={620} height={680} rx={18} fill={KC.paper} stroke={KC.ink} strokeWidth={10} />
+    <rect x={180} y={520} width={620} height={130} rx={18} fill={KC.red} stroke={KC.ink} strokeWidth={10} />
+    <text x={490} y={618} textAnchor="middle" style={{ font:`400 94px ${KF.titulo}` }} fill={KC.paper}>Science</text>
+    <Capside T={T} x={490} y={890} r={160} rot={(T - t0) * 12} />
+    <text x={490} y={1150} textAnchor="middle" style={{ font:`700 40px ${KF.mono}` }} fill="#5a524a">9 · agosto · 2002</text>
+  </g>;
+}
+
 /* ================= VERSIÓN NARRADA ================= */
 function PolioNarrado() {
   const { T, CUES } = useComposition();
@@ -103,29 +129,33 @@ function PolioNarrado() {
       {/* 0 · GANCHO — el genoma entero dibujado en una pantalla */}
       <EscenaFundido T={T} a={K.G} b={K.E} zoom={0} fondo="#0a0d14">
         <div style={{ position:'absolute', inset:0, background:'radial-gradient(circle at 50% 46%, #141a28 0%, #080a10 76%)' }}></div>
-        <div style={{ position:'absolute', inset:0, transform:`scale(${zoomG})`, transformOrigin:'22% 36%' }}>
-          <PantallaLetras T={T} llenado={kprog(T, K.G + 0.05, K.G + 3.4, kEase.sale)} />
+        <div style={{ position:'absolute', inset:0, transform:`scale(${zoomG})`, transformOrigin:'22% 19%' }}>
+          {/* modo cine: las letras llenan el cuadro desde el segundo 0 (la cámara parte de las primeras filas, ya escritas) */}
+          <PantallaLetras T={T} llenado={0.3 + 0.7 * kprog(T, K.G + 0.05, K.G + 3.4, kEase.sale)} />
         </div>
       </EscenaFundido>
       <NumeroGigante T={T} at={K.G + 2.0} until={K.E - 0.3} valor={7500} etiqueta="LETRAS" y={1500} tam={180} color={KC.yellow} />
 
       {/* 1 · EQUIPO */}
       <EscenaFundido T={T} a={K.E} b={K.S} zoom={0.05} fondo="#0a0d14">
-        <div style={{ position:'absolute', inset:0, background:'linear-gradient(#141a28, #080a10)' }}></div>
+        <div style={{ position:'absolute', inset:0, background:'linear-gradient(#0d121f, #090e19)' }}></div>
         <Ambiente T={T} n={22} seed={7} color="rgba(120,180,255,.3)" tam={[3, 9]} />
-        <PantallaLetras T={T} llenado={1} x={240} y={560} ancho={600} alto={620} />
+        <PantallaLetras T={T} llenado={1} x={130} y={520} ancho={820} alto={850} />
       </EscenaFundido>
-      <TarjetaEstudio T={T} at={K.E + 0.3} until={K.S - 0.3} anio="2002" quien="Cello, Paul y Wimmer" revista="Stony Brook, Nueva York" y={860} />
+      <TarjetaEstudio T={T} at={K.E + 0.3} until={K.S - 0.3} anio="2002" quien="Cello, Paul y Wimmer" revista="Stony Brook, Nueva York" y={290} />
 
       {/* 2 · SECUENCIA — ya estaba publicada */}
       <EscenaFundido T={T} a={K.S} b={K.P} zoom={0.05} fondo="#0a0d14">
-        <div style={{ position:'absolute', inset:0, background:'linear-gradient(#1a2033, #080a10)' }}></div>
+        <div style={{ position:'absolute', inset:0, background:'linear-gradient(#0e1322, #090e19)' }}></div>
         <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-          <Documento T={T} x={340} y={880} w={470} h={560} titulo="secuencia" pie="ya publicada" rot={-5} />
+          {/* belleza: el documento crece (620 → 680 px) y se acerca al centro; las letras salen de él hacia la derecha */}
+          {/* belleza (2.ª pasada): el virus de la historia detrás; el documento más chico */}
+          <g opacity={0.28 + 0.12 * kprog(T, K.S + 1.4, K.S + 2.4)}><Capside T={T} x={640} y={980} r={400} rot={(T - K.S) * 8} /></g>
+          <Documento T={T} x={400} y={1010} w={520} h={640} titulo="secuencia" pie="ya publicada" rot={-5} />
           {Array.from({ length: 16 }, (_, i) => { const at = K.S + 0.6 + i * 0.09, p = kprog(T, at, at + 1.6, kEase.sale);
             if (T < at) return null; const g = krng(i * 5 + 1);
             const L = LETRAS[Math.floor(g() * 4)];
-            return <text key={i} x={klerp(380, 780 + g() * 180, p)} y={klerp(880, 560 + g() * 420, p)} opacity={p < 1 ? 1 : 0.9}
+            return <text key={i} x={klerp(400, 760 + g() * 230, p)} y={klerp(960, 620 + g() * 600, p)} opacity={p < 1 ? 1 : 0.9}
               textAnchor="middle" style={{ font:`700 ${34 + g() * 16}px ${KF.mono}` }} fill={LCOL[L]}>{L}</text>; })}
         </svg>
       </EscenaFundido>
@@ -133,20 +163,28 @@ function PolioNarrado() {
 
       {/* 3 · PEDAZOS — llegan por correo */}
       <EscenaFundido T={T} a={K.P} b={K.A} zoom={0.04} fondo="#0a0d14">
-        <div style={{ position:'absolute', inset:0, background:KC.yellow, backgroundImage:'radial-gradient(circle, rgba(255,255,255,.3) 7px, transparent 8px)', backgroundSize:'52px 52px' }}></div>
-        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-          {Array.from({ length: 10 }, (_, i) => { const at = K.P + 0.4 + i * 0.22, p = kprog(T, at, at + 1.1, kEase.rebote);
+        <div style={{ position:'absolute', inset:0, background:cineMix(KC.yellow, CINE.fondo, 0.9), backgroundImage:'radial-gradient(circle, rgba(255,255,255,.05) 7px, transparent 8px)', backgroundSize:'52px 52px' }}></div>
+        {/* belleza (2.ª pasada): el genoma, atenuado, detrás de los sobres */}
+        <div style={{ position:'absolute', inset:0, opacity:0.22 }}><PantallaLetras T={T} llenado={1} x={70} y={700} ancho={940} alto={760} /></div>
+        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0, zIndex:21 }}>
+          {Array.from({ length: 10 }, (_, i) => { const at = K.P + 0.05 + i * 0.13, p = kprog(T, at, at + 0.8, kEase.rebote);
+            // modo cine: los sobres llenan más el cuadro
             if (T < at) return null; const g = krng(i * 13 + 2);
-            const x = 170 + (i % 5) * 190, y = 880 + Math.floor(i / 5) * 230;
+            const x = 172 + (i % 5) * 184, y = 900 + Math.floor(i / 5) * 290;   // belleza: la fila completa cabe en el cuadro
             return <g key={i} transform={`translate(${x} ${klerp(y - 260, y, p)}) rotate(${(g() - 0.5) * 18}) scale(${klerp(0.4, 1, p)})`} opacity={p}>
+              <g transform="scale(1.25)">
               <rect x={-80} y={-56} width={160} height={112} rx={10} fill={KC.paper} stroke={KC.ink} strokeWidth={7} />
               <path d="M -80 -56 L 0 6 L 80 -56" fill="none" stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
               <rect x={30} y={-46} width={40} height={30} rx={5} fill={KC.cyan} stroke={KC.ink} strokeWidth={4} />
+              {[0, 1, 2, 3].map((k) => { const sal = kprog(T, at + 0.5 + k * 0.08, at + 0.9 + k * 0.08, kEase.sale);
+                return <rect key={k} x={-50 + k * 22} y={-70 - 44 * sal} width={18} height={34} rx={6} fill={LCOL[LETRAS[(i + k) % 4]]} stroke={KC.ink} strokeWidth={3} opacity={sal} />; })}
+              </g>
             </g>; })}
         </svg>
       </EscenaFundido>
       {T >= K.P && T < K.A - 0.1 && <>
-        <Contador T={T} at={K.P + 0.4} desde={0} hasta={100} dur={2.4} sufijo="+" x={540} y={470} tam={130} color={KC.yellow} />
+        {/* belleza: un solo número grande a la vez; el «100+» cede su lugar cuando llega el costo */}
+        <div style={{ position:'absolute', inset:0, zIndex:41, opacity:1 - kprog(T, K.P + 2.6, K.P + 2.95) }}><Contador T={T} at={K.P + 0.4} desde={0} hasta={100} dur={2.4} sufijo="+" x={540} y={470} tam={130} color={KC.yellow} /></div>
         <Chip T={T} at={K.P + 0.6} until={K.A - 0.3} texto="pedacitos de ADN por correo" y={610} tam={40} />
         <NumeroGigante T={T} at={K.P + 2.9} until={K.A - 0.3} valor={100000} prefijo="$" y={1480} tam={130} color={KC.mint} />
       </>}
@@ -156,12 +194,16 @@ function PolioNarrado() {
         <div style={{ position:'absolute', inset:0, background:'radial-gradient(circle at 50% 50%, #241a2a 0%, #080a10 74%)' }}></div>
         <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
           {Array.from({ length: 26 }, (_, i) => { const p = kprog(T, K.A + 0.2 + i * 0.03, K.A + 2.4, kEase.suave);
-            const th = i / 26 * Math.PI * 2 - Math.PI / 2, rr = 300;
-            const x0 = 60 + i * 38, y0 = 920, x1 = 540 + rr * Math.cos(th), y1 = 920 + rr * Math.sin(th);
-            return <rect key={i} x={klerp(x0, x1, p) - 14} y={klerp(y0, y1, p) - 26} width={28} height={52} rx={8}
+            const th = i / 26 * Math.PI * 2 - Math.PI / 2, rr = 345;   // belleza: el anillo y la cápside crecen y bajan al centro
+            const x0 = 70 + i * 37.6, y0 = 960 + Math.sin(i * 0.55 + (T - K.A) * 2) * 230, x1 = 540 + rr * Math.cos(th), y1 = 960 + rr * Math.sin(th);
+            return <rect key={i} x={klerp(x0, x1, p) - 17} y={klerp(y0, y1, p) - 42} width={34} height={84} rx={10}
               fill={LCOL[LETRAS[i % 4]]} stroke={KC.ink} strokeWidth={4} transform={`rotate(${p * (th * 180 / Math.PI + 90)} ${klerp(x0, x1, p)} ${klerp(y0, y1, p)})`} />; })}
+          {/* belleza (2.ª pasada): la columna de la tira (línea luminosa) que une los pedacitos */}
+          {(() => { const pts = Array.from({ length: 26 }, (_, i) => { const p = kprog(T, K.A + 0.2 + i * 0.03, K.A + 2.4, kEase.suave); const th = i / 26 * Math.PI * 2 - Math.PI / 2;
+              return [klerp(70 + i * 37.6, 540 + 345 * Math.cos(th), p), klerp(960 + Math.sin(i * 0.55 + (T - K.A) * 2) * 230, 960 + 345 * Math.sin(th), p)]; });
+            return <polyline points={pts.map((q) => q.join(',')).join(' ')} fill="none" stroke="#e9e4ff" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" opacity={0.35 * (1 - kprog(T, K.A + 2.2, K.A + 3.0))} style={{ filter:'drop-shadow(0 0 10px #b9a8ff)' }} />; })()}
           <g opacity={kprog(T, K.A + 2.2, K.A + 3.2)}>
-            <Capside T={T} x={540} y={920} r={290} rot={(T - K.A) * 18} />
+            <Capside T={T} x={540} y={960} r={335} rot={(T - K.A) * 18} />
           </g>
         </svg>
       </EscenaFundido>
@@ -169,9 +211,9 @@ function PolioNarrado() {
 
       {/* 5 · RATÓN — sobrio */}
       <EscenaFundido T={T} a={K.R} b={K.Q} zoom={0.04} fondo="#0a0d14">
-        <div style={{ position:'absolute', inset:0, background:'linear-gradient(#2a1418, #080a10)' }}></div>
+        <div style={{ position:'absolute', inset:0, background:'linear-gradient(#12101b, #090e19)' }}></div>
         <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-          <RatonSilueta T={T} x={540} y={930} s={2.0} quieto={kprog(T, K.R + 1.2, K.R + 2.4, kEase.suave)} />
+          <RatonSilueta T={T} x={480} y={1250} s={3.3} quieto={kprog(T, K.R + 1.2, K.R + 2.4, kEase.suave)} />{/* belleza: cabe la cola y queda al centro */}
         </svg>
       </EscenaFundido>
       <Chip T={T} at={K.R + 1.8} until={K.Q - 0.3} texto="los ratones se paralizaron" y={520} borde={KC.red} tam={44} />
@@ -180,17 +222,26 @@ function PolioNarrado() {
       <EscenaFundido T={T} a={K.Q} b={K.Po} zoom={0.06} fondo="#0a0d14">
         <div style={{ position:'absolute', inset:0, background:'radial-gradient(circle at 44% 48%, #1d2433 0%, #080a10 74%)' }}></div>
         <Ambiente T={T} n={26} seed={11} color="rgba(200,220,255,.32)" tam={[3, 9]} />
-        <div style={{ position:'absolute', left:0, right:0, top:760, textAlign:'center',
-          font:`400 340px/1 ${KF.titulo}`, color:KC.yellow, WebkitTextStroke:`10px ${KC.ink}`,
+        {/* modo cine: no es lámina; el ratón quieto y el virus armado siguen detrás de la pregunta */}
+        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0, opacity:0.55 }}>
+          {/* belleza: mismo encuadre que la escena del ratón; el virus baja junto a él */}
+          <RatonSilueta T={T} x={480} y={1260} s={3.3} quieto={1} />
+          <Capside T={T} x={800} y={880} r={190} rot={(T - K.A) * 18} />
+        </svg>
+        {/* encuadre: el signo crece y baja al centro del cuadro (antes top 760, 340 px) */}
+        <div style={{ position:'absolute', left:0, right:0, top:820, zIndex:5, textAlign:'center',
+          font:`400 560px/1 ${KF.titulo}`, color:KC.yellow, WebkitTextStroke:`10px ${KC.ink}`,
           transform:`scale(${klerp(0.7, 1, kprog(T, K.Q, K.Q + 0.6, kEase.rebote))})` }}>?</div>
       </EscenaFundido>
 
       {/* 7 · PORQUÉ — se lee y ahora también se escribe */}
       <EscenaFundido T={T} a={K.Po} b={K.Sc} zoom={0.04} fondo="#0a0d14">
-        <div style={{ position:'absolute', inset:0, background:'linear-gradient(#111a2c, #080a10)' }}></div>
-        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
+        <div style={{ position:'absolute', inset:0, background:'linear-gradient(#0c1220, #090e19)' }}></div>
+        {/* modo cine: el sujeto (el genoma en letras) sigue detrás, atenuado */}
+        <div style={{ position:'absolute', inset:0, opacity:0.3 }}><PantallaLetras T={T} llenado={1} x={70} y={460} ancho={940} alto={1000} /></div>
+        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0, zIndex:22 }}>
           {[0, 1].map((k) => { const y = 740 + k * 400, on = k === 0 ? 1 : kprog(T, K.Po + 1.8, K.Po + 2.6);
-            return <g key={k} opacity={k === 0 ? kprog(T, K.Po + 0.3, K.Po + 0.9) : on}>
+            return <g key={k} opacity={k === 0 ? kprog(T, K.Po - 0.3, K.Po + 0.2) : on}>
               <g transform={`translate(${k ? 760 : 250} ${y})`}>
                 {k === 0 ? <g><path d="M -34 -60 q 34 30 0 60 q -34 30 0 60" fill="none" stroke={KC.cyan} strokeWidth={14} strokeLinecap="round" />
                   <path d="M 34 -60 q -34 30 0 60 q 34 30 0 60" fill="none" stroke={KC.pink} strokeWidth={14} strokeLinecap="round" /></g>
@@ -211,50 +262,53 @@ function PolioNarrado() {
 
       {/* 8 · SCIENCE */}
       <EscenaFundido T={T} a={K.Sc} b={K.Cr} zoom={0.05} fondo="#0a0d14">
-        <div style={{ position:'absolute', inset:0, background:KC.lilac, backgroundImage:'radial-gradient(circle, rgba(255,255,255,.28) 7px, transparent 8px)', backgroundSize:'48px 48px' }}></div>
+        <div style={{ position:'absolute', inset:0, background:cineMix(KC.lilac, CINE.fondo, 0.9), backgroundImage:'radial-gradient(circle, rgba(255,255,255,.05) 7px, transparent 8px)', backgroundSize:'48px 48px' }}></div>
         <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-          <g transform={`rotate(${mece(T, 4, 0.2) * 1.4} 490 860)`}>
-            <rect x={180} y={520} width={620} height={680} rx={18} fill={KC.paper} stroke={KC.ink} strokeWidth={10} />
-            <rect x={180} y={520} width={620} height={130} rx={18} fill={KC.red} stroke={KC.ink} strokeWidth={10} />
-            <text x={490} y={618} textAnchor="middle" style={{ font:`400 94px ${KF.titulo}` }} fill={KC.paper}>Science</text>
-            <Capside T={T} x={490} y={890} r={160} rot={(T - K.Sc) * 12} />
-            <text x={490} y={1150} textAnchor="middle" style={{ font:`700 40px ${KF.mono}` }} fill="#5a524a">9 · agosto · 2002</text>
-          </g>
+          {/* encuadre: la portada baja al centro (antes translate(540 940) scale(1.45)) */}
+          <g transform="translate(540 1060) scale(1.38) translate(-490 -860)"><PortadaScience T={T} t0={K.Sc} /></g>
         </svg>
       </EscenaFundido>
 
       {/* 9 · CRÍTICA */}
       <EscenaFundido T={T} a={K.Cr} b={K.Re} zoom={0.04} fondo="#0a0d14">
-        <div style={{ position:'absolute', inset:0, background:KC.coral, backgroundImage:'radial-gradient(circle, rgba(255,255,255,.26) 7px, transparent 8px)', backgroundSize:'52px 52px' }}></div>
+        <div style={{ position:'absolute', inset:0, background:cineMix(KC.coral, CINE.fondo, 0.9), backgroundImage:'radial-gradient(circle, rgba(255,255,255,.05) 7px, transparent 8px)', backgroundSize:'52px 52px' }}></div>
         <Ambiente T={T} n={16} seed={23} color="rgba(255,255,255,.4)" tam={[5, 14]} vel={12} />
+        {/* modo cine: no es lámina; la portada criticada sigue en pantalla, atenuada */}
+        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0, opacity:0.5 }}>
+          <g transform="translate(540 1060) scale(1.38) translate(-490 -860)"><PortadaScience T={T} t0={K.Sc} /></g>{/* belleza: mismo encuadre que la portada de Science */}
+        </svg>
       </EscenaFundido>
-      <Chip T={T} at={K.Cr + 0.4} until={K.Re - 0.3} texto="«irresponsable»" x={400} y={560} borde={KC.red} tam={48} />
-      <Chip T={T} at={K.Cr + 1.9} until={K.Re - 0.3} texto="de eso se trataba:" x={560} y={740} borde={KC.gold} tam={44} />
-      <Chip T={T} at={K.Cr + 2.3} until={K.Re - 0.3} texto="advertir del riesgo" x={560} y={870} borde={KC.gold} tam={44} />
+      <Chip T={T} at={K.Cr + 0.4} until={K.Re - 0.3} texto="«irresponsable»" x={540} y={330} borde={KC.red} tam={48} />
+      <Chip T={T} at={K.Cr + 1.9} until={K.Re - 0.3} texto="de eso se trataba:" x={540} y={425} borde={KC.gold} tam={44} />
+      <Chip T={T} at={K.Cr + 2.3} until={K.Re - 0.3} texto="advertir del riesgo" x={540} y={500} borde={KC.gold} tam={44} />
 
-      {/* 10 · REGLAS */}
+      {/* 10 · REGLAS (encuadre: los dos documentos bajan 150 px al centro) */}}
       <EscenaFundido T={T} a={K.Re} b={K.H} zoom={0.04} fondo="#0a0d14">
-        <div style={{ position:'absolute', inset:0, background:KC.mint, backgroundImage:'radial-gradient(circle, rgba(255,255,255,.3) 7px, transparent 8px)', backgroundSize:'48px 48px' }}></div>
+        <div style={{ position:'absolute', inset:0, background:cineMix(KC.mint, CINE.fondo, 0.9), backgroundImage:'radial-gradient(circle, rgba(255,255,255,.05) 7px, transparent 8px)', backgroundSize:'48px 48px' }}></div>
         <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-          <g opacity={kprog(T, K.Re + 0.3, K.Re + 0.9)}>
-            <Documento T={T} x={320} y={790} w={400} h={470} titulo="Informe Fink" pie="2004" rot={-6}
+          {/* belleza (2.ª pasada): el virus de la historia detrás; los documentos más chicos */}
+          <g opacity={0.32}><Capside T={T} x={540} y={1030} r={430} rot={(T - K.Re) * 6} /></g>
+          <g opacity={kprog(T, K.Re + 0.02, K.Re + 0.5)}>
+            <Documento T={T} x={340} y={960} w={430} h={510} titulo="Informe Fink" pie="2004" rot={-6}
               sello="REGLAS" sellado={kprog(T, K.Re + 1.4, K.Re + 1.9, kEase.sale)} />
           </g>
-          <g opacity={kprog(T, K.Re + 1.1, K.Re + 1.7)}>
-            <Documento T={T} x={750} y={900} w={400} h={470} titulo="NSABB" pie="2004" rot={5}
+          <g opacity={kprog(T, K.Re + 0.5, K.Re + 1.1)}>
+            <Documento T={T} x={740} y={1130} w={430} h={510} titulo="NSABB" pie="2004" rot={5}
               sello="CONSEJO" sellado={kprog(T, K.Re + 2.6, K.Re + 3.1, kEase.sale)} />
           </g>
         </svg>
         <Chip T={T} at={K.Re + 3.4} until={K.H - 0.3} texto="bioseguridad" y={430} borde={KC.mint} tam={46} />
       </EscenaFundido>
 
-      {/* 11 · HOY — se revisa el pedido y el cliente */}
+      {/* 11 · HOY — se revisa el pedido y el cliente (encuadre: documento y lupa bajan 170 px al centro) */}}
       <EscenaFundido T={T} a={K.H} b={K.C} zoom={0.04} fondo="#0a0d14">
-        <div style={{ position:'absolute', inset:0, background:KC.cyan, backgroundImage:'radial-gradient(circle, rgba(255,255,255,.3) 7px, transparent 8px)', backgroundSize:'48px 48px' }}></div>
-        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-          <Documento T={T} x={470} y={830} w={460} h={540} titulo="pedido de ADN" pie="¿qué? · ¿quién?" rot={-3}
+        <div style={{ position:'absolute', inset:0, background:cineMix(KC.cyan, CINE.fondo, 0.9), backgroundImage:'radial-gradient(circle, rgba(255,255,255,.05) 7px, transparent 8px)', backgroundSize:'48px 48px' }}></div>
+        {/* belleza (2.ª pasada): la secuencia (lo que se pide) atenuada detrás */}
+        <div style={{ position:'absolute', inset:0, opacity:0.26 }}><PantallaLetras T={T} llenado={1} x={70} y={560} ancho={940} alto={960} /></div>
+        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0, zIndex:21 }}>
+          <Documento T={T} x={440} y={1060} w={500} h={600} titulo="pedido de ADN" pie="¿qué? · ¿quién?" rot={-3}
             sello="REVISADO" sellado={kprog(T, K.H + 2.2, K.H + 2.8, kEase.sale)} />
-          <g transform={`translate(${790 + Math.sin((T - K.H) * 1.5) * 60} ${730 + Math.cos((T - K.H) * 1.2) * 50})`} opacity={kprog(T, K.H + 0.4, K.H + 1.0)}>
+          <g transform={`translate(${840 + Math.sin((T - K.H) * 1.5) * 60} ${890 + Math.cos((T - K.H) * 1.2) * 50}) scale(1.3)`} opacity={kprog(T, K.H + 0.4, K.H + 1.0)}>
             <circle r={96} fill="rgba(0,210,255,.1)" stroke={KC.cyan} strokeWidth={12} />
             <line x1={68} y1={68} x2={150} y2={150} stroke={KC.cyan} strokeWidth={20} strokeLinecap="round" />
           </g>
@@ -264,10 +318,10 @@ function PolioNarrado() {
       {/* 12 · CIERRE — la misma pantalla, ahora con candado */}
       <EscenaFundido T={T} a={K.C} b={FIN} zoom={0.03} fondo="#0a0d14">
         <div style={{ position:'absolute', inset:0, background:'radial-gradient(circle at 50% 44%, #141a28 0%, #080a10 76%)' }}></div>
-        <PantallaLetras T={T} llenado={1} x={160} y={400} ancho={760} alto={760} brillo={kprog(T, K.C + 0.4, K.C + 1.2)} />
-        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
+        <PantallaLetras T={T} llenado={1} x={100} y={420} ancho={880} alto={900} brillo={kprog(T, K.C + 0.4, K.C + 1.2)} />
+        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0, zIndex:21 }}>
           <g opacity={kprog(T, K.C + 1.4, K.C + 2.0)} style={{ filter:'drop-shadow(0 0 40px rgba(0,0,0,.85))' }}>
-            <Candado T={T} x={540} y={790} s={2.1} cierra={kprog(T, K.C + 1.8, K.C + 2.6, kEase.sale)} />
+            <Candado T={T} x={540} y={900} s={2.7} cierra={kprog(T, K.C + 1.8, K.C + 2.6, kEase.sale)} />
           </g>
         </svg>
       </EscenaFundido>

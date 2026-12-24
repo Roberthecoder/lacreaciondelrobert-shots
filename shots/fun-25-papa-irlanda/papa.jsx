@@ -1,3 +1,4 @@
+// cine:oscurecido — fondos de este archivo ya adaptados por motor/kit/aplicar-cine.py (no volver a oscurecer)
 // Shot Fungi Mati #25 · Ese hongo de la papa no es un hongo: Phytophthora infestans — NARRADO (N1 Por dentro, gancho 1 "Esto no es X: es Y").
 // Guion y fuentes: guion.md · verificacion.md. El dibujo es esquemático.
 
@@ -5,9 +6,21 @@ const PI_C = { papa:'#c99a5b', papa2:'#a87a40', podrido:'#5a3424', hoja:'#4caf50
   jito:'#e8342a', jito2:'#b8231c', vidrio:'rgba(215,240,255,.28)', vidrioB:'#cfeaff', zoo:'#f3e6c4', alga:'#8a6a2a', alga2:'#b58d3c', diato:'#e0b84a' };
 
 /* ---------- cocina ---------- */
+// Degradados de volumen (pase de belleza): luz arriba a la izquierda.
+function DefsCocina() {
+  return <defs>
+    <radialGradient id="ppPapa" cx="36%" cy="30%" r="80%"><stop offset="0" stopColor="#e6c085" /><stop offset="0.55" stopColor="#c99a5b" /><stop offset="1" stopColor="#8f6434" /></radialGradient>
+    <radialGradient id="ppPodrido" cx="40%" cy="35%" r="75%"><stop offset="0" stopColor="#7a4a33" /><stop offset="1" stopColor="#3e2218" /></radialGradient>
+    <radialGradient id="ppJito" cx="35%" cy="30%" r="80%"><stop offset="0" stopColor="#ff6a55" /><stop offset="0.55" stopColor="#e3352b" /><stop offset="1" stopColor="#9c1c16" /></radialGradient>
+    <linearGradient id="ppMadera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e3ad73" /><stop offset="0.5" stopColor="#c98d55" /><stop offset="1" stopColor="#99653a" /></linearGradient>
+  </defs>;
+}
 function Tabla({ x, y }) {
   return <g transform={`translate(${x} ${y})`}>
-    <rect x={-420} y={-40} width={840} height={150} rx={40} fill="#d9a066" stroke={KC.ink} strokeWidth={8} />
+    <DefsCocina />
+    <rect x={-404} y={-16} width={840} height={150} rx={40} fill="rgba(0,0,0,.45)" />
+    <rect x={-420} y={-40} width={840} height={150} rx={40} fill="url(#ppMadera)" stroke="#f0cfa6" strokeOpacity={0.7} strokeWidth={5} />
+    {[-360, -200, -20, 160, 300].map((dx, i) => <path key={'v' + i} d={`M ${dx} 20 q 60 ${i % 2 ? 10 : -10} 120 0`} stroke="#a86f3e" strokeOpacity={0.5} strokeWidth={3} fill="none" />)}
     {[-300, -120, 60, 240].map((dx, i) => <path key={i} d={`M ${dx} -10 Q ${dx + 60} 30 ${dx + 130} 0`} stroke="#b97d45" strokeWidth={5} fill="none" />)}
     <circle cx={360} cy={35} r={18} fill="#b97d45" stroke={KC.ink} strokeWidth={5} />
   </g>;
@@ -15,16 +28,18 @@ function Tabla({ x, y }) {
 // Papa (tubérculo) con ojos; mancha 0..1 = pudrición café rojiza del tizón.
 function Papa({ x, y, s = 1, rot = 0, mancha = 0 }) {
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <path d="M -150 -10 Q -160 -95 -60 -105 Q 40 -125 120 -85 Q 175 -50 160 20 Q 150 95 40 100 Q -60 112 -125 70 Q -148 45 -150 -10 Z" fill={PI_C.papa} stroke={KC.ink} strokeWidth={8} />
-    <path d="M -95 -70 Q -40 -92 30 -88" stroke="#e2bb80" strokeWidth={12} fill="none" strokeLinecap="round" />
+    <path d="M -150 -10 Q -160 -95 -60 -105 Q 40 -125 120 -85 Q 175 -50 160 20 Q 150 95 40 100 Q -60 112 -125 70 Q -148 45 -150 -10 Z" fill="url(#ppPapa)" stroke="#f1d6a8" strokeOpacity={0.75} strokeWidth={5} />
+    <path d="M -95 -70 Q -40 -92 30 -88" stroke="#f3d7a6" strokeOpacity={0.7} strokeWidth={12} fill="none" strokeLinecap="round" />
+    {[[-110, -40], [-50, 30], [30, -60], [90, 50], [-10, 80], [130, -10]].map(([a, b], i) => <circle key={'d' + i} cx={a} cy={b} r={3} fill="#8f6434" opacity={0.55} />)}
     {[[-90, 10], [-20, -40], [60, 20], [110, -40], [10, 60]].map(([a, b], i) => <path key={i} d={`M ${a - 9} ${b} Q ${a} ${b - 7} ${a + 9} ${b}`} stroke={PI_C.papa2} strokeWidth={5} fill="none" />)}
-    {mancha > 0 && <path d="M 20 -60 Q 90 -80 125 -30 Q 150 20 105 60 Q 60 85 30 40 Q -5 0 20 -60 Z" fill={PI_C.podrido} stroke={KC.ink} strokeWidth={4} opacity={0.85} transform={`translate(80 -10) scale(${mancha}) translate(-80 10)`} />}
+    {mancha > 0 && <path d="M 20 -60 Q 90 -80 125 -30 Q 150 20 105 60 Q 60 85 30 40 Q -5 0 20 -60 Z" fill="url(#ppPodrido)" stroke="#9a6a4c" strokeWidth={3} opacity={0.9} transform={`translate(80 -10) scale(${mancha}) translate(-80 10)`} />}
   </g>;
 }
 // Jitomate con cáliz verde; mancha 0..1 = mancha café grasosa.
 function Jitomate({ x, y, s = 1, rot = 0, mancha = 0 }) {
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <ellipse rx={120} ry={105} fill={PI_C.jito} stroke={KC.ink} strokeWidth={8} />
+    <ellipse cx={10} cy={12} rx={120} ry={105} fill="rgba(0,0,0,.35)" />
+    <ellipse rx={120} ry={105} fill="url(#ppJito)" stroke="#ffb3a6" strokeOpacity={0.6} strokeWidth={4} />
     <ellipse cx={-50} cy={-45} rx={30} ry={18} fill="#ff8a7a" transform="rotate(-30 -50 -45)" />
     {mancha > 0 && <path d="M -20 10 Q 40 -20 80 20 Q 95 70 40 85 Q -20 90 -35 55 Q -45 25 -20 10 Z" fill="#7a3b1c" stroke={KC.ink} strokeWidth={4} opacity={0.9} transform={`translate(30 50) scale(${mancha}) translate(-30 -50)`} />}
     {[0, 72, 144, 216, 288].map((a) => <path key={a} d="M 0 -100 Q 14 -128 0 -150 Q -10 -128 0 -100 Z" transform={`rotate(${a} 0 -100)`} fill={KC.leaf} stroke={KC.ink} strokeWidth={4} />)}
@@ -190,7 +205,7 @@ function TarjetaPared({ T, at, until, x, y, titulo, it = false, filas, borde }) 
   const e = kentrada(T, at, until, 'pop');
   return <div style={{ position:'absolute', left:x, top:y, zIndex:42, width:440, transform:`translate(-50%,-50%) scale(${e.s})`, opacity:e.o, background:KC.paper, border:`6px solid ${borde}`, borderRadius:26, padding:'18px 22px', boxShadow:`10px 10px 0 ${KC.ink}` }}>
     <div style={{ font:`900 40px ${KF.texto}`, fontStyle: it ? 'italic' : 'normal', color:KC.ink, textAlign:'center', marginBottom:10 }}>{titulo}</div>
-    {filas.map(([t, ok], i) => <div key={i} style={{ font:`700 32px ${KF.mono}`, color: ok ? '#1d7a3a' : '#a3281f', margin:'6px 0', opacity:kprog(T, at + 0.4 + i * 0.4, at + 0.7 + i * 0.4) }}>{ok ? '✓ ' : '✗ '}{t}</div>)}
+    {filas.map(([t, ok], i) => <div key={i} style={{ font:`700 32px ${KF.mono}`, color: ok ? '#6fe08f' : '#ff7a6b', margin:'6px 0', opacity:kprog(T, at + 0.4 + i * 0.4, at + 0.7 + i * 0.4) }}>{ok ? '✓ ' : '✗ '}{t}</div>)}
   </div>;
 }
 // Tarjeta de estudio chica (para dos estudios a la vez).
@@ -214,6 +229,10 @@ function SelloLargo({ T, at, x, y, texto, color = KC.red, rot = -10 }) {
   </g>;
 }
 
+// Pase a mano cine: agranda una escena k veces llevando el punto (cx, cy) a (tx, ty); zp hace lo mismo con una etiqueta.
+const Zg = ({ k, cx, cy, tx = 540, ty = 900, children }) => <g transform={`translate(${tx} ${ty}) scale(${k}) translate(${-cx} ${-cy})`}>{children}</g>;
+const zp = (x, y, k, cx, cy, tx = 540, ty = 900) => [tx + (x - cx) * k, ty + (y - cy) * k];
+const ZC = [1.45, 500, 750], ZH = [1.5, 470, 850], ZL = [1.25, 515, 835], ZP = [1.06, 540, 915, 540, 1050], ZI = [1.85, 474, 768], ZA = [1.5, 460, 848];
 function PapaShot() {
   const { T, CUES } = useComposition();
   const K = { G: CUES.Gancho, H: CUES.Hoja, L: CUES.Limones, N: CUES.Nadadores, E: CUES.Entrada, Pa: CUES.Pared, P: CUES.Pregunta, Pr: CUES.Parientes, I: CUES.Irlanda, He: CUES.Herbario, H1: CUES.Herb1, M: CUES.Mexico, C: CUES.Cierre, Ou: CUES.Outro };
@@ -226,28 +245,28 @@ function PapaShot() {
       {/* 0 · gancho: la papa y el jitomate en la cocina; el "hongo" no es hongo */}
       <Escena T={T} a={K.G} b={K.H} zoom={0.05}>
         <FondoLunares color={KC.yellow} />
-        {fsvg(<>
+        {fsvg(<Zg k={ZC[0]} cx={ZC[1]} cy={ZC[2]}>
           <Tabla x={460} y={960} />
           <Papa x={330} y={880} s={1.15} rot={-6} mancha={kprog(T, K.G + 0.1, K.G + 1.2, kEase.sale)} />
           <Jitomate x={klerp(1250, 720, kprog(T, K.G + 3.4, K.G + 4.2, kEase.sale))} y={855} s={0.95} rot={klerp(200, 0, kprog(T, K.G + 3.4, K.G + 4.2, kEase.sale))} mancha={kprog(T, K.G + 4.1, K.G + 4.8)} />
-          <Sello T={T} at={K.G + 1.4} x={300} y={520} texto="HONGO" color={KC.ink} r={130} />
-          {T > K.G + 2.5 && <path d="M 200 420 L 400 620 M 400 420 L 200 620" stroke={KC.red} strokeWidth={22} strokeLinecap="round" opacity={kprog(T, K.G + 2.5, K.G + 2.8)} />}
-        </>)}
+          <Sello T={T} at={K.G + 1.4} x={360} y={520} texto="HONGO" color={KC.ink} r={130} />
+          {T > K.G + 2.5 && <path d="M 260 420 L 460 620 M 460 420 L 260 620" stroke={KC.red} strokeWidth={22} strokeLinecap="round" opacity={kprog(T, K.G + 2.5, K.G + 2.8)} />}
+        </Zg>)}
       </Escena>
       {/* 1 · la hoja se voltea: manchas cafés y pelusa blanca en el envés */}
       <Escena T={T} a={K.H} b={K.L} zoom={0.08} origen="40% 50%">
         <FondoLunares color={KC.mint} />
-        {fsvg(<HojaPapa T={T} x={470} y={1170} s={0.85} giro={kprog(T, K.H + 1.4, K.H + 2.3, kEase.suave)} manchas={kprog(T, K.H, K.H + 0.8, kEase.sale)} pelusa={kprog(T, K.H + 2.3, K.H + 3.2)} />)}
+        {fsvg(<Zg k={ZH[0]} cx={ZH[1]} cy={ZH[2]}><HojaPapa T={T} x={470} y={1170} s={0.85} giro={kprog(T, K.H + 1.4, K.H + 2.3, kEase.suave)} manchas={kprog(T, K.H, K.H + 0.8, kEase.sale)} pelusa={kprog(T, K.H + 2.3, K.H + 3.2)} /></Zg>)}
       </Escena>
       {/* 2 · al microscopio: esporangióforos con esporangios en forma de limón */}
       <Escena T={T} a={K.L} b={K.N} zoom={0.1}>
         <div style={{ position:'absolute', inset:0, background:KC.noche }}></div>
         <Ambiente T={T} n={22} />
-        {fsvg(<>
-          <rect x={-20} y={1150} width={1120} height={120} fill="#2f5a3a" stroke={KC.ink} strokeWidth={6} />
+        {fsvg(<Zg k={ZL[0]} cx={ZL[1]} cy={ZL[2]}>
+          <rect x={-120} y={1150} width={1320} height={120} fill="#2f5a3a" stroke={KC.ink} strokeWidth={6} />
           <Esporangioforo x={330} y={1160} s={1.15} g={kprog(T, K.L - 0.3, K.L + 1.6)} T={T} />
           <Esporangioforo x={760} y={1160} s={0.95} g={kprog(T, K.L + 0.2, K.L + 2.1)} T={T + 2} />
-        </>)}
+        </Zg>)}
       </Escena>
       {/* 3 · un limón se abre y salen 8–12 nadadores con dos colas */}
       <Escena T={T} a={K.N} b={K.E} zoom={0.04}>
@@ -270,7 +289,7 @@ function PapaShot() {
         {fsvg(<>
           <CorteHoja T={T} y={880} tubo={kprog(T, K.E + 0.9, K.E + 2.0)} />
           <g opacity={1 - kprog(T, K.E + 1.9, K.E + 2.3)}><Zoospora T={T} x={klerp(260, 540, kprog(T, K.E, K.E + 0.8, kEase.sale))} y={klerp(560, 830, kprog(T, K.E, K.E + 0.8, kEase.sale))} enquista={kprog(T, K.E + 0.6, K.E + 0.9)} s={1.3} /></g>
-          {T > K.E + 1.9 && <rect x={0} y={0} width={KW} height={KH} fill={KC.noche} opacity={0.85 * kprog(T, K.E + 1.9, K.E + 2.3)} />}
+          {T > K.E + 1.9 && <rect x={0} y={0} width={KW} height={KH} fill={cineMix(KC.noche, CINE.fondo, 0.55)} opacity={0.85 * kprog(T, K.E + 1.9, K.E + 2.3)} />}
           {T > K.E + 2.1 && Array.from({ length: 60 }, (_, i) => { const r = krng(200 + i); const px = 60 + r() * 960, py = 760 + r() * 440; const u = kprog(T, K.E + 2.1 + r() * 1.4, K.E + 2.4 + r() * 1.4, kEase.rebote);
             return <Limon key={i} x={px} y={py} h={64} rot={(r() - 0.5) * 60} s={u} />; })}
         </>)}
@@ -284,12 +303,12 @@ function PapaShot() {
       {/* 6 · re-gancho */}
       <Escena T={T} a={K.P} b={K.Pr} zoom={0.1}>
         <FondoLunares color={KC.lilac} />
-        {fsvg(<><Interrogacion T={T} x={300} y={1080} /><Zoospora T={T} x={170} y={620} s={1.2} rot={-15} /></>)}
+        {fsvg(<><Zoospora T={T} x={640} y={900} s={3.2} rot={-15} /><Interrogacion T={T} x={260} y={1300} /></>)}
       </Escena>
       {/* 7 · árbol de parientes: algas pardas, diatomeas, moho de agua | hongos lejos */}
       <Escena T={T} a={K.Pr} b={K.I} zoom={0.04}>
         <FondoLunares color={KC.pink} />
-        {fsvg(<>
+        {fsvg(<Zg k={ZP[0]} cx={ZP[1]} cy={ZP[2]} tx={ZP[3]} ty={ZP[4]}>
           {(() => { const g = kprog(T, K.Pr, K.Pr + 1.4, kEase.sale); const L = (d, k) => <path d={d} stroke={KC.ink} strokeWidth={12} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray={`${kclamp(g * 1.5 - k * 0.25, 0, 1)} 1`} />;
             return <>{L('M 540 1180 L 540 1080', 0)}{L('M 540 1080 L 330 980', 0.4)}{L('M 540 1080 L 870 820', 0.4)}{L('M 330 980 L 150 880', 1)}{L('M 330 980 L 330 860', 1)}{L('M 330 980 L 510 880', 1)}</>; })()}
           {T > K.Pr + 0.8 && <AlgaParda T={T} x={150} y={870} s={kprog(T, K.Pr + 0.8, K.Pr + 1.3, kEase.rebote) * 0.7} />}
@@ -297,31 +316,31 @@ function PapaShot() {
           {T > K.Pr + 1.4 && <Zoospora T={T} x={520} y={820} s={kprog(T, K.Pr + 1.4, K.Pr + 1.9, kEase.rebote) * 1.1} />}
           {T > K.Pr + 2.2 && <Seta x={870} y={800} s={kprog(T, K.Pr + 2.2, K.Pr + 2.7, kEase.rebote) * 0.9} sombrero={KC.red} />}
           <rect x={40} y={650} width={600} height={275} rx={40} fill="none" stroke={KC.ink} strokeWidth={6} strokeDasharray="18 14" opacity={kprog(T, K.Pr + 2.0, K.Pr + 2.4)} />
-        </>)}
+        </Zg>)}
       </Escena>
       {/* 8 · Irlanda: la gran hambruna */}
       <Escena T={T} a={K.I} b={K.He} zoom={0.04}>
         <FondoLunares color={KC.cyan} />
-        {fsvg(<>
+        {fsvg(<Zg k={ZI[0]} cx={ZI[1]} cy={ZI[2]}>
           <MapaIrlanda T={T} cafe={kprog(T, K.I + 0.4, K.I + 2.4)} />
           {[0, 1, 2].map((i) => { const u = kprog(T, K.I + 3.6 + i * 0.5, K.I + 6.8 + i * 0.3); return u > 0 && <Barco key={i} T={T} x={klerp(240, -140, u) + i * 20} y={720 + i * 150} s={0.8} />; })}
-        </>)}
+        </Zg>)}
       </Escena>
       {/* 9 · herbario: su ADN en hojas guardadas desde 1845 */}
       <Escena T={T} a={K.He} b={K.H1} zoom={0.05}>
         <FondoLunares color={KC.yellow} />
         {fsvg(<>
-          <HojaHerbario x={250} y={970} rot={-8} anio="1845" s={kprog(T, K.He + 0.3, K.He + 0.7, kEase.rebote)} />
-          <HojaHerbario x={540} y={950} rot={2} anio="· · ·" s={kprog(T, K.He + 0.5, K.He + 0.9, kEase.rebote)} />
-          <HojaHerbario x={830} y={980} rot={9} anio="1896" s={kprog(T, K.He + 0.7, K.He + 1.1, kEase.rebote)} />
-          <ADN T={T} x={540} y={900} alto={210} p={kprog(T, K.He + 1.4, K.He + 2.8)} />
+          <HojaHerbario x={285} y={920} rot={-8} anio="1845" s={1.35 * kprog(T, K.He + 0.1, K.He + 0.5, kEase.rebote)} />
+          <HojaHerbario x={540} y={900} rot={2} anio="· · ·" s={1.35 * kprog(T, K.He + 0.2, K.He + 0.6, kEase.rebote)} />
+          <HojaHerbario x={795} y={930} rot={9} anio="1896" s={1.35 * kprog(T, K.He + 0.3, K.He + 0.7, kEase.rebote)} />
+          <ADN T={T} x={540} y={1060} alto={360} p={kprog(T, K.He + 1.4, K.He + 2.8)} />
         </>)}
       </Escena>
       {/* 10–11 · HERB-1 y el origen: el mapa de América */}
       <Escena T={T} a={K.H1} b={K.C} zoom={0.03}>
         <FondoLunares color={mixHex(KC.mint, KC.lilac, kprog(T, K.M - 0.3, K.M + 0.3))} />
-        {fsvg(<>
-          <g opacity={kprog(T, K.H1 + 1.6, K.H1 + 2.2)}><MapaAmerica T={T} brilloMx={kprog(T, K.M + 1.2, K.M + 1.8)} brilloAn={kprog(T, K.M + 2.0, K.M + 2.6)} /></g>
+        {fsvg(<Zg k={ZA[0]} cx={ZA[1]} cy={ZA[2]}>
+          <g opacity={klerp(0.35, 1, kprog(T, K.H1, K.H1 + 0.5)) * klerp(0.45, 1, kprog(T, K.H1 + 1.6, K.H1 + 2.2))}><MapaAmerica T={T} brilloMx={kprog(T, K.M + 1.2, K.M + 1.8)} brilloAn={kprog(T, K.M + 2.0, K.M + 2.6)} /></g>
           {T > K.H1 + 2.6 && T < K.M + 0.3 && [[mxX, mxY, 0], [anX - 20, anY - 60, 0.4], [anX + 30, anY + 40, 0.6]].map(([px, py, d], i) => { const u = kprog(T, K.H1 + 2.6 + d, K.H1 + 3.0 + d, kEase.rebote); return <g key={i} opacity={1 - kprog(T, K.M - 0.2, K.M + 0.3)}>
             <circle cx={px} cy={py} r={34 + 8 * Math.sin(T * 6 + i)} fill={KC.gold2} opacity={0.4} /><circle cx={px} cy={py} r={16 * u} fill={KC.gold} stroke={KC.ink} strokeWidth={4} /></g>; })}
           {T > K.M + 1.0 && <>
@@ -334,30 +353,30 @@ function PapaShot() {
               <path d={`M ${ox - 40} ${oy} Q ${klerp(ox, mxX + 60, 0.5)} ${oy - 60} ${klerp(ox - 40, mxX + 40, u1)} ${klerp(oy, mxY - 10, u1)}`} stroke={KC.ink} strokeWidth={12} fill="none" strokeDasharray="22 14" strokeLinecap="round" />
               <path d={`M ${ox} ${oy + 70} Q ${ox - 20} ${oy + 260} ${klerp(ox, anX + 50, u2)} ${klerp(oy + 70, anY - 20, u2)}`} stroke={KC.ink} strokeWidth={12} fill="none" strokeDasharray="22 14" strokeLinecap="round" />
             </g>; })()}
-        </>)}
+        </Zg>)}
       </Escena>
       {/* 12 · cierre: la misma tabla, la misma papa y el mismo jitomate; ahora el sello dice OOMICETO */}
       <Escena T={T} a={K.C} b={FIN} zoom={0.05}>
         <FondoLunares color={KC.yellow} />
-        {fsvg(<>
+        {fsvg(<Zg k={ZC[0]} cx={ZC[1]} cy={ZC[2]}>
           <Tabla x={460} y={960} />
           <Papa x={330} y={880} s={1.15} rot={-6} mancha={1} />
           <Jitomate x={720} y={855} s={0.95} mancha={1} />
-          <SelloLargo T={T} at={K.C + 0.8} x={330} y={650} texto="OOMICETO" color={KC.red} />
+          <SelloLargo T={T} at={K.C + 0.8} x={400} y={600} texto="OOMICETO" color={KC.red} />
           <Zoospora T={T} x={klerp(-120, 820, kprog(T, K.C + 1.6, K.C + 2.6, kEase.sale))} y={1090} s={1.1} />
-        </>)}
+        </Zg>)}
       </Escena>
 
       {/* textos */}
-      <Chip T={T} at={K.G + 2.9} until={K.H - 0.3} texto="es un moho de agua" x={330} y={690} tam={40} borde={KC.cyan} />
-      <Etq T={T} at={K.G + 1.0} until={K.H - 0.3} x={60} y={1110} texto="papa" tam={30} color={KC.ink} />
-      <Etq T={T} at={K.G + 4.4} until={K.H - 0.3} x={1040} y={1110} lado="izq" texto="jitomate" tam={30} color={KC.ink} />
-      <Etq T={T} at={K.H + 0.5} until={K.L - 0.3} x={60} y={380} texto="tizón tardío" tam={36} color={KC.ink} />
-      <Etq T={T} at={K.H + 0.9} until={K.L - 0.3} x={60} y={435} texto="Phytophthora infestans" it tam={38} color={KC.ink} />
-      <Etq T={T} at={K.H + 2.4} until={K.L - 0.3} x={60} y={1120} texto="envés (abajo): pelusa blanca" tam={30} color={KC.ink} />
-      <Chip T={T} at={K.L + 0.2} until={K.N - 0.3} texto="AL MICROSCOPIO · envés de la hoja" x={540} y={470} tam={32} />
-      <Etq T={T} at={K.L + 1.6} until={K.N - 0.3} x={350} y={460} texto="esporangio" tam={32} color={KC.gold2} />
-      <Etq T={T} at={K.L + 2.2} until={K.N - 0.3} x={700} y={1000} lado="izq" texto="esporangióforo" tam={30} color={KC.texto} />
+      <Chip T={T} at={K.G + 2.9} until={K.H - 0.3} texto="es un moho de agua" x={340} y={800} tam={40} borde={KC.cyan} />
+      <Etq T={T} at={K.G + 1.0} until={K.H - 0.3} x={60} y={1410} texto="papa" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.G + 4.4} until={K.H - 0.3} x={1040} y={1410} lado="izq" texto="jitomate" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.H + 0.5} until={K.L - 0.3} x={60} y={330} texto="tizón tardío" tam={36} color={KC.ink} />
+      <Etq T={T} at={K.H + 0.9} until={K.L - 0.3} x={60} y={385} texto="Phytophthora infestans" it tam={38} color={KC.ink} />
+      <Etq T={T} at={K.H + 2.4} until={K.L - 0.3} x={60} y={1475} texto="envés (abajo): pelusa blanca" tam={30} color={KC.ink} />
+      <Chip T={T} at={K.L + 0.2} until={K.N - 0.3} texto="AL MICROSCOPIO · envés de la hoja" x={500} y={320} tam={32} />
+      <Etq T={T} at={K.L + 1.6} until={K.N - 0.3} x={340} y={444} texto="esporangio" tam={32} color={KC.gold2} />
+      <Etq T={T} at={K.L + 2.2} until={K.N - 0.3} x={830} y={1106} lado="izq" texto="esporangióforo" tam={30} color={KC.texto} />
       <Chip T={T} at={K.N + 1.6} until={K.E - 0.3} texto="8 a 12 nadadores por limón" x={380} y={470} tam={32} borde={KC.cyan} />
       <Etq T={T} at={K.N + 2.4} until={K.E - 0.3} x={60} y={1150} texto="zoospora · 2 flagelos" tam={30} color={KC.gold2} />
       <Etq T={T} at={K.N + 0.3} until={K.E - 0.3} x={150} y={620} texto="agua y frío" tam={30} color={KC.cyan} />
@@ -367,44 +386,44 @@ function PapaShot() {
       <Etq T={T} at={K.Pa + 0.6} until={K.Pa + 2.0} x={40} y={1180} texto="crece en hilos (micelio)" tam={30} color={KC.gold2} />
       <TarjetaPared T={T} at={K.Pa + 1.8} until={K.P - 0.2} x={290} y={760} titulo="hongo" borde={KC.ink} filas={[['quitina', true]]} />
       <TarjetaPared T={T} at={K.Pa + 2.3} until={K.P - 0.2} x={790} y={880} titulo="Phytophthora" it borde={KC.red} filas={[['quitina: casi nada', false], ['celulosa', true]]} />
-      <Chip T={T} at={K.Pr + 0.3} until={K.I - 0.3} texto="oomiceto" x={540} y={470} tam={44} borde={KC.gold} />
-      <Etq T={T} at={K.Pr + 1.0} until={K.I - 0.3} x={20} y={945} texto="alga parda" tam={28} color={KC.ink} />
-      <Etq T={T} at={K.Pr + 1.3} until={K.I - 0.3} x={230} y={715} texto="diatomea" tam={28} color={KC.ink} lado="der" />
-      <Etq T={T} at={K.Pr + 1.6} until={K.I - 0.3} x={430} y={905} texto="moho de agua" tam={28} color={KC.ink} />
-      <Etq T={T} at={K.Pr + 2.4} until={K.I - 0.3} x={1040} y={880} lado="izq" texto="hongos" tam={30} color={KC.ink} />
-      <Etq T={T} at={K.Pr + 2.4} until={K.I - 0.3} x={40} y={615} texto="estramenopilos" tam={28} color={KC.ink} />
-      <Chip T={T} at={K.I + 0.3} until={K.He - 0.3} texto="desde 1845 · Irlanda" x={400} y={470} tam={36} borde={KC.ink} />
-      <Chip T={T} at={K.I + 2.4} until={K.He - 0.3} texto="≈ 1 millón de muertos" x={540} y={1060} tam={40} borde={KC.red} />
-      <Chip T={T} at={K.I + 3.6} until={K.He - 0.3} texto="más de 1 millón emigró" x={540} y={1150} tam={40} borde={KC.ink} />
-      <TarjetaEstudio T={T} at={K.He + 0.1} until={K.H1 - 0.3} anio="2013" quien="Múnich y Kew (Londres)" revista="Yoshida et al., eLife" y={560} />
-      <Chip T={T} at={K.H1 + 0.2} until={K.H1 + 1.9} texto="HERB-1 · un linaje distinto" x={540} y={820} tam={44} borde={KC.ink} />
-      <Chip T={T} at={K.H1 + 0.8} until={K.H1 + 1.9} texto="se creyó extinto (2013)" x={540} y={940} tam={38} borde={KC.red} />
-      <Chip T={T} at={K.H1 + 2.8} until={K.M - 0.3} texto="rastro hallado en América (2014)" x={540} y={1130} tam={34} borde={KC.gold} />
-      <Etq T={T} at={K.H1 + 3.2} until={K.M - 0.3} x={mxX - 40} y={mxY + 70} texto="México" tam={28} color={KC.ink} lado="izq" />
-      <Etq T={T} at={K.H1 + 3.4} until={K.M - 0.3} x={anX + 60} y={anY - 60} texto="Sudamérica" tam={28} color={KC.ink} />
-      <Chip T={T} at={K.H1 + 3.6} until={K.M - 0.3} texto="Martin et al., Mol Biol Evol, 2014" x={360} y={470} tam={24} borde={KC.ink} mono />
-      <MiniEstudio T={T} at={K.M + 1.2} until={K.C - 0.3} x={310} y={420} anio="2014" quien="Goss, PNAS: México" />
-      <MiniEstudio T={T} at={K.M + 2.0} until={K.C - 0.3} x={800} y={1060} anio="2025" quien="Coomber, PLoS ONE: Andes" color={KC.cyan} />
-      <Etq T={T} at={K.M + 1.4} until={K.C - 0.3} x={30} y={mxY + 70} texto="valle de Toluca" tam={24} color={KC.ink} />
-      <Etq T={T} at={K.M + 1.6} until={K.C - 0.3} x={tlX + 20} y={tlY - 40} texto="Tlaxcala" tam={24} color={KC.ink} />
-      <Etq T={T} at={K.M + 2.2} until={K.C - 0.3} x={anX - 40} y={anY + 70} texto="Andes" tam={28} color={KC.ink} lado="izq" />
-      <Chip T={T} at={K.M + 3.0} until={K.C - 0.3} texto="sin resolver" x={310} y={1130} tam={40} borde={KC.red} />
-      <Chip T={T} at={K.C + 1.8} until={K.Ou} texto="moho de agua, no hongo" x={380} y={470} tam={40} borde={KC.cyan} />
+      <Chip T={T} at={K.Pr + 0.3} until={K.I - 0.3} texto="oomiceto" x={540} y={330} tam={44} borde={KC.gold} />
+      <Etq T={T} at={K.Pr + 1.0} until={K.I - 0.3} x={zp(20, 945, ...ZP)[0]} y={zp(20, 945, ...ZP)[1]} texto="alga parda" tam={28} color={KC.ink} />
+      <Etq T={T} at={K.Pr + 1.3} until={K.I - 0.3} x={zp(230, 715, ...ZP)[0]} y={zp(230, 715, ...ZP)[1]} texto="diatomea" tam={28} color={KC.ink} lado="der" />
+      <Etq T={T} at={K.Pr + 1.6} until={K.I - 0.3} x={zp(430, 905, ...ZP)[0]} y={zp(430, 905, ...ZP)[1]} texto="moho de agua" tam={28} color={KC.ink} />
+      <Etq T={T} at={K.Pr + 2.4} until={K.I - 0.3} x={zp(1040, 880, ...ZP)[0] - 20} y={zp(1040, 880, ...ZP)[1]} lado="izq" texto="hongos" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.Pr + 2.4} until={K.I - 0.3} x={zp(40, 615, ...ZP)[0]} y={zp(40, 615, ...ZP)[1]} texto="estramenopilos" tam={28} color={KC.ink} />
+      <Chip T={T} at={K.I + 0.3} until={K.He - 0.3} texto="desde 1845 · Irlanda" x={540} y={290} tam={36} borde={KC.ink} />
+      <Chip T={T} at={K.I + 2.4} until={K.He - 0.3} texto="≈ 1 millón de muertos" x={540} y={1395} tam={40} borde={KC.red} />
+      <Chip T={T} at={K.I + 3.6} until={K.He - 0.3} texto="más de 1 millón emigró" x={540} y={1480} tam={40} borde={KC.ink} />
+      <TarjetaEstudio T={T} at={K.He + 0.1} until={K.H1 - 0.3} anio="2013" quien="Múnich y Kew (Londres)" revista="Yoshida et al., eLife" y={330} />
+      <Chip T={T} at={K.H1 + 0.2} until={K.H1 + 1.9} texto="HERB-1 · un linaje distinto" x={440} y={250} tam={44} borde={KC.ink} />
+      <Chip T={T} at={K.H1 + 0.8} until={K.H1 + 1.9} texto="se creyó extinto (2013)" x={540} y={1460} tam={38} borde={KC.red} />
+      <Chip T={T} at={K.H1 + 2.8} until={K.M - 0.3} texto="rastro hallado en América (2014)" x={540} y={1415} tam={34} borde={KC.gold} />
+      <Etq T={T} at={K.H1 + 3.2} until={K.M - 0.3} x={zp(mxX - 40, mxY + 70, ...ZA)[0]} y={zp(mxX - 40, mxY + 70, ...ZA)[1]} texto="México" tam={28} color={KC.ink} lado="izq" />
+      <Etq T={T} at={K.H1 + 3.4} until={K.M - 0.3} x={zp(anX + 60, anY - 60, ...ZA)[0]} y={zp(anX + 60, anY - 60, ...ZA)[1]} texto="Sudamérica" tam={28} color={KC.ink} />
+      <Chip T={T} at={K.H1 + 3.6} until={K.M - 0.3} texto="Martin et al., Mol Biol Evol, 2014" x={540} y={1490} tam={24} borde={KC.ink} mono />
+      <MiniEstudio T={T} at={K.M + 1.2} until={K.C - 0.3} x={420} y={255} anio="2014" quien="Goss, PNAS: México" />
+      <MiniEstudio T={T} at={K.M + 2.0} until={K.C - 0.3} x={770} y={1430} anio="2025" quien="Coomber, PLoS ONE: Andes" color={KC.cyan} />
+      <Etq T={T} at={K.M + 1.4} until={K.C - 0.3} x={30} y={zp(0, mxY + 70, ...ZA)[1]} texto="valle de Toluca" tam={24} color={KC.ink} />
+      <Etq T={T} at={K.M + 1.6} until={K.C - 0.3} x={zp(tlX + 20, tlY - 40, ...ZA)[0]} y={zp(tlX + 20, tlY - 40, ...ZA)[1]} texto="Tlaxcala" tam={24} color={KC.ink} />
+      <Etq T={T} at={K.M + 2.2} until={K.C - 0.3} x={zp(anX - 40, anY + 70, ...ZA)[0]} y={zp(anX - 40, anY + 70, ...ZA)[1]} texto="Andes" tam={28} color={KC.ink} lado="izq" />
+      <Chip T={T} at={K.M + 3.0} until={K.C - 0.3} texto="sin resolver" x={280} y={1180} tam={40} borde={KC.red} />
+      <Chip T={T} at={K.C + 1.8} until={K.Ou} texto="moho de agua, no hongo" x={395} y={480} tam={40} borde={KC.cyan} />
 
       {/* barras de escala */}
-      <BarraEscala T={T} at={K.G} until={K.H} texto="5 cm" largo={175} />
-      <BarraEscala T={T} at={K.H} until={K.L} texto="5 cm" largo={190} />
-      <BarraEscala T={T} at={K.L} until={K.N} texto="30 µm" largo={132} />
+      <BarraEscala T={T} at={K.G} until={K.H} texto="5 cm" largo={175 * ZC[0]} />
+      <BarraEscala T={T} at={K.H} until={K.L} texto="5 cm" largo={190 * ZH[0]} />
+      <BarraEscala T={T} at={K.L} until={K.N} texto="30 µm" largo={132 * ZL[0]} />
       <BarraEscala T={T} at={K.N} until={K.E} texto="10 µm" largo={150} />
       <BarraEscala T={T} at={K.E} until={K.E + 2.0} texto="10 µm" largo={120} />
       <BarraEscala T={T} at={K.E + 2.0} until={K.Pa} texto="30 µm" largo={70} />
       <BarraEscala T={T} at={K.Pa} until={K.P} texto="30 µm" largo={120} />
       <BarraEscala T={T} at={K.P} until={K.Pr} texto="10 µm" largo={110} />
       <BarraEscala T={T} at={K.Pr} until={K.I} texto="dibujos no a escala" largo={120} />
-      <BarraEscala T={T} at={K.I} until={K.He} texto="100 km" largo={106} />
-      <BarraEscala T={T} at={K.He} until={K.H1} texto="10 cm" largo={110} />
-      <BarraEscala T={T} at={K.H1} until={K.C} texto="1000 km" largo={67} />
-      <BarraEscala T={T} at={K.C} until={K.Ou} texto="5 cm" largo={175} />
+      <BarraEscala T={T} at={K.I} until={K.He} texto="100 km" largo={106 * ZI[0]} />
+      <BarraEscala T={T} at={K.He} until={K.H1} texto="10 cm" largo={110 * 1.35} />
+      <BarraEscala T={T} at={K.H1} until={K.C} texto="1000 km" largo={67 * ZA[0]} />
+      <BarraEscala T={T} at={K.C} until={K.Ou} texto="5 cm" largo={175 * ZC[0]} />
 
       {/* subtítulos (idx = línea de narracion.json) */}
       <Subtitulo T={T} idx={0} at={K.G + 0.1} until={K.H - 0.1} texto="Ese hongo de la papa *no es un hongo.*" />

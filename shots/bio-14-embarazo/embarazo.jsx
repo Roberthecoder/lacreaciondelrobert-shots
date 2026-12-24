@@ -1,3 +1,4 @@
+// cine:oscurecido — fondos de este archivo ya adaptados por motor/kit/aplicar-cine.py (no volver a oscurecer)
 // Shot Biotecnológico #14 · La prueba de embarazo por dentro — NARRADO (N1 "Por dentro").
 // Guion y fuentes: guion.md · verificación: verificacion.md. Todos los dibujos son esquemáticos y no están a escala.
 // Flujo de la tira (de abajo hacia arriba en pantalla): pozo → anticuerpos con oro → línea T (prueba) → línea C (control).
@@ -5,8 +6,23 @@
 const ORO = '#e0a419', ORO2 = '#ffd76a', ROSA_T = '#d6336c', PIEL = '#e9a983', PIEL2 = '#c98563';
 const ALFA = '#4dd4ff', BETA = '#ff5fa2', CABRA = '#b18cff', RATON = '#9fb3c8', MEMB = '#fffdf6';
 
+// Pase de belleza: degradados de volumen (claro arriba-izquierda, sombra abajo-derecha) que comparten todas las capas.
+function EmDefs() {
+  return <defs>
+    <radialGradient id="em-luz" cx=".32" cy=".26" r=".85">
+      <stop offset="0" stopColor="#ffffff" stopOpacity=".45" /><stop offset=".42" stopColor="#ffffff" stopOpacity="0" />
+      <stop offset=".78" stopColor="#000000" stopOpacity=".08" /><stop offset="1" stopColor="#000000" stopOpacity=".3" />
+    </radialGradient>
+    <linearGradient id="em-plastico" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stopColor="#ffffff" /><stop offset=".45" stopColor="#f7f4ee" /><stop offset="1" stopColor="#cfc8bb" />
+    </linearGradient>
+    <radialGradient id="em-oro" cx=".36" cy=".3" r=".8">
+      <stop offset="0" stopColor="#ffe08a" /><stop offset=".55" stopColor="#e0a419" /><stop offset="1" stopColor="#9a6a08" />
+    </radialGradient>
+  </defs>;
+}
 function Capa({ children, z }) {
-  return <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0, zIndex:z }}>{children}</svg>;
+  return <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0, zIndex:z }}><EmDefs />{children}</svg>;
 }
 
 /* ---------- la prueba casera (cassette) ----------
@@ -15,7 +31,8 @@ function Prueba({ T = 0, x, y, s = 1, rot = 0, t = 0, c = 0, brilla = 0, letras 
   const lin = (yy, v, col) => v > 0 && <rect x={-58} y={yy - 10} width={116} height={20} rx={6} fill={col} opacity={v} />;
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <rect x={-128} y={-418} width={256} height={836} rx={118} fill="rgba(0,0,0,.18)" transform="translate(14 16)" />
-    <rect x={-128} y={-418} width={256} height={836} rx={118} fill="#f7f4ee" stroke={KC.ink} strokeWidth={10} />
+    <rect x={-128} y={-418} width={256} height={836} rx={118} fill="url(#em-plastico)" stroke={KC.ink} strokeWidth={10} />
+    <rect x={-96} y={-400} width={22} height={790} rx={11} fill="#ffffff" opacity={0.55} />
     <rect x={-100} y={-380} width={200} height={40} rx={20} fill="#e9e4da" />
     {/* ventana de resultado */}
     <rect x={-72} y={-310} width={144} height={290} rx={18} fill="#d9d2c4" stroke={KC.ink} strokeWidth={7} />
@@ -35,14 +52,17 @@ function Prueba({ T = 0, x, y, s = 1, rot = 0, t = 0, c = 0, brilla = 0, letras 
 /* mano que sostiene la prueba (detrás y por delante: dedos y pulgar) */
 function ManoAtras({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M 60 120 Q 260 140 300 330 Q 330 520 160 640 L -40 760 L -240 760 Q -200 560 -170 420 Q -140 260 60 120 Z" fill={PIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
+    <path d="M -190 860 L -150 600 Q -230 480 -180 330 Q -120 200 60 120 Q 230 110 262 290 Q 280 470 130 590 L 90 860 Z" fill={PIEL} stroke="#0b1020" strokeWidth={10} strokeLinejoin="round" />
+    <path d="M -216 760 L 116 760 L 126 900 L -232 900 Z" fill={KC.blue} stroke="#0b1020" strokeWidth={10} strokeLinejoin="round" /><path d="M -214 790 L 116 790" stroke="rgba(0,0,0,.25)" strokeWidth={8} />
+    <path d="M -110 610 Q -30 640 60 600" stroke={PIEL2} strokeWidth={7} fill="none" strokeLinecap="round" />
   </g>;
 }
 function ManoDelante({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {[60, 150, 240].map((dy, i) => <rect key={i} x={96} y={dy} width={110 - i * 6} height={74} rx={37} fill={PIEL} stroke={KC.ink} strokeWidth={9} />)}
-    <path d="M -230 330 Q -150 250 -96 240 Q -60 236 -70 276 Q -90 320 -170 400 Z" fill={PIEL} stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
-    <path d="M -96 250 Q -78 252 -80 270" stroke={PIEL2} strokeWidth={6} fill="none" />
+    {[40, 118, 196, 270].map((dy, i) => { const d = `M ${218 - i * 4} ${dy + 34} Q 150 ${dy + 6} ${104 + i * 8} ${dy + 40}`; return <g key={i} fill="none" strokeLinecap="round"><path d={d} stroke="#0b1020" strokeWidth={82 - i * 5} /><path d={d} stroke={PIEL} strokeWidth={64 - i * 5} />
+      <ellipse cx={104 + i * 8} cy={dy + 38} rx={17} ry={14} fill="rgba(255,236,226,.85)" /></g>; })}
+    <path d="M -165 430 Q -168 330 -112 250" stroke="#0b1020" strokeWidth={90} fill="none" strokeLinecap="round" /><path d="M -168 450 Q -168 330 -112 250" stroke={PIEL} strokeWidth={72} fill="none" strokeLinecap="round" />
+    <ellipse cx={-106} cy={244} rx={16} ry={22} fill="rgba(255,236,226,.85)" transform="rotate(35 -106 244)" />
   </g>;
 }
 function PruebaEnMano({ T, x, y, s = 1, t, c, brilla, rot = -8 }) {
@@ -112,8 +132,8 @@ function Utero({ T, x, y, s = 1, hunde = 1, sale = 0 }) {
   const molecs = Array.from({ length: 9 }, () => [R(), R() * 6]);
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     {/* pared del útero (endometrio) */}
-    <path d="M -560 40 Q -280 -10 0 30 Q 280 70 560 20 L 560 520 L -560 520 Z" fill="#f59ab0" stroke={KC.ink} strokeWidth={10} />
-    <path d="M -560 120 Q -280 80 0 120 Q 280 160 560 110" stroke="#e46a8a" strokeWidth={8} fill="none" />
+    <path d="M -560 40 Q -280 -10 0 30 Q 280 70 560 20 L 560 520 L -560 520 Z" fill="#c8687f" stroke={KC.ink} strokeWidth={10} />
+    <path d="M -560 120 Q -280 80 0 120 Q 280 160 560 110" stroke="#a84462" strokeWidth={8} fill="none" />
     {/* vaso sanguíneo de la madre */}
     <path d="M -560 330 Q -200 260 0 330 Q 220 400 560 320" stroke={KC.ink} strokeWidth={84} fill="none" />
     <path d="M -560 330 Q -200 260 0 330 Q 220 400 560 320" stroke="#d7263d" strokeWidth={68} fill="none" />
@@ -123,6 +143,7 @@ function Utero({ T, x, y, s = 1, hunde = 1, sale = 0 }) {
     <g transform={`translate(0 ${klerp(-150, 40, hunde)})`}>
       <circle r={120} fill="#fff1d6" stroke={KC.ink} strokeWidth={9} />
       <circle r={96} fill="#fde7b8" stroke="#e0b46a" strokeWidth={5} />
+      <circle r={116} fill="url(#em-luz)" />
       <path d="M -60 -50 Q 0 -100 60 -50 Q 40 -10 0 -6 Q -40 -10 -60 -50 Z" fill="#ffc46b" stroke={KC.ink} strokeWidth={5} />
       {Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2; return <circle key={i} cx={Math.cos(a) * 108} cy={Math.sin(a) * 108} r={11} fill="#ffd9a0" stroke="#d29a4a" strokeWidth={3} />; })}
     </g>
@@ -159,12 +180,14 @@ function Servilleta({ T, x, y, frente = 0 }) {
 /* ---------- hibridoma (1975) ---------- */
 function Celula({ x, y, r, color, nucleo, o = 1 }) {
   return <g opacity={o}><circle cx={x} cy={y} r={r} fill={color} stroke={KC.ink} strokeWidth={8} />
-    <circle cx={x - r * 0.1} cy={y + r * 0.05} r={r * 0.45} fill={nucleo} stroke={KC.ink} strokeWidth={5} /></g>;
+    <circle cx={x - r * 0.1} cy={y + r * 0.05} r={r * 0.45} fill={nucleo} stroke={KC.ink} strokeWidth={5} />
+    <circle cx={x} cy={y} r={r - 4} fill="url(#em-luz)" /></g>;
 }
 function Raton({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M 120 20 Q 220 30 230 -40" stroke={KC.ink} strokeWidth={8} fill="none" strokeLinecap="round" />
     <ellipse cx={0} cy={0} rx={130} ry={74} fill="#d8dee6" stroke={KC.ink} strokeWidth={8} />
+    <ellipse cx={0} cy={0} rx={126} ry={70} fill="url(#em-luz)" />
     <circle cx={-110} cy={-50} r={38} fill="#d8dee6" stroke={KC.ink} strokeWidth={7} /><circle cx={-110} cy={-50} r={20} fill="#ff9fb8" />
     <circle cx={-150} cy={-6} r={8} fill={KC.ink} /><circle cx={-176} cy={16} r={9} fill="#ff6b8a" />
   </g>;
@@ -173,7 +196,7 @@ function Medalla({ T, x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s}) rotate(${Math.sin(T * 1.6) * 5})`}>
     <path d="M -90 -330 L -20 -120 L 20 -120 L 90 -330 Z" fill={KC.blue} stroke={KC.ink} strokeWidth={8} />
     <path d="M -40 -330 L 0 -160 L 40 -330 Z" fill={KC.red} />
-    <circle r={190} fill={ORO} stroke={KC.ink} strokeWidth={10} />
+    <circle r={190} fill="url(#em-oro)" stroke={KC.ink} strokeWidth={10} />
     <circle r={150} fill="none" stroke="#b07c0c" strokeWidth={8} />
     <path d="M -120 -60 A 140 140 0 0 1 -40 -136" stroke="#fff6c8" strokeWidth={14} fill="none" strokeLinecap="round" opacity={0.7} />
     <text x={0} y={-10} textAnchor="middle" style={{ font:`400 70px ${KF.titulo}` }} fill={KC.ink}>NOBEL</text>
@@ -210,27 +233,27 @@ function Embarazo() {
       <Escena T={T} a={K.G} b={K.Im} zoom={0.06} origen="38% 50%">
         <FondoLunares color={KC.pink} />
         <Ambiente T={T} n={24} />
-        <Capa><PruebaEnMano T={T} x={400} y={900} s={0.95} t={tG} c={1} brilla={tG * (0.6 + 0.4 * Math.sin(T * 6))} /></Capa>
+        <Capa><PruebaEnMano T={T} x={470} y={880} s={1.2} t={tG} c={1} brilla={tG * (0.6 + 0.4 * Math.sin(T * 6))} /></Capa>
       </Escena>
       {/* 1 · implantación: la hCG entra a la sangre de la madre */}
       <Escena T={T} a={K.Im} b={K.Or}>
         <FondoLunares color={KC.yellow} />
         <Capa>
-          <Utero T={T} x={540} y={760} s={0.95} hunde={kprog(T, K.Im, K.Im + 1.8, kEase.suave)} sale={kprog(T, K.Im + 2.2, K.Im + 4.6)} />
+          <Utero T={T} x={540} y={820} s={1.15} hunde={kprog(T, K.Im, K.Im + 1.8, kEase.suave)} sale={kprog(T, K.Im + 2.2, K.Im + 4.6)} />
         </Capa>
       </Escena>
       {/* 2 · de la sangre a la orina, y la gota al pozo */}
       <Escena T={T} a={K.Or} b={K.Su}>
         <FondoLunares color={KC.yellow} />
-        <Capa>
+        <Capa><g transform="translate(0 120)">
           <path d="M -40 520 Q 300 460 520 560" stroke={KC.ink} strokeWidth={84} fill="none" /><path d="M -40 520 Q 300 460 520 560" stroke="#d7263d" strokeWidth={68} fill="none" />
           {[0, 1, 2, 3].map((i) => { const u = ((T - K.Or) * 0.5 + i / 4) % 1; return <HCG key={i} x={klerp(0, 500, u)} y={520 - Math.sin(u * Math.PI) * 50 + (u > 0.8 ? 0 : 0)} s={1.1} rot={T * 60 + i * 40} />; })}
           <FlechaCurva x1={540} y1={590} x2={710} y2={650} p={kprog(T, K.Or + 0.3, K.Or + 1.0)} curva={60} color={KC.ink} T={T} />
-          <Prueba T={T} x={600} y={1050} s={0.6} rot={-90} t={0} c={0} letras={false} />
+          <Prueba T={T} x={537} y={1050} s={0.85} rot={-90} t={0} c={0} letras={false} />
           <g transform={`translate(0 ${klerp(0, 250, kprog(T, K.Or + 1.2, K.Or + 2.1))})`} opacity={1 - kprog(T, K.Or + 2.05, K.Or + 2.25)}>
             <path d="M 750 600 Q 690 730 750 790 Q 810 730 750 600 Z" fill="#ffe27a" stroke={KC.ink} strokeWidth={7} />
             <HCG x={752} y={735} s={0.7} rot={T * 40} /></g>
-        </Capa>
+        </g></Capa>
       </Escena>
       {/* 3 · la orina sube sola por la tira, como en una servilleta */}
       <Escena T={T} a={K.Su} b={K.Ox + 0.6} zoom={0.03}>
@@ -276,12 +299,12 @@ function Embarazo() {
         <Capa><Prueba T={T} x={540} y={900} s={1.25} t={kprog(T, mitadRa + 0.2, mitadRa + 1.1)} c={0} brilla={kprog(T, mitadRa + 0.6, mitadRa + 1.1)} /></Capa>
       </Escena>
       {/* 7 · ¿y cómo sabes que funcionó? */}
-      <Escena T={T} a={K.Pr} b={K.Co} zoom={0.06} origen="30% 50%">
+      <Escena T={T} a={K.Pr} b={K.Co} zoom={0.06}>
         <FondoLunares color={KC.yellow} />
         <Capa>
-          <Prueba T={T} x={330} y={900} s={1.1} t={1} c={0} />
-          <text x={330} y={680} textAnchor="middle" style={{ font:`400 150px ${KF.titulo}` }} fill={KC.pink} stroke={KC.ink} strokeWidth={8} paintOrder="stroke"
-            transform={`rotate(${Math.sin(T * 4) * 8} 330 640)`}>?</text>
+          <Prueba T={T} x={540} y={900} s={1.1} t={1} c={0} />
+          <text x={540} y={680} textAnchor="middle" style={{ font:`400 150px ${KF.titulo}` }} fill={KC.pink} stroke={KC.ink} strokeWidth={8} paintOrder="stroke"
+            transform={`rotate(${Math.sin(T * 4) * 8} 540 640)`}>?</text>
         </Capa>
       </Escena>
       {/* 8 · línea de control: atrapa los que pasan de largo */}
@@ -289,12 +312,14 @@ function Embarazo() {
         <FondoMarca patron="oscuro" />
         <Capa>
           <Fibras T={T} seed={7} /><Corriente T={T} seed={4} />
+          <g transform="translate(0 160)">
           <LineaFija y={1080} xs={[200, 880]} color={KC.mint} s={1.1} etiqueta="línea T" />
           <LineaFija y={500} xs={[240, 540, 840]} color={CABRA} s={1.3} etiqueta="línea C" />
           {[240, 540, 840].map((xx, i) => { const t0 = K.Co + 0.2 + i * 0.6, stop = 500 + 62 * 1.3 + 52 * 1.3 + 52 * 1.3 + 4;
             const yy = Math.max(stop, 1800 - (T - t0) * 520), ok = yy <= stop + 0.5;
             return <g key={i}><Anti x={xx} y={yy} s={1.3} oro />
               {ok && <circle cx={xx} cy={stop - 60} r={70} fill="none" stroke={ORO2} strokeWidth={6} opacity={Math.max(0, 1 - (T - t0 - (1800 - stop) / 520) * 2)} />}</g>; })}
+          </g>
         </Capa>
       </Escena>
       {/* 9 · 1975, Cambridge: hibridomas */}
@@ -303,13 +328,15 @@ function Embarazo() {
         <Capa>
           {(() => {
             const junta = kprog(T, K.Es + 2.4, K.Es + 4.0, kEase.suave), sale = kprog(T, K.Es + 4.2, K.Es + 7.2);
-            const xb = klerp(270, 540, junta), xm = klerp(810, 540, junta), yy = 900;
+            const xb = klerp(300, 540, junta), xm = klerp(780, 540, junta), yy = 900;
             return <g>
-              <Raton x={200} y={1690} s={0.7} />
+              <Raton x={190} y={1400} s={0.8} />
+              <g transform="translate(540 900) scale(1.3) translate(-540 -900)">
               {junta < 1 ? <g><Celula x={xb} y={yy} r={110} color="#9fe3ff" nucleo="#2b6a9e" /><Celula x={xm} y={yy} r={150} color="#ffb38a" nucleo="#a8452a" /></g>
                 : <Celula x={540} y={yy} r={190 + Math.sin(T * 3) * 4} color="#ffd38a" nucleo="#7a3fa0" />}
               {junta >= 1 && Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2 + 0.3, d = klerp(200, 470, ((T - K.Es - 4.2) * 0.35 + i * 0.1) % 1);
                 return <Anti key={i} x={540 + Math.cos(a) * d} y={yy + Math.sin(a) * d * 0.9} s={0.55} rot={a * 57 + 90} color={KC.pink} o={sale > 0 ? 1 : 0} />; })}
+              </g>
             </g>;
           })()}
         </Capa>
@@ -317,7 +344,7 @@ function Embarazo() {
       {/* 10 · Nobel 1984 */}
       <Escena T={T} a={K.No} b={K.Ca} zoom={0.05}>
         <FondoLunares color={KC.yellow} />
-        <Capa><Medalla T={T} x={540} y={900} s={kprog(T, K.No, K.No + 0.5, kEase.rebote)} /></Capa>
+        <Capa><Medalla T={T} x={540} y={930} s={1.55 * kprog(T, K.No, K.No + 0.5, kEase.rebote)} /></Capa>
       </Escena>
       {/* 11 · dato chistoso: anticuerpos de cabra que atrapan los de ratón */}
       <Escena T={T} a={K.Ca} b={K.Ci}>
@@ -335,13 +362,13 @@ function Embarazo() {
       <Escena T={T} a={K.Ci} b={FIN} zoom={0.04} origen="38% 50%">
         <FondoLunares color={KC.pink} />
         <Ambiente T={T} n={24} />
-        <Capa><PruebaEnMano T={T} x={400} y={900} s={0.95} t={1} c={1} brilla={0.6 + 0.4 * Math.sin(T * 6)} /></Capa>
+        <Capa><PruebaEnMano T={T} x={470} y={880} s={1.2} t={1} c={1} brilla={0.6 + 0.4 * Math.sin(T * 6)} /></Capa>
       </Escena>
 
       {/* textos */}
       <Chip T={T} at={K.G + 0.9} until={K.Im - 0.3} texto="no es tinta: es oro + anticuerpos" y={1500} tam={40} borde={ORO} />
-      <Etq T={T} at={K.G + 1.0} until={K.Im - 0.3} x={262} y={800} texto="prueba" lado="izq" tam={36} color={KC.ink} />
-      <Etq T={T} at={K.Im + 2.4} until={K.Or - 0.2} x={660} y={1000} texto="hCG" tam={46} color={KC.ink} />
+      <Etq T={T} at={K.G + 1.0} until={K.Im - 0.3} x={290} y={762} texto="prueba" lado="izq" tam={36} color={KC.ink} />
+      <Etq T={T} at={K.Im + 2.4} until={K.Or - 0.2} x={690} y={1070} texto="hCG" tam={46} color={KC.ink} />
       <Chip T={T} at={K.Im + 0.4} until={K.Im + 2.3} texto="el embrión se implanta" y={1500} tam={42} borde={KC.pink} />
       <Chip T={T} at={K.Im + 2.6} until={K.Or - 0.2} texto="hCG → sangre de la madre" y={1500} tam={42} borde="#d7263d" />
       <Chip T={T} at={K.Or + 0.3} until={K.Su - 0.2} texto="sangre → orina → prueba" y={1500} tam={42} borde={KC.ink} />
@@ -355,20 +382,20 @@ function Embarazo() {
       <Etq T={T} at={K.Sa + 0.8} until={K.Ra - 0.1} x={10} y={1173} texto="oro" tam={32} color={ORO2} />
       <Chip T={T} at={K.Ra + 0.3} until={K.Pr - 0.1} texto="miles de sándwiches = rayita" y={1500} tam={40} borde={ROSA_T} />
       <Chip T={T} at={K.Pr + 0.2} until={K.Co - 0.1} texto="¿y si la prueba falló?" y={1500} tam={42} borde={KC.pink} />
-      <Chip T={T} at={K.Co + 0.4} until={K.Es - 0.1} texto="control: sale haya hormona o no" y={1500} tam={38} borde={CABRA} />
+      <Chip T={T} at={K.Co + 0.4} until={K.Es - 0.1} texto="control: sale haya hormona o no" y={1555} tam={38} borde={CABRA} />
       <Chip T={T} at={K.Es + 0.2} until={K.Es + 2.3} texto="monoclonales: todos idénticos" y={1500} tam={40} borde={KC.pink} />
       <TarjetaEstudio T={T} at={K.Es + 2.4} until={K.No - 0.2} anio="1975" quien="Köhler y Milstein · Cambridge" revista="Nature · células fusionadas: hibridoma" y={480} />
-      <Etq T={T} at={K.Es + 0.6} until={K.Es + 4.0} x={150} y={740} texto="célula de bazo" tam={32} color={KC.ink} />
-      <Etq T={T} at={K.Es + 0.8} until={K.Es + 4.0} x={930} y={1100} texto="célula de mieloma" lado="izq" tam={32} color={KC.ink} />
-      <Etq T={T} at={K.Es + 4.3} until={K.No - 0.2} x={760} y={1160} texto="hibridoma" tam={36} color={KC.ink} />
-      <Etq T={T} at={K.Es + 0.4} until={K.No - 0.2} x={340} y={1690} texto="ratón" tam={32} color={KC.ink} />
-      <Chip T={T} at={K.No + 0.4} until={K.Ca - 0.1} texto="Nobel de Fisiología o Medicina" y={1500} tam={40} borde={ORO} />
-      <Chip T={T} at={K.No + 0.6} until={K.Ca - 0.1} texto="Jerne · Köhler · Milstein" y={1620} tam={34} borde={KC.ink} mono />
+      <Etq T={T} at={K.Es + 0.6} until={K.Es + 4.0} x={90} y={722} texto="célula de bazo" tam={32} color={KC.ink} />
+      <Etq T={T} at={K.Es + 0.8} until={K.Es + 4.0} x={1000} y={1135} texto="célula de mieloma" lado="izq" tam={32} color={KC.ink} />
+      <Etq T={T} at={K.Es + 4.3} until={K.No - 0.2} x={770} y={1135} texto="hibridoma" tam={36} color={KC.ink} />
+      <Etq T={T} at={K.Es + 0.4} until={K.No - 0.2} x={370} y={1390} texto="ratón" tam={32} color={KC.ink} />
+      <Chip T={T} at={K.No + 0.4} until={K.Ca - 0.1} texto="Nobel de Fisiología o Medicina" y={1300} tam={40} borde={ORO} />
+      <Chip T={T} at={K.No + 0.6} until={K.Ca - 0.1} texto="Jerne · Köhler · Milstein" y={1395} tam={34} borde={KC.ink} mono />
       <Etq T={T} at={K.Ca + 0.4} until={K.Ci - 0.1} x={430} y={600} texto="de cabra" lado="izq" tam={40} color={KC.ink} />
       <Etq T={T} at={K.Ca + 1.6} until={K.Ci - 0.1} x={740} y={1140} texto="de ratón" tam={40} color={KC.ink} />
       <Chip T={T} at={K.Ca + 2.2} until={K.Ci - 0.1} texto="línea C: cabra atrapa ratón" y={1500} tam={40} borde={CABRA} />
-      <Etq T={T} at={K.Ci + 0.4} until={K.Ou} x={262} y={680} texto="control" lado="izq" tam={36} color={KC.ink} />
-      <Etq T={T} at={K.Ci + 0.8} until={K.Ou} x={262} y={800} texto="hCG" lado="izq" tam={36} color={KC.ink} />
+      <Etq T={T} at={K.Ci + 0.4} until={K.Ou} x={270} y={620} texto="control" lado="izq" tam={36} color={KC.ink} />
+      <Etq T={T} at={K.Ci + 0.8} until={K.Ou} x={290} y={762} texto="hCG" lado="izq" tam={36} color={KC.ink} />
       <Chip T={T} at={K.Ci + 1.4} until={K.Ou} texto="oro + anticuerpos + hCG" y={1500} tam={40} borde={ORO} />
       {kvisible(T, K.Ox, K.Pr) && T > K.Ox + 0.6 && <div style={{ position:'absolute', right:30, top:1640, zIndex:41, font:`700 26px ${KF.mono}`, color:'rgba(246,243,236,.75)' }}>esquema · no a escala</div>}
 

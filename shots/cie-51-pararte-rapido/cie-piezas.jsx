@@ -33,20 +33,7 @@ function CabezaPerfil({ x = 0, y = 0, s = 1, boca = 0, gesto = 'normal', corte =
 }
 
 // Persona sencilla de frente (cuerpo completo). (x, yPies) = pies. alto en px.
-function PersonaSimple({ x = 0, yPies = 0, alto = 600, color = KC.pink, brazos = 0, piel = CPIEL, cara = 'normal' }) {
-  const h = alto - 120, cy = -alto + 60;
-  return <g transform={`translate(${x} ${yPies})`}>
-    <rect x={-70} y={-h * 0.5} width={60} height={h * 0.5} rx={24} fill="#3a3f5c" stroke={KC.ink} strokeWidth={8} />
-    <rect x={10} y={-h * 0.5} width={60} height={h * 0.5} rx={24} fill="#3a3f5c" stroke={KC.ink} strokeWidth={8} />
-    <rect x={-150} y={-h + 10} width={60} height={h * 0.42} rx={26} fill={color} stroke={KC.ink} strokeWidth={8} transform={`rotate(${20 + brazos * -150} -120 ${-h + 30})`} />
-    <rect x={90} y={-h + 10} width={60} height={h * 0.42} rx={26} fill={color} stroke={KC.ink} strokeWidth={8} transform={`rotate(${-20 + brazos * 150} 120 ${-h + 30})`} />
-    <rect x={-90} y={-h} width={180} height={h * 0.52} rx={44} fill={color} stroke={KC.ink} strokeWidth={8} />
-    <circle cx={0} cy={cy} r={62} fill={piel} stroke={KC.ink} strokeWidth={8} />
-    <path d={`M -62 ${cy - 10} Q -60 ${cy - 75} 0 ${cy - 72} Q 60 ${cy - 75} 62 ${cy - 10} Q 30 ${cy - 40} -62 ${cy - 10} Z`} fill={CPELO} stroke={KC.ink} strokeWidth={6} />
-    <circle cx={-22} cy={cy + 2} r={7} fill={KC.ink} /><circle cx={22} cy={cy + 2} r={7} fill={KC.ink} />
-    <path d={cara === 'sonrie' ? `M -22 ${cy + 26} Q 0 ${cy + 44} 22 ${cy + 26}` : cara === 'o' ? `M -8 ${cy + 30} a 8 10 0 1 0 16 0 a 8 10 0 1 0 -16 0` : `M -20 ${cy + 32} L 20 ${cy + 32}`} stroke={KC.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
-  </g>;
-}
+const PersonaSimple = (p) => <window.CinePersona {...p} />;   // dibujada en cine.jsx (manos, cuello, zapatos)
 
 // Celular con pantalla y ondas de audio que saltan.
 function Celular({ x = 0, y = 0, s = 1, T = 0, sonando = 1, color = KC.cyan, rot = 0 }) {

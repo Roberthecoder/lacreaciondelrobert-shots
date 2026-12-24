@@ -1,7 +1,16 @@
+// cine:oscurecido — fondos de este archivo ya adaptados por motor/kit/aplicar-cine.py (no volver a oscurecer)
 // Shot Fungi Mati #69 · Un hongo ya vivió en tus pulmones: Pneumocystis jirovecii — NARRADO (gancho 3 "Tu cuerpo en una imagen" + N1 "Por dentro").
 // Guion y fuentes: guion.md · verificacion.md. El dibujo es esquemático. No es consejo médico.
 
 const PC = { piel:'#f2c29b', pulmon:'#ff8fa6', pulmon2:'#e45d7a', bronquio:'#f7d2da', hongo:'#c9a7ff', hongo2:'#8f63e0', quiste:'#f4c25a', espora:'#7a4fd0', macro:'rgba(140,240,190,.5)', ergo:'#b18cff', coles:'#ffd23f', fosfo:'#7fd6ff' };
+
+// Pase de belleza: luz de volumen (claro arriba-izquierda, sombra abajo-derecha) para poner encima de piezas planas.
+function PnDefs() {
+  return <defs><radialGradient id="pn-luz" cx=".32" cy=".26" r=".85">
+    <stop offset="0" stopColor="#ffffff" stopOpacity=".45" /><stop offset=".42" stopColor="#ffffff" stopOpacity="0" />
+    <stop offset=".78" stopColor="#000000" stopOpacity=".08" /><stop offset="1" stopColor="#000000" stopOpacity=".3" />
+  </radialGradient></defs>;
+}
 
 // respiración: 0..1 (ciclo de 4 s)
 const resp = (T) => 0.5 + 0.5 * Math.sin(T * Math.PI / 2);
@@ -10,16 +19,21 @@ const resp = (T) => 0.5 + 0.5 * Math.sin(T * Math.PI / 2);
 function Torso({ x, y, s = 1, T, brillo = 0 }) {
   const r = resp(T), k = 1 + 0.06 * r;
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <PnDefs />
     <path d="M -300 520 Q -330 120 -250 -40 Q -170 -150 -80 -170 L 80 -170 Q 170 -150 250 -40 Q 330 120 300 520 Z" fill={PC.piel} stroke={KC.ink} strokeWidth={9} />
+    <path d="M -300 520 Q -330 120 -250 -40 Q -170 -150 -80 -170 L 80 -170 Q 170 -150 250 -40 Q 330 120 300 520 Z" fill="url(#pn-luz)" opacity={0.8} />
     <rect x={-60} y={-330} width={120} height={180} rx={40} fill={PC.piel} stroke={KC.ink} strokeWidth={9} />
     <circle cx={0} cy={-420} r={120} fill={PC.piel} stroke={KC.ink} strokeWidth={9} />
+    <circle cx={0} cy={-420} r={116} fill="url(#pn-luz)" />
     <path d="M -110 -460 Q 0 -580 110 -460 Q 60 -520 0 -515 Q -60 -520 -110 -460 Z" fill="#3a2a20" stroke={KC.ink} strokeWidth={7} />
     <circle cx={-40} cy={-420} r={11} fill={KC.ink} /><circle cx={40} cy={-420} r={11} fill={KC.ink} />
     <path d="M -30 -365 Q 0 -350 30 -365" stroke={KC.ink} strokeWidth={7} fill="none" strokeLinecap="round" />
     <path d="M 0 -160 L 0 -40 M 0 -40 Q -60 -20 -90 30 M 0 -40 Q 60 -20 90 30" stroke={PC.bronquio} strokeWidth={26} fill="none" strokeLinecap="round" />
     <path d="M 0 -160 L 0 -40 M 0 -40 Q -60 -20 -90 30 M 0 -40 Q 60 -20 90 30" stroke={KC.ink} strokeWidth={4} fill="none" strokeLinecap="round" opacity=".4" />
-    <g transform={`translate(-120 140) scale(${k})`}><path d="M 40 -170 Q -120 -160 -150 40 Q -160 200 -40 210 Q 30 200 40 120 Z" fill={PC.pulmon} stroke={KC.ink} strokeWidth={8} /></g>
-    <g transform={`translate(120 140) scale(${k})`}><path d="M -40 -170 Q 120 -160 150 40 Q 160 200 40 210 Q -30 200 -40 120 Z" fill={PC.pulmon} stroke={KC.ink} strokeWidth={8} /></g>
+    <g transform={`translate(-120 140) scale(${k})`}><path d="M 40 -170 Q -120 -160 -150 40 Q -160 200 -40 210 Q 30 200 40 120 Z" fill={PC.pulmon} stroke={KC.ink} strokeWidth={8} />
+      <path d="M 40 -170 Q -120 -160 -150 40 Q -160 200 -40 210 Q 30 200 40 120 Z" fill="url(#pn-luz)" /></g>
+    <g transform={`translate(120 140) scale(${k})`}><path d="M -40 -170 Q 120 -160 150 40 Q 160 200 40 210 Q -30 200 -40 120 Z" fill={PC.pulmon} stroke={KC.ink} strokeWidth={8} />
+      <path d="M -40 -170 Q 120 -160 150 40 Q 160 200 40 210 Q -30 200 -40 120 Z" fill="url(#pn-luz)" /></g>
     {brillo > 0 && <g transform="translate(-170 190)" opacity={brillo}>
       <circle r={50 * brillo} fill={KC.gold2} opacity=".35" style={{ filter:'blur(6px)' }} />
       <circle r={16} fill={PC.hongo} stroke={KC.ink} strokeWidth={4} />
@@ -30,8 +44,11 @@ function Torso({ x, y, s = 1, T, brillo = 0 }) {
 
 function Personita({ x, y, s = 1, color = '#8fb6ff' }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <PnDefs />
     <circle cx={0} cy={-34} r={14} fill={PC.piel} stroke={KC.ink} strokeWidth={3.5} />
+    <circle cx={0} cy={-34} r={13} fill="url(#pn-luz)" />
     <path d="M -20 14 Q -22 -14 0 -16 Q 22 -14 20 14 Z" fill={color} stroke={KC.ink} strokeWidth={3.5} />
+    <path d="M -20 14 Q -22 -14 0 -16 Q 22 -14 20 14 Z" fill="url(#pn-luz)" />
   </g>;
 }
 
@@ -52,7 +69,9 @@ function Racimo({ x, y, s = 1, T }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M 0 -420 L 0 -160 Q -10 -120 -60 -90 M 0 -160 Q 10 -120 60 -90" stroke={PC.bronquio} strokeWidth={34} fill="none" strokeLinecap="round" />
     <path d="M 0 -420 L 0 -160 Q -10 -120 -60 -90 M 0 -160 Q 10 -120 60 -90" stroke={KC.ink} strokeWidth={5} fill="none" strokeLinecap="round" opacity=".35" />
-    {B.map(([bx, by], i) => <circle key={i} cx={bx * k} cy={by * k} r={58 * k} fill={i % 2 ? PC.pulmon : '#ffa3b6'} stroke={KC.ink} strokeWidth={6} />)}
+    <PnDefs />
+    {B.map(([bx, by], i) => <g key={i}><circle cx={bx * k} cy={by * k} r={58 * k} fill={i % 2 ? PC.pulmon : '#ffa3b6'} stroke={KC.ink} strokeWidth={6} />
+      <circle cx={bx * k} cy={by * k} r={55 * k} fill="url(#pn-luz)" /></g>)}
   </g>;
 }
 
@@ -158,24 +177,24 @@ function PneumoShot() {
       {/* 0 · gancho: tus pulmones, con un hongo */}
       <Escena T={T} a={K.G} b={K.Ai} zoom={0.05}>
         <FondoLunares color={KC.cyan} />
-        {fsvg(<Torso x={390} y={960} s={0.8} T={T} brillo={kprog(T, K.G + 0.4, K.G + 1.2, kEase.sale)} />)}
+        {fsvg(<Torso x={540} y={930} s={1.1} T={T} brillo={kprog(T, K.G + 0.4, K.G + 1.2, kEase.sale)} />)}
       </Escena>
       {/* 1 · pasa por el aire de persona a persona */}
       <Escena T={T} a={K.Ai} b={K.Al} zoom={0.04}>
         <FondoLunares color={KC.yellow} />
         {fsvg(<>
-          <g transform="translate(230 1040) scale(5.4)"><Personita x={0} y={0} color="#8fb6ff" /></g>
-          <g transform="translate(850 1040) scale(5.4)"><Personita x={0} y={0} color="#ff8a1f" /></g>
+          <g transform="translate(220 1120) scale(6.4)"><Personita x={0} y={0} color="#8fb6ff" /></g>
+          <g transform="translate(860 1120) scale(6.4)"><Personita x={0} y={0} color="#ff8a1f" /></g>
           {Array.from({ length: 16 }, (_, i) => { const u = kprog(T, K.Ai + 0.4 + i * 0.12, K.Ai + 2.6 + i * 0.12, kEase.suave);
-            const px = klerp(320, 760, u), py = 860 + Math.sin(u * Math.PI) * -120 + ((i * 37) % 60) - 30 + Math.sin(T * 3 + i) * 8;
+            const px = klerp(320, 760, u), py = 900 + Math.sin(u * Math.PI) * -120 + ((i * 37) % 60) - 30 + Math.sin(T * 3 + i) * 8;
             return u > 0 && u < 1 ? <circle key={i} cx={px} cy={py} r={9} fill={PC.hongo} stroke={KC.ink} strokeWidth={2.5} /> : null; })}
         </>)}
       </Escena>
       {/* 2 · baja a los alvéolos */}
       <Escena T={T} a={K.Al} b={K.Fo} zoom={0.05}>
         <FondoLunares color={KC.pink} />
-        {fsvg(<Racimo x={540} y={1050} s={1.25} T={T} />)}
-        <Lupa T={T} at={K.Al + 1.6} until={K.Fo - 0.2} x={300} y={760} r={190} fx={600} fy={1000} interior={interiorAlv} tinte={KC.lilac} etiqueta="AL MICROSCOPIO · alvéolo" />
+        {fsvg(<Racimo x={540} y={1040} s={1.8} T={T} />)}
+        <Lupa T={T} at={K.Al + 1.6} until={K.Fo - 0.2} x={340} y={600} r={190} fx={600} fy={1000} interior={interiorAlv} tinte={KC.lilac} etiqueta="AL MICROSCOPIO · alvéolo" />
       </Escena>
       {/* 3 · dos formas: tróficas pegadas y quiste con 8 esporas */}
       <Escena T={T} a={K.Fo} b={K.Sa} zoom={0.04}>
@@ -184,8 +203,8 @@ function PneumoShot() {
         {fsvg(<>
           <Pared y={1150} T={T} />
           {[[180, 1068], [270, 1050], [380, 1035], [640, 1032], [740, 1046]].map(([x, y], i) => { const p = kprog(T, K.Fo + 0.3 + i * 0.15, K.Fo + 0.7 + i * 0.15, kEase.rebote);
-            return p > 0 ? <Trofica key={i} x={x} y={y} s={p * 1.1} T={T} seed={i} /> : null; })}
-          {(() => { const p = kprog(T, K.Fo + 1.4, K.Fo + 2.0, kEase.rebote); return p > 0 ? <Quiste x={540} y={800} s={p * 1.8} n={nEsp} /> : null; })()}
+            return p > 0 ? <Trofica key={i} x={x} y={y} s={p * 1.54} T={T} seed={i} /> : null; })}
+          {(() => { const p = kprog(T, K.Fo + 1.4, K.Fo + 2.0, kEase.rebote); return p > 0 ? <Quiste x={540} y={780} s={p * 2.52} n={nEsp} /> : null; })()}
         </>)}
       </Escena>
       {/* 4 · con defensas bien, casi nunca da neumonía */}
@@ -193,9 +212,9 @@ function PneumoShot() {
         <div style={{ position:'absolute', inset:0, background:KC.noche }}></div>
         {fsvg(<>
           <Pared y={1150} T={T} />
-          <Trofica x={560} y={1030} s={1.2} T={T} seed={2} />
-          <Macrofago T={T} cx={klerp(1150, 640, kprog(T, K.Sa + 0.2, K.Sa + 1.6, kEase.sale))} cy={900} s={1.4} />
-          {(() => { const p = kprog(T, K.Sa + 1.6, K.Sa + 2.1, kEase.rebote); return p > 0 ? <g transform={`translate(300 720) scale(${p})`}>
+          <Trofica x={560} y={1030} s={1.56} T={T} seed={2} />
+          <Macrofago T={T} cx={klerp(1150, 640, kprog(T, K.Sa + 0.2, K.Sa + 1.6, kEase.sale))} cy={880} s={1.82} />
+          {(() => { const p = kprog(T, K.Sa + 1.6, K.Sa + 2.1, kEase.rebote); return p > 0 ? <g transform={`translate(260 700) scale(${p})`}>
             <path d="M 0 -110 L 95 -70 Q 95 60 0 115 Q -95 60 -95 -70 Z" fill={KC.mint} stroke={KC.ink} strokeWidth={8} />
             <path d="M -40 0 L -8 34 L 46 -32" stroke={KC.ink} strokeWidth={14} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g> : null; })()}
         </>)}
@@ -204,9 +223,9 @@ function PneumoShot() {
       <Escena T={T} a={K.Di} b={K.P} zoom={0.04}>
         <FondoLunares color={KC.mint} />
         {fsvg(<>
-          {T < K.Di + 3.0 ? <Ficha x={540} y={800} texto="PROTOZOARIO" tachar={kprog(T, K.Di + 2.0, K.Di + 2.6, kEase.sale)} />
-            : <Ficha x={540} y={800} texto="HONGO" color="#fff4c2" sub="CLASIFICACIÓN · 1988" />}
-          <g transform="translate(540 1110)">
+          {T < K.Di + 3.0 ? <Ficha x={540} y={900} texto="PROTOZOARIO" tachar={kprog(T, K.Di + 2.0, K.Di + 2.6, kEase.sale)} />
+            : <Ficha x={540} y={900} texto="HONGO" color="#fff4c2" sub="CLASIFICACIÓN · 1988" />}
+          <g transform="translate(540 1230)">
             {Array.from({ length: 22 }, (_, i) => { const xx = -440 + i * 42, f = T * 2 + i * 0.5, on = kprog(T, K.Di + 1.0 + i * 0.04, K.Di + 1.3 + i * 0.04);
               return <g key={i}><circle cx={xx} cy={Math.sin(f) * 40} r={12} fill={on > 0.5 ? KC.gold2 : '#9fd0ff'} stroke={KC.ink} strokeWidth={3} />
                 <circle cx={xx} cy={-Math.sin(f) * 40} r={12} fill={on > 0.5 ? KC.gold : '#ff8fa6'} stroke={KC.ink} strokeWidth={3} />
@@ -217,12 +236,16 @@ function PneumoShot() {
       {/* 6 · re-gancho */}
       <Escena T={T} a={K.P} b={K.Co} zoom={0.08}>
         <FondoLunares color={KC.lilac} />
-        {fsvg(<Interrogacion T={T} x={250} y={1080} tam={460} />)}
+        {fsvg(<>
+          <Quiste x={650} y={1110} s={2.2} n={8} />
+          <Trofica x={440} y={1340} s={1.6} T={T} seed={1} /><Trofica x={860} y={1330} s={1.5} T={T} seed={3} />
+          <Interrogacion T={T} x={250} y={1080} tam={460} />
+        </>)}
       </Escena>
       {/* 7 · ergosterol vs colesterol */}
       <Escena T={T} a={K.Co} b={K.An} zoom={0.03}>
         <div style={{ position:'absolute', inset:0, background:KC.noche }}></div>
-        {fsvg(<>
+        {fsvg(<g transform="translate(0 150)">
           <rect x={40} y={620} width={480} height={460} rx={26} fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)" strokeWidth={4} />
           <rect x={560} y={620} width={480} height={460} rx={26} fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)" strokeWidth={4} />
           <Membrana x={70} y={900} w={420} esterol={PC.ergo} rota={fBaja > 0.95 ? 35 : 0} />
@@ -231,24 +254,24 @@ function PneumoShot() {
           <g transform={`translate(280 ${klerp(700, 830, fBaja)})`}><rect x={-22} y={-22} width={44} height={44} transform="rotate(45)" fill={KC.red} stroke={KC.ink} strokeWidth={4} /></g>
           {fBaja > 0.95 && <path d="M 230 860 L 250 890 L 240 920 L 262 950" stroke={KC.red} strokeWidth={8} fill="none" strokeLinecap="round" />}
           <g transform={`translate(${800 + 60 * Math.sin(fRebota * Math.PI) * 0} ${fRebota < 0.5 ? klerp(700, 830, fRebota * 2) : klerp(830, 700, (fRebota - 0.5) * 2)}) rotate(${fRebota * 300})`}><rect x={-22} y={-22} width={44} height={44} transform="rotate(45)" fill={KC.red} stroke={KC.ink} strokeWidth={4} /></g>
-        </>)}
+        </g>)}
       </Escena>
       {/* 8 · en su lugar, un antibiótico */}
       <Escena T={T} a={K.An} b={K.E} zoom={0.04}>
         <FondoLunares color={KC.yellow} />
-        {fsvg(<Frasco x={540} y={860} s={1.2} />)}
+        {fsvg(<Frasco x={540} y={900} s={1.8} />)}
       </Escena>
       {/* 9 · 1981, Los Ángeles, 5 hombres jóvenes */}
       <Escena T={T} a={K.E} b={K.B} zoom={0.03}>
         <FondoLunares color={KC.orange} />
         {fsvg(<>{Array.from({ length: 5 }, (_, i) => { const on = T > K.E + 2.6 + i * 0.4;
-          return <g key={i} transform={`translate(${170 + i * 185} 1090) scale(3.6)`}><Personita x={0} y={0} color={on ? KC.gold2 : '#c9ccd4'} /></g>; })}</>)}
+          return <g key={i} transform={`translate(${140 + i * 200} 1150) scale(4.6)`}><Personita x={0} y={0} color={on ? KC.gold2 : '#c9ccd4'} /></g>; })}</>)}
       </Escena>
       {/* 10 · Chile: 67 de 79 bebés con anticuerpos a los 20 meses */}
       <Escena T={T} a={K.B} b={K.R} zoom={0.03}>
         <FondoLunares color={KC.cyan} />
         {fsvg(<>
-          <rect x={60} y={640} width={640} height={560} rx={26} fill="rgba(255,255,255,.85)" stroke={KC.ink} strokeWidth={7} />
+          <rect x={60} y={640} width={640} height={560} rx={26} fill="rgba(22,30,52,.92)" stroke={KC.ink} strokeWidth={7} />
           {Array.from({ length: 79 }, (_, i) => <Bebe key={i} x={105 + (i % 10) * 61} y={690 + Math.floor(i / 10) * 64} s={1.15} color={i < nB ? KC.gold2 : '#e6e1d6'} />)}
         </>)}
         <NumeroGigante T={T} at={K.B + 1.0} until={K.R - 0.2} valor={85} dur={2.0} sufijo=" %" etiqueta="con anticuerpos" x={880} y={900} tam={130} color={KC.gold2} />
@@ -269,33 +292,33 @@ function PneumoShot() {
       {/* 12 · cierre: el mismo torso; por dentro, el alvéolo con el hongo y la defensa */}
       <Escena T={T} a={K.C} b={FIN} zoom={0.05}>
         <FondoLunares color={KC.cyan} />
-        {fsvg(<Torso x={390} y={960} s={0.8} T={T} brillo={1} />)}
-        <Lupa T={T} at={K.C + 0.5} until={K.Ou} x={790} y={700} r={180} fx={254} fy={1112} interior={interiorCierre} tinte={KC.gold2} etiqueta="POR DENTRO" />
+        {fsvg(<Torso x={540} y={930} s={1.1} T={T} brillo={1} />)}
+        <Lupa T={T} at={K.C + 0.5} until={K.Ou} x={870} y={620} r={185} fx={353} fy={1139} interior={interiorCierre} tinte={KC.gold2} etiqueta="POR DENTRO" />
       </Escena>
 
       {/* textos */}
-      <Chip T={T} at={K.G + 0.6} until={K.Ai - 0.2} texto="un hongo" x={250} y={420} tam={44} borde={KC.ink} />
-      <Chip T={T} at={K.G + 2.2} until={K.Ai - 0.2} texto="probablemente de bebé" x={300} y={500} tam={36} borde={KC.gold} />
+      <Chip T={T} at={K.G + 0.6} until={K.Ai - 0.2} texto="un hongo" x={260} y={250} tam={44} borde={KC.ink} />
+      <Chip T={T} at={K.G + 2.2} until={K.Ai - 0.2} texto="probablemente de bebé" x={290} y={330} tam={36} borde={KC.gold} />
       <Etq T={T} at={K.Ai + 0.6} until={K.Al - 0.3} x={70} y={520} texto="Pneumocystis jirovecii" it tam={38} color={KC.ink} />
-      <Chip T={T} at={K.Ai + 1.6} until={K.Al - 0.3} texto="por el aire" x={540} y={1170} tam={40} borde={KC.ink} />
-      <Etq T={T} at={K.Al + 0.6} until={K.Fo - 0.3} x={640} y={1150} texto="alvéolos" tam={34} color={KC.ink} />
+      <Chip T={T} at={K.Ai + 1.6} until={K.Al - 0.3} texto="por el aire" x={540} y={1240} tam={40} borde={KC.ink} />
+      <Etq T={T} at={K.Al + 0.6} until={K.Fo - 0.3} x={760} y={1330} texto="alvéolos" tam={34} color={KC.ink} />
       <Etq T={T} at={K.Fo + 0.8} until={K.Sa - 0.3} x={60} y={960} texto="forma trófica (2–10 µm)" tam={28} color={PC.hongo} />
-      <Etq T={T} at={K.Fo + 1.8} until={K.Sa - 0.3} x={700} y={640} texto="quiste (5–8 µm)" tam={28} color={KC.gold2} />
+      <Etq T={T} at={K.Fo + 1.8} until={K.Sa - 0.3} x={730} y={560} texto="quiste (5–8 µm)" tam={28} color={KC.gold2} />
       <Chip T={T} at={K.Fo + 2.0} until={K.Sa - 0.3} texto={`${Math.max(1, nEsp)} / 8 esporas`} x={540} y={470} tam={40} borde={KC.gold} />
       <Etq T={T} at={K.Fo + 0.6} until={K.Sa - 0.3} x={60} y={1260} texto="pared del alvéolo" tam={26} color="#ffc2d0" />
-      <Etq T={T} at={K.Sa + 1.0} until={K.Di - 0.3} x={720} y={700} texto="macrófago (defensa)" tam={28} color="#a8ffd3" />
+      <Etq T={T} at={K.Sa + 1.0} until={K.Di - 0.3} x={1040} y={610} lado="izq" texto="macrófago (defensa)" tam={28} color="#a8ffd3" />
       <Chip T={T} at={K.Sa + 1.8} until={K.Di - 0.3} texto="defensas bien → casi nunca neumonía" x={540} y={470} tam={32} borde={KC.mint} />
-      <Chip T={T} at={K.Di + 1.0} until={K.P - 0.3} texto="sus genes (ARN ribosomal)" x={540} y={1250} tam={32} borde={KC.gold} />
-      <Etq T={T} at={K.Di + 3.2} until={K.P - 0.3} x={60} y={470} texto="Edman et al., Nature, 1988" tam={26} color={KC.ink} />
+      <Chip T={T} at={K.Di + 1.0} until={K.P - 0.3} texto="sus genes (ARN ribosomal)" x={540} y={1345} tam={32} borde={KC.gold} />
+      <Etq T={T} at={K.Di + 3.2} until={K.P - 0.3} x={60} y={640} texto="Edman et al., Nature, 1988" tam={26} color={KC.ink} />
       <Chip T={T} at={K.P + 0.2} until={K.Co - 0.2} texto="antifúngicos comunes" x={420} y={470} tam={38} borde={KC.ink} />
-      <Chip T={T} at={K.Co + 0.2} until={K.An - 0.3} texto="hongo común" x={280} y={680} tam={30} borde={PC.ergo} />
-      <Chip T={T} at={K.Co + 0.4} until={K.An - 0.3} texto="Pneumocystis" x={800} y={680} tam={30} borde={PC.coles} />
-      <Etq T={T} at={K.Co + 0.8} until={K.An - 0.3} x={60} y={1040} texto="ergosterol" tam={30} color={PC.ergo} />
-      <Etq T={T} at={K.Co + 1.6} until={K.An - 0.3} x={580} y={1040} texto="colesterol (como tú)" tam={30} color={PC.coles} />
-      <Chip T={T} at={K.Co + 2.6} until={K.An - 0.3} texto="el antifúngico rebota" x={800} y={560} tam={28} borde={KC.red} />
-      <Chip T={T} at={K.An + 0.5} until={K.E - 0.3} texto="es un antibiótico" x={320} y={470} tam={42} borde={KC.gold} />
-      <Etq T={T} at={K.An + 1.0} until={K.E - 0.3} x={60} y={1110} texto="trimetoprim + sulfametoxazol" tam={30} color={KC.ink} />
-      <Chip T={T} at={K.An + 1.6} until={K.E - 0.3} texto="esto no es consejo médico" x={300} y={550} tam={26} borde={KC.red} />
+      <Chip T={T} at={K.Co + 0.2} until={K.An - 0.3} texto="hongo común" x={280} y={830} tam={30} borde={PC.ergo} />
+      <Chip T={T} at={K.Co + 0.4} until={K.An - 0.3} texto="Pneumocystis" x={800} y={830} tam={30} borde={PC.coles} />
+      <Etq T={T} at={K.Co + 0.8} until={K.An - 0.3} x={60} y={1190} texto="ergosterol" tam={30} color={PC.ergo} />
+      <Etq T={T} at={K.Co + 1.6} until={K.An - 0.3} x={580} y={1190} texto="colesterol (como tú)" tam={30} color={PC.coles} />
+      <Chip T={T} at={K.Co + 2.6} until={K.An - 0.3} texto="el antifúngico rebota" x={800} y={705} tam={28} borde={KC.red} />
+      <Chip T={T} at={K.An + 0.5} until={K.E - 0.3} texto="es un antibiótico" x={540} y={420} tam={42} borde={KC.gold} />
+      <Etq T={T} at={K.An + 1.0} until={K.E - 0.3} x={260} y={1300} texto="trimetoprim + sulfametoxazol" tam={30} color={KC.ink} />
+      <Chip T={T} at={K.An + 1.6} until={K.E - 0.3} texto="esto no es consejo médico" x={540} y={1400} tam={26} borde={KC.red} />
       <TarjetaEstudio T={T} at={K.E + 0.15} until={K.E + 4.6} anio="1981" quien="5 hombres jóvenes · Los Ángeles · 5 de junio" revista="MMWR (CDC), 1981" y={480} />
       <Chip T={T} at={K.E + 4.7} until={K.B - 0.2} texto="primer reporte de lo que luego se llamó sida" x={540} y={520} tam={30} borde={KC.ink} />
       <Chip T={T} at={K.B + 0.1} until={K.R - 0.2} texto="67 de 79 bebés sanos · a los 20 meses" x={540} y={470} tam={32} borde={KC.ink} />
@@ -303,17 +326,17 @@ function PneumoShot() {
       <Etq T={T} at={K.R + 0.5} until={K.C - 0.3} x={110} y={1120} texto="P. carinii (rata)" it tam={30} color={KC.ink} />
       <Etq T={T} at={K.R + 0.7} until={K.C - 0.3} x={1040} y={1170} lado="izq" texto="P. jirovecii (humano)" it tam={30} color={KC.ink} />
       <Chip T={T} at={K.R + 1.5} until={K.C - 0.3} texto="cada mamífero tiene las suyas" x={400} y={760} tam={36} borde={KC.ink} />
-      <Chip T={T} at={K.C + 1.6} until={K.Ou} texto="a raya" x={250} y={470} tam={44} borde={KC.mint} />
+      <Chip T={T} at={K.C + 1.6} until={K.Ou} texto="a raya" x={220} y={330} tam={44} borde={KC.mint} />
 
       {/* barras de escala */}
-      <BarraEscala T={T} at={K.G} until={K.Ai} texto="20 cm" largo={240} />
-      <BarraEscala T={T} at={K.Ai} until={K.Al} texto="50 cm" largo={290} />
-      <BarraEscala T={T} at={K.Al} until={K.Fo} texto="0.2 mm" largo={100} />
-      <BarraEscala T={T} at={K.Fo} until={K.Sa} texto="5 µm" largo={180} />
-      <BarraEscala T={T} at={K.Sa} until={K.Di} texto="5 µm" largo={90} />
+      <BarraEscala T={T} at={K.G} until={K.Ai} texto="20 cm" largo={330} />
+      <BarraEscala T={T} at={K.Ai} until={K.Al} texto="50 cm" largo={344} />
+      <BarraEscala T={T} at={K.Al} until={K.Fo} texto="0.2 mm" largo={144} />
+      <BarraEscala T={T} at={K.Fo} until={K.Sa} texto="5 µm" largo={252} />
+      <BarraEscala T={T} at={K.Sa} until={K.Di} texto="5 µm" largo={117} />
       <BarraEscala T={T} at={K.Co} until={K.An} texto="5 nm" largo={130} />
       <BarraEscala T={T} at={K.R} until={K.C} texto="dibujos no a escala" largo={0} />
-      <BarraEscala T={T} at={K.C} until={K.Ou} texto="20 cm" largo={240} />
+      <BarraEscala T={T} at={K.C} until={K.Ou} texto="20 cm" largo={330} />
 
       {/* subtítulos (idx = línea de narracion.json) */}
       <Subtitulo T={T} idx={0} at={K.G + 0.1} until={K.Ai - 0.1} texto="Tus pulmones ya tuvieron *un hongo*" />

@@ -1,7 +1,8 @@
+// cine:oscurecido — fondos de este archivo ya adaptados por motor/kit/aplicar-cine.py (no volver a oscurecer)
 // Shot Fungi Mati #42 · Ese polvo no es solo tierra: la fiebre del valle (Coccidioides) — NARRADO (N1 "Por dentro", gancho 1).
 // Guion y fuentes: guion.md · verificacion.md. El dibujo es esquemático. No es consejo médico.
 
-const FV = { arena:'#e9c27a', arena2:'#d7a85a', polvo:'#c99a5b', polvo2:'#a8783f', cielo:'#ffb347', crema:'#f6ead0', suelo:'#2a1a10', pulmon:'#3a1426', carne:'#ff8fa3' };
+const FV = { arena:'#4f3a22', arena2:'#5e452a', polvo:'#c99a5b', polvo2:'#a8783f', cielo:'#ffb347', crema:'#f6ead0', suelo:'#2a1a10', pulmon:'#3a1426', carne:'#ff8fa3' };
 
 // Artroconidia: célula en forma de barril (~3 × 4.5 µm). Origen = centro. w × h en px.
 function Barril({ x, y, s = 1, rot = 0, color = FV.crema, w = 34, h = 52, o = 1 }) {
@@ -51,7 +52,7 @@ function Desierto({ T }) {
     <FondoLunares color={KC.yellow} />
     {fsvg(<>
       <circle cx={860} cy={520} r={90} fill="#fff6b0" stroke={KC.ink} strokeWidth={7} />
-      <path d="M 0 1000 L 160 860 L 300 960 L 470 820 L 640 950 L 820 840 L 1080 980 L 1080 1100 L 0 1100 Z" fill="#c9875a" stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
+      <path d="M 0 1000 L 160 860 L 300 960 L 470 820 L 640 950 L 820 840 L 1080 980 L 1080 1100 L 0 1100 Z" fill="#6b4530" stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
       <rect x={0} y={1060} width={KW} height={900} fill={FV.arena} stroke={KC.ink} strokeWidth={7} />
       <path d="M 430 1060 L 650 1060 L 1000 1920 L 140 1920 Z" fill={FV.arena2} />
       {[[140, 1190, 0.8], [940, 1150, 0.65], [980, 1500, 1.0]].map(([x, y, s], i) => <Saguaro key={i} x={x} y={y} s={s} />)}
@@ -77,11 +78,21 @@ function MapaZona({ T, at }) {
       <path d="M 0 0 C -30 -40 -30 -70 0 -75 C 30 -70 30 -40 0 0 Z" fill={KC.red} stroke={KC.ink} strokeWidth={6} /><circle cx={0} cy={-50} r={11} fill="#fff" /></g>}
   </g>;
 }
+// Volumen (pase de belleza): brillo arriba-izquierda y sombra abajo-derecha sobre cualquier color.
+function FvDefs() {
+  return <defs>
+    <radialGradient id="fv-esfera" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.42" /><stop offset="0.6" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></radialGradient>
+    <linearGradient id="fv-brillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.32" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.25" /></linearGradient>
+  </defs>;
+}
 // Persona (ícono). mal = tono enfermo.
 function Persona({ x, y, s = 1, color = '#8fb6ff', cara = '#f2c29b' }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <FvDefs />
     <circle cx={0} cy={-62} r={26} fill={cara} stroke={KC.ink} strokeWidth={5} />
+    <circle cx={0} cy={-62} r={26} fill="url(#fv-esfera)" />
     <path d="M -38 20 Q -40 -26 0 -28 Q 40 -26 38 20 Z" fill={color} stroke={KC.ink} strokeWidth={5} />
+    <path d="M -38 20 Q -40 -26 0 -28 Q 40 -26 38 20 Z" fill="url(#fv-brillo)" />
   </g>;
 }
 // Perro de perfil (mirando a la izquierda).
@@ -91,8 +102,11 @@ function Perro({ x, y, s = 1, T }) {
     <path d={`M 95 -70 Q 140 ${-110 + cola} 150 ${-130 + cola}`} fill="none" strokeWidth={12} strokeLinecap="round" />
     <path d={`M 95 -70 Q 140 ${-110 + cola} 150 ${-130 + cola}`} fill="none" stroke="#d9a35f" strokeWidth={6} strokeLinecap="round" />
     {[-60, -30, 50, 80].map((dx, i) => <rect key={i} x={dx} y={-40} width={22} height={60} rx={8} fill="#d9a35f" />)}
+    <FvDefs />
     <ellipse cx={10} cy={-70} rx={100} ry={45} fill="#d9a35f" />
+    <ellipse cx={10} cy={-70} rx={100} ry={45} fill="url(#fv-esfera)" stroke="none" />
     <circle cx={-95} cy={-120} r={48} fill="#d9a35f" />
+    <circle cx={-95} cy={-120} r={48} fill="url(#fv-esfera)" stroke="none" />
     <ellipse cx={-140} cy={-108} rx={30} ry={20} fill="#d9a35f" />
     <circle cx={-170} cy={-110} r={9} fill={KC.ink} />
     <path d="M -80 -165 Q -50 -150 -60 -100 Q -85 -120 -80 -165 Z" fill="#a8743a" />
@@ -113,13 +127,19 @@ function Pulmones({ x, y, s = 1, brillo = 0 }) {
     <path d="M -8 -70 L -8 -20 M 8 -70 L 8 -20" fill="none" />
     <path d="M -14 -30 Q -60 -60 -80 0 Q -90 70 -30 70 Q -12 60 -14 -30 Z" fill={mixHex('#ff9fb0', '#ff5470', brillo)} />
     <path d="M 14 -30 Q 60 -60 80 0 Q 90 70 30 70 Q 12 60 14 -30 Z" fill={mixHex('#ff9fb0', '#ff5470', brillo)} />
+    <FvDefs />
+    <path d="M -14 -30 Q -60 -60 -80 0 Q -90 70 -30 70 Q -12 60 -14 -30 Z" fill="url(#fv-esfera)" stroke="none" />
+    <path d="M 14 -30 Q 60 -60 80 0 Q 90 70 30 70 Q 12 60 14 -30 Z" fill="url(#fv-esfera)" stroke="none" />
   </g>;
 }
 // Retroexcavadora esquemática (mira a la izquierda). pala = ángulo de excavar.
 function Retro({ x, y, s = 1, T }) {
   const ang = -20 + Math.sin(T * 2.4) * 22;
   return <g transform={`translate(${x} ${y}) scale(${s})`} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round">
+    <FvDefs />
+    <ellipse cx={70} cy={4} rx={170} ry={14} fill="#000" opacity={0.3} stroke="none" />
     <rect x={-40} y={-150} width={210} height={90} rx={12} fill={KC.yellow} />
+    <rect x={-40} y={-150} width={210} height={90} rx={12} fill="url(#fv-brillo)" stroke="none" />
     <rect x={40} y={-250} width={110} height={105} rx={10} fill={KC.yellow} /><rect x={58} y={-232} width={74} height={56} rx={6} fill="#bfe8ff" />
     <circle cx={0} cy={-40} r={42} fill="#333" /><circle cx={140} cy={-40} r={42} fill="#333" />
     <circle cx={0} cy={-40} r={14} fill="#888" /><circle cx={140} cy={-40} r={14} fill="#888" />
@@ -137,7 +157,7 @@ function Montes({ T, a, sacude = 0, deslave = 0 }) {
     <path d="M -20 1120 L 180 760 L 330 900 L 520 680 L 720 920 L 880 780 L 1100 1060 L 1100 1150 L -20 1150 Z" fill="#a0764a" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <path d="M 450 760 L 520 680 L 580 760 Z" fill="#7b5532" />
     {deslave > 0 && <path d={`M 470 ${740} Q 520 ${740 + 200 * deslave} ${600 + 40 * deslave} ${760 + 330 * deslave} L ${520} ${760 + 340 * deslave} Q 470 ${760 + 160 * deslave} 440 760 Z`} fill="#6b4a2b" stroke={KC.ink} strokeWidth={6} />}
-    <rect x={-20} y={1140} width={1120} height={800} fill="#c8a76a" stroke={KC.ink} strokeWidth={8} />
+    <rect x={-20} y={1140} width={1120} height={800} fill="#4b3a22" stroke={KC.ink} strokeWidth={8} />
     {Array.from({ length: 9 }, (_, i) => <g key={i} transform={`translate(${560 + (i % 5) * 95} ${1190 + Math.floor(i / 5) * 80})`}>
       <rect x={-30} y={-30} width={60} height={42} fill="#fff1d6" stroke={KC.ink} strokeWidth={4} /><path d="M -38 -28 L 0 -58 L 38 -28 Z" fill={KC.red} stroke={KC.ink} strokeWidth={4} /></g>)}
   </g>;
@@ -204,9 +224,9 @@ function FiebreValleShot() {
       {/* 1 · gancho: el remolino de polvo del desierto */}
       <Escena T={T} a={K.G} b={K.Su} zoom={0.05}>
         <Desierto T={T} />
-        {fsvg(<Remolino T={T} x={430} y={1120} crece={kprog(T, K.G, K.G + 1.0)} />)}
+        {fsvg(<g transform="translate(540 1400) scale(1.6) translate(-430 -1120)"><Remolino T={T} x={430} y={1120} crece={kprog(T, K.G, K.G + 1.0)} /></g>)}
       </Escena>
-      <Lupa T={T} at={K.G + 1.2} until={K.G + 4.0} x={330} y={640} r={165} fx={430} fy={900} tinte={KC.cyan} etiqueta="AL MICROSCOPIO · POLVO"
+      <Lupa T={T} at={K.G + 1.2} until={K.G + 4.0} x={290} y={560} r={165} fx={540} fy={1050} tinte={KC.cyan} etiqueta="AL MICROSCOPIO · POLVO"
         interior={(T, r) => fsvg(<g>
           {[[90, 120, 34, 1], [230, 90, 40, 2], [250, 240, 46, 3], [100, 250, 30, 5]].map(([x, y, rr, s], i) => <Grano key={i} x={x} y={y + Math.sin(T * 2 + i) * 6} r={rr} seed={s} />)}
           {[[170, 170, 20], [70, 190, -30], [280, 165, 60]].map(([x, y, rot], i) => <Barril key={i} x={x} y={y + Math.cos(T * 2 + i) * 6} rot={rot + T * 15} s={kprog(T, K.G + 1.8 + i * 0.25, K.G + 2.2 + i * 0.25, kEase.rebote)} />)}
@@ -220,13 +240,15 @@ function FiebreValleShot() {
       <Escena T={T} a={K.Es} b={K.V}>
         <div style={{ position:'absolute', inset:0, background:mixHex('#24170e', '#3a2a1a', seca) }}></div>
         <Ambiente T={T} n={16} color="rgba(255,220,170,.25)" />
-        {fsvg(<>
+        {/* belleza: el suelo microscópico baja 120 px para quedar centrado (etiquetas igual) */}
+        {fsvg(<g transform="translate(0 120)">
           {[[90, 560, 60, 1], [960, 640, 80, 2], [150, 1110, 70, 3], [930, 1060, 66, 4], [540, 1180, 50, 6], [600, 560, 46, 7]].map(([x, y, r, s], i) => <Grano key={i} x={x} y={y} r={r} seed={s} color="#6b4a2b" />)}
           {[[300, 640], [760, 980], [420, 1110], [880, 760]].map(([x, y], i) => <circle key={'w' + i} cx={x} cy={y} r={26 * (1 - seca)} fill="#7cc8ff" stroke={KC.ink} strokeWidth={3} opacity={1 - seca} />)}
           <HifaParte T={T} y={720} p={seca} suelta={suelta} seed={1} x0={70} />
           <HifaParte T={T} y={880} p={seca} suelta={suelta} seed={2} x0={37} />
           <HifaParte T={T} y={1020} p={seca} suelta={suelta} seed={3} x0={70} />
-        </>)}
+          {[[300, 1320, 54, 8], [800, 1300, 62, 9]].map(([x, y, r, s], i) => <Grano key={'b' + i} x={x} y={y} r={r} seed={s} color="#6b4a2b" />)}
+        </g>)}
       </Escena>
       {/* 4 · el viento o una excavación las levantan, y tú las respiras */}
       <Escena T={T} a={K.V} b={K.P}>
@@ -245,7 +267,11 @@ function FiebreValleShot() {
       {/* 5 · pregunta */}
       <Escena T={T} a={K.P} b={K.Ef} zoom={0.1}>
         <FondoLunares color={KC.lilac} />
-        {fsvg(<Interrogacion T={T} x={300} y={1080} />)}
+        {fsvg(<>
+          <Persona x={260} y={1260} s={5} color="#8fb6ff" />
+          <Pulmones x={260} y={1165} s={1.5} brillo={1} />
+          <Interrogacion T={T} x={760} y={1040} tam={460} />
+        </>)}
       </Escena>
       {/* 6–7 · en el pulmón: el barrilito se vuelve esférula, se llena de endosporas y revienta */}
       <Escena T={T} a={K.Ef} b={K.D}>
@@ -264,20 +290,26 @@ function FiebreValleShot() {
         <div style={{ position:'absolute', left:KW / 2, top:0, width:KW / 2, height:KH, background:FV.pulmon }}></div>
         {fsvg(<>
           <line x1={540} y1={0} x2={540} y2={KH} stroke={KC.gold2} strokeWidth={8} />
-          <HifaParte T={T} y={780} p={0} n={7} x0={70} />
-          <HifaParte T={T} y={920} p={1} n={7} x0={70} seed={4} />
-          <HifaParte T={T} y={1060} p={0.3} n={7} x0={70} seed={5} />
-          <Esferula T={T} x={810} y={800} r={130} llena={1} seed={21} nEndo={70} />
-          <Esferula T={T} x={700} y={1040} r={70} seed={22} nEndo={0} />
-          <Esferula T={T} x={930} y={1050} r={60} llena={1} seed={23} nEndo={18} />
+          {/* belleza: cinco hilos reparten la mitad de la tierra de arriba abajo; las esferas crecen ×1.23 (barra igual) y ocupan su mitad */}
+          <HifaParte T={T} y={720} p={0} n={7} x0={70} />
+          <HifaParte T={T} y={870} p={1} n={7} x0={70} seed={4} />
+          <HifaParte T={T} y={1020} p={0.3} n={7} x0={70} seed={5} />
+          <HifaParte T={T} y={1170} p={0} n={7} x0={70} seed={6} />
+          <HifaParte T={T} y={1320} p={0.7} n={7} x0={70} seed={7} />
+          <Esferula T={T} x={810} y={840} r={160} llena={1} seed={21} nEndo={90} />
+          <Esferula T={T} x={680} y={1150} r={86} seed={22} nEndo={0} />
+          <Esferula T={T} x={925} y={1170} r={74} llena={1} seed={23} nEndo={20} />
+          <Esferula T={T} x={800} y={1360} r={60} llena={1} seed={24} nEndo={14} />
         </>)}
       </Escena>
       {/* 9 · el estudio: terremoto de 1994, deslaves y nubes de polvo */}
       <Escena T={T} a={K.Et} b={K.Cl}>
         <FondoLunares color={KC.cyan} />
         {fsvg(<>
+          <g opacity={1 - 0.6 * kprog(T, K.Ca + 0.3, K.Ca + 1.0)}>
           <Montes T={T} sacude={T < K.Ca ? kprog(T, K.Et, K.Et + 0.3) * (1 - kprog(T, K.Et + 1.6, K.Et + 2.2)) : 0} deslave={kprog(T, K.Et + 1.0, K.Et + 2.4, kEase.sale)} />
           <NubePolvo T={T} x={520} y={1080} p={kprog(T, K.Et + 1.6, K.Ca + 1.0, kEase.sale)} ancho={900} n={18} o={T > K.Ca ? 0.55 : 0.85} />
+          </g>
           {T > K.Ca && Array.from({ length: 203 }, (_, i) => { const t0 = K.Ca + 0.5 + i * 0.012, on = kprog(T, t0, t0 + 0.25, kEase.rebote); if (on <= 0) return null;
             const c = i % 23, f = Math.floor(i / 23); return <g key={i} transform={`translate(${100 + c * 38} ${760 + f * 44}) scale(${on})`}><circle cy={-8} r={8} fill={KC.red} stroke={KC.ink} strokeWidth={2.5} /><rect x={-9} y={0} width={18} height={14} rx={6} fill={KC.red} stroke={KC.ink} strokeWidth={2.5} /></g>; })}
         </>)}
@@ -285,14 +317,17 @@ function FiebreValleShot() {
       {/* 10 · seis de cada diez no sienten nada */}
       <Escena T={T} a={K.Cl} b={K.Si}>
         <FondoLunares color={KC.mint} />
+        {/* belleza: las personas están en el mismo desierto (atenuado) y crecen 1.7 → 2.3 (barra 1 m igual) */}
+        <div style={{ position:'absolute', inset:0, opacity:0.3 }}><Desierto T={T} /></div>
         {fsvg(<>{Array.from({ length: 10 }, (_, i) => { const on = kprog(T, K.Cl + 0.3 + i * 0.1, K.Cl + 0.6 + i * 0.1, kEase.rebote), sin = i < 6;
-          return on > 0 ? <Persona key={i} x={150 + (i % 5) * 195} y={900 + Math.floor(i / 5) * 230} s={1.7 * on} color={sin ? '#3fbf4a' : KC.orange} /> : null; })}</>)}
+          return on > 0 ? <Persona key={i} x={150 + (i % 5) * 195} y={880 + Math.floor(i / 5) * 320} s={2.3 * on} color={sin ? '#3fbf4a' : KC.orange} /> : null; })}</>)}
       </Escena>
       {/* 11 · síntomas, no se contagia entre personas, y los perros también */}
       <Escena T={T} a={K.Si} b={K.C}>
         <FondoLunares color={KC.pink} />
+        <div style={{ position:'absolute', inset:0, opacity:0.3 }}><Desierto T={T} /></div>
         {fsvg(<>
-          {T < K.Si + 2.9 && <g opacity={1 - kprog(T, K.Si + 2.5, K.Si + 2.9)}>
+          {T < K.Si + 2.9 && <g opacity={1 - kprog(T, K.Si + 2.5, K.Si + 2.9)} transform="translate(540 980) scale(1.25) translate(-548 -660)">
             <g transform={`translate(200 640) scale(${kprog(T, K.Si + 0.2, K.Si + 0.5, kEase.rebote)})`}>
               <Persona x={0} y={60} s={1.6} />{[0, 1, 2].map((k) => <circle key={k} cx={60 + k * 34 + kprog(T, K.Si + 0.4, K.Si + 1.2) * 20} cy={-40 - k * 12} r={16 + k * 4} fill="#fff" stroke={KC.ink} strokeWidth={4} opacity={0.9 - k * 0.2} />)}</g>
             <g transform={`translate(540 680) scale(${kprog(T, K.Si + 0.7, K.Si + 1.0, kEase.rebote)})`}><TermoMini x={0} y={0} s={1.4} nivel={0.3 + 0.6 * kprog(T, K.Si + 0.8, K.Si + 1.8)} /></g>
@@ -300,23 +335,23 @@ function FiebreValleShot() {
               <rect x={-90} y={-45} width={170} height={90} rx={14} fill="#fff" stroke={KC.ink} strokeWidth={7} /><rect x={82} y={-18} width={16} height={36} rx={4} fill={KC.ink} />
               <rect x={-78} y={-33} width={36} height={66} rx={6} fill={KC.red} /></g>
           </g>}
-          {T > K.Si + 2.4 && <g opacity={kprog(T, K.Si + 2.4, K.Si + 2.8)}>
+          {T > K.Si + 2.4 && <g opacity={kprog(T, K.Si + 2.4, K.Si + 2.8)} transform="translate(410 880) scale(1.35) translate(-410 -860)">
             <Persona x={230} y={940} s={1.8} /><Persona x={590} y={940} s={1.8} color="#ffd36b" />
             <path d="M 300 830 L 500 830" stroke={KC.ink} strokeWidth={12} strokeLinecap="round" /><path d="M 480 806 L 512 830 L 480 854" stroke={KC.ink} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M 360 780 L 450 880 M 450 780 L 360 880" stroke={KC.red} strokeWidth={16} strokeLinecap="round" opacity={kprog(T, K.Si + 3.0, K.Si + 3.3)} />
           </g>}
-          {T > K.Si + 3.7 && <g transform={`translate(${klerp(1300, 860, kprog(T, K.Si + 3.7, K.Si + 4.4, kEase.sale))} 1150)`}>
-            <Perro x={0} y={0} s={0.95} T={T} /><TermoMini x={-150} y={-150} s={0.6} rot={-60} nivel={0.85} /></g>}
+          {T > K.Si + 3.7 && <g transform={`translate(${klerp(1300, 860, kprog(T, K.Si + 3.7, K.Si + 4.4, kEase.sale))} 1290)`}>
+            <Perro x={0} y={0} s={1.15} T={T} /><TermoMini x={-150} y={-150} s={0.6} rot={-60} nivel={0.85} /></g>}
         </>)}
       </Escena>
       {/* 12 · cierre: el mismo desierto y el mismo remolino, ahora con las esporas "en taxi" */}
       <Escena T={T} a={K.C} b={FIN} zoom={0.05}>
         <Desierto T={T} />
-        {fsvg(<Remolino T={T} x={430} y={1120} crece={1} esporas={kprog(T, K.C + 0.6, K.C + 1.4, kEase.rebote)} />)}
+        {fsvg(<g transform="translate(540 1400) scale(1.6) translate(-430 -1120)"><Remolino T={T} x={430} y={1120} crece={1} esporas={kprog(T, K.C + 0.6, K.C + 1.4, kEase.rebote)} /></g>)}
       </Escena>
 
       {/* textos */}
-      <Etq T={T} at={K.G + 1.0} until={K.Su - 0.3} x={610} y={760} texto="remolino de polvo" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.G + 1.0} until={K.Su - 0.3} x={680} y={1150} texto="remolino de polvo" tam={28} color={KC.ink} />
       <Etq T={T} at={K.Su + 0.5} until={K.Es - 0.3} x={560} y={500} texto="Coccidioides" it tam={44} color={KC.ink} lado="izq" />
       <Chip T={T} at={K.Su + 0.9} until={K.Es - 0.3} texto="zona seca donde vive el hongo" x={540} y={1150} tam={30} borde="#c96a22" />
       <Etq T={T} at={K.Su + 0.4} until={K.Es - 0.3} x={250} y={640} texto="EE. UU." tam={30} color={KC.ink} lado="izq" />
@@ -325,9 +360,9 @@ function FiebreValleShot() {
       <Chip T={T} at={K.Su + 0.3} until={K.Es - 0.3} texto="mapa esquemático" x={790} y={1060} tam={22} mono borde={KC.ink} />
       <Chip T={T} at={K.Es + 0.2} until={K.V - 0.3} texto="POR DENTRO · SUELO" x={540} y={470} tam={30} mono borde={KC.gold2} />
       <Chip T={T} at={K.Es + 0.7} until={K.Es + 2.6} texto="la tierra se seca" x={540} y={560} tam={32} borde={KC.orange} />
-      <Etq T={T} at={K.Es + 0.4} until={K.Es + 1.9} x={400} y={640} texto="hilos (hifas)" tam={30} />
-      <Etq T={T} at={K.Es + 2.0} until={K.V - 0.3} x={140} y={1120} texto="artroconidias (~3 × 4.5 µm)" tam={30} color={KC.gold2} />
-      <Etq T={T} at={K.Es + 2.4} until={K.V - 0.3} x={136} y={680} texto="celda vacía" tam={26} />
+      <Etq T={T} at={K.Es + 0.4} until={K.Es + 1.9} x={400} y={760} texto="hilos (hifas)" tam={30} />
+      <Etq T={T} at={K.Es + 2.0} until={K.V - 0.3} x={140} y={1240} texto="artroconidias (~3 × 4.5 µm)" tam={30} color={KC.gold2} />
+      <Etq T={T} at={K.Es + 2.4} until={K.V - 0.3} x={136} y={800} texto="celda vacía" tam={26} />
       <Etq T={T} at={K.V + 0.3} until={K.P - 0.3} x={620} y={830} texto="excavación" tam={30} color={KC.ink} />
       <Etq T={T} at={K.V + 2.0} until={K.P - 0.3} x={330} y={1060} texto="pulmones" tam={30} color={KC.ink} />
       <Chip T={T} at={K.Ef + 0.6} until={K.D - 0.3} texto="AL MICROSCOPIO · PULMÓN" x={400} y={470} tam={30} mono borde={KC.cyan} />
@@ -337,30 +372,32 @@ function FiebreValleShot() {
       <Chip T={T} at={K.En + 0.6} until={K.D - 0.3} texto="100–300 endosporas" x={420} y={560} tam={36} borde={KC.gold2} />
       <Etq T={T} at={K.En + 0.9} until={K.En + 2.4} x={700} y={760} texto="endosporas" tam={30} />
       <Chip T={T} at={K.D + 0.2} until={K.Et - 0.3} texto="hongo dimórfico: 2 formas" x={420} y={470} tam={32} borde={KC.gold2} />
-      <Etq T={T} at={K.D + 0.4} until={K.Et - 0.3} x={60} y={640} texto="EN LA TIERRA: hilos (ampliados)" tam={28} />
-      <Etq T={T} at={K.D + 0.8} until={K.Et - 0.3} x={1030} y={1150} texto="EN TI: esferas" tam={28} lado="izq" />
+      <Etq T={T} at={K.D + 0.4} until={K.Et - 0.3} x={60} y={600} texto="EN LA TIERRA: hilos (ampliados)" tam={28} />
+      <Etq T={T} at={K.D + 0.8} until={K.Et - 0.3} x={1030} y={1470} texto="EN TI: esferas" tam={28} lado="izq" />
       <TarjetaEstudio T={T} at={K.Et + 0.2} until={K.Ca - 0.3} anio="1994" quien="terremoto de Northridge, California" revista="Schneider et al., JAMA, 1997" y={520} />
       <Etq T={T} at={K.Et + 1.4} until={K.Ca - 0.3} x={600} y={760} texto="deslaves" tam={30} color={KC.ink} />
       <NumeroGigante T={T} at={K.Ca + 0.3} until={K.Cl - 0.3} valor={203} dur={1.6} etiqueta="casos · condado de Ventura" x={370} y={470} tam={170} color={KC.red} />
       <Chip T={T} at={K.Ca + 2.6} until={K.Cl - 0.3} texto="dentro de la nube de polvo: más riesgo" x={540} y={1170} tam={30} borde={KC.red} />
       <Chip T={T} at={K.Cl + 0.6} until={K.Si - 0.3} texto="≈ 6 de cada 10: sin síntomas" x={420} y={520} tam={36} borde={KC.leaf} />
-      <Etq T={T} at={K.Si + 0.4} until={K.Si + 2.5} x={120} y={760} texto="tos" tam={30} color={KC.ink} />
-      <Etq T={T} at={K.Si + 0.9} until={K.Si + 2.5} x={470} y={760} texto="fiebre" tam={30} color={KC.ink} />
-      <Etq T={T} at={K.Si + 1.4} until={K.Si + 2.5} x={760} y={730} texto="cansancio" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.Si + 0.4} until={K.Si + 2.5} x={30} y={1160} texto="tos" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.Si + 0.9} until={K.Si + 2.5} x={440} y={1160} texto="fiebre" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.Si + 1.4} until={K.Si + 2.5} x={790} y={1160} texto="cansancio" tam={30} color={KC.ink} />
       <Chip T={T} at={K.Si + 2.9} until={K.C - 0.3} texto="no se contagia entre personas" x={420} y={520} tam={32} borde={KC.ink} />
-      <Etq T={T} at={K.Si + 4.3} until={K.C - 0.3} x={560} y={1060} texto="perros también" tam={30} color={KC.ink} lado="izq" />
+      <Etq T={T} at={K.Si + 4.3} until={K.C - 0.3} x={660} y={1390} texto="perros también" tam={30} color={KC.ink} lado="izq" />
       <Chip T={T} at={K.C + 1.4} until={K.Ou} texto="el taxi de un hongo" x={400} y={500} tam={40} borde={KC.ink} />
 
       {/* barras de escala */}
-      <BarraEscala T={T} at={K.G} until={K.Su} texto="1 m" largo={110} />
+      <BarraEscala T={T} at={K.G} until={K.Su} texto="1 m" largo={176} />
       <BarraEscala T={T} at={K.Su} until={K.Es} texto="500 km" largo={95} />
       <BarraEscala T={T} at={K.Es} until={K.V} texto="10 µm" largo={115} />
       <BarraEscala T={T} at={K.V} until={K.P} texto="1 m" largo={130} />
       <BarraEscala T={T} at={K.Ef} until={K.D} texto="50 µm" largo={230} />
-      <BarraEscala T={T} at={K.D} until={K.Et} texto="50 µm (esferas)" largo={130} />
+      <BarraEscala T={T} at={K.D} until={K.Et} texto="50 µm (esferas)" largo={160} />
       <BarraEscala T={T} at={K.Et} until={K.Cl} texto="1 km" largo={120} />
-      <BarraEscala T={T} at={K.Cl} until={K.C} texto="1 m" largo={110} />
-      <BarraEscala T={T} at={K.C} until={K.Ou} texto="1 m" largo={110} />
+      <BarraEscala T={T} at={K.Cl} until={K.Si} texto="1 m" largo={149} />
+      <BarraEscala T={T} at={K.Si} until={K.Si + 2.6} texto="1 m" largo={129} />
+      <BarraEscala T={T} at={K.Si + 2.6} until={K.C} texto="1 m" largo={157} />
+      <BarraEscala T={T} at={K.C} until={K.Ou} texto="1 m" largo={176} />
 
       {/* subtítulos (idx = línea de narracion.json) */}
       <Subtitulo T={T} idx={0} at={K.G + 0.1} until={K.Su - 0.1} texto="Ese polvo no es solo tierra: *puede traer esporas.*" />

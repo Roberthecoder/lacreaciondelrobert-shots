@@ -8,6 +8,7 @@ import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,7 +29,9 @@ const server = http.createServer((req, res) => {
 }).listen(0);
 const port = server.address().port;
 
-const browser = await chromium.launch({ channel: process.env.NAVEGADOR || undefined, args: ['--autoplay-policy=no-user-gesture-required'] });
+const SEL = '[data-om-exportable-video-with-duration-secs]';
+async function abrir() {   // cada hilo abre su propio navegador
+const browser = await chromium.launch({ channel: process.env.NAVEGADOR || undefined, executablePath: process.env.PW_CHROMIUM || undefined, args: ['--autoplay-policy=no-user-gesture-required'] });
 let W = 1080, H = 1920;
 const ctx = await browser.newContext({ viewport: { width: W, height: H + 70 } });
 const p = await ctx.newPage();
@@ -45,7 +48,6 @@ if (opt('idioma')) {
 }
 p.on('pageerror', (e) => console.error('[página]', e.message));
 await p.goto(`http://localhost:${port}/${encodeURIComponent(page)}`);
-const SEL = '[data-om-exportable-video-with-duration-secs]';
 await p.waitForSelector(SEL, { timeout: 60000 });
 await p.evaluate(() => document.fonts.ready);
 // Ocultar todo lo que no es parte del video (aviso de audio, paneles, barra).
@@ -61,34 +63,48 @@ const info = await p.evaluate((SEL) => {
   try { let acc = 0; for (const s of JSON.parse(window.OM_SCENES)) { if (s.name === 'Outro') { outro = acc; break; } acc += s.dur; } } catch {}
   return { dur: +e.getAttribute('data-om-exportable-video-with-duration-secs'), x: r.x, y: r.y, w: r.width, h: r.height, outro };
 }, SEL);
+// Ajustar escala para que el escenario salga exactamente a W×H.
+const cdp = await ctx.newCDPSession(p);
+await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H + 70, deviceScaleFactor: W / info.w, mobile: false });
+return { browser, p, info, W, H, clip: { x: info.x, y: info.y, width: info.w, height: info.h } };
+}
+const uno = await abrir(), { info, W, H } = uno;
 const outroFile = opt('outro');
 let end = +opt('hasta', 0) || (outroFile && info.outro ? info.outro : info.dur);
 const N = Math.round(end * FPS);
 console.log(`Duración ${info.dur}s · render hasta ${end.toFixed(2)}s · ${N} cuadros · ${W}×${H} · escala ${(info.w / W).toFixed(3)}`);
 
-// Ajustar escala para que el escenario salga exactamente a W×H.
-const dpr = W / info.w;
-const clip = { x: info.x, y: info.y, width: info.w, height: info.h };
-const cdp = await ctx.newCDPSession(p);
-await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H + 70, deviceScaleFactor: dpr, mobile: false });
-
 const tmp = out.replace(/\.mp4$/, '') + '.video.mp4';
-const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-  '-vf', `scale=${W}:${H}:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
-
 const t0 = Date.now();
-for (let i = 0; i < N; i++) {
-  const t = i / FPS;
-  await p.evaluate(({ SEL, t }) => {
-    document.querySelector(SEL).dispatchEvent(new CustomEvent('data-om-seek-to-time-frame', { detail: { time: t, sync: true, playing: false } }));
-  }, { SEL, t });
-  const buf = await p.screenshot({ type: 'jpeg', quality: 93, clip });
-  if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
-  if (i % (FPS * 5) === 0) console.log(`  ${t.toFixed(1)}s / ${end.toFixed(1)}s  (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+// El video se reparte en tramos y cada hilo renderiza el suyo (--hilos N o RENDER_HILOS; por defecto, uno por cada núcleo menos uno, máx. 4).
+const HILOS = Math.max(1, Math.min(N, +opt('hilos', process.env.RENDER_HILOS || Math.min(4, os.cpus().length - 1)) || 1));
+const partes = [];
+await Promise.all(Array.from({ length: HILOS }, async (_, h) => {
+  const ini = Math.floor((N * h) / HILOS), fin = Math.floor((N * (h + 1)) / HILOS), parte = `${tmp}.${h}.mp4`; partes[h] = parte;
+  const { browser, p, clip } = h ? await abrir() : uno;
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
+    '-vf', `scale=${W}:${H}:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', parte], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let i = Math.max(0, ini - (h ? 3 : 0)); i < fin; i++) {   // tres cuadros de calentamiento (no se guardan) al empezar a media animación
+    const t = i / FPS;
+    await p.evaluate(({ SEL, t }) => {
+      document.querySelector(SEL).dispatchEvent(new CustomEvent('data-om-seek-to-time-frame', { detail: { time: t, sync: true, playing: false } }));
+    }, { SEL, t });
+    const buf = await p.screenshot({ type: 'jpeg', quality: 93, clip });
+    if (i < ini) continue;
+    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+    if ((i - ini) % (FPS * 5) === 0) console.log(`  hilo ${h + 1}: ${t.toFixed(1)}s / ${(fin / FPS).toFixed(1)}s  (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+  }
+  ff.stdin.end();
+  await new Promise((r, rej) => ff.on('close', (c) => (c ? rej(new Error('ffmpeg ' + c)) : r())));
+  await browser.close();
+}));
+server.close();
+if (HILOS === 1) fs.renameSync(partes[0], tmp);
+else {
+  fs.writeFileSync(tmp + '.txt', partes.map((f) => `file '${path.resolve(f)}'`).join('\n'));
+  await new Promise((r, rej) => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', tmp + '.txt', '-c', 'copy', tmp], { stdio: 'inherit' }).on('close', (c) => (c ? rej(new Error('ffmpeg ' + c)) : r())));
+  for (const f of [...partes, tmp + '.txt']) fs.unlinkSync(f);
 }
-ff.stdin.end();
-await new Promise((r) => ff.on('close', r));
-await browser.close(); server.close();
 
 // Ensamblar: video + cierre + audio.
 const run = (a) => new Promise((res, rej) => spawn('ffmpeg', ['-y', '-loglevel', 'error', ...a], { stdio: 'inherit' }).on('close', (c) => (c ? rej(new Error('ffmpeg ' + c)) : res())));

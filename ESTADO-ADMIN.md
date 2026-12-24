@@ -58,6 +58,9 @@ Escríbelo corto: estado actual y pendientes, no historia. La historia vive en g
   voces/fungi-g07, Release borradores-voces-fungi-g07, ya en main y en la Sala). Quedan 140 créditos. FALTAN #149–#155 (Iceberg
   incluido): tras la renovación del 28 nov. La Sala está llena (1 GB, ~0.5 MB libres): #144–#148 van a 540×960 crf 34; para
   #149–#155 habrá que borrar antes su sin voz y subir igual de comprimido.
+- HECHO (26 nov): Robert compró 20,000 créditos. #149–#155 con pase de belleza cine + voz eleven_v4 (rama voces/fungi-g07b, ya en
+  main), render final en borradores-voces-v4 (68–74 s), agregados a publicar/finales.txt y en la Sala (540×960 crf 34; sus sin voz
+  borrados). Ya no falta ningún shot con voz (salvo 002-moho-pan, viejo, y libre-01, mudo a propósito).
 - HECHO (6–7 nov): extra de Fungi Mati martes y sábado a las 9:07 am, junto con el diario (7 nov, Robert: mismas alarmas; antes 1:07 pm); desde el 9 nov, si ese día ya sale un Fungi Mati o es festivo, el extra se recorre al día siguiente (8 nov, Robert) (calendario/fecha.py, comando «horas»; la publicación diaria
   solo publica cada shot cuando ya llegó su hora). Sin alarma nueva: lo cubren las de cron-job.org de siempre.
 - Falta: regresar el repo a privado (Robert, en Settings; se le dio el enlace el 7 nov).
@@ -124,8 +127,12 @@ Tareas que necesitan el navegador o el escritorio de la PC y quedaron esperando 
 ## SISTEMA AUTÓNOMO (30 oct): todo depende solo de GitHub. Robert puede cerrar los chats.
 - Publica: publicar-diario.yml (6:17 pm CDMX) → publicar.yml. Bitácora: publicar/diario.log (commit diario = el repo nunca queda
   inactivo 60 días). Tokens: Threads/TikTok se renuevan solos (renovar-tokens.yml); Meta y YouTube no caducan.
-- Manual de Robert: LinkedIn token ~28 dic 2026 y cada 2 meses; cuando TikTok apruebe Direct Post, cambiar las claves de TikTok;
-  mientras, cada día llega un borrador a la bandeja de TikTok. Facebook publica en la PÁGINA (la API no permite perfiles).
+- Manual de Robert: LinkedIn token ~28 dic 2026 y cada 2 meses. Facebook publica en la PÁGINA (la API no permite perfiles).
+- TikTok (25 nov 2026): TikTok rechazó Direct Post para la app propia (uso personal). Ahora publica por UniPost (secreto
+  UNIPOST_API_KEY; plan gratis 100/mes; fallidos no cuentan). Si UniPost falla, el diario reintenta en el siguiente horario
+  (candado anti-duplicado con unipost_id) y solo en el último intento manda BORRADOR, que llega como aviso «AutoPosting está
+  listo» en Mensajes › Notificaciones del sistema › «Plataforma TikTok» (no en «Borradores»). Ver maestro/recetas/publicador.md.
+  TikTok quedó al corriente con YouTube el 25 nov.
 - Calendario cubierto hasta el 1 nov 2027 (370 shots). Para más videos hace falta Claude (producción) y créditos de ElevenLabs.
 
 ## LISTO (30 oct): LOS 370 SHOTS TIENEN VOZ PROFESIONAL y están en la Sala como «Narrado listo» (rama voces/v4 juntada a main).

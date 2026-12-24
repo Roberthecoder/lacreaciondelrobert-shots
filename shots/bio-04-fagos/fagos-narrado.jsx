@@ -1,3 +1,4 @@
+// cine:oscurecido — fondos de este archivo ya adaptados por motor/kit/aplicar-cine.py (no volver a oscurecer)
 // Biotecnológico #04 · Virus que matan bacterias (fagos) — versión NARRADA (N1 "Por dentro").
 // Viaje: el "robot" (macro, agrandado) → aterriza en una E. coli → adentro (fábrica) → revienta → tu cuerpo →
 // el caso de Tom Patterson → el mismo fago del inicio, ahora como medicina.
@@ -42,6 +43,11 @@ function Cama({ T, despierta = 0, iv = 0 }) {
   </svg>;
 }
 
+// Vuelta de encuadre: baja (y si hace falta agranda) el conjunto de una escena para centrarlo en el cuadro.
+function Bajar({ k = 1, dy = 0, oy = 960, children }) {
+  return <div style={{ position:'absolute', left:0, top:0, width:KW, height:KH, transform:`translateY(${dy}px) scale(${k})`, transformOrigin:`540px ${oy}px` }}>{children}</div>;
+}
+
 function FagosNarrado() {
   const { T, CUES: C } = useComposition();
   const FIN = C.Outro + 4;
@@ -50,15 +56,23 @@ function FagosNarrado() {
   return (
     <div style={{ position:'absolute', left:0, top:0, width:KW, height:KH, overflow:'hidden', background:KC.dark }}>
       {/* GANCHO: el "robot" cae y camina */}
-      <Escena T={T} a={C.Gancho} b={C.Aterriza} zoom={0.04}>
+      <Escena T={T} a={C.Gancho} b={C.Aterriza} zoom={0.22} origen="50% 52%">
         <FondoMarca T={T} color={KC.cyan} />
         <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
+          {/* la bacteria sube desde abajo mientras la cámara se acerca: ya se ve a dónde va el fago (fuera del encuadre bajado, para que siga asomando) */}
+          <g opacity={0.55 * kprog(T, C.Gancho + 2.0, C.Gancho + 3.2)} transform={`translate(0 ${klerp(520, 300, kprog(T, C.Gancho + 2.0, C.Aterriza, kEase.sale))})`}>
+            <Bacteria T={T} x={540} y={1500} largo={900} ancho={380} color={ECOLI} seed={5} flagelo={false} />
+          </g>
+        </svg>
+        <Bajar k={1.12} dy={260} oy={700}>
+        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
           <g transform={`translate(540 ${klerp(-200, 990, kprog(T, C.Gancho, C.Gancho + 0.6, kEase.rebote))}) scale(${1 + 0.06 * Math.exp(-(T - C.Gancho - 0.6) * 8) * (T > C.Gancho + 0.6 ? 1 : 0)}, ${1 - 0.06 * Math.exp(-(T - C.Gancho - 0.6) * 8) * (T > C.Gancho + 0.6 ? 1 : 0)})`}>
-            <Fago T={T} s={1.55} patas={kprog(T, C.Gancho + 0.4, C.Gancho + 0.8)} rot={mece(T, 3, 0.4) * 3} />
+            <Fago T={T} s={2.1} patas={kprog(T, C.Gancho + 0.4, C.Gancho + 0.8)} rot={mece(T, 3, 0.4) * 3} />
           </g>
         </svg>
         <MitoTachado T={T} at={C.Gancho + 1.2} tacharEn={C.Gancho + 2.0} until={C.Aterriza - 0.2} texto="robot" x={250} y={420} />
-        <Escala T={T} z={1} pxPorMm={3.3e6} y={1440} />
+        </Bajar>
+        <Escala T={T} z={1.35 * 1.12} pxPorMm={3.3e6} y={1440} />
       </Escena>
 
       {/* ATERRIZA → INYECTA → FÁBRICA → REVIENTA: un solo lugar (la superficie de una E. coli) */}
@@ -82,45 +96,56 @@ function FagosNarrado() {
       {/* PREGUNTA: ¿y dentro de ti? (rayos X) */}
       <Escena T={T} a={C.Pregunta} b={C.Selectivo} zoom={0.03}>
         <FondoMarca T={T} color={KC.coral} />
-        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}><Persona T={T} x={540} y={1160} s={1.1} /></svg>
-        <Lupa T={T} at={C.Pregunta + 0.1} until={C.Selectivo + 0.3} x={540} y={520} r={220} fx={540} fy={1020} interior={(t, r) => <Interior T={t} r={r} />} etiqueta="POR DENTRO · tú" />
+        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}><Persona T={T} x={540} y={1210} s={1.25} /></svg>
+        <Lupa T={T} at={C.Pregunta + 0.1} until={C.Selectivo + 0.3} x={540} y={520} r={220} fx={540} fy={1045} interior={(t, r) => <Interior T={t} r={r} />} etiqueta="POR DENTRO · tú" />
       </Escena>
 
       {/* SELECTIVO: solo ataca bacterias; superbacterias */}
       <Escena T={T} a={C.Selectivo} b={C.Estudio}>
         <FondoMarca T={T} patron="oscuro" />
+        <Bajar dy={240}>
         <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-          {[[300, 560], [780, 600]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y})`}><circle r={150} fill="#ffb3c7" stroke={KC.ink} strokeWidth={8} /><circle cx={30} cy={-20} r={56} fill="#b04a8a" /></g>)}
-          <Bacteria T={T} x={540} y={900} largo={360} ancho={150} color={T > S2 ? KC.gold2 : ECOLI} seed={3} />
-          {T > S2 && <g transform={`translate(540 900) scale(${kprog(T, S2, S2 + 0.4, kEase.rebote)})`}><path d="M -60 -150 L -40 -200 L -20 -160 L 0 -210 L 20 -160 L 40 -200 L 60 -150 Z" fill={KC.gold} stroke={KC.ink} strokeWidth={6} /></g>}
+          {[[290, 580], [800, 620]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y})`}><circle r={190} fill="#ffb3c7" stroke={KC.ink} strokeWidth={8} /><circle cx={38} cy={-26} r={70} fill="#b04a8a" /></g>)}
+          <Bacteria T={T} x={540} y={960} largo={470} ancho={195} color={T > S2 ? KC.gold2 : ECOLI} seed={3} />
+          {T > S2 && <g transform={`translate(540 960) scale(${kprog(T, S2, S2 + 0.4, kEase.rebote)})`}><path d="M -60 -150 L -40 -200 L -20 -160 L 0 -210 L 20 -160 L 40 -200 L 60 -150 Z" fill={KC.gold} stroke={KC.ink} strokeWidth={6} /></g>}
           {/* fago que rebota de tu célula y aterriza en la bacteria */}
-          {(() => { const p = kprog(T, C.Selectivo + 0.4, C.Selectivo + 2.4); const x = p < 0.5 ? klerp(300, 300, p * 2) : klerp(300, 540, (p - 0.5) * 2), y = p < 0.5 ? klerp(200, 400, p * 2) : klerp(400, 900 - 75 - 6, kEase.sale((p - 0.5) * 2));
-            return <Fago T={T} x={x} y={y} s={0.42} patas={1} rot={p < 0.5 ? 0 : (1 - p) * 40} />; })()}
+          {(() => { const p = kprog(T, C.Selectivo + 0.4, C.Selectivo + 2.4); const x = p < 0.5 ? klerp(300, 300, p * 2) : klerp(300, 540, (p - 0.5) * 2), y = p < 0.5 ? klerp(200, 400, p * 2) : klerp(400, 960 - 97 - 8, kEase.sale((p - 0.5) * 2));
+            return <Fago T={T} x={x} y={y} s={0.55} patas={1} rot={p < 0.5 ? 0 : (1 - p) * 40} />; })()}
           {T > C.Selectivo + 1.4 && T < S2 && <text x={190} y={380} style={{ font:`400 90px ${KF.titulo}` }} fill={KC.red} stroke={KC.ink} strokeWidth={4} opacity={kprog(T, C.Selectivo + 1.4, C.Selectivo + 1.7)}>✗</text>}
           {T > S2 + 0.6 && [0, 1, 2].map((i) => { const f = kprog(T, S2 + 0.6 + i * 0.4, S2 + 1.4 + i * 0.4); return <g key={i} transform={`translate(${klerp(1100, 700, f) - (f >= 1 ? 120 * kprog(T, S2 + 1.4 + i * 0.4, S2 + 1.8 + i * 0.4) * (i - 1) : 0)} ${klerp(380 + i * 120, 860 + (i - 1) * 60, f)}) rotate(${T * 90})`} opacity={1 - kprog(T, S2 + 1.6 + i * 0.4, S2 + 2.0 + i * 0.4)}><Capsula /></g>; })}
         </svg>
         <Etq T={T} at={C.Selectivo + 0.6} until={S2} x={480} y={420} texto="tus células" color="#ffb3c7" />
-        <Etq T={T} at={C.Selectivo + 1.8} until={S2} x={760} y={1040} texto="bacteria" color={ECOLI} />
+        <Etq T={T} at={C.Selectivo + 1.8} until={S2} x={790} y={1110} texto="bacteria" color={ECOLI} />
         <Chip T={T} at={S2 + 0.3} until={C.Estudio - 0.2} texto="SUPERBACTERIA" y={1110} borde={KC.gold} tam={50} />
+        </Bajar>
       </Escena>
 
       {/* ESTUDIO: Tom Patterson, 2016 */}
       <Escena T={T} a={C.Estudio} b={C.Historia}>
         <FondoMarca T={T} color={KC.mint} />
-        {T > C.Estudio + 2.8 && <div style={{ position:'absolute', inset:0, opacity:kprog(T, C.Estudio + 2.8, C.Estudio + 3.3) }}><Cama T={T} iv={kprog(T, E2, E2 + 1.0)} despierta={kprog(T, E2 + 3.6, E2 + 4.0)} /></div>}
-        <TarjetaEstudio T={T} at={C.Estudio + 0.2} until={C.Estudio + 2.8} anio="2016" quien="Tom Patterson · UC San Diego" revista="Schooley et al., Antimicrob. Agents Chemother. 2017" y={700} />
+        <Bajar dy={260}>
+        {T > C.Estudio + 0.2 && <div style={{ position:'absolute', inset:0, opacity:kprog(T, C.Estudio + 0.2, C.Estudio + 0.9), transform:'scale(1.12)', transformOrigin:'50% 58%' }}><Cama T={T} iv={kprog(T, E2, E2 + 1.0)} despierta={kprog(T, E2 + 3.6, E2 + 4.0)} /></div>}
+        </Bajar>
+        <TarjetaEstudio T={T} at={C.Estudio + 0.2} until={C.Estudio + 2.8} anio="2016" quien="Tom Patterson · UC San Diego" revista="Schooley et al., Antimicrob. Agents Chemother. 2017" y={318} />
+        <Bajar dy={260}>
         <Etq T={T} at={C.Estudio + 3.4} until={E2} x={380} y={760} texto="Acinetobacter baumannii" it color={KC.ink} tam={30} />
         <Chip T={T} at={C.Estudio + 3.8} until={E2} texto="ningún antibiótico funcionaba" y={430} borde={KC.red} tam={40} />
         {T > E2 + 1.2 && <Chip T={T} at={E2 + 1.2} until={C.Historia - 0.2} texto={'día ' + Math.min(3, 1 + Math.floor(kprog(T, E2 + 1.2, E2 + 3.6) * 3))} y={430} borde={KC.pink} tam={48} mono />}
         <Chip T={T} at={E2 + 3.8} until={C.Historia - 0.2} texto="despertó" x={300} y={1100} borde={KC.leaf} tam={44} />
+        </Bajar>
       </Escena>
 
       {/* HISTORIA: d'Hérelle 1917, antes que la penicilina (1928) */}
       <Escena T={T} a={C.Historia} b={C.Extra}>
         <FondoMarca T={T} color={KC.yellow} />
-        <TarjetaEstudio T={T} at={C.Historia + 0.2} until={C.Extra - 0.2} anio="1917" quien="Félix d'Hérelle" revista="Instituto Pasteur · París" y={640} />
+        <Bajar dy={230}>
+        <TarjetaEstudio T={T} at={C.Historia + 0.2} until={C.Extra - 0.2} anio="1917" quien="Félix d'Hérelle" revista="Instituto Pasteur · París" y={400} />
+        {/* la placa con calvas (los claros que dejan los fagos en el césped de bacterias) en vez de una lámina vacía */}
         <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-          <line x1={140} y1={1000} x2={140 + 800 * kprog(T, C.Historia + 1.6, C.Historia + 3.2)} y2={1000} stroke={KC.ink} strokeWidth={12} strokeLinecap="round" />
+          <g opacity={kprog(T, C.Historia + 0.3, C.Historia + 0.9)}><Petri T={T} x={540} y={760} R={235} calvas={[[-0.4, -0.3], [0.35, -0.1], [-0.1, 0.45], [0.45, 0.5], [-0.55, 0.3]].map(([x, y], i) => ({ x, y, r: 0.2 * kprog(T, C.Historia + 0.8 + i * 0.5, C.Historia + 2.6 + i * 0.5, kEase.sale) }))} /></g>
+        </svg>
+        <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
+          <line x1={140} y1={1000} x2={140 + 800 * kprog(T, C.Historia + 1.6, C.Historia + 3.2)} y2={1000} stroke={KC.ink} strokeWidth={8} strokeLinecap="round" />
           {[[140, '1917', 'fagos', C.Historia + 1.6], [940, '1928', 'penicilina', C.Historia + 3.2]].map(([x, a, t, at], i) => T > at && <g key={i} transform={`translate(${x} 1000) scale(${kprog(T, at, at + 0.4, kEase.rebote)})`}>
             <circle r={26} fill={i ? KC.cyan : KC.pink} stroke={KC.ink} strokeWidth={6} />
             <text y={-48} textAnchor="middle" style={{ font:`400 54px ${KF.titulo}` }} fill={KC.ink}>{a}</text>
@@ -128,15 +153,16 @@ function FagosNarrado() {
           </g>)}
         </svg>
         <Chip T={T} at={C.Historia + 3.4} until={C.Extra - 0.2} texto="11 años antes" y={1120} borde={KC.ink} tam={38} />
+        </Bajar>
       </Escena>
 
       {/* EXTRA: 10^31 */}
       <Escena T={T} a={C.Extra} b={C.Cierre}>
-        <div style={{ position:'absolute', inset:0, background:'linear-gradient(#0d1424, #1d1150)' }}></div>
+        <div style={{ position:'absolute', inset:0, background:'linear-gradient(#0b101e, #0f102a)' }}></div>
         <Ambiente T={T} n={60} seed={31} color="rgba(255,255,255,.6)" tam={[2, 5]} vel={6} />
         <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-          <g transform={`translate(540 1040) rotate(${T * 6})`}><circle r={250} fill="#2f7fff" stroke={KC.ink} strokeWidth={8} /><path d="M -120 -80 q 60 -60 130 -10 q 60 50 -20 90 q -80 30 -110 -80 Z" fill={KC.leaf} /><path d="M 60 80 q 70 -10 90 50 q -40 60 -90 -50 Z" fill={KC.leaf} /></g>
-          {Array.from({ length: 40 }, (_, i) => { const a = i * 0.157 + T * 0.3, d = 290 + (i % 4) * 30; return <g key={i} transform={`translate(${540 + Math.cos(a) * d} ${1040 + Math.sin(a) * d}) rotate(${a * 57 + 90}) scale(0.06)`} opacity={kclamp((T - C.Extra) * 8 - i * 0.2, 0, 1)}><Fago T={T} seed={i} /></g>; })}
+          <g transform={`translate(540 1060) rotate(${T * 6})`}><circle r={320} fill="#2f7fff" stroke={KC.ink} strokeWidth={8} /><path d="M -120 -80 q 60 -60 130 -10 q 60 50 -20 90 q -80 30 -110 -80 Z" fill={KC.leaf} /><path d="M 60 80 q 70 -10 90 50 q -40 60 -90 -50 Z" fill={KC.leaf} /></g>
+          {Array.from({ length: 40 }, (_, i) => { const a = i * 0.157 + T * 0.3, d = 365 + (i % 4) * 34; return <g key={i} transform={`translate(${540 + Math.cos(a) * d} ${1060 + Math.sin(a) * d}) rotate(${a * 57 + 90}) scale(0.075)`} opacity={kclamp((T - C.Extra) * 8 - i * 0.2, 0, 1)}><Fago T={T} seed={i} /></g>; })}
         </svg>
         <div style={{ position:'absolute', left:0, right:0, top:430, zIndex:41, textAlign:'center', opacity:kprog(T, C.Extra + 0.3, C.Extra + 0.7), transform:`scale(${klerp(0.6, 1, kprog(T, C.Extra + 0.3, C.Extra + 0.8, kEase.rebote))})` }}>
           <span style={{ font:`400 220px/1 ${KF.titulo}`, color:KC.yellow, WebkitTextStroke:`7px ${KC.ink}`, textShadow:`9px 9px 0 ${KC.ink}` }}>10<sup style={{ fontSize:120 }}>31</sup></span>
@@ -148,12 +174,14 @@ function FagosNarrado() {
       {/* CIERRE: el mismo fago del inicio, ahora como medicina */}
       <Escena T={T} a={C.Cierre} b={FIN} zoom={0.03}>
         <FondoMarca T={T} color={KC.cyan} />
+        <Bajar dy={270}>
         <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
-          <g transform="translate(540 990)"><Fago T={T} s={1.55} patas={1} rot={mece(T, 3, 0.4) * 3} /></g>
+          <g transform="translate(450 1000)"><Fago T={T} s={2.1} patas={1} rot={mece(T, 3, 0.4) * 3} /></g>
           <g transform={`translate(860 ${klerp(1500, 640, kprog(T, C.Cierre + 1.2, C.Cierre + 2.0, kEase.rebote))}) rotate(-20)`}><rect x={-80} y={-120} width={160} height={240} rx={26} fill="#fff" stroke={KC.ink} strokeWidth={8} /><rect x={-80} y={-20} width={160} height={70} fill={KC.pink} stroke={KC.ink} strokeWidth={6} /><text y={28} textAnchor="middle" style={{ font:`900 28px ${KF.texto}` }} fill="#fff">FAGOS</text></g>
         </svg>
         <MitoTachado T={T} at={C.Cierre + 0.2} tacharEn={C.Cierre + 0.8} until={C.Outro} texto="robot" x={830} y={420} />
         <Chip T={T} at={C.Cierre + 2.2} until={C.Outro} texto="fagoterapia" x={300} y={420} borde={KC.pink} tam={44} />
+        </Bajar>
       </Escena>
 
       {/* subtítulos */}

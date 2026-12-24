@@ -1,3 +1,4 @@
+// cine:oscurecido — fondos de este archivo ya adaptados por motor/kit/aplicar-cine.py (no volver a oscurecer)
 // Shot IA #12 · La IA no vio al lobo: vio la nieve — NARRADO (N5 "El experimento" + N1 "Por dentro").
 // Datos: Ribeiro, Singh y Guestrin, KDD 2016 (LIME, lobo/husky entrenado mal a propósito); Zech et al., PLOS Medicine 2018
 // (neumonía y hospital); Winkler et al., JAMA Dermatology 2019 (tinta quirúrgica en lunares). Ver guion.md y verificacion.md.
@@ -103,8 +104,11 @@ function MiniFoto({ id, x, y, animal, fondo, o = 1, T }) {
 function Persona({ x, y, color, confia = 0, nieve = 0, T = 0, k = 0 }) {
   const b = Math.sin(T * 3 + k) * 3;
   return <g transform={`translate(${x} ${y + b})`}>
+    <ellipse cx={0} cy={74} rx={38} ry={8} fill="#000" opacity=".35" />
     <path d="M -34 70 Q -34 18 0 18 Q 34 18 34 70 Z" fill={color} stroke={KC.ink} strokeWidth={5} />
+    <path d="M -34 70 Q -34 18 0 18 Q 34 18 34 70 Z" fill="url(#ln-vol)" />
     <circle cx={0} cy={-6} r={24} fill="#f1c39a" stroke={KC.ink} strokeWidth={5} />
+    <circle cx={0} cy={-6} r={24} fill="url(#ln-volr)" />
     {confia > 0 && <g transform={`translate(30 -30) scale(${confia})`}><circle r={20} fill={KC.leaf} stroke={KC.ink} strokeWidth={4} /><path d="M -9 0 L -2 8 L 10 -8" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" /></g>}
     {nieve > 0 && <g transform={`translate(-30 -34) scale(${nieve})`}><circle r={22} fill="#fff" stroke={KC.ink} strokeWidth={4} />
       {[0, 60, 120].map((a) => <line key={a} x1={-13} y1={0} x2={13} y2={0} transform={`rotate(${a})`} stroke={LN_AZUL} strokeWidth={4} strokeLinecap="round" />)}</g>}
@@ -114,7 +118,9 @@ function Persona({ x, y, color, confia = 0, nieve = 0, T = 0, k = 0 }) {
 /* ---------- hospital, radiografía, lunar, tijeras ---------- */
 function Hospital({ x, y, s = 1, nombre, color = '#fffdf6' }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <ellipse cx={0} cy={74} rx={150} ry={14} fill="#000" opacity=".4" />
     <rect x={-120} y={-150} width={240} height={220} rx={10} fill={color} stroke={KC.ink} strokeWidth={7} />
+    <rect x={-120} y={-150} width={240} height={220} rx={10} fill="url(#ln-vol)" />
     <rect x={-50} y={-210} width={100} height={70} rx={8} fill={color} stroke={KC.ink} strokeWidth={7} />
     <path d="M -12 -198 h 24 v 16 h 16 v 24 h -16 v 16 h -24 v -16 h -16 v -24 h 16 Z" fill={KC.red} />
     {[-80, -25, 30, 85].map((wx) => [-110, -50].map((wy) => <rect key={`${wx}${wy}`} x={wx - 18} y={wy} width={36} height={36} rx={4} fill="#9fd6ff" stroke={KC.ink} strokeWidth={4} />))}
@@ -202,33 +208,37 @@ function LoboNieve() {
   const rojosL = Math.round(54 * kprog(T, K.L + 4.6, K.L + 6.6, kEase.suave));
   return (
     <div style={{ position:'absolute', left:0, top:0, width:KW, height:KH, overflow:'hidden', background:KC.dark }}>
+      <svg width={0} height={0} style={{ position:'absolute' }}><defs>
+        <linearGradient id="ln-vol" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".32" /><stop offset=".5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".3" /></linearGradient>
+        <radialGradient id="ln-volr" cx=".35" cy=".3" r=".75"><stop offset="0" stopColor="#fff" stopOpacity=".4" /><stop offset=".55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".28" /></radialGradient>
+      </defs></svg>
       {/* 1 · gancho: el lobo en la nieve… y lo que de verdad miró la IA */}
       <Escena T={T} a={K.G} b={K.F}>
         <FondoLunares color={KC.cyan} />
-        {svg(<FotoIA id="g" x={400} y={930} w={600} T={T} animal="lobo" fondo="nieve" scan={kprog(T, K.G + 0.05, K.G + 0.95)} zonas={kprog(T, K.G + 1.5, K.G + 2.3, kEase.sale)} rot={-2} />)}
+        {svg(<FotoIA id="g" x={540} y={950} w={920} T={T} animal="lobo" fondo="nieve" scan={kprog(T, K.G + 0.05, K.G + 0.95)} zonas={kprog(T, K.G + 1.5, K.G + 2.3, kEase.sale)} rot={-2} />)}
       </Escena>
-      <Chip T={T} at={K.G + 0.9} until={K.F - 0.2} texto="IA: «LOBO» ✔" x={300} y={690} tam={44} borde={KC.leaf} />
-      <Chip T={T} at={K.G + 1.9} until={K.F - 0.2} texto="lo que miró la IA ↓" x={330} y={570} tam={34} borde={KC.yellow} />
+      <Chip T={T} at={K.G + 0.9} until={K.F - 0.2} texto="IA: «LOBO» ✔" x={300} y={530} tam={44} borde={KC.leaf} />
+      <Chip T={T} at={K.G + 1.9} until={K.F - 0.2} texto="lo que miró la IA ↓" x={330} y={420} tam={34} borde={KC.yellow} />
 
       {/* 2 · las 20 fotos de entrenamiento */}
       <Escena T={T} a={K.F} b={K.R}>
         <FondoLunares color={KC.lilac} />
-        {svg(<>{Array.from({ length: 20 }, (_, n) => { const c = n % 5, f = Math.floor(n / 5), lobo = f < 2, a0 = K.F + 2.3 + n * 0.08;
-          return <MiniFoto key={n} id={n + 1} x={62 + c * 196} y={700 + f * 122} animal={lobo ? 'lobo' : 'husky'} fondo={lobo ? 'nieve' : 'pasto'} o={kprog(T, a0, a0 + 0.25)} T={T} />; })}
+        {svg(<>{Array.from({ length: 20 }, (_, n) => { const c = n % 5, f = Math.floor(n / 5), lobo = f < 2, a0 = K.F + 0.05 + n * 0.03;
+          return <MiniFoto key={n} id={n + 1} x={62 + c * 196} y={640 + f * 150} animal={lobo ? 'lobo' : 'husky'} fondo={lobo ? 'nieve' : 'pasto'} o={kprog(T, a0, a0 + 0.25)} T={T} />; })}
         </>)}
       </Escena>
-      <TarjetaEstudio T={T} at={K.F + 0.2} until={K.F + 2.2} anio="2016" quien="Universidad de Washington" revista="Ribeiro, Singh y Guestrin · KDD 2016" y={700} />
-      <Chip T={T} at={K.F + 2.4} until={K.F + 4.3} texto="20 fotos para entrenarla" x={340} y={560} tam={36} borde={KC.ink} />
-      <Chip T={T} at={K.F + 4.4} until={K.R - 0.2} texto="entrenada mal a propósito" x={340} y={560} tam={36} borde={KC.red} />
+      <TarjetaEstudio T={T} at={K.F + 0.2} until={K.F + 2.2} anio="2016" quien="Universidad de Washington" revista="Ribeiro, Singh y Guestrin · KDD 2016" y={390} />
+      <Chip T={T} at={K.F + 2.4} until={K.F + 4.3} texto="20 fotos para entrenarla" x={340} y={530} tam={36} borde={KC.ink} />
+      <Chip T={T} at={K.F + 4.4} until={K.R - 0.2} texto="entrenada mal a propósito" x={340} y={530} tam={36} borde={KC.red} />
 
       {/* 3 · la regla tramposa: un husky en la nieve = "lobo" */}
       <Escena T={T} a={K.R} b={K.Pu}>
         <FondoLunares color={KC.yellow} />
-        {svg(<FotoIA id="r" x={560} y={910} w={620} T={T} animal="husky" fondo="nieve" scan={kprog(T, K.R + 1.0, K.R + 1.9)} rot={2} />)}
+        {svg(<FotoIA id="r" x={540} y={960} w={900} T={T} animal="husky" fondo="nieve" scan={kprog(T, K.R + 1.0, K.R + 1.9)} rot={2} />)}
       </Escena>
-      <Chip T={T} at={K.R + 0.3} until={K.Pu - 0.2} texto="si hay nieve ➜ «LOBO»" x={650} y={520} tam={46} borde={KC.red} />
-      <Chip T={T} at={K.R + 2.0} until={K.Pu - 0.2} texto="IA: «LOBO» ✖" x={600} y={680} tam={44} borde={KC.red} />
-      <Chip T={T} at={K.R + 2.8} until={K.Pu - 0.2} texto="(era un husky)" x={760} y={1120} tam={34} borde={KC.ink} />
+      <Chip T={T} at={K.R + 0.3} until={K.Pu - 0.2} texto="si hay nieve ➜ «LOBO»" x={540} y={410} tam={46} borde={KC.red} />
+      <Chip T={T} at={K.R + 2.0} until={K.Pu - 0.2} texto="IA: «LOBO» ✖" x={540} y={530} tam={44} borde={KC.red} />
+      <Chip T={T} at={K.R + 2.8} until={K.Pu - 0.2} texto="(era un husky)" x={760} y={1400} tam={34} borde={KC.ink} />
 
       {/* 4 · la prueba con 27 estudiantes de posgrado */}
       <Escena T={T} a={K.Pu} b={K.P}>
@@ -237,14 +247,14 @@ function LoboNieve() {
           const resto = [1, 2, 3, 5, 6, 8, 9].indexOf(rk);   // los 7 que dejan de confiar
           const conf = T < PU2 + 0.6 ? (rk < confAntes ? 1 : 0) : (rk === 0 || rk === 4 || rk === 7 ? 1 : (resto >= 0 && resto < confDesp - 3 ? 1 : 0));
           const nv = rk < vieron ? 1 : 0;
-          return <g key={n} opacity={kprog(T, a0, a0 + 0.3)}><Persona x={110 + c * 108} y={760 + f * 150} k={n} T={T} color={[KC.pink, LN_AZUL, KC.orange, KC.lilac, KC.teal][n % 5]} confia={conf} nieve={nv} /></g>; })}
-          {T > PU2 - 0.2 && <g opacity={kprog(T, PU2 - 0.2, PU2 + 0.3)}><FotoIA id="p" x={330} y={525} w={250} T={T} animal="husky" fondo="nieve" zonas={kprog(T, PU2, PU2 + 0.6)} s={1} rot={-3} /></g>}
+          return <g key={n} opacity={kprog(T, a0, a0 + 0.3)}><g transform={`translate(${96 + c * 111} ${850 + f * 190}) scale(1.3)`}><Persona x={0} y={0} k={n} T={T} color={[KC.pink, LN_AZUL, KC.orange, KC.lilac, KC.teal][n % 5]} confia={conf} nieve={nv} /></g></g>; })}
+          {T > PU2 - 0.2 && <g opacity={kprog(T, PU2 - 0.2, PU2 + 0.3)}><FotoIA id="p" x={330} y={545} w={250} T={T} animal="husky" fondo="nieve" zonas={kprog(T, PU2, PU2 + 0.6)} s={1} rot={-3} /></g>}
         </>)}
       </Escena>
-      <Chip T={T} at={K.Pu + 0.4} until={PU2 - 0.3} texto="27 estudiantes de posgrado" x={360} y={470} tam={34} borde={KC.ink} />
-      <Chip T={T} at={K.Pu + 2.6} until={PU2 - 0.3} texto={`confían en la IA: ${confAntes} de 27`} x={360} y={570} tam={36} borde={KC.leaf} />
-      <Chip T={T} at={PU2 + 0.6} until={K.P - 0.2} texto={`vieron la nieve: ${vieron} de 27`} x={340} y={360} tam={32} borde={LN_AZUL} />
-      <Chip T={T} at={PU2 + 1.4} until={K.P - 0.2} texto={`confían en la IA: ${confDesp} de 27`} x={340} y={690} tam={32} borde={KC.leaf} />
+      <Chip T={T} at={K.Pu + 0.4} until={PU2 - 0.3} texto="27 estudiantes de posgrado" x={360} y={560} tam={34} borde={KC.ink} />
+      <Chip T={T} at={K.Pu + 2.6} until={PU2 - 0.3} texto={`confían en la IA: ${confAntes} de 27`} x={360} y={660} tam={36} borde={KC.leaf} />
+      <Chip T={T} at={PU2 + 0.6} until={K.P - 0.2} texto={`vieron la nieve: ${vieron} de 27`} x={720} y={480} tam={32} borde={LN_AZUL} />
+      <Chip T={T} at={PU2 + 1.4} until={K.P - 0.2} texto={`confían en la IA: ${confDesp} de 27`} x={720} y={590} tam={32} borde={KC.leaf} />
 
       {/* 5 · re-gancho */}
       <Escena T={T} a={K.P} b={K.H} zoom={0.1}>
@@ -255,64 +265,66 @@ function LoboNieve() {
       {/* 6 · tres hospitales, neumonía muy distinta */}
       <Escena T={T} a={K.H} b={K.Fi}>
         <FondoLunares color={KC.paper} punto="rgba(0,0,0,.06)" />
+        {/* belleza (2.ª pasada): los tres hospitales grandes desde el inicio de la escena, en dos filas que llenan el cuadro */}
         {svg(<g opacity={1 - kprog(T, H2 - 0.4, H2 + 0.1)}>
-          {[['NIH', 200], ['Mount Sinai', 540], ['Indiana', 880]].map(([n, x], i) => <g key={n} opacity={kprog(T, K.H + 0.5 + i * 0.3, K.H + 0.9 + i * 0.3)}>
-            <Hospital x={x} y={930} s={0.95} nombre={n} />
-            <g transform={`translate(${x + 70} ${760}) rotate(8)`}><rect width={80} height={92} rx={6} fill="#10141c" stroke={KC.ink} strokeWidth={4} /><ellipse cx={27} cy={46} rx={12} ry={28} fill="#5a6476" /><ellipse cx={53} cy={46} rx={12} ry={28} fill="#5a6476" /></g>
+          {[['NIH', 290, 900], ['Mount Sinai', 790, 900], ['Indiana', 540, 1420]].map(([n, x, y], i) => <g key={n} opacity={kprog(T, K.H - 0.2 + i * 0.25, K.H + 0.2 + i * 0.25)} transform={`translate(${x} ${y}) scale(1.55) translate(${-x} ${-y})`}>
+            <Hospital x={x} y={y} s={0.95} nombre={n} />
+            <g transform={`translate(${x + 70} ${y - 170}) rotate(8)`}><rect width={80} height={92} rx={6} fill="#10141c" stroke={KC.ink} strokeWidth={4} /><ellipse cx={27} cy={46} rx={12} ry={28} fill="#5a6476" /><ellipse cx={53} cy={46} rx={12} ry={28} fill="#5a6476" /></g>
           </g>)}
         </g>)}
+        {T > H2 - 0.3 && svg(<g opacity={kprog(T, H2 - 0.3, H2 + 0.3)}><Radiografia x={176} y={680} s={1.4} T={T} ficha={0.5} /></g>)}
       </Escena>
-      <TarjetaEstudio T={T} at={K.H + 0.2} until={K.H + 2.6} anio="2018" quien="3 hospitales de EE. UU." revista="Zech et al. · PLOS Medicine" y={560} />
-      <Chip T={T} at={K.H + 3.2} until={H2 - 0.3} texto="IA que busca neumonía" x={540} y={560} tam={38} borde={KC.ink} />
-      <Chip T={T} at={H2 + 0.1} until={K.Fi - 0.2} texto="radiografías con neumonía" x={660} y={560} tam={36} borde={KC.ink} />
-      <BarrasLN T={T} at={H2 + 0.2} until={K.Fi - 0.2} top={680} filas={[{ valor: 34.2, texto: '34 %', etiqueta: 'Mount Sinai: 1 de cada 3', color: KC.red }, { valor: 1.2, texto: '1 %', etiqueta: 'NIH: casi ninguna', color: LN_AZUL, at: H2 + 1.8 }]} />
+      <TarjetaEstudio T={T} at={K.H + 0.2} until={K.H + 2.6} anio="2018" quien="3 hospitales de EE. UU." revista="Zech et al. · PLOS Medicine" y={450} />
+      <Chip T={T} at={K.H + 3.2} until={H2 - 0.3} texto="IA que busca neumonía" x={540} y={440} tam={38} borde={KC.ink} />
+      <Chip T={T} at={H2 + 0.1} until={K.Fi - 0.2} texto="radiografías con neumonía" x={540} y={330} tam={36} borde={KC.ink} />
+      <BarrasLN T={T} at={H2 + 0.2} until={K.Fi - 0.2} top={384} filas={[{ valor: 34.2, texto: '34 %', etiqueta: 'Mount Sinai: 1 de cada 3', color: KC.red }, { valor: 1.2, texto: '1 %', etiqueta: 'NIH: casi ninguna', color: LN_AZUL, at: H2 + 1.8 }]} />
 
       {/* 7 · por dentro: la red reconoce el hospital, hasta por la ficha de metal */}
       <Escena T={T} a={K.Fi} b={K.L}>
         <FondoCircuito T={T} />
-        {svg(<Radiografia x={70} y={630} s={0.98} T={T} ficha={0.5 + 0.5 * kprog(T, K.Fi + 1.6, K.Fi + 2.0)} calor={kprog(T, K.Fi + 1.8, K.Fi + 2.6, kEase.sale)} scan={kprog(T, K.Fi + 0.3, K.Fi + 1.5)} />)}
+        {svg(<Radiografia x={klerp(176, 40, kprog(T, K.Fi, K.Fi + 0.8, kEase.suave))} y={klerp(680, 720, kprog(T, K.Fi, K.Fi + 0.8, kEase.suave))} s={klerp(1.4, 1.25, kprog(T, K.Fi, K.Fi + 0.8, kEase.suave))} T={T} ficha={0.5 + 0.5 * kprog(T, K.Fi + 1.6, K.Fi + 2.0)} calor={kprog(T, K.Fi + 1.8, K.Fi + 2.6, kEase.sale)} scan={kprog(T, K.Fi + 0.3, K.Fi + 1.5)} />)}
       </Escena>
-      <Chip T={T} at={K.Fi + 0.3} until={K.L - 0.2} texto="¿de qué hospital es esta placa?" x={380} y={470} tam={32} borde={KC.cyan} />
-      <Chip T={T} at={K.Fi + 2.0} until={K.L - 0.2} texto="ficha de metal (lado R/L)" x={330} y={560} tam={30} borde={KC.yellow} />
-      <Chip T={T} at={K.Fi + 2.6} until={K.L - 0.2} texto="NIH 99.95 %" x={840} y={760} tam={34} borde={KC.cyan} />
-      <Chip T={T} at={K.Fi + 2.9} until={K.L - 0.2} texto="Mount Sinai 99.98 %" x={840} y={870} tam={30} borde={KC.cyan} />
-      <Chip T={T} at={K.Fi + 3.2} until={K.L - 0.2} texto="Indiana 95.6 %" x={840} y={980} tam={34} borde={KC.cyan} />
-      <Chip T={T} at={K.Fi + 3.5} until={K.L - 0.2} texto="placas reconocidas" x={840} y={1080} tam={28} borde={KC.texto} />
+      <Chip T={T} at={K.Fi + 0.3} until={K.L - 0.2} texto="¿de qué hospital es esta placa?" x={380} y={550} tam={32} borde={KC.cyan} />
+      <Chip T={T} at={K.Fi + 2.0} until={K.L - 0.2} texto="ficha de metal (lado R/L)" x={330} y={640} tam={30} borde={KC.yellow} />
+      <Chip T={T} at={K.Fi + 2.6} until={K.L - 0.2} texto="NIH 99.95 %" x={875} y={840} tam={34} borde={KC.cyan} />
+      <Chip T={T} at={K.Fi + 2.9} until={K.L - 0.2} texto="Mount Sinai 99.98 %" x={875} y={950} tam={30} borde={KC.cyan} />
+      <Chip T={T} at={K.Fi + 3.2} until={K.L - 0.2} texto="Indiana 95.6 %" x={875} y={1060} tam={34} borde={KC.cyan} />
+      <Chip T={T} at={K.Fi + 3.5} until={K.L - 0.2} texto="placas reconocidas" x={875} y={1160} tam={28} borde={KC.texto} />
 
       {/* 8 · la tinta del cirujano en los lunares */}
       <Escena T={T} a={K.L} b={K.Re}>
         <FondoLunares color={KC.pink} />
-        {svg(<g opacity={1 - kprog(T, K.L + 4.1, K.L + 4.6)}><Dermatoscopio x={540} y={930} r={230} T={T} tinta={kprog(T, K.L + 2.4, K.L + 3.2, kEase.sale)} /></g>)}
-        {svg(<g opacity={kprog(T, K.L + 4.3, K.L + 4.8)}>{Array.from({ length: 100 }, (_, n) => { const c = n % 10, f = Math.floor(n / 10), roja = n < rojosL;
+        {svg(<g opacity={1 - kprog(T, K.L + 4.1, K.L + 4.6)} transform="translate(540 930) scale(1.3) translate(-540 -930)"><Dermatoscopio x={540} y={930} r={230} T={T} tinta={kprog(T, K.L + 2.4, K.L + 3.2, kEase.sale)} /></g>)}
+        {svg(<g opacity={kprog(T, K.L + 4.3, K.L + 4.8)} transform="translate(540 930) scale(1.8) translate(-816 -887)">{Array.from({ length: 100 }, (_, n) => { const c = n % 10, f = Math.floor(n / 10), roja = n < rojosL;
           return <g key={n} transform={`translate(${600 + c * 44} ${690 + f * 40})`}><rect width={36} height={34} rx={8} fill={roja ? KC.red : '#e9b48f'} stroke={KC.ink} strokeWidth={3} /><circle cx={18} cy={17} r={7} fill={roja ? '#5a0e09' : '#7a4a2c'} /><circle cx={18} cy={17} r={12} fill="none" stroke={VIOLETA} strokeWidth={3} /></g>; })}</g>)}
       </Escena>
-      <TarjetaEstudio T={T} at={K.L + 0.2} until={K.L + 2.3} anio="2019" quien="Universidad de Heidelberg, Alemania" revista="Winkler et al. · JAMA Dermatology" y={560} />
-      <Chip T={T} at={K.L + 1.2} until={K.L + 2.6} texto="IA: «lunar sano» ✔" x={540} y={1110} tam={40} borde={KC.leaf} />
-      <Chip T={T} at={K.L + 2.6} until={K.L + 4.1} texto="tinta de cirujano" x={540} y={560} tam={38} borde={VIOLETA} />
-      <Chip T={T} at={K.L + 3.2} until={K.L + 4.1} texto="IA: «MELANOMA» ✖" x={540} y={1110} tam={40} borde={KC.red} />
-      <Chip T={T} at={K.L + 4.4} until={K.Re - 0.2} texto="lunares sanos con tinta" x={820} y={620} tam={30} borde={KC.ink} />
-      <Chip T={T} at={K.L + 4.8} until={K.Re - 0.2} texto={`«melanoma»: ${rojosL} %`} x={820} y={1125} tam={38} borde={KC.red} />
+      <TarjetaEstudio T={T} at={K.L + 0.2} until={K.L + 2.3} anio="2019" quien="Universidad de Heidelberg, Alemania" revista="Winkler et al. · JAMA Dermatology" y={400} />
+      <Chip T={T} at={K.L + 1.2} until={K.L + 2.6} texto="IA: «lunar sano» ✔" x={540} y={1340} tam={40} borde={KC.leaf} />
+      <Chip T={T} at={K.L + 2.6} until={K.L + 4.1} texto="tinta de cirujano" x={540} y={500} tam={38} borde={VIOLETA} />
+      <Chip T={T} at={K.L + 3.2} until={K.L + 4.1} texto="IA: «MELANOMA» ✖" x={540} y={1340} tam={40} borde={KC.red} />
+      <Chip T={T} at={K.L + 4.4} until={K.Re - 0.2} texto="lunares sanos con tinta" x={540} y={500} tam={30} borde={KC.ink} />
+      <Chip T={T} at={K.L + 4.8} until={K.Re - 0.2} texto={`«melanoma»: ${rojosL} %`} x={540} y={1370} tam={38} borde={KC.red} />
 
       {/* 9 · recortar la tinta */}
       <Escena T={T} a={K.Re} b={K.C}>
         <FondoLunares color={KC.mint} />
-        {svg(<><Dermatoscopio x={540} y={900} r={230} T={T} tinta={1} recorte={kprog(T, K.Re + 0.4, K.Re + 1.2, kEase.sale)} />
-          <g opacity={1 - kprog(T, K.Re + 1.3, K.Re + 1.7)}><Tijeras x={klerp(260, 820, kprog(T, K.Re + 0.1, K.Re + 1.2))} y={790} s={1} abre={Math.abs(Math.sin(T * 12))} /></g></>)}
+        {svg(<g transform="translate(540 930) scale(1.3) translate(-540 -900)"><Dermatoscopio x={540} y={900} r={230} T={T} tinta={1} recorte={kprog(T, K.Re + 0.4, K.Re + 1.2, kEase.sale)} />
+          <g opacity={1 - kprog(T, K.Re + 1.3, K.Re + 1.7)}><Tijeras x={klerp(260, 820, kprog(T, K.Re + 0.1, K.Re + 1.2))} y={790} s={1} abre={Math.abs(Math.sin(T * 12))} /></g></g>)}
       </Escena>
-      <Chip T={T} at={K.Re + 0.2} until={K.C - 0.2} texto="foto recortada" x={540} y={560} tam={38} borde={KC.ink} />
-      <Chip T={T} at={K.Re + 1.3} until={K.C - 0.2} texto="IA: «lunar sano» ✔" x={540} y={1110} tam={40} borde={KC.leaf} />
+      <Chip T={T} at={K.Re + 0.2} until={K.C - 0.2} texto="foto recortada" x={540} y={500} tam={38} borde={KC.ink} />
+      <Chip T={T} at={K.Re + 1.3} until={K.C - 0.2} texto="IA: «lunar sano» ✔" x={540} y={1340} tam={40} borde={KC.leaf} />
 
       {/* 10 · cierre: la misma foto, probada con datos de fuera */}
       <Escena T={T} a={K.C} b={FIN}>
         <FondoLunares color={KC.cyan} />
         {svg(<>
-          <FotoIA id="c1" x={klerp(400, 300, kprog(T, K.C + 1.6, K.C + 2.4, kEase.suave))} y={klerp(930, 760, kprog(T, K.C + 1.6, K.C + 2.4, kEase.suave))} s={klerp(1, 0.7, kprog(T, K.C + 1.6, K.C + 2.4, kEase.suave))} w={600} T={T} animal="lobo" fondo="nieve" zonas={1} rot={-2} />
-          <g opacity={kprog(T, K.C + 2.2, K.C + 2.7)}><FotoIA id="c2" x={640} y={1010} w={420} T={T} animal="lobo" fondo="pasto" rot={3} scan={kprog(T, K.C + 2.6, K.C + 3.3)} /></g>
+          <FotoIA id="c1" x={klerp(540, 330, kprog(T, K.C + 1.6, K.C + 2.4, kEase.suave))} y={klerp(950, 720, kprog(T, K.C + 1.6, K.C + 2.4, kEase.suave))} s={klerp(1, 0.62, kprog(T, K.C + 1.6, K.C + 2.4, kEase.suave))} w={920} T={T} animal="lobo" fondo="nieve" zonas={1} rot={-2} />
+          <g opacity={kprog(T, K.C + 2.2, K.C + 2.7)}><FotoIA id="c2" x={600} y={1150} w={640} T={T} animal="lobo" fondo="pasto" rot={3} scan={kprog(T, K.C + 2.6, K.C + 3.3)} /></g>
         </>)}
       </Escena>
-      <Chip T={T} at={K.C + 0.3} until={K.C + 2.0} texto="pruébala con datos de fuera" x={420} y={470} tam={34} borde={KC.ink} />
-      <Chip T={T} at={K.C + 3.3} until={K.Ou} texto="IA: «husky» ✖" x={740} y={770} tam={36} borde={KC.red} />
-      <Chip T={T} at={K.C + 3.9} until={K.Ou} texto="¡atajo descubierto!" x={420} y={470} tam={44} borde={KC.yellow} />
+      <Chip T={T} at={K.C + 0.3} until={K.C + 2.0} texto="pruébala con datos de fuera" x={420} y={420} tam={34} borde={KC.ink} />
+      <Chip T={T} at={K.C + 3.3} until={K.Ou} texto="IA: «husky» ✖" x={800} y={835} tam={36} borde={KC.red} />
+      <Chip T={T} at={K.C + 3.9} until={K.Ou} texto="¡atajo descubierto!" x={420} y={420} tam={44} borde={KC.yellow} />
 
       {/* subtítulos (idx = línea de narracion.json) */}
       <Subtitulo T={T} idx={0} at={K.G + 0.1} until={K.F - 0.1} texto="No vio al lobo: *vio la nieve.*" />
