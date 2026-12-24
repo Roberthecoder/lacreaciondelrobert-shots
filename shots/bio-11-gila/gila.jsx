@@ -186,7 +186,7 @@ function Gila11() {
         <FondoLunares color={KC.mint} />
         <Capa>
           <g transform="translate(330 1080) scale(1.7) translate(-330 -1010)"><g transform="translate(330 -60)">
-            <circle cx={0} cy={880} r={70} fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
+            <CineCara cx={0} cy={880} r={72} gesto="sonrie" seed={1} />
             <path d="M -150 1260 L -130 990 Q -120 950 -60 950 L 60 950 Q 120 950 130 990 L 150 1260 Z" fill="#ff6b5a" stroke={KC.ink} strokeWidth={8} />
             <path d="M -80 1170 q 30 -40 60 0 t 60 0 t 60 0 M -80 1210 q 30 -40 60 0 t 60 0 t 60 0" fill="none" stroke="#ffd6a8" strokeWidth={22} strokeLinecap="round" />
             <path d="M 20 1080 q 50 -20 90 0 q -10 30 -90 20 Z" fill="#e88aa6" stroke={KC.ink} strokeWidth={5} />

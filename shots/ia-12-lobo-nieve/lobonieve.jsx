@@ -107,8 +107,7 @@ function Persona({ x, y, color, confia = 0, nieve = 0, T = 0, k = 0 }) {
     <ellipse cx={0} cy={74} rx={38} ry={8} fill="#000" opacity=".35" />
     <path d="M -34 70 Q -34 18 0 18 Q 34 18 34 70 Z" fill={color} stroke={KC.ink} strokeWidth={5} />
     <path d="M -34 70 Q -34 18 0 18 Q 34 18 34 70 Z" fill="url(#ln-vol)" />
-    <circle cx={0} cy={-6} r={24} fill="#f1c39a" stroke={KC.ink} strokeWidth={5} />
-    <circle cx={0} cy={-6} r={24} fill="url(#ln-volr)" />
+    <CineCara cx={0} cy={-6} r={25} seed={Math.abs(Math.round(x || 0))} />
     {confia > 0 && <g transform={`translate(30 -30) scale(${confia})`}><circle r={20} fill={KC.leaf} stroke={KC.ink} strokeWidth={4} /><path d="M -9 0 L -2 8 L 10 -8" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" /></g>}
     {nieve > 0 && <g transform={`translate(-30 -34) scale(${nieve})`}><circle r={22} fill="#fff" stroke={KC.ink} strokeWidth={4} />
       {[0, 60, 120].map((a) => <line key={a} x1={-13} y1={0} x2={13} y2={0} transform={`rotate(${a})`} stroke={LN_AZUL} strokeWidth={4} strokeLinecap="round" />)}</g>}

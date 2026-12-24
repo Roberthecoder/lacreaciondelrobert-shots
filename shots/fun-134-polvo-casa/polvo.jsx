@@ -108,7 +108,7 @@ function CasaCorte({ T, x, y, p = 0, a }) {
     <rect x={590} y={514} width={230} height={26} fill={PX.madera3} stroke={KC.ink} strokeWidth={6} />
     {/* persona que entra */}
     <g transform={`translate(${klerp(980, 700, kprog(T, a + 2.2, a + 3.6, kEase.sale))} 900)`}>
-      <circle cx={0} cy={-270} r={48} fill={PX.piel} stroke={KC.ink} strokeWidth={7} />
+      <CineCara cx={0} cy={-266} r={50} seed={1} />
       <path d="M -55 -215 Q 0 -235 55 -215 L 60 -90 L -60 -90 Z" fill={KC.pink} stroke={KC.ink} strokeWidth={7} />
       <rect x={-50} y={-92} width={42} height={92} fill="#3a3a6a" stroke={KC.ink} strokeWidth={6} /><rect x={8} y={-92} width={42} height={92} fill="#3a3a6a" stroke={KC.ink} strokeWidth={6} />
       {T > a + 3.0 && [[-40, -180], [30, -150], [-10, -250], [44, -230], [-30, -120]].map(([dx, dy], i) => <ellipse key={i} cx={dx} cy={dy} rx={6} ry={10} fill={KC.ink} opacity={kprog(T, a + 3.0 + i * 0.1, a + 3.3 + i * 0.1)} />)}
@@ -367,7 +367,7 @@ function PolvoShot() {
       <Chip T={T} at={K.F + 0.3} until={K.C - 0.3} texto="¿de dónde viene este polvo?" x={380} y={520} tam={34} borde={KC.ink} />
       <Chip T={T} at={K.F + 1.0} until={K.C - 0.3} texto="propuesta: ciencia forense" x={380} y={610} tam={34} borde={KC.gold} />
       <Chip T={T} at={K.C + 1.6} until={K.Ou} texto="un mapa de tu región, en hongos" x={540} y={615} tam={34} borde={KC.ink} />
-      <Etq T={T} at={K.C + 2.6} until={K.Ou} x={60} y={520} texto="Probado en EE. UU. por regiones; en México, solo a nivel país." tam={24} color={KC.ink} />
+      <Etq T={T} at={K.C + 2.6} until={K.Ou} x={100} y={520} texto="Probado en EE. UU. por regiones; en México, solo a nivel país." tam={21} color={KC.ink} />
 
       {/* barras de escala */}
       <BarraEscala T={T} at={K.G} until={K.Ma} texto="5 cm" largo={240} />

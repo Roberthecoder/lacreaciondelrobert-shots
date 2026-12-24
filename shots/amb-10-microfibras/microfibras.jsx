@@ -272,7 +272,7 @@ function MicrofibrasShot() {
       <Medidor T={T} at={K.Pl + 0.6} until={K.P - 0.2} valor={(t) => 0.9841 * kprog(t, K.Pl + 0.8, K.Pl + 2.6, kEase.sale)} etiqueta="microplásticos atrapados" x={60} y={620} ancho={600} color={KC.leaf}
         texto={(v) => (v > 0.97 ? '98 %' : Math.round(v * 100) + ' %')} />
       <Chip T={T} at={K.Pl + 0.3} until={K.P - 0.2} texto="Escocia · estudio de 2016" y={760} x={360} tam={30} borde={KC.ink} />
-      {T < K.P - 0.1 && <Contador T={T} at={K.Pl + 4.0} hasta={65} dur={1.6} sufijo=" millones al día" x={800} y={1215} tam={38} color={KC.texto} />}
+      {T < K.P - 0.1 && <Contador T={T} at={K.Pl + 4.0} hasta={65} dur={1.6} sufijo=" millones al día" x={770} y={1420} tam={38} color={KC.texto} />}
       <Etq T={T} at={K.Pl + 3.6} until={K.P - 0.2} x={1050} y={1310} texto="al río" lado="izq" tam={30} color={KC.ink} />
       <Etq T={T} at={K.Pl + 2.4} until={K.P - 0.2} x={300} y={1220} texto="lodo" lado="izq" tam={30} color={KC.ink} />
       <Chip T={T} at={K.Lo + 0.5} until={K.E - 0.2} texto="lodo → abono" y={440} x={330} tam={40} borde={KC.ink} />

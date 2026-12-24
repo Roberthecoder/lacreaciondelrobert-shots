@@ -192,7 +192,7 @@ function CenotesShot() {
         </div>
         <div style={{ position:'absolute', inset:0, opacity:corteG }}>
           {svg(<g transform={camP(kG, xG)}><Perfil T={T} />
-            <g transform={`translate(495 ${CE.G - 4})`}><circle cx={0} cy={-118} r={22} fill="#c98b5e" stroke={KC.ink} strokeWidth={5} /><rect x={-20} y={-96} width={40} height={60} rx={12} fill={KC.pink} stroke={KC.ink} strokeWidth={5} /><line x1={-10} y1={-38} x2={-12} y2={0} stroke={KC.ink} strokeWidth={9} strokeLinecap="round" /><line x1={10} y1={-38} x2={12} y2={0} stroke={KC.ink} strokeWidth={9} strokeLinecap="round" /></g></g>)}
+            <g transform={`translate(495 ${CE.G - 4})`}><CineCara cx={0} cy={-117} r={24} piel="#c98b5e" gesto="sonrie" seed={1} /><rect x={-20} y={-96} width={40} height={60} rx={12} fill={KC.pink} stroke={KC.ink} strokeWidth={5} /><line x1={-10} y1={-38} x2={-12} y2={0} stroke={KC.ink} strokeWidth={9} strokeLinecap="round" /><line x1={10} y1={-38} x2={12} y2={0} stroke={KC.ink} strokeWidth={9} strokeLinecap="round" /></g></g>)}
           <Etq T={T} at={K.G + 3.0} until={K.S - 0.2} x={pX(470, kG, xG)} y={pY(CE.G - 122, kG)} texto="tú" lado="izq" tam={38} color={KC.ink} />
           <Etq T={T} at={K.G + 3.3} until={K.S - 0.2} x={pX(530, kG, xG)} y={pY(938, kG)} texto="río subterráneo" tam={28} color={CE_OSC} />
         </div>
@@ -207,7 +207,7 @@ function CenotesShot() {
           <g transform="translate(560 380)" opacity={kprog(T, K.S + 2.6, K.S + 3.0)}><ellipse rx={150} ry={56} fill="#e6edf5" stroke={KC.ink} strokeWidth={6} /><ellipse cx={-70} cy={-30} rx={70} ry={50} fill="#e6edf5" stroke={KC.ink} strokeWidth={6} /><ellipse cx={-70} cy={-30} rx={66} ry={46} fill="#e6edf5" /></g>
           {[460, 520, 580, 640].map((x, i) => <Goteo key={i} T={T} x={x} y0={440} y1={760 + (i % 2) * 40} cada={0.45} desde={K.S + 3.0 + i * 0.1} hasta={K.A} color="#2f8fd8" r={10} />)}
           {T > K.S + 3.5 && [480, 560, 620].map((x, i) => { const u = ((T - K.S - 3.5 + i * 0.3) % 0.9) / 0.9; return <ellipse key={i} cx={x} cy={790} rx={10 + u * 30} ry={(10 + u * 30) * 0.4} fill="none" stroke="#1f6fd0" strokeWidth={4} opacity={1 - u} />; })}
-          <text x={460} y={880} textAnchor="middle" style={{ font:`900 40px ${KF.texto}` }} fill="#f6f1e4" stroke={CE_OSC} strokeWidth={7} paintOrder="stroke">Península de Yucatán</text>
+          <g data-cine-mano="1"><text x={430} y={860} textAnchor="middle" style={{ font:`900 34px ${KF.texto}` }} fill="#f6f1e4" stroke="#0b1020" strokeWidth={7} paintOrder="stroke">Península de Yucatán</text></g>
         </MapaPeninsula>)}
         <Chip T={T} at={K.S + 1.5} until={K.A - 0.2} texto="casi toda la península: sin ríos en la superficie" y={1460} tam={28} borde={KC.ink} />
         <EscalaFija texto="mapa esquemático" largo={0} y={1650} color={KC.ink} />

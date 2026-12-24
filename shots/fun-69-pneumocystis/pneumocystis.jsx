@@ -45,8 +45,7 @@ function Torso({ x, y, s = 1, T, brillo = 0 }) {
 function Personita({ x, y, s = 1, color = '#8fb6ff' }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <PnDefs />
-    <circle cx={0} cy={-34} r={14} fill={PC.piel} stroke={KC.ink} strokeWidth={3.5} />
-    <circle cx={0} cy={-34} r={13} fill="url(#pn-luz)" />
+    <CineCara cx={0} cy={-33} r={16} seed={Math.abs(Math.round(x || 0))} />
     <path d="M -20 14 Q -22 -14 0 -16 Q 22 -14 20 14 Z" fill={color} stroke={KC.ink} strokeWidth={3.5} />
     <path d="M -20 14 Q -22 -14 0 -16 Q 22 -14 20 14 Z" fill="url(#pn-luz)" />
   </g>;

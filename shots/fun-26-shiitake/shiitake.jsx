@@ -85,7 +85,8 @@ function Cuerpo({ x, y, s = 1, p = 0, rasca = 0, T = 0 }) {
   const R = [[-60, -380, 40, -300, 16], [20, -360, 70, -250, -14], [-70, -270, 10, -190, 12], [-150, -360, -170, -230, 10], [160, -350, 180, -240, -10],
     [-180, -200, -195, -100, 8], [190, -190, 200, -90, -8], [-60, -60, -50, 80, 10], [55, -40, 70, 110, -10], [-40, 150, -60, 260, 8], [60, 140, 50, 250, -8]];
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-520} r={80} fill={SH.piel} stroke={KC.ink} strokeWidth={8} />
+    <path d="M -34 -470 L -34 -415 Q 0 -400 34 -415 L 34 -470 Z" fill={SH.piel} stroke={KC.ink} strokeWidth={8} />
+    <CineCara cx={0} cy={-525} r={78} gesto="triste" piel={SH.piel} seed={2} />
     <path d="M -120 -420 Q 0 -450 120 -420 L 140 -120 Q 0 -100 -140 -120 Z" fill={SH.piel} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <path d="M -120 -410 L -215 -80 L -165 -66 L -110 -300 Z M 120 -410 L 215 -80 L 165 -66 L 110 -300 Z" fill={SH.piel} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <path d="M -140 -120 L 140 -120 L 120 -40 L -120 -40 Z" fill="#3b5bdb" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />

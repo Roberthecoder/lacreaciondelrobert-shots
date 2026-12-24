@@ -106,7 +106,7 @@ function Camita({ x, y, on = 0 }) {
   return <g transform={`translate(${x} ${y})`}>
     <rect x={-50} y={-10} width={100} height={22} rx={6} fill={on ? '#fff' : 'rgba(255,255,255,.5)'} stroke={KC.ink} strokeWidth={4} />
     <rect x={-50} y={-40} width={10} height={60} fill={AU.metal} stroke={KC.ink} strokeWidth={3} />
-    <circle cx={-26} cy={-22} r={14} fill={AU.piel} stroke={KC.ink} strokeWidth={3} />
+    <g transform="rotate(-80 -26 -22)"><CineCara cx={-26} cy={-22} r={15} gesto="triste" seed={Math.abs(Math.round(x || 0))} /></g>
     <rect x={-12} y={-30} width={60} height={22} rx={8} fill={on ? AU.lev : '#cfd6e0'} stroke={KC.ink} strokeWidth={3} />
   </g>;
 }

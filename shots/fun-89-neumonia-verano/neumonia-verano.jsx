@@ -344,7 +344,7 @@ function NeumoniaVeranoShot() {
           <Casita x={810} y={780} s={2.6} />
           {(() => { const x = klerp(270, 810, viaje), y = 1170 + Math.sin(viaje * Math.PI) * 60;
             const mal = viaje < 0.5 ? 1 - kprog(T, K.Pi + 0.3, K.Pi + 1.4) : kprog(T, K.Pi + 2.6, K.Pi + 3.2);
-            return <g transform={`translate(${x} ${y}) scale(1.6)`}><circle cx={0} cy={-40} r={34} fill={NV.piel} stroke={KC.ink} strokeWidth={5} /><path d="M -40 50 Q 0 -20 40 50 Z" fill={NV.camisa} stroke={KC.ink} strokeWidth={5} />
+            return <g transform={`translate(${x} ${y}) scale(1.6)`}><path d="M -40 50 Q -40 -8 0 -8 Q 40 -8 40 50 Z" fill={NV.camisa} stroke={KC.ink} strokeWidth={5} /><CineCara cx={0} cy={-40} r={34} gesto={mal > 0.5 ? "triste" : "sonrie"} seed={1} />
               <Sintomas x={0} y={-120} mal={mal} /></g>; })()}
         </g>)}
       </Escena>

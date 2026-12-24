@@ -120,7 +120,7 @@ function CorteDedo({ T, hifas = 0, sano = 0, raiz = 0, mala = 1, tf = CORTE_TF }
 // Persona (ícono) con una marquita en la uña.
 function PersonaU({ x, y, s = 1, color = '#8fb6ff', marca = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-62} r={26} fill="#f2c29b" stroke={KC.ink} strokeWidth={5} />
+    <CineCara cx={0} cy={-60} r={27} seed={Math.abs(Math.round(x || 0))} />
     <path d="M -38 20 Q -40 -26 0 -28 Q 40 -26 38 20 Z" fill={color} stroke={KC.ink} strokeWidth={5} />
     {marca > 0 && <g opacity={marca}><circle cx={34} cy={-6} r={12} fill={UNA_SANA} stroke={KC.ink} strokeWidth={3} /><line x1={26} y1={-2} x2={42} y2={-2} stroke={KC.red} strokeWidth={4} /></g>}
   </g>;

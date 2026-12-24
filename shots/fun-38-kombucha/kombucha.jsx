@@ -141,8 +141,7 @@ function Tubo({ x, y, s = 1, color = KC.mint }) {
 function PersonaK({ x, y, s = 1, color = '#8fb6ff', piel = '#f2c29b' }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <KoDefs />
-    <circle cx={0} cy={-62} r={26} fill={piel} stroke={KC.ink} strokeWidth={5} />
-    <circle cx={0} cy={-62} r={24} fill="url(#ko-luz)" />
+    <CineCara cx={0} cy={-60} r={27} piel={piel} gesto="sonrie" seed={Math.abs(Math.round(x || 0))} />
     <path d="M -38 20 Q -40 -26 0 -28 Q 40 -26 38 20 Z" fill={color} stroke={KC.ink} strokeWidth={5} />
     <path d="M -38 20 Q -40 -26 0 -28 Q 40 -26 38 20 Z" fill="url(#ko-luz)" />
   </g>;

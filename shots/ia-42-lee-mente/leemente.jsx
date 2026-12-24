@@ -148,7 +148,7 @@ function Volante({ x, y, s = 1, T = 0 }) {
 function Licencia({ x, y, s = 1, rot = -8 }) {
   return <g transform={`translate(${x} ${y}) scale(${s}) rotate(${rot})`}>
     <rect x={-120} y={-75} width={240} height={150} rx={16} fill="#bfe3ff" stroke={KC.ink} strokeWidth={7} />
-    <rect x={-100} y={-50} width={70} height={90} rx={8} fill="#fff" stroke={KC.ink} strokeWidth={4} /><circle cx={-65} cy={-18} r={18} fill={PIEL} /><path d="M -92 34 C -92 4 -38 4 -38 34 Z" fill={KC.blue} />
+    <rect x={-100} y={-50} width={70} height={90} rx={8} fill="#fff" stroke={KC.ink} strokeWidth={4} /><path d="M -92 34 C -92 4 -38 4 -38 34 Z" fill={KC.blue} /><CineCara cx={-65} cy={-16} r={20} seed={1} />
     {[-40, -15, 10].map((ly) => <rect key={ly} x={-10} y={ly} width={95} height={12} rx={5} fill="#7aa7d6" />)}
     <text x={30} y={60} textAnchor="middle" style={{ font:`900 30px ${KF.texto}` }} fill={KC.red}>AÚN NO</text>
   </g>;

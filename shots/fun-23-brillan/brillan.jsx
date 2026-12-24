@@ -498,7 +498,7 @@ function BrillanShot() {
       <Chip T={T} at={K.J + 1.4} until={K.M - 0.2} texto="estimación · Jurásico tardío" x={400} y={390} tam={34} borde={KC.ink} />
       <Etq T={T} at={K.J + 2.0} until={K.M - 0.2} x={110} y={1415} texto="hace ≈ 160 millones de años" tam={30} color={KC.ink} />
       <Chip T={T} at={K.M + 0.6} until={K.C - 0.2} texto="6 especies nuevas de Mycena" x={540} y={470} tam={36} borde={LUZ} />
-      <Etq T={T} at={K.M + 1.0} until={K.C - 0.2} x={1020} y={1380} lado="izq" texto="bosques de niebla · ubicación esquemática · Mycologia, 2019" tam={24} color={KC.ink} />
+      <Etq T={T} at={K.M + 1.0} until={K.C - 0.2} x={110} y={1380} texto="bosques de niebla (esquema) · Mycologia, 2019" tam={24} color={KC.ink} />
       <Chip T={T} at={K.C + 1.0} until={K.Ou} texto="no está embrujada: está viva" x={420} y={640} tam={40} borde={LUZ} />
 
       {/* barras de escala */}

@@ -176,10 +176,9 @@ function Persona({ x, y, s = 1, color = '#2346ff', lentes = false, mano = 0 }) {
     {SOMBRA_DEFS}
     <path d="M -80 0 Q -90 -160 0 -170 Q 90 -160 80 0 Z" fill={color} stroke={KC.ink} strokeWidth={7} />
     <path d="M -80 0 Q -90 -160 0 -170 Q 90 -160 80 0 Z" fill="url(#hmSh)" />
-    <circle cx={0} cy={-230} r={60} fill="#e7b48a" stroke={KC.ink} strokeWidth={7} />
-    <circle cx={0} cy={-230} r={60} fill="url(#hmSh)" />
+    <CineCara cx={0} cy={-228} r={62} gesto="sonrie" piel="#e7b48a" seed={lentes ? 3 : 1} />
     {lentes && <g><circle cx={-22} cy={-232} r={16} fill="none" stroke={KC.ink} strokeWidth={5} /><circle cx={22} cy={-232} r={16} fill="none" stroke={KC.ink} strokeWidth={5} /><line x1={-6} y1={-232} x2={6} y2={-232} stroke={KC.ink} strokeWidth={5} /></g>}
-    {mano > 0 && <path d={`M 60 -120 L ${90 + mano * 10} ${-200 - mano * 60}`} stroke={color} strokeWidth={26} strokeLinecap="round" />}
+    {mano > 0 && <window.CineBrazo pts={[[52, -110], [104, -130], [110, -190 - mano * 60]]} g={34} manga={color} piel="#e7b48a" mano="abierta" trazo={6} />}
   </g>;
 }
 // Semillas de fenogreco (amarillas, angulosas) en un montoncito.

@@ -306,8 +306,8 @@ function Gas() {
           </g>
         </SvgCapa>
         <TarjetaEstudio T={T} at={K.J + 0.2} until={K.J + 2.7} anio="2003" quien="Nagata · Japón" revista="umbrales de olor · bolsa triangular" y={380} />
-        <Etq T={T} at={K.J + 3.2} until={K.A2 - 0.3} x={80} y={yLog(1500) - 60} texto="propano: 1,500 ppm" tam={30} color={KC.texto} lado="der" />
-        <Etq T={T} at={K.J + 3.8} until={K.A2 - 0.3} x={80} y={yLog(8.7e-6) + 60} texto="etil mercaptano: 0.0000087 ppm" tam={28} color={KC.yellow} />
+        <Etq T={T} at={K.J + 3.2} until={K.A2 - 0.3} x={80} y={yLog(1500) - 24} texto="propano: 1,500 ppm" tam={30} color={KC.texto} lado="der" />
+        <Etq T={T} at={K.J + 3.8} until={K.A2 - 0.3} x={80} y={yLog(8.7e-6) + 36} texto="etil mercaptano: 0.0000087 ppm" tam={28} color={KC.yellow} />
         <NumeroGigante T={T} at={K.J + 5.2} until={K.A2 - 0.3} valor={170} dur={1.2} prefijo="≈ " sufijo=" millones ×" etiqueta="menos para olerlo" y={1340} tam={96} color={KC.yellow} />
       </Escena>
       {/* 9 · si huele a gas (guía oficial CDMX) */}
