@@ -117,12 +117,7 @@ function Libreta({ x, y, s = 1, lineas = [], p = 1, rot = -3 }) {
 }
 // Mano con el índice estirado (de lado). Punta del dedo en (x, y).
 function Dedo({ x, y, s = 1 }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M 0 0 Q -10 -40 30 -50 L 330 -70 Q 380 -72 400 -40 L 560 -60 L 560 130 L 380 140 Q 330 160 280 120 L 260 60 L 40 40 Q -6 36 0 0 Z" fill={LS.piel} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
-    <path d="M 18 -36 Q 40 -40 60 -32" stroke="#f6d6c0" strokeWidth={10} fill="none" strokeLinecap="round" />
-    <path d="M 90 -46 Q 100 -6 90 36" stroke="#c98d6a" strokeWidth={4} fill="none" />
-    <path d="M 280 60 Q 330 50 380 70" stroke="#c98d6a" strokeWidth={4} fill="none" />
-  </g>;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}><window.CineMano x={268} y={-54} s={1.1} rot={-90} pose="senala" piel={LS.piel} brazo={420} manga="#2f5bd8" /></g>;
 }
 // Bicicleta con ciclista genérico. (x, y) = suelo entre las ruedas. gira = ángulo de las ruedas (rad).
 function Bici({ x, y, s = 1, gira = 0, color = KC.blue, ropa = '#3a3f4a', bata = false }) {

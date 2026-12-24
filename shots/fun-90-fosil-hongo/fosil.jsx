@@ -86,7 +86,7 @@ function Escarabajo({ x, y, s = 1, rot = 0, brillo = 0 }) {
 // Persona esquemática (para el árbol hongos-animales).
 function Persona({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-150} r={36} fill={FO.piel} stroke={KC.ink} strokeWidth={7} />
+    <window.CineCara cx={0} cy={-150} r={34} piel={FO.piel} seed={2} gesto="normal" />
     <path d="M -50 -100 Q 0 -120 50 -100 L 60 0 L -60 0 Z" fill={KC.cyan} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
     <path d="M -36 0 L -40 90 M 36 0 L 40 90" stroke={KC.ink} strokeWidth={14} strokeLinecap="round" />
   </g>;

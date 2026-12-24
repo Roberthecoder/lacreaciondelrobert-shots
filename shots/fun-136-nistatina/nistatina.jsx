@@ -379,8 +379,8 @@ function NistatinaShot() {
       <NumeroGigante T={T} at={K.R + 3.5} until={K.C - 0.3} valor={13.4} dec={1} dur={1.2} prefijo="US$" sufijo=" mill." etiqueta="regalías 1955–1976" x={560} y={470} tam={104} color={KC.yellow} />
       <Chip T={T} at={K.R + 4.8} until={K.C - 0.3} texto="para la investigación" x={730} y={1490} tam={34} borde={KC.mint} />
       <Chip T={T} at={K.C + 1.6} until={K.Ou} texto="tierra + correo + 2 científicas" x={390} y={310} tam={36} borde={KC.gold} />
-      <Etq T={T} at={K.C + 2.4} until={K.Ou} x={60} y={1478} texto="No es consejo médico. Si tienes síntomas," tam={24} color={KC.ink} />
-      <Etq T={T} at={K.C + 2.4} until={K.Ou} x={60} y={1514} texto="platícalo con tu médico." tam={24} color={KC.ink} />
+      <Etq T={T} at={K.C + 2.4} until={K.Ou} x={60} y={1415} texto="No es consejo médico. Si tienes síntomas," tam={24} color={KC.ink} />
+      <Etq T={T} at={K.C + 2.4} until={K.Ou} x={60} y={1458} texto="platícalo con tu médico." tam={24} color={KC.ink} />
 
       {/* barras de escala */}
       <BarraEscala T={T} at={K.G} until={K.Bo} texto="5 cm" largo={5 * PXCM * zc(K.G, K.Bo + 0.9, 0.2)} y={1530} color={KC.ink} />

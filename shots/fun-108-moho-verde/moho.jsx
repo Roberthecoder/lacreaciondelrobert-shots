@@ -92,9 +92,7 @@ function FrascoGrano({ x, y, s = 1, verde = 0, T = 0 }) {
 }
 // Mano (guante), bota y cuchillo esquemáticos, para "entra con personas y herramientas".
 function Mano({ x, y, s = 1, rot = 0 }) {
-  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <path d="M -40 60 L -44 -10 Q -60 -40 -52 -70 Q -44 -80 -36 -66 L -30 -30 L -30 -90 Q -24 -104 -14 -90 L -12 -40 L -6 -104 Q 4 -116 12 -102 L 10 -40 L 20 -94 Q 30 -104 36 -90 L 30 -30 L 44 -60 Q 54 -66 56 -54 L 40 20 L 36 60 Z" fill="#ffd8b8" stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
-  </g>;
+  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><window.CineMano x={0} y={60} s={0.55} pose="abierta" piel="#f1b48f" brazo={20} /></g>;
 }
 function Bota({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>

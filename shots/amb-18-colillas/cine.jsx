@@ -150,7 +150,7 @@ function RobertF() { return null; }
 // perdería. Un contorno oscuro fino la deja legible sobre cualquier color.
 if (typeof document !== 'undefined' && !document.getElementById('cine-css')) {
   const st = document.createElement('style'); st.id = 'cine-css';
-  st.textContent = '[data-cine-esc] svg[width="1080"]{overflow:visible} .cine-esc div{font-size:34px !important;font-weight:800 !important} svg text{paint-order:stroke;stroke:rgba(7,10,18,.8);stroke-width:.1em;stroke-linejoin:round}'
+  st.textContent = '[data-cine-esc] svg[width="1080"]{overflow:visible} .cine-esc div{font-size:34px !important;font-weight:800 !important;text-shadow:0 0 3px #070a12,0 0 5px #070a12,0 0 9px #070a12} svg text{paint-order:stroke;stroke:rgba(7,10,18,.8);stroke-width:.1em;stroke-linejoin:round}'
     + (CINE_OPC.resplandor ? ' [data-om-exportable-video-with-duration-secs] svg{filter:' + (CINE_OPC.volumen ? 'url(#cine-vol)' : 'drop-shadow(0 0 7px rgba(150,195,255,.30))') + ' saturate(' + CINE_REF.saturacion + ')}' : '');
   document.head.appendChild(st);
 }
@@ -576,6 +576,7 @@ function cineTinta() {
     if (info[j] !== undefined) return info[j];
     const h = hojas[j]; if (h.tagName === 'text') return (info[j] = null);
     const q = getComputedStyle(h);
+    if (q.fill === CINE_INKRGB && q.stroke === 'none') return (info[j] = null);   // tinta lisa (ya aclarada): otra tinta encima es la misma figura, no un fondo claro
     const lf = +q.fillOpacity * +q.opacity > 0.45 && h.tagName !== 'line' ? cineLum(q.fill) : null, ls = parseFloat(q.strokeWidth) >= 14 ? cineLum(q.stroke) : null;
     return (info[j] = lf == null && ls == null ? null : { lf, ls, r: h.getBoundingClientRect() });
   };
@@ -643,5 +644,9 @@ function cineTinta() {
 
 window.CabezaPerfil = CabezaPerfil;
 if (EscalaFijaKit) window.EscalaFija = EscalaFija;
+// Personita del kit químico (ícono liso): grande (s ≥ 1.4) se vuelve una persona con cara; chica (pictogramas de conteo) se queda igual.
+if (window.Personita && !window.Personita.cine) { const vieja = window.Personita;
+  window.Personita = (q) => ((q.s == null ? 1 : q.s) >= 1.4 ? <CineBusto x={q.x} y={q.y + 8 * q.s} s={q.s * 0.62} color={q.color || CINE.texto} seed={Math.abs(Math.round((q.x || 0) / 37 + (q.y || 0) / 53)) % 5} piel={CINE_PIELES[Math.abs(Math.round((q.x || 0) / 29)) % 4]} gesto="normal" o={q.o == null ? 1 : q.o} /> : vieja(q));
+  window.Personita.cine = true; }
 Object.assign(window, { CineCara, CineBusto, CINE_PIELES, CineBrazo, Cronometro, CineMano, CinePersona, ManoCelular, CaraPerfil, Chip, Etiqueta, Etq, EtqC, EtqD, NumeroGigante, Capitulo, Medidor, CierreMarca, CINE_REF, CINE_SEG, useSeguro, cineTinta });
 Object.assign(window, CINE_ESCENAS, CINE_MUNDOS, { CINE, CINE_OPC, cineMix, CineCtx, FondoMarca, FondoLunares, Sticker, RobertF, Subtitulo, Robert, MarcaAgua, TarjetaEstudio, MitoTachado, Escala, BarraEscala });

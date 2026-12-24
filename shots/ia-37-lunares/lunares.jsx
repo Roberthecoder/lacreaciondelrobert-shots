@@ -172,13 +172,7 @@ const dibE = (t) => { const g = 0.75 + 0.25 * kprog(t % 1.6, 0, 1.2, kEase.suave
 
 // Mano (palma), planta del pie y uña con línea oscura, en piel oscura.
 function Palma({ x, y, s = 1 }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {[-48, -16, 16, 48].map((fx, i) => <rect key={i} x={fx - 15} y={-150 + Math.abs(i - 1.5) * 14} width={30} height={110} rx={15} fill={PIEL.oscura} stroke={KC.ink} strokeWidth={6} />)}
-    <rect x={-92} y={-30} width={30} height={90} rx={15} fill={PIEL.oscura} stroke={KC.ink} strokeWidth={6} transform="rotate(-35 -77 15)" />
-    <rect x={-70} y={-62} width={140} height={150} rx={50} fill={PIEL.oscura} stroke={KC.ink} strokeWidth={6} />
-    <ellipse cx={0} cy={14} rx={52} ry={58} fill="#b98663" />
-    <circle cx={18} cy={30} r={9} fill={PIEL.lunarOscuro} />
-  </g>;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}><window.CineMano x={0} y={110} s={0.85} pose="abierta" piel={PIEL.oscura} brazo={40} /><ellipse cx={0} cy={10} rx={42} ry={48} fill="#b98663" /><circle cx={14} cy={24} r={9} fill={PIEL.lunarOscuro} /></g>;
 }
 function Planta({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>

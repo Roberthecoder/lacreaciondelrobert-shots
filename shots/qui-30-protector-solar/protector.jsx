@@ -50,10 +50,12 @@ function Sol({ T, x, y, r = 85, o = 1 }) {
   </g>;
 }
 // Antebrazo horizontal (sale por la izquierda) con la mano a la derecha. crema = fracción untada; grosor = espesor de la capa.
-function Brazo({ y = 1030, crema = 0, grosor = 26, fin = 880 }) {
+function Brazo({ y = 1030, crema = 0, grosor = 26, fin = 760 }) {
   const top = y - 110, x0 = 40;
   return <g>
-    <path d={`M -60 ${top} L 860 ${top - 6} Q 930 ${top - 10} 980 ${top + 20} L 1060 ${top + 40} Q 1100 ${top + 70} 1060 ${top + 100} L 990 ${top + 110} Q 1070 ${top + 140} 1040 ${top + 190} L 900 ${y + 112} L -60 ${y + 110} Z`} fill={PIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
+    <window.CineMano x={800} y={y + 2} s={1.45} rot={90} pose="abierta" piel={PIEL} brazo={20} />
+    <path d={`M -60 ${top} L 640 ${top} Q 780 ${top + 20} 820 ${y - 70} L 820 ${y + 74} Q 780 ${y + 90} 640 ${y + 110} L -60 ${y + 110} Z`} fill={PIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
+    <path d={`M 800 ${y - 62} L 832 ${y - 60} L 832 ${y + 64} L 800 ${y + 66} Z`} fill={PIEL} />
     <path d={`M 120 ${y + 60} Q 400 ${y + 80} 760 ${y + 62}`} stroke={PIEL2} strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.6} />
     {[[220, -60], [380, -40], [560, -66], [700, -46]].map(([vx, vy], i) => <path key={i} d={`M ${vx} ${y + vy} q 8 -14 16 -2`} stroke={PIEL2} strokeWidth={4} fill="none" />)}
     {crema > 0 && <g>
@@ -65,8 +67,7 @@ function Brazo({ y = 1030, crema = 0, grosor = 26, fin = 880 }) {
 function Dedo({ x, y, o = 1 }) {
   if (o <= 0) return null;
   return <g transform={`translate(${x} ${y})`} opacity={o}>
-    <rect x={-34} y={-240} width={68} height={250} rx={34} fill={PIEL} stroke={KC.ink} strokeWidth={8} />
-    <path d="M -20 -14 Q 0 -44 20 -14" fill="#ffd9c7" stroke={KC.ink} strokeWidth={4} />
+    <window.CineMano x={-49} y={-236} s={1} rot={180} pose="senala" piel={PIEL} brazo={420} manga="#2f5bd8" />
     <ellipse cx={0} cy={6} rx={44} ry={14} fill={CREMA} stroke={KC.ink} strokeWidth={4} />
   </g>;
 }

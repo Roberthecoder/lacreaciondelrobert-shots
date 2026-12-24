@@ -338,8 +338,8 @@ function EsporadaShot() {
       <Chip T={T} at={K.Cn + 3.2} until={K.Ci - 0.3} texto="¿te sientes mal? ve a urgencias" x={540} y={470} tam={38} borde={KC.red} />
       <Etq T={T} at={K.Cn + 3.8} until={K.Ci - 0.3} x={230} y={565} texto="lleva lo que sobró del hongo" tam={30} color={KC.ink} />
       <Chip T={T} at={K.Ci + 1.2} until={K.Ou} texto="ante la duda, no se come" x={480} y={440} tam={42} borde={KC.red} />
-      <Etq T={T} at={K.Ci + 2.4} until={K.Ou} x={200} y={1475} texto="No es guía de identificación. Si te sientes mal" tam={25} color={KC.ink} />
-      <Etq T={T} at={K.Ci + 2.4} until={K.Ou} x={200} y={1512} texto="después de comer un hongo, ve a urgencias." tam={25} color={KC.ink} />
+      <Etq T={T} at={K.Ci + 2.4} until={K.Ou} x={200} y={1415} texto="No es guía de identificación. Si te sientes mal" tam={25} color={KC.ink} />
+      <Etq T={T} at={K.Ci + 2.4} until={K.Ou} x={200} y={1458} texto="después de comer un hongo, ve a urgencias." tam={25} color={KC.ink} />
 
       {/* barras de escala */}
       <BarraEscala T={T} at={K.G} until={K.Ja} texto="10 cm" largo={292} />

@@ -37,11 +37,7 @@ function Traductor({ T, x = 360, y = 880, s = 0.8, origen = 'HÚNGARO', destino 
 }
 // Dedo que toca o desliza (en SVG).
 function Dedo({ x, y, s = 1, rot = -20, o = 1 }) {
-  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
-    <path d="M -22 0 L -22 -120 Q -22 -146 0 -146 Q 22 -146 22 -120 L 22 0 Z" fill="#f1b48f" stroke={KC.ink} strokeWidth={7} />
-    <path d="M -10 -130 Q 0 -138 10 -130" stroke="#d98f6b" strokeWidth={5} fill="none" />
-    <path d="M -60 -10 Q -64 90 0 120 Q 70 100 66 -6 Q 64 -40 40 -36 Q 30 -60 10 -50 L -22 -40 Q -60 -46 -60 -10 Z" fill="#f1b48f" stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
-  </g>;
+  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}><window.CineMano x={39} y={49} s={0.8} pose="senala" piel="#f1b48f" brazo={260} manga="#2f5bd8" /></g>;
 }
 // Persona esquemática. extra: 'casco' | 'cofia' | null.
 function Persona({ x, y, s = 1, color = AZUL, extra = null, T = 0, ph = 0 }) {

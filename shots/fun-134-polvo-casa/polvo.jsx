@@ -22,10 +22,8 @@ function ViGaMarco({ x, y, w = 1080, h = 150, polvo = 1, limpio = 0, seed = 3 })
 // Dedo que pasa sobre el marco (punta en x, y).
 function Dedo({ x, y, rot = -8 }) {
   return <g transform={`translate(${x} ${y}) rotate(${rot})`}>
-    <rect x={-60} y={-330} width={120} height={350} rx={58} fill={PX.piel} stroke={KC.ink} strokeWidth={8} />
-    <path d="M -36 -10 Q 0 6 36 -10 L 30 -70 Q 0 -80 -30 -70 Z" fill="#ffd9c4" stroke={KC.ink} strokeWidth={5} />
-    <path d="M -40 -150 Q 0 -136 40 -150" stroke={PX.piel2} strokeWidth={5} fill="none" />
-    <rect x={-56} y={-6} width={112} height={18} rx={9} fill={PX.polvo} opacity=".85" />
+    <window.CineMano x={-59} y={-270} s={1.2} rot={180} pose="senala" piel={PX.piel} brazo={420} manga={KC.blue} />
+    <ellipse cx={0} cy={14} rx={20} ry={9} fill={PX.polvo} opacity=".85" />
   </g>;
 }
 // Puerta completa con su marco. Base al centro (x, y). polvo 0..1 en la viga de arriba.
@@ -93,11 +91,7 @@ function Hisopo({ x, y, rot = 0, s = 1, sucio = 0 }) {
   </g>;
 }
 function Mano({ x, y, rot = 0, s = 1 }) {
-  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <path d="M -70 -40 Q -80 60 -30 110 L 60 110 Q 100 40 80 -30 Q 60 -60 20 -50 Q -30 -70 -70 -40 Z" fill={PX.piel} stroke={KC.ink} strokeWidth={7} />
-    <path d="M -60 -30 Q -110 -60 -100 -100 Q -80 -110 -40 -70" fill={PX.piel} stroke={KC.ink} strokeWidth={7} />
-    <rect x={-50} y={110} width={100} height={140} fill={KC.blue} stroke={KC.ink} strokeWidth={7} />
-  </g>;
+  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><window.CineMano x={10} y={105} s={0.85} pose="puno" piel={PX.piel} brazo={170} manga={KC.blue} /></g>;
 }
 // Casa en corte: pared, ventana abierta, puerta, persona; flechas de esporas que entran.
 function CasaCorte({ T, x, y, p = 0, a }) {

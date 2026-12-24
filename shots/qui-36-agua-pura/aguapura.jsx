@@ -83,8 +83,7 @@ function QpDefs() {
 function Persona({ x, y, s = 1, color = '#f1b48f' }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <QpDefs />
-    <circle cx={0} cy={-300} r={90} fill={color} stroke={KC.ink} strokeWidth={10} />
-    <circle cx={0} cy={-300} r={86} fill="url(#qp-luz)" />
+    <window.CineCara cx={0} cy={-300} r={86} piel={color} seed={2} gesto="sonrie" />
     <path d="M -150 300 L -150 -80 Q -150 -180 0 -180 Q 150 -180 150 -80 L 150 300 Z" fill={mixHex(KC.blue, '#1b2340', 0.3)} stroke={KC.ink} strokeWidth={10} />
     <path d="M -150 300 L -150 -80 Q -150 -180 0 -180 Q 150 -180 150 -80 L 150 300 Z" fill="url(#qp-luz)" />
     <path d="M 130 -120 Q 260 -110 300 -230" stroke={color} strokeWidth={60} fill="none" strokeLinecap="round" />
