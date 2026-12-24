@@ -258,7 +258,7 @@ function MicorrizasShot() {
       <Escena T={T} a={K.P} b={K.R} zoom={0.1}>
         <FondoLunares color={KC.lilac} />
         {fsvg(<>
-          <rect x={0} y={1300} width={KW} height={700} fill={MZ.suelo} />
+          <rect x={-300} y={1300} width={1680} height={1100} fill={MZ.suelo} />
           <Conifera T={T} x={290} y={1300} s={0.85} seed={4} />
           <Conifera T={T} x={790} y={1300} s={0.765} seed={6} />
           <path d={`M 290 1330 Q 540 ${1470 + Math.sin(T * 3) * 10} 790 1330`} stroke={MZ.hifa} strokeWidth={9} fill="none" strokeDasharray={`${700 * kprog(T, K.P + 0.3, K.P + 1.5)} 999`} strokeLinecap="round" />

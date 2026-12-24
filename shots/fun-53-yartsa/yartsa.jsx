@@ -214,7 +214,7 @@ function YartsaShot() {
       <Escena T={T} a={K.P} b={K.Pr} zoom={0.1}>
         <FondoLunares color={KC.lilac} />
         {fsvg(<>
-          <path d="M 0 980 Q 500 840 1080 1060 L 1080 1920 L 0 1920 Z" fill={YC.pasto} stroke={KC.ink} strokeWidth={8} />
+          <path d="M 0 980 Q 500 840 1080 1060 L 1080 2400 L 0 2400 Z" fill={YC.pasto} stroke={KC.ink} strokeWidth={8} />
           {[[150, 1010], [400, 975], [650, 985], [890, 1050], [270, 1190], [620, 1180]].map(([x, y], i) => <Recolector key={i} T={T} x={x} y={y} s={0.95} fase={i} color={[KC.coral, KC.blue, KC.orange, KC.pink, KC.teal, KC.violet][i]} />)}
           <Interrogacion T={T} x={540} y={760} tam={420} />
         </>)}

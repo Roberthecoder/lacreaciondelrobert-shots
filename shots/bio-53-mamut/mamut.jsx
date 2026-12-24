@@ -136,9 +136,9 @@ function Bucardo({ T, x, y, s = 1, cria = false, o = 1, echado = 0 }) {
 // Montañas de los Pirineos (fondo).
 function Montanas({ o = 1 }) {
   return <g opacity={o}>
-    <path d="M 0 900 L 220 560 L 380 760 L 600 480 L 820 760 L 960 600 L 1080 720 L 1080 1920 L 0 1920 Z" fill="#1f4a45" stroke={KC.ink} strokeWidth={8} />
+    <path d="M 0 900 L 220 560 L 380 760 L 600 480 L 820 760 L 960 600 L 1080 720 L 1080 2400 L 0 2400 Z" fill="#1f4a45" stroke={KC.ink} strokeWidth={8} />
     <path d="M 600 480 L 660 570 L 620 560 L 580 600 L 550 555 Z M 220 560 L 270 640 L 200 620 Z" fill="#cfe6ee" />
-    <rect x={0} y={1080} width={KW} height={840} fill="#12281c" />
+    <rect x={-300} y={1080} width={1680} height={1320} fill="#12281c" />
   </g>;
 }
 // Pulmones por dentro: uno normal y uno chico y deforme.

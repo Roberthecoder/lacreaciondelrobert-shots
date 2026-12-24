@@ -196,9 +196,9 @@ function LuzShot() {
       {/* 1 · gancho: la Vía Láctea sobre tu casa */}
       <Escena T={T} a={K.G} b={K.R} zoom={0.04}>
         <CieloNoche T={T} via={viaG} estrellas={klerp(1, 0.75, prende)} domo={0.35 * prende}>
-          {svg(<><rect x={0} y={1560} width={KW} height={360} fill="#141c1c" />
+          {svg(<><rect x={-300} y={1560} width={1680} height={840} fill="#141c1c" />
             <Ciudad y={1600} luz={prende} seed={8} color="#202638" />
-            <rect x={0} y={1590} width={KW} height={330} fill="#17201e" stroke={KC.ink} strokeWidth={6} />
+            <rect x={-300} y={1590} width={1680} height={810} fill="#17201e" stroke={KC.ink} strokeWidth={6} />
             <Casa x={330} y={1700} s={1.8} luz={0.4 + 0.6 * kprog(T, 0.3, 0.6)} />
             <g transform="translate(830 1700) scale(1.5) translate(-780 -1660)"><Farol x={780} y={1660} h={460} tipo="malo" on={kprog(T, 0.5, 0.7) * (0.6 + 0.4 * Math.abs(Math.sin(T * 25)) * (T < 1.0 ? 1 : 0) + (T >= 1.0 ? 0.4 : 0))} T={T} id="fg" /></g></>)}
         </CieloNoche>
@@ -208,7 +208,7 @@ function LuzShot() {
         <CieloNoche T={T} via={0.1 * (1 - kprog(T, K.R, K.R + 2))} estrellas={estR} domo={domoR}>
           {svg(<><g transform="translate(540 1560) scale(1.45) translate(-540 -1920)"><Ciudad y={1920} luz={1} seed={11} />
             {[220, 540, 860].map((fx, k) => <Farol key={fx} x={fx} y={1700} h={300} tipo="malo" on={1} T={T} id={'fr' + k} />)}</g>
-            <rect x={0} y={1555} width={KW} height={370} fill="#17201e" stroke={KC.ink} strokeWidth={6} />
+            <rect x={-300} y={1555} width={1680} height={845} fill="#17201e" stroke={KC.ink} strokeWidth={6} />
             {fot.map((f, i) => <g key={i}><circle cx={f.x1} cy={f.y1} r={7} fill="#ffcf9a" opacity={0.6} /><circle cx={f.px} cy={f.py} r={14} fill="#fff1c9" opacity={f.o} stroke={LZ_NARANJA} strokeWidth={3} /></g>)}</>)}
         </CieloNoche>
       </Escena>
@@ -251,7 +251,7 @@ function LuzShot() {
       {/* 7 · un niño: de 250 a 100 estrellas a los 18 */}
       <Escena T={T} a={K.N} b={K.Tt}>
         <CieloNoche T={T} via={0} estrellas={(cuenta / 250) * 0.9} domo={0.35 + 0.4 * kprog(T, K.N + 1, K.N + 5.3)}>
-          {svg(<><rect x={0} y={1440} width={KW} height={480} fill="#17201e" stroke={KC.ink} strokeWidth={6} />
+          {svg(<><rect x={-300} y={1440} width={1680} height={960} fill="#17201e" stroke={KC.ink} strokeWidth={6} />
             <Casa x={740} y={1500} s={2.0} luz={1} />
             <Persona x={280} y={1500} s={klerp(1.7, 4.4, edad / 18)} color={KC.yellow} /></>)}
         </CieloNoche>
@@ -279,7 +279,7 @@ function LuzShot() {
             <g opacity={1 - apaga}>{[470, 610].map((hx) => <polygon key={hx} points={`${hx - 26},1560 ${hx + 26},1560 ${hx + 40},0 ${hx - 40},0`} fill="url(#lzHaz)" />)}</g>
             {aves.map((a, i) => <Ave key={i} T={T} x={a.x} y={a.y} s={a.s} seed={a.seed} o={a.o} />)}
             <Ciudad y={1600} luz={1} seed={21} />
-            <rect x={0} y={1595} width={KW} height={330} fill="#17201e" stroke={KC.ink} strokeWidth={6} /></>)}
+            <rect x={-300} y={1595} width={1680} height={805} fill="#17201e" stroke={KC.ink} strokeWidth={6} /></>)}
         </CieloNoche>
       </Escena>
       {/* 10 · lo que sirve: luz hacia abajo, cálida y apagada si nadie la usa */}
@@ -299,7 +299,7 @@ function LuzShot() {
       <Escena T={T} a={K.Ci} b={FIN} zoom={0.03}>
         <CieloNoche T={T} via={0.1 + 0.9 * vuelve} estrellas={klerp(0.6, 1, vuelve)} domo={0.6 * (1 - vuelve)}>
           {svg(<><Ciudad y={1600} luz={1 - 0.6 * vuelve} seed={8} color="#202638" />
-            <rect x={0} y={1590} width={KW} height={330} fill="#17201e" stroke={KC.ink} strokeWidth={6} />
+            <rect x={-300} y={1590} width={1680} height={810} fill="#17201e" stroke={KC.ink} strokeWidth={6} />
             <Casa x={330} y={1700} s={1.8} luz={1} />
             <g transform="translate(730 1700) scale(1.5) translate(-700 -1660)"><Farol x={700} y={1660} h={460} tipo="bueno" on={1} T={T} id="fc" /></g></>)}
         </CieloNoche>

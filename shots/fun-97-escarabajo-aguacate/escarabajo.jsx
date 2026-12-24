@@ -197,7 +197,7 @@ function EscarabajoShot() {
         <FondoLunares color={KC.cyan} />
         {fsvg((() => { const u = kprog(T, K.N + 0.6, K.N + 3.2, kEase.suave); const bx = klerp(200, 800, u), by = 1000 - Math.sin(u * Math.PI) * 200;
           return <g>
-            <path d="M 0 1080 Q 540 1040 1080 1080 L 1080 1920 L 0 1920 Z" fill="#12385a" stroke={KC.ink} strokeWidth={7} />
+            <path d="M 0 1080 Q 540 1040 1080 1080 L 1080 2400 L 0 2400 Z" fill="#12385a" stroke={KC.ink} strokeWidth={7} />
             {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M ${i * 140 + ((T * 40) % 140)} 1130 q 30 -16 60 0`} stroke="rgba(255,255,255,.6)" strokeWidth={5} fill="none" strokeLinecap="round" />)}
             <path d="M -20 1090 L -20 700 Q 120 660 240 760 L 260 1090 Z" fill="#6a4c33" stroke={KC.ink} strokeWidth={7} />
             <text x={115} y={900} textAnchor="middle" style={{ font:`900 46px ${KF.texto}` }} fill={KC.ink}>Asia</text>
@@ -257,7 +257,7 @@ function EscarabajoShot() {
       <Escena T={T} a={K.Ma} b={K.P} zoom={0.05}>
         <FondoLunares color={KC.lilac} />
         {fsvg(<>
-          <path d="M 0 1220 Q 540 1180 1080 1220 L 1080 1920 L 0 1920 Z" fill="#18291a" stroke={KC.ink} strokeWidth={7} />
+          <path d="M 0 1220 Q 540 1180 1080 1220 L 1080 2400 L 0 2400 Z" fill="#18291a" stroke={KC.ink} strokeWidth={7} />
           <Aguacatero T={T} x={420} y={1230} s={1.15} marchita={marchita} />
           <g transform="translate(850 1070)" opacity={kprog(T, K.Ma + 0.8, K.Ma + 1.2)}>
             <circle r={110} fill={EC.madera} stroke={KC.ink} strokeWidth={7} />
@@ -313,7 +313,7 @@ function EscarabajoShot() {
             </g>)}
           </g>
           {huerta > 0 && <g opacity={kprog(T, K.A + 2.15, K.A + 2.6)}>
-            <path d="M 0 1200 Q 540 1170 1080 1200 L 1080 1920 L 0 1920 Z" fill="#18291a" stroke={KC.ink} strokeWidth={7} />
+            <path d="M 0 1200 Q 540 1170 1080 1200 L 1080 2400 L 0 2400 Z" fill="#18291a" stroke={KC.ink} strokeWidth={7} />
             <Aguacatero T={T} x={190} y={1230} s={0.72} seed={5} />
             <Aguacatero T={T} x={540} y={1240} s={0.72} seed={6} marchita={kprog(T, K.A + 2.8, K.A + 4.6, kEase.suave)} />
             <Aguacatero T={T} x={890} y={1230} s={0.72} seed={7} />

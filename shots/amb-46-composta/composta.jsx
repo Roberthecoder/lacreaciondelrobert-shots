@@ -171,7 +171,7 @@ function CompostaShot() {
       {/* 1 · gancho: la cáscara va al bote */}
       <Escena T={T} a={K.G} b={K.B}>
         <FondoLunares color={KC.mint} />
-        {svg(<><rect x={0} y={1400} width={KW} height={520} fill="#2a2622" /><line x1={0} y1={1400} x2={KW} y2={1400} stroke={KC.ink} strokeWidth={6} />
+        {svg(<><rect x={-300} y={1400} width={1680} height={1000} fill="#2a2622" /><line x1={0} y1={1400} x2={KW} y2={1400} stroke={KC.ink} strokeWidth={6} />
           <Bote x={540} y={1400} s={2.1} tapa={tapaG} />
           {caeG < 1 && <Cascara x={540} y={klerp(260, 860, caeG)} s={1.6} rot={caeG * 200} T={T} />}
           <g opacity={kprog(T, K.G + 2.2, K.G + 2.6)}><path d={`M 560 600 Q 700 380 880 ${440 + Math.sin(T * 4) * 6}`} stroke={KC.ink} strokeWidth={10} fill="none" strokeDasharray="22 14" strokeDashoffset={-T * 40} />
@@ -260,7 +260,7 @@ function CompostaShot() {
       {/* 9 · el estudio: Nicasio, California (medido en 2018) */}
       <Escena T={T} a={K.E} b={K.Ca}>
         <FondoLunares color={KC.yellow} />
-        {svg(<><rect x={0} y={1380} width={KW} height={540} fill="#1c261a" /><line x1={0} y1={1380} x2={KW} y2={1380} stroke={KC.ink} strokeWidth={6} />
+        {svg(<><rect x={-300} y={1380} width={1680} height={1020} fill="#1c261a" /><line x1={0} y1={1380} x2={KW} y2={1380} stroke={KC.ink} strokeWidth={6} />
           <g transform="translate(60 1380) scale(1.5)"><Hilera x={0} y={0} w={640} T={T} sensores={kprog(T, K.E + 3.6, K.E + 4.2)} /></g>
           {T > K.E + 4.4 && <Aire x={130} y={1165} T={T} o={0.7} />}
           {(() => { const g = kprog(T, K.E + 5.0, K.E + 6.4, kEase.sale), g2 = kprog(T, K.E + 6.2, K.E + 7.6, kEase.sale); const base = 990, H = 400;
@@ -282,7 +282,7 @@ function CompostaShot() {
       {/* 10 · se calienta sola: más de 60 °C */}
       <Escena T={T} a={K.Ca} b={K.C} zoom={0.08}>
         <FondoLunares color={KC.orange} />
-        {svg(<><rect x={0} y={1380} width={KW} height={540} fill="#1c261a" /><line x1={0} y1={1380} x2={KW} y2={1380} stroke={KC.ink} strokeWidth={6} />
+        {svg(<><rect x={-300} y={1380} width={1680} height={1020} fill="#1c261a" /><line x1={0} y1={1380} x2={KW} y2={1380} stroke={KC.ink} strokeWidth={6} />
           <g transform="translate(60 1380) scale(1.5)"><Hilera x={0} y={0} w={640} T={T} vapor={kprog(T, K.Ca + 1.0, K.Ca + 2.0)} /></g>
           <Termo x={470} y={1200} v={kprog(T, K.Ca + 0.3, K.Ca + 2.2, kEase.suave) * 0.75} etiqueta={T > K.Ca + 2.0 ? '60 °C' : null} alto={640} /></>)}
         <EscalaFija texto="esquema" largo={0} y={1440} color={KC.ink} />
@@ -290,7 +290,7 @@ function CompostaShot() {
       {/* 11 · cierre: la receta y la misma cáscara, ahora tierra */}
       <Escena T={T} a={K.C} b={FIN}>
         <FondoLunares color={KC.mint} />
-        {svg(<><rect x={0} y={1400} width={KW} height={520} fill="#2a2622" /><line x1={0} y1={1400} x2={KW} y2={1400} stroke={KC.ink} strokeWidth={6} />
+        {svg(<><rect x={-300} y={1400} width={1680} height={1000} fill="#2a2622" /><line x1={0} y1={1400} x2={KW} y2={1400} stroke={KC.ink} strokeWidth={6} />
           <path d={`M 130 1400 Q 540 ${1400 - 520 - hazTierra * 80} 950 1400 Z`} fill={CP.tierra2} stroke={KC.ink} strokeWidth={7} />
           {caeC > 0 && <Cascara x={540} y={klerp(260, 1120, caeC)} s={1.6} rot={caeC * 200} pudre={hazTierra} deshace={hazTierra * 0.6} T={T} />}
           {hazTierra > 0.6 && <g transform={`translate(540 1110) scale(${2.4 * kprog(T, K.C + 5.2, K.C + 6.0, kEase.rebote)})`}>

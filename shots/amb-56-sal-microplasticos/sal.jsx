@@ -185,7 +185,7 @@ function SalShot() {
       <Escena T={T} a={K.Te} b={K.A}>
         <FondoLunares color={KC.lilac} />
         {svg(<>
-          <path d={`M -10 1090 ${Array.from({ length: 14 }, (_, i) => `Q ${i * 80 + 40} ${1072 + Math.sin(T * 3 + i) * 14} ${i * 80 + 80} 1090`).join(' ')} L 1090 1090 L 1090 1640 L -10 1640 Z`} fill="#1c5f96" stroke={KC.ink} strokeWidth={6} />
+          <path d={`M -10 1090 ${Array.from({ length: 14 }, (_, i) => `Q ${i * 80 + 40} ${1072 + Math.sin(T * 3 + i) * 14} ${i * 80 + 80} 1090`).join(' ')} L 1090 1090 L 1090 2400 L -10 2400 Z`} fill="#1c5f96" stroke={KC.ink} strokeWidth={6} />
           {Array.from({ length: 14 }, (_, i) => { const px = 90 + (i * 197) % 900 + (Math.abs(90 + (i * 197) % 900 - 540) < 170 ? (i % 2 ? 240 : -240) : 0), py = 1190 + (i % 3) * 105;
             return i < 14 * term ? (i % 2 ? <Fragmento key={i} x={px} y={py} s={0.75} rot={i * 30} color={PL[i % PL.length]} /> : <Hilito key={i} x={px} y={py} l={130} w={9} rot={i * 20} color={PL[i % PL.length]} T={T} seed={i} />) : null; })}
           <g transform="translate(540 1200) scale(1.4) translate(0 -1020)">

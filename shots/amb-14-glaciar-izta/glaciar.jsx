@@ -47,7 +47,7 @@ function Placa({ x, y, s = 1, o = 1 }) {
 function Ladera({ y = 980 }) {
   return <g>
     <defs><linearGradient id={`lad${y}`} x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stopColor="#5a4330" /><stop offset="0.5" stopColor="#3e2d1d" /><stop offset="1" stopColor="#22180f" /></linearGradient></defs>
-    <path d={`M -20 ${y + 60} Q 200 ${y - 40} 520 ${y + 20} Q 760 ${y + 70} 1100 ${y + 30} L 1100 1940 L -20 1940 Z`} fill={`url(#lad${y})`} stroke={KC.ink} strokeWidth={7} />
+    <path d={`M -20 ${y + 60} Q 200 ${y - 40} 520 ${y + 20} Q 760 ${y + 70} 1100 ${y + 30} L 1100 2400 L -20 2400 Z`} fill={`url(#lad${y})`} stroke={KC.ink} strokeWidth={7} />
     {Array.from({ length: 14 }, (_, i) => <line key={'t' + i} x1={(i * 83) % 1080} y1={y + 200 + (i * 137) % 600} x2={(i * 83) % 1080 + 60} y2={y + 196 + (i * 137) % 600} stroke="#5a4330" strokeWidth={4} strokeLinecap="round" opacity={0.6} />)}
     {[[90, y + 90, 40], [430, y + 70, 28], [700, y + 120, 36], [250, y + 150, 22], [900, y + 110, 30]].map(([a, b, r], i) =>
       <path key={i} d={`M ${a - r} ${b} Q ${a - r * 0.6} ${b - r} ${a} ${b - r * 0.9} Q ${a + r} ${b - r * 0.7} ${a + r} ${b} Z`} fill="#5a4330" stroke={KC.ink} strokeWidth={5} />)}

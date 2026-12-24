@@ -282,7 +282,7 @@ function Estatua22() {
         <SvgCapa>
           <g transform="translate(540 1000) scale(1.2) translate(-540 -880)">
           <g transform={`translate(230 470) rotate(${T * 30})`}>{Array.from({ length: 8 }, (_, i) => <line key={i} x1={0} y1={-90} x2={0} y2={-120} stroke={KC.ink} strokeWidth={8} strokeLinecap="round" transform={`rotate(${i * 45})`} />)}<circle r={70} fill={KC.yellow} stroke={KC.ink} strokeWidth={8} /></g>
-          <rect x={-120} y={1010} width={KW + 240} height={400} fill="#38352f" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-120} y={1010} width={KW + 240} height={1100} fill="#38352f" stroke={KC.ink} strokeWidth={8} />
           <rect x={-120} y={970} width={KW + 240} height={44} fill="#4a443b" stroke={KC.ink} strokeWidth={8} />
           {/* tinaco */}
           <rect x={740} y={660} width={180} height={250} rx={30} fill="#2b2f36" stroke={KC.ink} strokeWidth={8} />

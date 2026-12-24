@@ -144,7 +144,7 @@ function Nino({ x, y, s = 1, color = KC.blue, nina = false, T = 0 }) {
 /* Célula (borde de una célula grande, abajo). */
 function CelulaBorde({ T, y = 1150, color = '#4a2236', raya = '#a8566e' }) {
   return <g>
-    <path d={`M -40 ${y + 40} Q 540 ${y - 120 + Math.sin(T * 1.3) * 10} 1120 ${y + 40} L 1120 1960 L -40 1960 Z`} fill={color} stroke={KC.ink} strokeWidth={10} />
+    <path d={`M -40 ${y + 40} Q 540 ${y - 120 + Math.sin(T * 1.3) * 10} 1120 ${y + 40} L 1120 2400 L -40 2400 Z`} fill={color} stroke={KC.ink} strokeWidth={10} />
     <path d={`M -40 ${y + 70} Q 540 ${y - 90 + Math.sin(T * 1.3) * 10} 1120 ${y + 70}`} fill="none" stroke={raya} strokeWidth={8} strokeDasharray="22 16" />
   </g>;
 }

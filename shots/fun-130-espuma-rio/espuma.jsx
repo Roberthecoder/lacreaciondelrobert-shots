@@ -273,7 +273,7 @@ function EspumaShot() {
         <FondoLunares color={KC.mint} />
         {fsvg(<>
           <defs><linearGradient id="es-prof2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#14506f" /><stop offset="0.45" stopColor="#0e3a54" stopOpacity="0.75" /><stop offset="1" stopColor="#0e3a54" stopOpacity="0.05" /></linearGradient></defs>
-          <path d="M -60 1310 Q 300 1250 540 1320 T 1140 1300 L 1140 2100 L -60 2100 Z" fill="url(#es-prof2)" />
+          <path d="M -60 1310 Q 300 1250 540 1320 T 1140 1300 L 1140 2400 L -60 2400 Z" fill="url(#es-prof2)" />
           <path d="M -60 1310 Q 300 1250 540 1320 T 1140 1300" fill="none" stroke={KC.ink} strokeWidth={6} />
           <g opacity={kprog(T, K.I + 0.1, K.I + 0.6)}><Casita x={330} y={1285} s={1.8} /></g>
           <g opacity={kprog(T, K.I + 0.8, K.I + 1.3)}><MapaGB x={700} y={560} s={1.5} p={kprog(T, K.I + 1.3, K.I + 1.8)} /></g>

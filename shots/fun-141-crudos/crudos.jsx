@@ -239,7 +239,7 @@ function CrudosShot() {
         <div style={{ position:'absolute', inset:0, background:KC.noche }}></div>
         <Ambiente T={T} n={22} />
         {fsvg(<>
-          <path d="M -20 1254 Q 300 1230 540 1246 Q 800 1264 1100 1240 L 1100 1480 L -20 1480 Z" fill="#1d3a33" stroke="#9fe8d0" strokeWidth={4} />
+          <path d="M -20 1254 Q 300 1230 540 1246 Q 800 1264 1100 1240 L 1100 2400 L -20 2400 Z" fill="#1d3a33" stroke="#9fe8d0" strokeWidth={4} />
           {[105, 279, 453, 627, 801, 975].map((bx, i) => <Basidio key={i} x={bx} y={1250} s={1.6} esp={kprog(T, K.A + 0.3 + i * 0.18, K.A + 0.9 + i * 0.18)} brillo={i === 2 ? 1 : 0} />)}
           <Agaritina x={360} y={720} s={1.3} p={kprog(T, K.A + 1.5, K.A + 2.8)} rot={Math.sin(T) * 3} />
         </>)}

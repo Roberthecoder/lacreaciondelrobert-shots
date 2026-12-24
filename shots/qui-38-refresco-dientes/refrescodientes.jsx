@@ -180,7 +180,7 @@ function RefrescoDientes() {
       <Escena T={T} a={K.Az} b={K.P}>
         <div style={{ position:'absolute', inset:0, background:'#1b1030' }}></div>
         <SvgCapa>
-          <path d="M -40 1120 Q 540 1060 1120 1120 L 1120 1990 L -40 1990 Z" fill="#274560" stroke="#7fc8ff" strokeWidth={6} />
+          <path d="M -40 1120 Q 540 1060 1120 1120 L 1120 2400 L -40 2400 Z" fill="#274560" stroke="#7fc8ff" strokeWidth={6} />
           {Array.from({ length: 15 }, (_, i) => { const x = 20 + i * 74, y0 = 1112 - 60 * Math.sin(Math.PI * x / 1080) * 0.95; return <line key={'cr' + i} x1={x} y1={y0 + 24} x2={x} y2={1900} stroke="rgba(127,200,255,.14)" strokeWidth={10} strokeLinecap="round" />; })}
           <path d="M -40 1120 Q 540 1060 1120 1120 L 1120 1030 Q 540 970 -40 1030 Z" fill="rgba(200,230,90,.35)" />
           {[0, 1, 2, 3, 4, 5, 6].map((i) => { const p = kprog(T, K.Az + 0.2 + i * 0.25, K.Az + 0.9 + i * 0.25, kEase.suave); const comido = kprog(T, K.Az + 1.2 + i * 0.25, K.Az + 1.6 + i * 0.25);

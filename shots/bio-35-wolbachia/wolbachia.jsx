@@ -290,7 +290,7 @@ function Wolbachia35() {
         <FondoLunares color={KC.pink} />
         <SvgCapa>
           <g transform="translate(0 120)">
-          <rect x={-20} y={1000} width={KW + 40} height={800} fill="#5e3b33" stroke={KC.ink} strokeWidth={10} />
+          <rect x={-20} y={1000} width={KW + 40} height={1400} fill="#5e3b33" stroke={KC.ink} strokeWidth={10} />
           <rect x={0} y={1000} width={KW} height={40} fill="#b98268" />
           <Mosco T={T} x={595} y={555} s={1.6} rot={-71} vuela={0.3} wol={kprog(T, K.Sa + 1.5, K.Sa + 2.0)} />
           {[0, 1, 2].map((i) => { const ti = K.Sa + 0.4 + i * 1.1, u = ((T - ti) % 3.3) / 3.3; if (T < ti) return null; const yy = klerp(1075, 1205, u);

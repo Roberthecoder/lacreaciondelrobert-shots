@@ -99,7 +99,7 @@ function SelvaNoche({ T }) {
     <svg width={KW} height={KH} style={{ position:'absolute', left:0, top:0 }}>
       {[90, 860, 1010].map((x, i) => <rect key={i} x={x - 50} y={0} width={100 + i * 10} height={1300} fill="#0a1d1c" />)}
       {hojas.map((h, i) => <ellipse key={i} cx={h.x + Math.sin(T * 0.8 + i) * 6} cy={h.y} rx={h.rx} ry={h.ry} transform={`rotate(${h.a} ${h.x} ${h.y})`} fill={i % 2 ? '#0f3b33' : '#14483c'} />)}
-      <path d="M 0 1270 Q 300 1235 540 1262 Q 800 1290 1080 1252 L 1080 1920 L 0 1920 Z" fill="#183a2a" />
+      <path d="M 0 1270 Q 300 1235 540 1262 Q 800 1290 1080 1252 L 1080 2400 L 0 2400 Z" fill="#183a2a" />
       {Array.from({ length: 14 }, (_, i) => { const u = krng(50 + i)(); return <circle key={i} cx={(u * 997 + i * 83) % KW} cy={300 + ((u * 613 + i * 71) % 800)} r={4} fill="#d8ff7a" opacity={0.3 + 0.5 * Math.abs(Math.sin(T * 1.7 + i))} />; })}
     </svg>
   </div>;

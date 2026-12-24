@@ -118,8 +118,8 @@ function Atardecer({ T, extra = 0, solY = 820 }) {
     {extra > 0.01 && <g opacity={extra}><EstrellasFondo T={T} n={40} seed={4} alto={700} /></g>}
     <g transform="translate(575 1060) scale(1.25) translate(-575 -900)">
       <Sol x={330} y={solY} r={165} T={T} id="at" />
-      <path d="M -40 1060 Q 220 990 470 1050 T 1120 1030 L 1120 1920 L -40 1920 Z" fill="#4a1c3a" stroke={KC.ink} strokeWidth={9} />
-      <path d="M -40 1150 Q 300 1100 620 1150 T 1120 1140 L 1120 1920 L -40 1920 Z" fill="#2e1430" />
+      <path d="M -40 1060 Q 220 990 470 1050 T 1120 1030 L 1120 2400 L -40 2400 Z" fill="#4a1c3a" stroke={KC.ink} strokeWidth={9} />
+      <path d="M -40 1150 Q 300 1100 620 1150 T 1120 1140 L 1120 2400 L -40 2400 Z" fill="#2e1430" />
       <PersonaSimple x={820} yPies={1215} alto={300} color={KC.cyan} cara="o" />
     </g>
   </g>;
@@ -279,7 +279,7 @@ function Sol8() {
             <Estrella x={x} y={y} r={1.3 * r * (T > K.Estrellas + t ? 1.3 : 1)} T={T} seed={i} color={i === 2 ? '#ffd9a8' : '#e8f0ff'} />
             <Pildora T={T} at={K.Estrellas + t} x={Math.min(Math.max(x, 260), 820)} y={y + 90} texto={txt} tam={36} fondo={KC.yellow} />
           </g>)}
-          <path d="M 0 1110 Q 260 1060 540 1100 T 1080 1090 L 1080 1920 L 0 1920 Z" fill="#141a33" stroke={KC.ink} strokeWidth={8} />
+          <path d="M 0 1110 Q 260 1060 540 1100 T 1080 1090 L 1080 2400 L 0 2400 Z" fill="#141a33" stroke={KC.ink} strokeWidth={8} />
           <g transform="translate(520 1210) rotate(0)"><PersonaSimple x={0} yPies={0} alto={250} color={KC.pink} cara="o" /></g>
           </g>
         </Lienzo>

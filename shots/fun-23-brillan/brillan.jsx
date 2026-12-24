@@ -395,7 +395,7 @@ function BrillanShot() {
         {fsvg(<>
           {/* modo cine (pase a mano): la seta va grande y al centro (antes s 1.3 a la izquierda); suelo oscuro sin marco claro;
               el escarabajo y sus esporas también crecen y la palabra "esporas" viaja con él (antes era una etiqueta suelta arriba) */}
-          <rect x={0} y={1360} width={KW} height={800} fill="#1c1512" />
+          <rect x={-300} y={1360} width={1680} height={1040} fill="#1c1512" />
           <Hojarasca suelo={1360} />
           <line x1={0} y1={1360} x2={KW} y2={1360} stroke="#4a382c" strokeWidth={8} />
           <Gardneri T={T} x={440} y={1360} s={2.1} b={1} />

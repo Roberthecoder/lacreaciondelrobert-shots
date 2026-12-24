@@ -281,7 +281,7 @@ function MaderaVerdeShot() {
       <Escena T={T} a={K.Co} b={K.P} zoom={0.05}>
         <FondoLunares color={KC.mint} />
         {fsvg(<>
-          <rect x={0} y={1010} width={KW} height={910} fill="#17110c" />
+          <rect x={-300} y={1010} width={1680} height={1390} fill="#17110c" />
           <g transform="translate(540 900) scale(1.35) translate(-540 -900)">
           {[[60, 680, 520, 0.9, -6], [520, 760, 480, 1, 5], [140, 870, 600, 0.8, 3], [600, 950, 420, 0.9, -4], [40, 1020, 460, 1, 2]].map(([rx, ry, rw, v, rr], i) =>
             <g key={i} opacity={kprog(T, K.Co + 0.1 + i * 0.15, K.Co + 0.4 + i * 0.15)}><Rama x={rx} y={ry} w={rw} h={86} verde={v} rot={rr} /></g>)}

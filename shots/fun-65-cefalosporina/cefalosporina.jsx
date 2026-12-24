@@ -22,7 +22,7 @@ function Frasco({ x, y, s = 1, rot = 0 }) {
 function Costa({ T, muestra = 0 }) {
   const ola = (k) => `M -20 ${700 + k * 60} ` + Array.from({ length: 12 }, (_, i) => `Q ${i * 100 + 25} ${690 + k * 60 + Math.sin(T * 2 + i + k) * 12} ${i * 100 + 50} ${700 + k * 60} T ${i * 100 + 100} ${700 + k * 60}`).join(' ');
   return <g>
-    <rect x={0} y={620} width={1080} height={880} fill={CF.mar} />
+    <rect x={-300} y={620} width={1680} height={1780} fill={CF.mar} />
     {[0, 1, 2, 3, 4, 5].map((k) => <path key={k} d={ola(k)} stroke="#8fd3ff" strokeWidth={6} fill="none" opacity=".6" />)}
     <path d="M 0 560 L 1080 560 L 1080 640 Q 700 600 400 680 Q 200 730 0 700 Z" fill={CF.arena} stroke={KC.ink} strokeWidth={7} />
     <rect x={-20} y={600} width={420} height={70} rx={14} fill={CF.tubo} stroke={KC.ink} strokeWidth={8} />
@@ -138,7 +138,7 @@ function CefaShot() {
         <FondoLunares color={KC.mint} />
         {fsvg(<>
           {(() => { const p = kprog(T, K.G + 2.4, K.G + 3.2, kEase.sale); return p > 0 ? <g opacity={p}>
-            <rect x={0} y={1330} width={1080} height={150} fill={CF.mar} opacity=".85" />
+            <rect x={-300} y={1330} width={1680} height={1070} fill={CF.mar} opacity=".85" />
             <rect x={1080 - 440 * p} y={1180} width={440 * p + 20} height={90} rx={18} fill={CF.tubo} stroke={KC.ink} strokeWidth={8} />
             <path d={`M ${1080 - 440 * p} 1225 Q ${1040 - 440 * p} 1290 ${1060 - 440 * p} 1350`} stroke={CF.agua} strokeWidth={34} strokeLinecap="round" fill="none" opacity={p} /></g> : null; })()}
           <Frasco x={430} y={klerp(420, 920, cae)} s={2.4} rot={(1 - cae) * -30} />
@@ -222,7 +222,7 @@ function CefaShot() {
       <Escena T={T} a={K.C} b={FIN} zoom={0.05}>
         <FondoLunares color={KC.mint} />
         {fsvg(<>
-          <rect x={0} y={1330} width={1080} height={150} fill={CF.mar} opacity=".85" />
+          <rect x={-300} y={1330} width={1680} height={1070} fill={CF.mar} opacity=".85" />
           <rect x={640} y={1180} width={460} height={90} rx={18} fill={CF.tubo} stroke={KC.ink} strokeWidth={8} />
           <path d="M 640 1225 Q 600 1290 620 1350" stroke={CF.agua} strokeWidth={34} strokeLinecap="round" fill="none" />
           <Frasco x={400} y={900} s={2.0} />

@@ -186,8 +186,8 @@ function NocheCarretera({ T, u = 0 }) {
     {estrellas.map(([sx, sy, sr], i) => <circle key={i} cx={sx} cy={sy} r={sr * (0.7 + 0.3 * Math.sin(T * 3 + i))} fill="#fff" opacity=".85" />)}
     <circle cx={860} cy={520} r={70} fill="#f6f3ec" /><circle cx={885} cy={505} r={64} fill="#0d1424" />
     <g transform={`translate(0 ${dy})`}>
-    <path d="M 0 900 L 180 700 L 330 820 L 520 620 L 720 830 L 900 680 L 1080 860 L 1080 1920 L 0 1920 Z" fill="#1e0f42" stroke="#6b5aa8" strokeWidth={6} />
-    <path d="M 0 1000 L 240 880 L 470 960 L 700 860 L 1080 980 L 1080 1920 L 0 1920 Z" fill="#150a30" />
+    <path d="M 0 900 L 180 700 L 330 820 L 520 620 L 720 830 L 900 680 L 1080 860 L 1080 2400 L 0 2400 Z" fill="#1e0f42" stroke="#6b5aa8" strokeWidth={6} />
+    <path d="M 0 1000 L 240 880 L 470 960 L 700 860 L 1080 980 L 1080 2400 L 0 2400 Z" fill="#150a30" />
     <path d={`M -40 1140 Q 300 1040 540 1110 T 1120 1100`} stroke="#3a3f52" strokeWidth={80} fill="none" />
     <path d={`M -40 1140 Q 300 1040 540 1110 T 1120 1100`} stroke={KC.gold2} strokeWidth={6} strokeDasharray="30 30" fill="none" opacity=".8" />
     <g transform={`translate(${cx} ${cy - 60}) scale(2.3)`}>

@@ -154,7 +154,7 @@ function Teocintle() {
       <Escena T={T} a={K.G} b={K.Te} zoom={0.06} origen="35% 55%">
         <FondoMarca color={KC.yellow} T={T} />
         <SvgCapa>
-          <rect x={0} y={1500} width={KW} height={460} fill="#4a3423" /><rect x={0} y={1500} width={KW} height={18} fill={CINE.borde} />
+          <rect x={-300} y={1500} width={1680} height={900} fill="#4a3423" /><rect x={0} y={1500} width={KW} height={18} fill={CINE.borde} />
           <Planta T={T} x={380} y={1510} s={1.7} u={0} seed={2} />
           <Comal T={T} x={745} y={1400} s={1.05} inflar={kprog(T, K.G + 0.2, K.G + 1.4, kEase.rebote)} />
         </SvgCapa>
@@ -213,7 +213,7 @@ function Teocintle() {
       <Escena T={T} a={K.Se} b={K.Ga} zoom={0.04}>
         <FondoMarca color={KC.orange} T={T} />
         <SvgCapa>
-          <rect x={0} y={1400} width={KW} height={560} fill="#4a3423" /><rect x={0} y={1400} width={KW} height={16} fill={CINE.borde} />
+          <rect x={-300} y={1400} width={1680} height={1000} fill="#4a3423" /><rect x={0} y={1400} width={KW} height={16} fill={CINE.borde} />
           {[0, 1, 2, 3].map((i) => { const e = kprog(T, K.Se + 0.3 + i * 0.75, K.Se + 0.8 + i * 0.75, kEase.rebote);
             return e > 0 && <g key={i} opacity={Math.min(1, e * 1.5)}><Planta T={T} x={140 + i * 266} y={1410} s={0.76 * e} u={i / 3} seed={i + 4} /></g>; })}
           {[0, 1, 2].map((i) => <FlechaCurva key={i} x1={185 + i * 266} y1={800} x2={365 + i * 266} y2={800} p={kprog(T, K.Se + 0.9 + i * 0.75, K.Se + 1.3 + i * 0.75)} curva={40} color={KC.texto} grosor={6} T={T} />)}
@@ -236,7 +236,7 @@ function Teocintle() {
       <Escena T={T} a={K.Tb} b={K.Es} zoom={0.04}>
         <FondoMarca color={KC.cyan} T={T} />
         <SvgCapa>
-          <rect x={0} y={1470} width={KW} height={490} fill="#4a3423" /><rect x={0} y={1470} width={KW} height={18} fill={CINE.borde} />
+          <rect x={-300} y={1470} width={1680} height={930} fill="#4a3423" /><rect x={0} y={1470} width={KW} height={18} fill={CINE.borde} />
           <Planta T={T} x={540} y={1480} s={1.5} u={uTb} seed={9} />
         </SvgCapa>
         <Chip T={T} at={K.Tb + 0.3} until={K.Es - 0.3} texto="tb1 · una caña en vez de muchas ramas" y={250} tam={36} borde={KC.mint} />
@@ -245,7 +245,7 @@ function Teocintle() {
       <Escena T={T} a={K.Es} b={K.Ho} zoom={0.04}>
         <FondoMarca color="#d9b98a" T={T} />
         <SvgCapa>
-          <path d="M 0 700 Q 300 560 620 640 Q 900 700 1080 600 L 1080 1920 L 0 1920 Z" fill="#3d2e1f" />
+          <path d="M 0 700 Q 300 560 620 640 Q 900 700 1080 600 L 1080 2400 L 0 2400 Z" fill="#3d2e1f" />
           <path d="M -40 760 Q 260 520 700 600 Q 980 650 1120 540" stroke={KC.ink} strokeWidth={10} fill="none" />
           <Metate T={T} x={540} y={1130} s={1.5} mueve={1 - kprog(T, K.Es + 3.0, K.Es + 3.4)} />
         </SvgCapa>
@@ -258,7 +258,7 @@ function Teocintle() {
       <Escena T={T} a={K.Ho} b={K.De} zoom={0.04}>
         <FondoMarca color={KC.mint} T={T} />
         <SvgCapa>
-          <rect x={0} y={1080} width={KW} height={880} fill="#1f2e1d" /><rect x={0} y={1080} width={KW} height={14} fill={CINE.borde} />
+          <rect x={-300} y={1080} width={1680} height={1320} fill="#1f2e1d" /><rect x={0} y={1080} width={KW} height={14} fill={CINE.borde} />
           {[0, 1, 2].map((i) => <Planta key={i} T={T} x={190 + i * 350} y={1090} s={0.78} u={0} seed={i + 12} marca={i === 1 ? kprog(T, K.Ho + 0.8, K.Ho + 1.3) : 0} />)}
           <ADNHebra T={T} x={110} y={1250} largo={860} alto={90} grosor={10} vueltas={3} resalta={(u) => u > 0.45 && u < 0.7 && T > K.Ho + 1.6} />
           {T > K.Ho + 1.6 && <text x={605} y={1375} textAnchor="middle" style={{ font:`700 52px ${KF.mono}` }} fill={KC.ink}>Hopscotch</text>}
@@ -269,7 +269,7 @@ function Teocintle() {
       <Escena T={T} a={K.De} b={K.Bi} zoom={0.04}>
         <FondoMarca color={KC.yellow} T={T} />
         <SvgCapa>
-          <rect x={0} y={1300} width={KW} height={660} fill="#4a3423" /><rect x={0} y={1300} width={KW} height={16} fill={CINE.borde} />
+          <rect x={-300} y={1300} width={1680} height={1100} fill="#4a3423" /><rect x={0} y={1300} width={KW} height={16} fill={CINE.borde} />
           <MazorquitaTeo x={268} y={1250} s={1.45} n={8} T={T} abre={desarma * 0.6} />
           <g transform="translate(655 1300) scale(1.5) translate(-760 -1150)">
           <g transform={`translate(0 ${klerp(-500, 0, kprog(T, K.De + 0.2, K.De + 0.9, kEase.rebote))})`}><Mazorca x={760} y={1090} s={0.95} rot={88} hojas={0.6} /></g>
@@ -304,7 +304,7 @@ function Teocintle() {
       <Escena T={T} a={K.Ci} b={FIN} zoom={0.05} origen="35% 55%">
         <FondoMarca color={KC.yellow} T={T} />
         <SvgCapa>
-          <rect x={0} y={1500} width={KW} height={460} fill="#4a3423" /><rect x={0} y={1500} width={KW} height={18} fill={CINE.borde} />
+          <rect x={-300} y={1500} width={1680} height={900} fill="#4a3423" /><rect x={0} y={1500} width={KW} height={18} fill={CINE.borde} />
           <Planta T={T} x={380} y={1510} s={1.7} u={0} seed={2} />
           <Comal T={T} x={745} y={1400} s={1.05} inflar={1} />
           <g transform={`translate(0 ${klerp(300, 0, kprog(T, K.Ci + 0.4, K.Ci + 1.2, kEase.rebote))})`} opacity={kprog(T, K.Ci + 0.4, K.Ci + 0.8)}><Mazorca x={800} y={1040} s={0.9} rot={-20} hojas={1} /></g>

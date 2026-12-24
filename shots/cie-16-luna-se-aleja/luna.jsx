@@ -194,7 +194,7 @@ function Luna() {
           <rect width={KW} height={KH} fill="#080a14" />
           <EstrellasFondo T={T} n={90} seed={12} alto={1000} />
           <TierraDib x={230} y={470} r={70} rot={T * 8} />
-          <path d="M 0 1000 Q 300 960 560 1000 T 1080 990 L 1080 1920 L 0 1920 Z" fill="#5a574f" stroke={KC.ink} strokeWidth={9} />
+          <path d="M 0 1000 Q 300 960 560 1000 T 1080 990 L 1080 2400 L 0 2400 Z" fill="#5a574f" stroke={KC.ink} strokeWidth={9} />
           {[[200, 1120, 90], [780, 1250, 60], [480, 1200, 40], [950, 1080, 50]].map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.32} fill="#3f3c36" stroke={KC.ink} strokeWidth={6} />)}
           {(() => { const ll = kprog(T, K.Espejos + 0.1, K.Espejos + 2.0, kEase.suave), deja = kprog(T, K.Espejos + 2.0, K.Espejos + 2.5, kEase.sale);
             const ax = klerp(60, 290, ll), px = ax + 240, py = klerp(860, 1080, deja), fijo = T > K.Espejos + 2.5;

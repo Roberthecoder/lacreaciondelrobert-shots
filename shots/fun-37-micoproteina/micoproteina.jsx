@@ -261,7 +261,7 @@ function MicoproteinaShot() {
               {gl > 0 && <circle r={44} fill="none" stroke={KC.yellow} strokeWidth={7} />}
             </g> : null; })}
           <g transform="translate(0 190)">
-          <rect x={0} y={1000} width={KW} height={600} fill={FK.tierra} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1000} width={1680} height={1400} fill={FK.tierra} stroke={KC.ink} strokeWidth={8} />
           <rect x={0} y={985} width={KW} height={30} fill={FK.pasto} stroke={KC.ink} strokeWidth={6} />
           {Array.from({ length: 24 }, (_, i) => <path key={i} d={`M ${i * 46} 990 l 10 -34 l 10 34`} fill={FK.pasto} stroke={KC.ink} strokeWidth={3} />)}
           {Array.from({ length: 16 }, (_, i) => <circle key={i} cx={(i * 137) % 1040 + 20} cy={1060 + (i * 53) % 160} r={6 + (i % 3) * 3} fill={FK.tierra2} />)}

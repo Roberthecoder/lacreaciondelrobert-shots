@@ -179,7 +179,7 @@ function RoyaShot() {
         {/* modo cine (pase a mano): mesa de madera oscura (antes una franja clara a media pantalla) y todo el encuadre 1.15 veces
             más grande y 150 px más abajo, para que la hoja y el jarrito queden al centro */}
         {fsvg(<><g transform="translate(540 1150) scale(1.15) translate(-540 -1000)">
-          <rect x={-200} y={1205} width={1500} height={900} fill="#4a321f" /><line x1={-200} y1={1205} x2={1300} y2={1205} stroke="#7a5636" strokeWidth={8} /><line x1={-200} y1={1260} x2={1300} y2={1260} stroke="#3a2616" strokeWidth={6} />
+          <rect x={-200} y={1205} width={1500} height={1195} fill="#4a321f" /><line x1={-200} y1={1205} x2={1300} y2={1205} stroke="#7a5636" strokeWidth={8} /><line x1={-200} y1={1260} x2={1300} y2={1260} stroke="#3a2616" strokeWidth={6} />
           <Jarrito T={T} x={830} y={1120} s={0.95} />
           <path d="M -40 1260 Q 200 1180 330 1000" stroke="#6b4a2b" strokeWidth={18} fill="none" strokeLinecap="round" />
           <Cerezas x={300} y={1060} n={6} r={22} />
@@ -260,7 +260,7 @@ function RoyaShot() {
         <FondoLunares color={KC.mint} />
         {fsvg(<>
           {/* modo cine (pase a mano): cafeto más grande y más abajo; suelo oscuro sin marco claro */}
-          <rect x={0} y={1330} width={KW} height={800} fill="#2a1f19" /><line x1={0} y1={1330} x2={KW} y2={1330} stroke="#5a4636" strokeWidth={8} />
+          <rect x={-300} y={1330} width={1680} height={1070} fill="#2a1f19" /><line x1={0} y1={1330} x2={KW} y2={1330} stroke="#5a4636" strokeWidth={8} />
           <Cafeto T={T} x={540} y={1350} s={1.22} roya={1} caida={kprog(T, K.C + 0.3, K.C + 3.4)} cerezas={1 - 0.6 * kprog(T, K.C + 2.0, K.C + 3.4)} />
         </>)}
       </Escena>
@@ -352,7 +352,7 @@ function RoyaShot() {
           <Tarjeta x={290} y={700} texto="Caturra" w={300} k={kprog(T, K.Ti + 0.7, K.Ti + 1.1, kEase.rebote)} />
           {T > K.Ti + 1.2 && <path d="M 290 770 L 290 850" stroke={KC.ink} strokeWidth={10} strokeLinecap="round" opacity={kprog(T, K.Ti + 1.2, K.Ti + 1.5)} />}
           <Tarjeta x={290} y={900} texto="Catimor" w={300} color={KC.yellow} k={kprog(T, K.Ti + 1.4, K.Ti + 1.8, kEase.rebote)} />
-          <rect x={0} y={1330} width={KW} height={800} fill="#2a1f19" /><line x1={0} y1={1330} x2={KW} y2={1330} stroke="#5a4636" strokeWidth={8} />
+          <rect x={-300} y={1330} width={1680} height={1070} fill="#2a1f19" /><line x1={0} y1={1330} x2={KW} y2={1330} stroke="#5a4636" strokeWidth={8} />
           <g opacity={kprog(T, K.Ti + 0.05, K.Ti + 0.45)}><Cafeto T={T} x={785} y={1345} s={0.92} roya={kprog(T, K.Ti + 3.8, K.Ti + 4.8)} cerezas={1} /></g>
           {T > K.Ti + 2.0 && <g transform={`translate(785 ${760}) scale(${1.5 * kprog(T, K.Ti + 2.0, K.Ti + 2.4, kEase.rebote)})`} opacity={1 - 0.6 * kprog(T, K.Ti + 3.8, K.Ti + 4.4)}>
             <path d="M 0 -110 L 90 -80 Q 95 30 0 110 Q -95 30 -90 -80 Z" fill="rgba(47,224,168,.35)" stroke={KC.ink} strokeWidth={8} />
@@ -364,7 +364,7 @@ function RoyaShot() {
       <Escena T={T} a={K.Ci} b={FIN} zoom={0.05} origen="35% 50%">
         <FondoLunares color={KC.yellow} />
         {fsvg(<>
-          <rect x={-200} y={1205} width={1500} height={900} fill="#4a321f" /><line x1={-200} y1={1205} x2={1300} y2={1205} stroke="#7a5636" strokeWidth={8} /><line x1={-200} y1={1260} x2={1300} y2={1260} stroke="#3a2616" strokeWidth={6} />
+          <rect x={-200} y={1205} width={1500} height={1195} fill="#4a321f" /><line x1={-200} y1={1205} x2={1300} y2={1205} stroke="#7a5636" strokeWidth={8} /><line x1={-200} y1={1260} x2={1300} y2={1260} stroke="#3a2616" strokeWidth={6} />
           <g transform="translate(540 1150) scale(1.15) translate(-540 -1000)">
           <HojaCafe x={700} y={760} L={220} rot={-120} cara="enves" manchas={[[0.5, 0.2, 40]]} roya={kprog(T, K.Ci + 1.2, K.Ci + 2.2)} T={T} seed={9} op={0.85} />
           <Jarrito T={T} x={830} y={1120} s={0.95} />

@@ -10,8 +10,8 @@ function Noche({ T, colina = '#184f45', horizonte = 1060 }) {
     <div style={{ position:'absolute', inset:0, background:`linear-gradient(180deg, #1e0c45 0%, #141a3a 55%, ${KC.noche} 100%)` }}></div>
     <Lienzo z={1}>
       <EstrellasFondo T={T} n={80} seed={47} alto={horizonte} />
-      <path d={`M 0 ${horizonte} Q 300 ${horizonte - 50} 620 ${horizonte - 10} T 1080 ${horizonte - 30} L 1080 1920 L 0 1920 Z`} fill={colina} stroke={KC.ink} strokeWidth={8} />
-      <path d={`M 0 ${horizonte + 120} Q 400 ${horizonte + 70} 1080 ${horizonte + 140} L 1080 1920 L 0 1920 Z`} fill="#123c36" />
+      <path d={`M 0 ${horizonte} Q 300 ${horizonte - 50} 620 ${horizonte - 10} T 1080 ${horizonte - 30} L 1080 2400 L 0 2400 Z`} fill={colina} stroke={KC.ink} strokeWidth={8} />
+      <path d={`M 0 ${horizonte + 120} Q 400 ${horizonte + 70} 1080 ${horizonte + 140} L 1080 2400 L 0 2400 Z`} fill="#123c36" />
     </Lienzo>
   </>;
 }

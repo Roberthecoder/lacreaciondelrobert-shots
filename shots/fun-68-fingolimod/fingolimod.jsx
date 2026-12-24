@@ -12,16 +12,7 @@ function Capsula({ x, y, s = 1, rot = 0 }) {
   </g>;
 }
 function ManoAbierta({ x, y, s = 1 }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <defs><linearGradient id="gPielFG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fbd8bb" /><stop offset="0.55" stopColor={FG.piel} /><stop offset="1" stopColor="#c98a63" /></linearGradient>
-      <linearGradient id="gMangaFG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#3a4cc0" /><stop offset="0.4" stopColor="#2a3aa8" /><stop offset="1" stopColor="#18226a" /></linearGradient></defs>
-    <path d="M -230 60 Q -260 -20 -180 -40 L 180 -40 Q 250 -30 240 40 Q 230 110 150 130 L -150 130 Q -220 120 -230 60 Z" fill="url(#gPielFG)" stroke={KC.ink} strokeWidth={9} />
-    {[-150, -60, 30, 120].map((fx, i) => <g key={i}><rect x={fx} y={-150 + (i === 0 || i === 3 ? 30 : 0)} width={70} height={150} rx={34} fill="url(#gPielFG)" stroke={KC.ink} strokeWidth={8} />
-      <ellipse cx={fx + 35} cy={-118 + (i === 0 || i === 3 ? 30 : 0)} rx={18} ry={10} fill="rgba(255,255,255,.35)" /></g>)}
-    <path d="M -230 40 Q -320 -30 -300 -100 Q -270 -110 -240 -60" fill="url(#gPielFG)" stroke={KC.ink} strokeWidth={8} />
-    <rect x={-200} y={130} width={400} height={220} fill="url(#gMangaFG)" stroke={KC.ink} strokeWidth={8} />
-    {[-120, -40, 40, 120].map((dx) => <line key={dx} x1={dx} y1={150} x2={dx + 8} y2={340} stroke="rgba(0,0,0,.2)" strokeWidth={6} />)}
-  </g>;
+  return <window.CineMano x={x} y={y + 120} s={s * 1.55} pose="abierta" piel="#f2c19b" manga="#2a3aa8" brazo={230} />;
 }
 function Cigarra({ x, y, s = 1, T = 0, hongo = 0 }) {
   const al = Math.sin(T * 30) * 4;

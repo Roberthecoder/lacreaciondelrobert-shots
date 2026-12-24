@@ -66,7 +66,7 @@ function Cuarto({ T, esporas = 0, inhala = 0, flecha = 0 }) {
     <FondoLunares color={KC.yellow} />
     {fsvg(<>
       {/* belleza: piso más abajo con tablas, persona ×1.25 */}
-      <rect x={0} y={1340} width={1080} height={580} fill="#4a3a1c" />
+      <rect x={-300} y={1340} width={1680} height={1060} fill="#4a3a1c" />
       <defs><linearGradient id="pisoCuarto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.08" /><stop offset="1" stopColor="#000" stopOpacity="0.45" /></linearGradient></defs>
       <rect x={0} y={1340} width={1080} height={580} fill="url(#pisoCuarto)" />
       {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={0} y1={1400 + i * i * 22 + i * 40} x2={1080} y2={1400 + i * i * 22 + i * 40} stroke="#3a2c14" strokeWidth={4} />)}

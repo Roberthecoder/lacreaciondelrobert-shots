@@ -231,9 +231,9 @@ function Estrellas({ T, n = 14, seed = 4, o = 1 }) {
 // Cerros de selva seca (modo cine: en oscuro, conservando el tinte tierra; la persona de escala va en lila claro para que se lea)
 function Cerros() {
   return <g>
-    <path d="M 0 1250 Q 200 1080 420 1210 Q 640 1050 860 1190 Q 980 1120 1080 1180 L 1080 1920 L 0 1920 Z" fill="#3b2a1b" opacity=".8" />
-    <path d="M 0 1420 Q 260 1300 520 1420 Q 800 1320 1080 1410 L 1080 1920 L 0 1920 Z" fill="#2f2115" />
-    <rect x={0} y={1700} width={1080} height={520} fill="#24190f" />
+    <path d="M 0 1250 Q 200 1080 420 1210 Q 640 1050 860 1190 Q 980 1120 1080 1180 L 1080 2400 L 0 2400 Z" fill="#3b2a1b" opacity=".8" />
+    <path d="M 0 1420 Q 260 1300 520 1420 Q 800 1320 1080 1410 L 1080 2400 L 0 2400 Z" fill="#2f2115" />
+    <rect x={-300} y={1700} width={1680} height={700} fill="#24190f" />
   </g>;
 }
 

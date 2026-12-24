@@ -112,7 +112,7 @@ function CieloInicio({ T, aire = 0, brillo = 0 }) {
       <Viento T={T} y0={890} y1={1320} n={7} seed={11} o={aire} />
       {brillo > 0 && <rect x={-40} y={860} width={KW + 80} height={490} fill="#fff" opacity={0.12 * brillo * (0.6 + 0.4 * Math.sin(T * 5))} />}
     </g>}
-    <path d="M -40 1440 Q 260 1400 540 1435 T 1120 1425 L 1120 1990 L -40 1990 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
+    <path d="M -40 1440 Q 260 1400 540 1435 T 1120 1425 L 1120 2400 L -40 2400 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
     <PersonaSimple x={300} yPies={1660} alto={430} color={KC.cyan} cara="o" />
   </g>;
 }
@@ -158,7 +158,7 @@ function Estrellas38() {
           <Viento T={T} y0={630} y1={1280} n={9} seed={5} o={kprog(T, K.Aire + 3.6, K.Aire + 4.2)} />
           <Rayo pts={[[540, 410], [540, 1350]]} p={kprog(T, K.Aire + 0.3, K.Aire + 2.6)} grosor={14} />
           <EstrellaT x={540} y={410} r={46} T={T} seed={3} fuerza={0.25} color={EP_LUZ} />
-          <path d="M -40 1370 Q 300 1340 540 1360 T 1120 1355 L 1120 1990 L -40 1990 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
+          <path d="M -40 1370 Q 300 1340 540 1360 T 1120 1355 L 1120 2400 L -40 2400 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
           <PersonaSimple x={540} yPies={1610} alto={320} color={KC.cyan} cara="o" />
         </Lienzo>
         <Chip T={T} at={K.Aire + 0.8} until={K.Dobla - 0.2} texto="kilómetros de aire" x={540} y={250} tam={44} borde={KC.cyan} />
@@ -191,7 +191,7 @@ function Estrellas38() {
               <BarraBrillo x={940} y={690} alto={470} ancho={84} v={0.55 + 0.4 * ruido(T * 1.1, 4) * dob} color={KC.yellow} />
             </g>;
           })()}
-          <path d="M -40 1370 Q 300 1340 540 1360 T 1120 1355 L 1120 1990 L -40 1990 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
+          <path d="M -40 1370 Q 300 1340 540 1360 T 1120 1355 L 1120 2400 L -40 2400 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
           <PersonaSimple x={480} yPies={1610} alto={320} color={KC.cyan} cara="o" />
         </Lienzo>
         <Chip T={T} at={K.Dobla + 0.2} until={K.Nombre - 0.2} texto="cada capa dobla la luz" x={540} y={250} tam={44} borde={KC.yellow} />
@@ -256,7 +256,7 @@ function Estrellas38() {
                 <BarraH x={670} y={1235} ancho={350} alto={76} v={0.5 + 0.03 * ruido(T, 3)} color={KC.white} />
               </g>
             </g>; })()}
-          <path d="M -40 1440 Q 300 1410 540 1430 T 1120 1425 L 1120 1990 L -40 1990 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
+          <path d="M -40 1440 Q 300 1410 540 1430 T 1120 1425 L 1120 2400 L -40 2400 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
         </Lienzo>
         <Chip T={T} at={K.Promedio + 4.3} until={K.Truco - 0.2} texto="se compensan: brilla más tranquilo" x={540} y={290} tam={38} borde={KC.mint} />
       </Escena>
@@ -273,7 +273,7 @@ function Estrellas38() {
           <Pildora T={T} at={K.Truco + 1.0} x={290} y={460} texto="PARPADEA" tam={44} fondo={KC.cyan} />
           <Pildora T={T} at={K.Truco + 2.2} x={790} y={460} texto="NO PARPADEA" tam={44} fondo={KC.yellow} />
           <Pildora T={T} at={K.Truco + 3.6} x={740} y={1180} texto="probablemente un planeta" tam={36} fondo={KC.paper} />
-          <path d="M -40 1420 Q 260 1380 540 1410 T 1120 1400 L 1120 1990 L -40 1990 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
+          <path d="M -40 1420 Q 260 1380 540 1410 T 1120 1400 L 1120 2400 L -40 2400 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
           <PersonaSimple x={300} yPies={1650} alto={360} color={KC.cyan} cara="o" />
         </Lienzo>
         <Chip T={T} at={K.Truco + 0.1} until={K.Telescopios - 0.2} texto="TRUCO" x={540} y={290} tam={56} borde={KC.yellow} />
@@ -286,7 +286,7 @@ function Estrellas38() {
           <EstrellasFondo T={T} n={50} seed={46} alto={950} />
           <CapasAire T={T} y0={1000} y1={1440} n={5} o={0.55} amp={20} />
           <Viento T={T} y0={1020} y1={1420} n={7} seed={9} />
-          <path d="M -40 1550 Q 300 1525 540 1545 T 1120 1540 L 1120 1990 L -40 1990 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
+          <path d="M -40 1550 Q 300 1525 540 1545 T 1120 1540 L 1120 2400 L -40 2400 Z" fill="#2a1446" stroke={KC.ink} strokeWidth={9} />
           {(() => { const s = kprog(T, K.Telescopios - 0.3, K.Telescopios + 0.6, kEase.sale);
             return <g transform={`translate(0 ${(1 - s) * 500})`}>
               <Montana x={400} y={1570} ancho={960} alto={890} color="#a07a5e" nieve={false} />

@@ -186,7 +186,7 @@ function Montana({ T, sube = 1 }) {
     </defs>
     <rect x={0} y={1240} width={KW} height={700} fill="url(#gMar)" />
     {[0, 1, 2].map((i) => <path key={i} d={`M 0 ${1250 + i * 26} Q 60 ${1240 + i * 26 + 8 * Math.sin(T * 2 + i)} 120 ${1250 + i * 26} T 240 ${1250 + i * 26}`} stroke="#bfe6ff" strokeWidth={5} fill="none" opacity=".7" />)}
-    <path d="M 0 1250 L 200 1250 C 330 1220 420 1100 520 950 C 600 830 680 640 780 520 C 820 470 860 460 900 470 L 1080 520 L 1080 1920 L 0 1920 Z" fill="url(#gMonte)" stroke={KC.ink} strokeWidth={7} />
+    <path d="M 0 1250 L 200 1250 C 330 1220 420 1100 520 950 C 600 830 680 640 780 520 C 820 470 860 460 900 470 L 1080 520 L 1080 2400 L 0 2400 Z" fill="url(#gMonte)" stroke={KC.ink} strokeWidth={7} />
     <path d="M 640 760 C 700 640 760 560 800 520 C 830 490 870 480 900 490 L 1080 540 L 1080 800 Z" fill="#4f8a3e" opacity=".55" />
     <path d="M 0 1252 L 210 1252 C 260 1240 300 1225 330 1205 L 0 1270 Z" fill="#9c8a55" />
   </g>;
@@ -258,7 +258,7 @@ function RazasMaiz() {
       <Escena T={T} a={K.Pl} b={K.Se} zoom={0.03}>
         <FondoLunares color={KC.cyan} />
         {svg(<>
-          <rect x={0} y={1460} width={KW} height={460} fill="#4a3428" />
+          <rect x={-300} y={1460} width={1680} height={940} fill="#4a3428" />
           <Planta T={T} x={200} y={1470} h={760} color="#f4c94a" seed={1} />
           <Planta T={T} x={540} y={1470} h={820} color="#3f57a8" seed={2} />
           <Planta T={T} x={880} y={1470} h={740} color="#c9352f" seed={3} />
