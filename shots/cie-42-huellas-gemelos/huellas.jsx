@@ -152,8 +152,8 @@ function HuellasGemelos() {
       <Escena T={T} a={K.Gancho} b={K.ADN}>
         <FondoLunares color={KC.pink} />
         <Lienzo><g transform="translate(540 960) scale(1.35) translate(-330 -750)">
-          <g transform={`translate(0 ${(1 - sube(0.05)) * 300})`}>{gem(190, KC.cyan, 0.7 * kprog(T, 0.25, 0.7, kEase.rebote), 1, 'o')}</g>
-          <g transform={`translate(0 ${(1 - sube(0.15)) * 300})`}>{gem(470, KC.cyan, 0.7 * kprog(T, 0.35, 0.8, kEase.rebote), 2, 'o')}</g>
+          <g transform={`translate(0 ${(1 - sube(0.05)) * 300})`}>{gem(190, KC.cyan, 1.0 * kprog(T, 0.25, 0.7, kEase.rebote), 1, 'o')}</g>
+          <g transform={`translate(0 ${(1 - sube(0.15)) * 300})`}>{gem(470, KC.cyan, 1.0 * kprog(T, 0.35, 0.8, kEase.rebote), 2, 'o')}</g>
           <Huella id="g1" x={klerp(150, 170, kprog(T, 1.6, 2.4, kEase.sale))} y={klerp(700, 440, kprog(T, 0.8, 1.4, kEase.sale))} s={klerp(0.2, 0.85, kprog(T, 0.8, 1.4, kEase.rebote))} tipo="remolino" seed={3} rot={-6}
             marcas={kprog(T, 2.6, 3.6)} nMarcas={3} o={kprog(T, 0.8, 1.0)} />
           <Huella id="g2" x={klerp(500, 490, kprog(T, 1.6, 2.4, kEase.sale))} y={klerp(700, 440, kprog(T, 0.9, 1.5, kEase.sale))} s={klerp(0.2, 0.85, kprog(T, 0.9, 1.5, kEase.rebote))} tipo="remolino" seed={11} rot={6}

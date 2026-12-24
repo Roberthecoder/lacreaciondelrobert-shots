@@ -83,8 +83,8 @@ function TuboGrande({ T, y = 820, R = 170, amp = 1, gas = 0, liq = 0, frente = n
 function Alumno({ x = 0, y = 0, s = 1, color = KC.yellow, mira = 0, cara = 'normal', ventana = 0, dentro, uid = 'a', pelo = CPELO, piel = CPIEL, brinco = 0 }) {
   const ex = mira * 8;
   return <g transform={`translate(${x} ${y - brinco}) scale(${s})`}>
-    <g transform="rotate(8 -170 -150)"><rect x={-206} y={-170} width={74} height={380} rx={37} fill={color} stroke={KC.ink} strokeWidth={9} /></g>
-    <g transform="rotate(-8 170 -150)"><rect x={132} y={-170} width={74} height={380} rx={37} fill={color} stroke={KC.ink} strokeWidth={9} /></g>
+    <window.CineBrazo pts={[[-138, -120], [-206, 40], [-192, 190]]} g={74} manga={color} piel={piel} mano="puno" />
+    <window.CineBrazo pts={[[138, -120], [206, 40], [192, 190]]} g={74} manga={color} piel={piel} mano="puno" flip />
     <path d="M -150 -170 C -170 -60 -172 120 -160 300 L 160 300 C 172 120 170 -60 150 -170 Q 0 -210 -150 -170 Z" fill={color} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     <rect x={-36} y={-215} width={72} height={60} fill={piel} stroke={KC.ink} strokeWidth={8} />
     {ventana > 0.01 && <g opacity={ventana}>
@@ -93,14 +93,7 @@ function Alumno({ x = 0, y = 0, s = 1, color = KC.yellow, mira = 0, cara = 'norm
       <g clipPath={`url(#vt${uid})`}><rect x={-160} y={-70} width={320} height={320} fill="#2a0f19" /><g transform="translate(0 90)">{dentro}</g></g>
       <circle cx={0} cy={90} r={150 * ventana} fill="none" stroke={KC.yellow} strokeWidth={8} strokeDasharray="18 12" />
     </g>}
-    <circle cx={-98} cy={-300} r={24} fill={piel} stroke={KC.ink} strokeWidth={7} />
-    <circle cx={98} cy={-300} r={24} fill={piel} stroke={KC.ink} strokeWidth={7} />
-    <circle cx={0} cy={-305} r={98} fill={piel} stroke={KC.ink} strokeWidth={9} />
-    <path d="M -98 -305 Q -104 -410 0 -410 Q 104 -410 98 -305 Q 60 -370 -98 -305 Z" fill={pelo} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
-    {[-34, 34].map((e) => <g key={e}><circle cx={e} cy={-300} r={cara === 'o' ? 17 : 14} fill="#fff" stroke={KC.ink} strokeWidth={5} /><circle cx={e + ex} cy={-300} r={7} fill={KC.ink} /></g>)}
-    {cara === 'pena' && <><circle cx={-58} cy={-262} r={18} fill={KC.pink} opacity=".55" /><circle cx={58} cy={-262} r={18} fill={KC.pink} opacity=".55" /></>}
-    {cara === 'o' ? <ellipse cx={0} cy={-250} rx={13} ry={17} fill="#5a1f22" stroke={KC.ink} strokeWidth={5} />
-      : <path d={cara === 'sonrie' ? 'M -30 -258 Q 0 -230 30 -258' : cara === 'pena' ? 'M -22 -250 Q 0 -262 22 -250' : 'M -20 -252 L 20 -252'} stroke={KC.ink} strokeWidth={7} fill="none" strokeLinecap="round" />}
+    <window.CineCara cx={0} cy={-305} r={98} piel={piel} pelo={pelo} gesto={cara === 'o' ? 'o' : cara === 'sonrie' ? 'sonrie' : cara === 'pena' ? 'triste' : 'normal'} />
   </g>;
 }
 function Pupitre({ x, y, ancho = 620 }) {

@@ -144,11 +144,8 @@ function Mol({ x, y, tipo, r = 20, T = 0, i = 0 }) {
 function Cara({ T, x, y, r = 190, rojo = 0, nausea = 0 }) {
   const piel = mixHex(CA.piel, '#ef5a4a', rojo * 0.75);
   return <g transform={`translate(${x} ${y})`}>
-    <circle r={r} fill={piel} stroke={KC.ink} strokeWidth={9} />
-    {[-1, 1].map((k) => <ellipse key={k} cx={k * r * 0.48} cy={r * 0.22} rx={r * 0.2} ry={r * 0.12} fill="#e2302a" opacity={rojo * 0.8} />)}
-    {[-1, 1].map((k) => <g key={k}><ellipse cx={k * r * 0.34} cy={-r * 0.18} rx={r * 0.09} ry={r * 0.12 * (1 - nausea * 0.5)} fill="#0b1020" />
-      <path d={`M ${k * r * 0.2} ${-r * 0.42} L ${k * r * 0.48} ${-r * 0.36 - nausea * 18 * k * k}`} stroke="#0b1020" strokeWidth={8} strokeLinecap="round" /></g>)}
-    <path d={`M ${-r * 0.32} ${r * 0.5} Q ${-r * 0.16} ${r * 0.5 - 30 * nausea} 0 ${r * 0.5} Q ${r * 0.16} ${r * 0.5 + 30 * nausea} ${r * 0.32} ${r * 0.5}`} stroke="#0b1020" strokeWidth={9} fill="none" strokeLinecap="round" />
+    <window.CineCara cx={0} cy={0} r={r} piel={piel} seed={0} gesto={nausea > 0.3 || rojo > 0.6 ? 'triste' : 'normal'} />
+    {[-1, 1].map((k) => <ellipse key={k} cx={k * r * 0.54} cy={r * 0.3} rx={r * 0.19} ry={r * 0.11} fill="#e2302a" opacity={rojo * 0.7} />)}
     {nausea > 0 && <g transform={`translate(0 ${-r - 70}) rotate(${T * 200})`} opacity={nausea}>
       <path d="M 0 0 m -10 0 a 10 10 0 1 1 20 0 a 20 20 0 1 1 -40 0 a 30 30 0 1 1 60 0 a 40 40 0 1 1 -80 0" stroke="#5bbf3a" strokeWidth={9} fill="none" strokeLinecap="round" />
     </g>}

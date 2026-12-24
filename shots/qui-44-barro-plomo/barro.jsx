@@ -141,13 +141,8 @@ function Nino({ T, x, y, s = 1, rayos = 0, apaga = 0, pbIn = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -200 330 Q -200 230 -90 215 L 90 215 Q 200 230 200 330 L 200 420 L -200 420 Z" fill={KC.cyan} stroke={KC.ink} strokeWidth={10} />
     <rect x={-50} y={170} width={100} height={70} fill="#e9b48a" stroke={KC.ink} strokeWidth={8} />
-    <circle cx={0} cy={0} r={230} fill="#e9b48a" stroke={KC.ink} strokeWidth={10} />
-    <path d="M -228 -30 Q -230 -240 0 -235 Q 230 -240 228 -30 Q 160 -150 0 -140 Q -160 -150 -228 -30 Z" fill="#3a2414" stroke={KC.ink} strokeWidth={8} />
-    <circle cx={-80} cy={40} r={20} fill={KC.ink} /><circle cx={80} cy={40} r={20} fill={KC.ink} />
-    <circle cx={-74} cy={33} r={6} fill="#fff" /><circle cx={86} cy={33} r={6} fill="#fff" />
-    <path d="M -80 110 Q 0 175 80 110" stroke={KC.ink} strokeWidth={10} fill="#a02020" strokeLinecap="round" />
-    <circle cx={-140} cy={95} r={26} fill="#ff9c8a" opacity={0.6} /><circle cx={140} cy={95} r={26} fill="#ff9c8a" opacity={0.6} />
-    {rayos > 0 && <g opacity={rayos}>
+    <window.CineCara cx={0} cy={0} r={230} piel="#e9b48a" seed={1} gesto="sonrie" />
+    {rayos > 0 && <g opacity={rayos} transform="translate(0 -48) scale(.84)">
       <ellipse cx={0} cy={-95} rx={200} ry={120} fill={KC.noche} stroke={KC.white} strokeWidth={6} />
       <path d="M -170 -90 Q -170 -195 -40 -200 Q 0 -215 40 -200 Q 170 -195 170 -90 Q 165 -20 0 -15 Q -165 -20 -170 -90 Z" fill="#ff9fc0" opacity={0.85} stroke="#ffd1e1" strokeWidth={5} />
       <path d="M 0 -205 L 0 -20" stroke="#d76a95" strokeWidth={5} />
@@ -170,8 +165,7 @@ function Lector({ x, y, s = 1, lee = 0, T = 0 }) {
 }
 function Dedo({ x, y, s = 1, gota = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -60 260 L -60 -40 Q -60 -110 0 -110 Q 60 -110 60 -40 L 60 260 Z" fill="#e9b48a" stroke={KC.ink} strokeWidth={9} />
-    <path d="M -36 -70 Q 0 -96 36 -70 L 36 -30 L -36 -30 Z" fill="#f6d6c0" stroke={KC.ink} strokeWidth={5} />
+    <window.CineMano x={80} y={286} s={1.63} pose="senala" piel="#e9b48a" manga="#2f5bd8" brazo={130} />
     {gota > 0 && <path d={`M 0 ${-112 - 44 * gota} Q ${26 * gota} -112 0 ${-112 + 4} Q ${-26 * gota} -112 0 ${-112 - 44 * gota} Z`} fill={KC.red} stroke={KC.ink} strokeWidth={4} transform="rotate(180 0 -112)" />}
   </g>;
 }
@@ -195,8 +189,7 @@ function ManoPincel({ x, y, s = 1, rot = 0 }) {
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <rect x={-10} y={-220} width={20} height={200} rx={8} fill="#c99a5b" stroke={KC.ink} strokeWidth={6} />
     <path d="M -16 -230 Q 0 -290 16 -230 Z" fill="#f4efe4" stroke={KC.ink} strokeWidth={5} />
-    <path d="M -70 0 Q -80 -70 -20 -80 L 30 -80 Q 80 -70 70 0 Q 60 70 0 80 Q -60 70 -70 0 Z" fill="#b97a50" stroke={KC.ink} strokeWidth={8} />
-    <path d="M -20 -80 Q -30 -40 -10 -20" stroke={KC.ink} strokeWidth={5} fill="none" />
+    <window.CineMano x={4} y={78} s={1.25} pose="puno" piel="#b97a50" manga="#c9472f" brazo={90} />
   </g>;
 }
 // Repisa con olla "de adorno" y florecitas.
