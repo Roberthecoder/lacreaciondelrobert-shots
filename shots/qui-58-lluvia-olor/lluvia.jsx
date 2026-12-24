@@ -326,7 +326,7 @@ function Lluvia58() {
             <g transform={`translate(${klerp(90, 430, u) + 14} 770) scale(2)`} opacity={kprog(T, K.Ci + 1.4, K.Ci + 1.8)}>
               <line x1={0} y1={0} x2={0} y2={70} stroke={KC.ink} strokeWidth={5} />
               <rect x={-80} y={-46} width={160} height={52} rx={8} fill={KC.paper} stroke={KC.ink} strokeWidth={5} />
-              <text x={0} y={-10} textAnchor="middle" style={{ font:`400 34px ${KF.titulo}` }} fill={KC.ink}>¿AVENTÓN?</text>
+              <text x={0} y={-10} textAnchor="middle" textLength={138} lengthAdjust="spacingAndGlyphs" style={{ font:`400 34px ${KF.titulo}` }} fill={KC.ink}>¿AVENTÓN?</text>
             </g></g>; })()}
         </SvgCapa>
       </Escena>

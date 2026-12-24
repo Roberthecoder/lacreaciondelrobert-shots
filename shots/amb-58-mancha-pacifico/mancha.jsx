@@ -298,7 +298,7 @@ function ManchaShot() {
       <Chip T={T} at={K.O + 0.3} until={K.B - 0.2} texto="2019 · más de 6 mil objetos" x={380} y={500} tam={32} borde={KC.ink} />
       <Etq T={T} at={K.O + 1.0} until={K.B - 0.2} x={60} y={732} texto="caja de pescado" tam={26} color={KC.ink} />
       <Etq T={T} at={K.O + 1.4} until={K.B - 0.2} x={800} y={772} texto="trampa" lado="izq" tam={26} color={KC.ink} />
-      <Etq T={T} at={K.O + 2.4} until={K.B - 0.2} x={90} y={1185} texto="objetos con origen identificado:" tam={24} color={KC.ink} />
+      <Etq T={T} at={K.O + 2.4} until={K.B - 0.2} x={90} y={1110} texto="objetos con origen identificado:" tam={24} color={KC.ink} />
       <Chip T={T} at={K.B + 0.4} until={K.C - 0.2} texto="el más viejo con fecha legible" x={540} y={400} tam={28} borde={KC.ink} />
       <Chip T={T} at={K.C + 0.4} until={K.Ou - 0.1} texto="no es isla: es sopa" x={540} y={420} tam={40} borde={KC.yellow} />
 
