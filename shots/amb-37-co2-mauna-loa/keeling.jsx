@@ -37,6 +37,7 @@ function Escudo({ x, base = 1150, alto = 470, ancho = 700, lava = '#3b3536', eru
   const hx = (u) => base - alto * Math.pow(Math.max(0, 1 - u * u), 1.5);
   const uo = -0.358, ox = x + uo * ancho, oy = hx(uo);              // 3,400 m de 4,169 m (≈ 0.815 de la altura)
   return <g>
+    {ancho >= 700 && <rect x={-400} y={base - 4} width={1900} height={1200} fill="#2a2324" />}
     <path d={d} fill={lava} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     {/* grietas de lava sin plantas */}
     {[-0.6, -0.25, 0.15, 0.5].map((u, i) => <path key={i} d={`M ${x + u * ancho} ${hx(u) + 30} l 30 40 l -20 40 l 25 50`} stroke="#211c1d" strokeWidth={5} fill="none" />)}

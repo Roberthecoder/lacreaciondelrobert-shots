@@ -84,6 +84,7 @@ function Persona({ x, y, s = 1, color = '#f1b48f' }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <QpDefs />
     <path d="M -34 -240 L -38 -160 Q 0 -130 38 -160 L 34 -240 Z" fill={color} stroke="#10172a" strokeWidth={9} strokeLinejoin="round" data-cine-mano="1" />
+    <window.CineBrazo pts={[[-126, -100], [-200, 60], [-186, 200]]} g={62} manga="#2f5bd8" piel={color} mano="puno" flip />
     <window.CineBrazo pts={[[120, -110], [225, -60], [300, -190]]} g={62} manga="#2f5bd8" piel={color} mano="abierta" />
     <path d="M -168 300 L -160 -40 Q -160 -140 -60 -172 Q 0 -140 60 -172 Q 160 -140 152 -40 L 150 300 Z" fill={mixHex(KC.blue, '#1b2340', 0.3)} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     <path d="M -112 20 L -106 290" stroke="#16236b" strokeWidth={7} strokeLinecap="round" fill="none" opacity=".6" />

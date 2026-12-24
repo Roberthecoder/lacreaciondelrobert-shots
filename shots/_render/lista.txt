@@ -74,6 +74,7 @@ cie-28-caracol-mar
 qui-28-panal
 fun-78-ddt
 cie-29-espejo
+fun-80-mil-sexos
 fun-82-tesguino
 cie-30-pajaros-cables
 fun-84-hongo-yema
@@ -99,6 +100,7 @@ fun-97-escarabajo-aguacate
 cie-36-arcoiris
 qui-36-agua-pura
 ia-36-waymo
+amb-37-co2-mauna-loa
 cie-37-luna-horizonte
 qui-37-sal-yodada
 fun-102-esporas-aire
@@ -247,5 +249,3 @@ qui-57-leche-blanca
 ia-57-face-id
 bio-58-flavr-savr
 amb-58-mancha-pacifico
-cie-58-venas-azules
-qui-58-lluvia-olor

@@ -182,7 +182,7 @@ function BallenaGrisShot() {
       <Escena T={T} a={K.Cr} b={K.Po}>
         <FondoLunares color={KC.mint} />
         {svg(<>
-          <path d="M 850 -20 Q 810 400 870 760 Q 910 1000 850 1300 Q 820 1620 880 1940 L 1100 1940 L 1100 -20 Z" fill={BG_TIERRA} stroke={KC.ink} strokeWidth={7} />
+          <path d="M 850 -20 Q 810 400 870 760 Q 910 1000 850 1300 Q 820 1620 880 1940 L 1500 1940 L 1500 -20 Z" fill={BG_TIERRA} stroke={KC.ink} strokeWidth={7} />
           <g transform="translate(955 900) scale(1.5)"><Faro x={0} y={0} T={T} /></g>
           {Array.from({ length: 3 }, (_, i) => { const u = ((T - K.Cr) * 0.26 + 0.12 + i / 3) % 1, yy = 1560 - u * 1700;
             return <g key={i} opacity={Math.min(1, u * 8, (1 - u) * 8)}>
