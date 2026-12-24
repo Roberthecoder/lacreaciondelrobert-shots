@@ -208,7 +208,7 @@ function Gps() {
             <Satelite x={klerp(-140, 620, kprog(T, 1.1, 3.0))} y={420 - 40 * kprog(T, 1.1, 3.0)} s={0.6} rot={-8} o={1 - kprog(T, 2.8, 3.1)} />
           </g>}
           <OndasArco x={klerp(-140, 620, kprog(T, 1.1, 3.0))} y={460} ang={110} T={T} color={KC.pink} largo={180} o={T > 1.3 && T < 2.9 ? 1 : 0} />
-          <GloboEinstein x={330} y={330} T={T} at={3.05} until={K.Satelites} cola={[0, 1]} />
+          <GloboEinstein x={420} y={345} T={T} at={3.05} until={K.Satelites} cola={[0, 1]} />
         </Lienzo>
       </Escena>
 
@@ -411,7 +411,7 @@ function Gps() {
         <FondoLunares color={KC.yellow} />
         <Lienzo>
           <Telefono x={470} y={1080} s={1.15} id="telC"><MapaCel T={T} f={fC} llegada={kprog(T, K.Cierre + 3.0, K.Cierre + 4.0)} /></Telefono>
-          <GloboEinstein x={330} y={330} T={T} at={K.Cierre + 0.3} cola={[0, 1]} />
+          <GloboEinstein x={420} y={345} T={T} at={K.Cierre + 0.3} cola={[0, 1]} />
           {T > K.Cierre + 3.0 && <g transform={`translate(910 800) scale(${klerp(0.3, 1, kprog(T, K.Cierre + 3.0, K.Cierre + 3.4, kEase.rebote))})`}>
             <circle r={90} fill={KC.mint} stroke={KC.ink} strokeWidth={9} />
             <path d="M -42 0 L -10 32 L 46 -30" fill="none" stroke={KC.ink} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />

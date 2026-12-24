@@ -44,7 +44,7 @@ function Karen({ T, x, y, s = 1, sonrie = 0.5, rot = -3, nombre = true }) {
     <rect x={-166} y={-176} width={332} height={340} rx={6} fill="#ffe7b8" />
     <clipPath id={`kc${Math.round(x)}${Math.round(y)}`}><rect x={-166} y={-176} width={332} height={340} rx={6} /></clipPath>
     <g clipPath={`url(#kc${Math.round(x)}${Math.round(y)})`}><g transform="translate(0 -110) scale(1.0)"><KarenCara T={T} sonrie={sonrie} /></g></g>
-    {nombre && <text x={0} y={222} textAnchor="middle" style={{ font: `900 30px ${KF.texto}` }} fill={OSC}>Karen Spärck Jones</text>}
+    {nombre && <text x={0} y={222} textAnchor="middle" style={{ font: `900 22px ${KF.texto}` }} fill={OSC}>Karen Spärck Jones</text>}
   </g>;
 }
 

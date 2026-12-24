@@ -61,7 +61,7 @@ function Jeringa({ x, y, ang = -35, s = 1, p = 0, etiqueta, liquido = '#fff3c4' 
     <rect x={110 + L} y={-56} width={18} height={112} rx={6} fill="#e6e9ee" stroke={KC.ink} strokeWidth={6} />
     {etiqueta && <g transform={`translate(${110 + L / 2} 0) rotate(${-ang})`}>
       <rect x={-150} y={70} width={300} height={56} rx={12} fill={KC.paper} stroke={KC.ink} strokeWidth={5} />
-      <text y={110} textAnchor="middle" style={{ font:`900 30px ${KF.texto}` }} fill={KC.ink}>{etiqueta}</text></g>}
+      <text y={110} textAnchor="middle" style={{ font:`900 ${etiqueta.length > 14 ? 24 : 28}px ${KF.texto}` }} fill={KC.ink}>{etiqueta}</text></g>}
   </g>;
 }
 
@@ -176,7 +176,7 @@ function BolsaSangre({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -120 -180 Q -130 -200 -100 -200 L 100 -200 Q 130 -200 120 -180 L 130 160 Q 130 200 90 200 L -90 200 Q -130 200 -130 160 Z" fill={SANGRE} stroke={KC.ink} strokeWidth={9} />
     <rect x={-80} y={-130} width={160} height={110} rx={10} fill={KC.paper} stroke={KC.ink} strokeWidth={5} />
-    <text y={-62} textAnchor="middle" style={{ font:`900 34px ${KF.texto}` }} fill={KC.ink}>PLASMA</text>
+    <text y={-62} textAnchor="middle" style={{ font:`900 26px ${KF.texto}` }} fill={KC.ink}>PLASMA</text>
     <path d="M 0 200 Q 0 260 40 300" fill="none" stroke={KC.ink} strokeWidth={10} />
     <rect x={-60} y={-250} width={120} height={50} rx={10} fill="none" stroke={KC.ink} strokeWidth={8} />
   </g>;

@@ -89,7 +89,7 @@ function VasoSopa({ T, x, y, s = 1, montoncito = 0, sello = 0 }) {
       <circle r={128} fill="rgba(255,255,255,.88)" stroke={KC.red} strokeWidth={12} />
       <circle r={108} fill="none" stroke={KC.red} strokeWidth={4} strokeDasharray="10 8" />
       <text y={-12} textAnchor="middle" style={{ font:`400 40px ${KF.titulo}` }} fill={KC.red}>HECHO POR</text>
-      <text y={38} textAnchor="middle" style={{ font:`400 46px ${KF.titulo}` }} fill={KC.red}>BACTERIAS</text>
+      <text y={38} textAnchor="middle" style={{ font:`400 40px ${KF.titulo}` }} fill={KC.red}>BACTERIAS</text>
     </g>}
   </g>;
 }
@@ -324,9 +324,9 @@ function Glutamato() {
       <Escena T={T} a={K.Es} b={K.Cm} zoom={0.03}>
         <FondoLunares color={KC.yellow} />
         <SvgCapa>
-          {[['bacterias', 'bacteria', 188], ['levaduras', 'levadura', 540], ['hongos', 'hongo', 892]].map(([t, tipo, x], i) => {
+          {[['bacterias', 'bacteria', 220], ['levaduras', 'levadura', 540], ['hongos', 'hongo', 860]].map(([t, tipo, x], i) => {
             const at = K.Es + 0.6 + i * 0.7, e = kprog(T, at, at + 0.4, kEase.rebote);
-            return e > 0 ? <g key={i} transform={`translate(${x} 1060) scale(${e * 1.12})`}>
+            return e > 0 ? <g key={i} transform={`translate(${x} 1060) scale(${e * 0.98})`}>
               <PlacaPetri x={0} y={0} r={150} id={'pp' + i}><Colonias tipo={tipo} seed={i + 3} crece={kprog(T, at + 0.2, at + 2.5)} /></PlacaPetri>
               <text x={0} y={210} textAnchor="middle" style={{ font:`900 40px ${KF.texto}` }} fill={KC.ink}>{t}</text>
             </g> : null; })}

@@ -94,24 +94,24 @@ function Palomita({ x, y, s = 1, p = 1 }) {
     <path d="M -30 2 L -8 26 L 34 -24" fill="none" stroke="#fff" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
   </g>;
 }
+const CINE_T = "#10172a";
 // Mano abierta (de lado) que tapa la boca. (x, y) = centro de la palma.
 function ManoTapa({ x, y, s = 1, manga = KC.blue }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -10 60 L -70 330" stroke={KC.ink} strokeWidth={86} strokeLinecap="round" />
-    <path d="M -10 60 L -70 330" stroke={manga} strokeWidth={70} strokeLinecap="round" />
-    <rect x={-34} y={-110} width={66} height={190} rx={32} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />
-    {[-70, -35, 0].map((dy, i) => <line key={i} x1={-20} y1={dy} x2={20} y2={dy + 4} stroke={CPIEL2} strokeWidth={5} strokeLinecap="round" />)}
-    <path d="M -30 20 C -60 0 -62 -30 -44 -40" fill={CPIEL} stroke={KC.ink} strokeWidth={8} strokeLinecap="round" />
+    <window.CineBrazo pts={[[-150, 470], [-78, 330], [-14, 96]]} g={74} manga={manga} piel={CPIEL} mano={null} />
+    {[[CINE_T, 72], [CPIEL, 54]].map(([c, w], i) => <path key={i} d="M -8 84 Q 12 10 4 -46 Q -4 -92 -34 -122" fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />)}
+    <path d="M 8 -8 Q 4 -62 -22 -98" fill="none" stroke={CPIEL2} strokeWidth={5} strokeLinecap="round" />
+    {[[CINE_T, 48], [CPIEL, 32]].map(([c, w], i) => <path key={'p' + i} d="M -14 44 Q -44 22 -46 -20" fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" />)}
+    <ellipse cx={-38} cy={-120} rx={9} ry={7} fill="rgba(255,236,226,.85)" transform="rotate(50 -38 -120)" /><ellipse cx={-46} cy={-22} rx={6} ry={9} fill="rgba(255,236,226,.85)" />
   </g>;
 }
 // Brazo doblado con el codo enfrente de la boca (cabeza de perfil en hx, hy con escala hs).
-function BrazoCodo({ hx, hy, hs = 1, sube = 1, manga = KC.blue }) {
+function BrazoCodo({ hx, hy, hs = 1, sube = 1, manga = KC.blue, hom = 360 }) {
+  if (sube < 0.02) return null;
   const ex = hx + klerp(120, 240, sube) * hs, ey = hy + klerp(420, 110, sube) * hs;
-  const sx = hx + 10 * hs, sy = hy + 360 * hs, wx = ex + klerp(40, -110, sube) * hs, wy = ey + klerp(-10, -250, sube) * hs;
+  const sx = hx + 10 * hs, sy = hy + hom * hs, wx = ex + klerp(40, -110, sube) * hs, wy = ey + klerp(-10, -250, sube) * hs;
   return <g>
-    <path d={`M ${sx} ${sy} L ${ex} ${ey} L ${wx} ${wy}`} fill="none" stroke={KC.ink} strokeWidth={86 * hs} strokeLinecap="round" strokeLinejoin="round" />
-    <path d={`M ${sx} ${sy} L ${ex} ${ey} L ${wx} ${wy}`} fill="none" stroke={manga} strokeWidth={70 * hs} strokeLinecap="round" strokeLinejoin="round" />
-    <circle cx={wx} cy={wy} r={36 * hs} fill={CPIEL} stroke={KC.ink} strokeWidth={8 * hs} />
+    <window.CineBrazo pts={[[sx, sy], [ex, ey], [wx, wy]]} g={78 * hs} manga={manga} piel={CPIEL} trazo={8 * hs} />
   </g>;
 }
 // Pañuelo enfrente de la nariz y la boca.
@@ -288,7 +288,7 @@ function Estornudo() {
         <FondoLunares color={KC.yellow} />
         <Lienzo>
           <CabezaEstornudo T={T} at={K.Mano + 3.0} x={290} y={950} s={1.5} />
-          {(() => { const up = kprog(T, K.Mano + 1.4, K.Mano + 2.0, kEase.sale); return <ManoTapa x={290 + 274} y={950 + klerp(560, 100, up) * 1.3} s={1.43} />; })()}
+          {(() => { const up = kprog(T, K.Mano + 1.4, K.Mano + 2.0, kEase.sale); return <ManoTapa x={290 + 274} y={950 + klerp(560, 146, up) * 1.3} s={1.43} />; })()}
           <ChorroGotas T={T} t0={K.Mano + 3.05} x={590} y={760} ang={-38} alcance={540} n={44} seed={91} dur={1.4} abre={30} vida={4} s={1.3} />
           <ChorroGotas T={T} t0={K.Mano + 3.05} x={590} y={1060} ang={36} alcance={490} n={40} seed={92} dur={1.4} abre={30} vida={4} s={1.3} />
           <ChorroGotas T={T} t0={K.Mano + 3.1} x={615} y={905} ang={0} alcance={290} n={16} seed={93} dur={1.2} abre={20} vida={4} niebla={false} s={1.3} />
@@ -306,7 +306,7 @@ function Estornudo() {
               <rect x={25 + ox} y={570} width={490} height={780} rx={36} fill="rgba(255,255,255,.12)" stroke={KC.ink} strokeWidth={7} />
               <CabezaEstornudo T={T} at={at} x={hx2} y={hy2} s={hs2} />
               {i === 0 && <g opacity={kprog(T, K.Codo + 0.1, K.Codo + 0.4)}><Panuelo x={hx2 + 193} y={hy2 + 69} s={hs2} /></g>}
-              {i === 1 && <BrazoCodo hx={hx2} hy={hy2} hs={hs2} sube={kprog(T, K.Codo + 2.4, K.Codo + 3.0, kEase.sale)} />}
+              {i === 1 && <BrazoCodo hx={hx2} hy={hy2} hs={hs2} hom={285} sube={kprog(T, K.Codo + 2.4, K.Codo + 3.0, kEase.sale)} />}
               {T > at && <path d={blobPath(hx2 + (i ? 241 : 218), hy2 + 80, 46 * kprog(T, at, at + 0.4), 7 + i, T * 3)} fill="#fff" opacity={0.7 * (1 - kprog(T, at + 0.5, at + 1.5))} />}
               <Palomita x={270 + ox} y={665} p={kprog(T, at + 0.5, at + 0.9)} />
               <TextoSvg x={270 + ox} y={1300} tam={44} fuente="texto" color={KC.texto}>{i ? 'adentro del codo' : 'pañuelo'}</TextoSvg>

@@ -260,8 +260,8 @@ function ContenidoCanasta({ i }) {
   return <><Enchilado x={-40} y={-98} s={0.56} rot={-8} /><Enchilado x={46} y={-100} s={0.6} rot={14} /></>;
 }
 const ETQ_CAN = [
-  ['yemas', 'Amanita gpo. caesarea', 258, 610], ['hongo azul', 'Lactarius indigo', 400, 760],
-  ['duraznillos', 'Cantharellus gpo. cibarius', 660, 610], ['enchilados', 'Hypomyces lactifluorum', 820, 760],
+  ['yemas', 'Amanita gpo. caesarea', 285, 605], ['hongo azul', 'Lactarius indigo', 400, 760],
+  ['duraznillos', 'Cantharellus gpo. cibarius', 690, 682], ['enchilados', 'Hypomyces lactifluorum', 820, 760],
 ];
 const MINI_COL = [HM.yemaC, HM.azul, HM.durazno, HM.ench, '#b18cff', '#2fe0a8', '#8a5a2b', '#ff2d78', '#f4efe4', '#ffe11a'];
 

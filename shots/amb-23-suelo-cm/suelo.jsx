@@ -386,7 +386,7 @@ function SueloShot() {
       {/* 7 · un tercio de las tierras degradado (FAO 2015) */}
       <Escena T={T} a={K.De} b={K.Ep}>
         <FondoLunares color={KC.orange} />
-        {svg(<g transform="translate(540 1060) scale(1.1) translate(-540 -940)">
+        {svg(<g transform="translate(540 1060) scale(0.94) translate(-540 -940)">
           {[0, 1, 2].map((i) => <Bloque key={i} x={60 + i * 330} y={820} w={300} deg={i === 2 ? kprog(T, K.De + 1.0, K.De + 2.4) : 0} seed={i + 4} />)}
           <text x={540} y={1150} textAnchor="middle" style={{ font:`900 30px ${KF.texto}` }} fill={KC.ink} opacity={kprog(T, K.De + 2.2, K.De + 2.8)}>erosión · sal · compactación · acidez · contaminación</text>
         </g>)}
@@ -410,16 +410,16 @@ function SueloShot() {
       {/* 9 · la milpa: 95 % de la comida sale del suelo; nódulos en la raíz del frijol */}
       <Escena T={T} a={K.Mil} b={K.C}>
         <FondoLunares color={KC.mint} />
-        {svg(<g transform="translate(560 1100) scale(1.2) translate(-560 -960)">
+        {svg(<g transform="translate(640 1100) scale(1.2) translate(-560 -960)">
           <FranjaSuelo T={T} y0={1040} y1={1240} seed={22} />
           <path d="M 560 1046 q -10 60 -40 110 M 560 1046 q 20 50 60 100" stroke={SU.raiz} strokeWidth={10} fill="none" />
           <Maiz x={560} y={1046} h={640} g={kprog(T, K.Mil - 0.3, K.Mil + 1.6, kEase.sale)} T={T} />
           <Frijol x={600} y={1046} h={520} g={kprog(T, K.Mil + 0.2, K.Mil + 2.0, kEase.sale)} />
-          <Calabaza x={860} y={1040} g={kprog(T, K.Mil + 0.4, K.Mil + 1.4, kEase.rebote)} />
+          <Calabaza x={800} y={1040} g={kprog(T, K.Mil + 0.4, K.Mil + 1.4, kEase.rebote)} />
         </g>)}
       </Escena>
-      <NumeroGigante T={T} at={K.Mil + 0.3} until={K.Mil + 3.4} valor={95} dur={1.0} sufijo=" %" etiqueta="de nuestra comida sale del suelo" x={330} y={520} tam={190} color={KC.yellow} />
-      <Lupa T={T} at={K.Mil + 3.6} until={K.C - 0.3} x={280} y={660} r={220} fx={608} fy={1290} tinte={KC.pink} etiqueta="AL MICROSCOPIO · nódulos" interior={InteriorNodulo} />
+      <NumeroGigante T={T} at={K.Mil + 0.3} until={K.Mil + 3.4} valor={95} dur={1.0} sufijo=" %" etiqueta="de tu comida sale del suelo" x={290} y={520} tam={190} color={KC.yellow} />
+      <Lupa T={T} at={K.Mil + 3.6} until={K.C - 0.3} x={280} y={660} r={220} fx={688} fy={1290} tinte={KC.pink} etiqueta="AL MICROSCOPIO · nódulos" interior={InteriorNodulo} />
       <Etq T={T} at={K.Mil + 4.4} until={K.C - 0.3} x={150} y={400} texto="Rhizobium" it color={KC.ink} />
 
       {/* 10 · cierre: regreso a la cucharada, ahora con lluvia encima */}

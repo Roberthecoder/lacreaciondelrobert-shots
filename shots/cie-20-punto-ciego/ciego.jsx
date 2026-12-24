@@ -9,8 +9,7 @@ const CRETINA = KC.coral, CNERVIO = '#f4c99c';
 // Cruz y punto de la prueba (dentro de svg). punto 0..1 = opacidad del punto.
 function CruzPunto({ punto = 1 }) {
   return <g>
-    <rect x={PRUEBA.cx - 80} y={PRUEBA.y - 13} width={160} height={26} rx={4} fill={KC.ink} />
-    <rect x={PRUEBA.cx - 13} y={PRUEBA.y - 80} width={26} height={160} rx={4} fill={KC.ink} />
+    <path d={`M ${PRUEBA.cx - 80} ${PRUEBA.y - 13} h 67 v -67 h 26 v 67 h 67 v 26 h -67 v 67 h -26 v -67 h -67 Z`} fill="#f4f6ff" />
     <circle cx={PRUEBA.px} cy={PRUEBA.y} r={PRUEBA.r} fill={KC.red} opacity={punto} />
   </g>;
 }

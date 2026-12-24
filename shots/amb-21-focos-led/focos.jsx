@@ -87,7 +87,7 @@ function InteriorFilamento({ T, r, t0, rompe }) {
     <g style={{ filter: br ? 'drop-shadow(0 0 10px #ffcf4a)' : 'none' }}>{vueltas}</g>
     {puntos}
     {chispa && <g transform={`translate(${r} ${cy}) scale(${1 + rompe})`}>{Array.from({ length: 8 }, (_, i) => <line key={i} x1={0} y1={0} x2={Math.cos(i * 0.785) * 60} y2={Math.sin(i * 0.785) * 60} stroke={KC.yellow} strokeWidth={8} strokeLinecap="round" />)}</g>}
-    <text x={r} y={w - 46} textAnchor="middle" style={{ font:`700 26px ${KF.mono}` }} fill="#ffd9a0">alambre en espiral</text>
+    <text x={r} y={w - 58} textAnchor="middle" style={{ font:`700 19px ${KF.mono}` }} fill="#ffd9a0">alambre en espiral</text>
   </svg>;
 }
 

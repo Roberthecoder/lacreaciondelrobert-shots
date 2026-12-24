@@ -21,8 +21,8 @@ function Cuerpo({ x = 0, y = 0, s = 1, uid = 'c', dentro = 0, baja = 0, cierra =
     <rect x={15} y={280} width={200} height={640} rx={40} fill="#3a3f5c" stroke={KC.ink} strokeWidth={9} />
     <g transform="rotate(6 -279 -215)"><rect x={-318} y={-235} width={78} height={470} rx={39} fill={camisa} stroke={KC.ink} strokeWidth={9} /></g>
     <g transform="rotate(-6 279 -215)"><rect x={240} y={-235} width={78} height={470} rx={39} fill={camisa} stroke={KC.ink} strokeWidth={9} /></g>
-    <circle cx={-326} cy={250} r={42} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />
-    <circle cx={326} cy={250} r={42} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />
+    <window.CineMano x={-322} y={218} s={0.74} rot={186} pose="puno" piel={CPIEL} brazo={20} />
+    <window.CineMano x={322} y={218} s={0.74} rot={174} flip pose="puno" piel={CPIEL} brazo={20} />
     <path d={HCUELLO} fill={CPIEL} stroke={KC.ink} strokeWidth={9} />
     <path d={HTORSO} fill={camisa} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
     {dentro > 0.01 && <g opacity={dentro}>
@@ -53,16 +53,16 @@ function Cuerpo({ x = 0, y = 0, s = 1, uid = 'c', dentro = 0, baja = 0, cierra =
       </g>
       {glowG > 0.01 && <circle cx={0} cy={-322} r={52} fill="none" stroke={KC.yellow} strokeWidth={9} opacity={glowG} />}
       <path d={HTORSO} fill="none" stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-      <path d={HCUELLO} fill="none" stroke={KC.ink} strokeWidth={9} />
+      <path d={HCUELLO} fill="none" stroke="#10172a" strokeWidth={9} />
     </g>}
     <circle cx={-112} cy={-462} r={24} fill={CPIEL} stroke={KC.ink} strokeWidth={7} />
     <circle cx={112} cy={-462} r={24} fill={CPIEL} stroke={KC.ink} strokeWidth={7} />
     <circle cx={0} cy={-472} r={112} fill={CPIEL} stroke={KC.ink} strokeWidth={9} />
     <path d="M -112 -470 Q -118 -590 0 -588 Q 118 -590 112 -470 Q 70 -540 -112 -470 Z" fill={CPELO} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
     {sorpresa ? <>{[-38, 38].map((ex) => <g key={ex}><circle cx={ex} cy={-478} r={15} fill="#fff" stroke={KC.ink} strokeWidth={5} /><circle cx={ex} cy={-478} r={6} fill={KC.ink} /></g>)}
-      <path d="M -60 -512 Q -38 -526 -18 -514 M 18 -514 Q 38 -526 60 -512" stroke={KC.ink} strokeWidth={7} fill="none" strokeLinecap="round" /></>
+      <path d="M -60 -512 Q -38 -526 -18 -514 M 18 -514 Q 38 -526 60 -512" stroke="#4a2f1d" strokeWidth={7} fill="none" strokeLinecap="round" /></>
       : <><circle cx={-38} cy={-478} r={9} fill={KC.ink} /><circle cx={38} cy={-478} r={9} fill={KC.ink} />
-        <path d="M -58 -505 L -20 -502 M 20 -502 L 58 -505" stroke={KC.ink} strokeWidth={7} fill="none" strokeLinecap="round" /></>}
+        <path d="M -58 -505 L -20 -502 M 20 -502 L 58 -505" stroke="#4a2f1d" strokeWidth={7} fill="none" strokeLinecap="round" /></>}
     {boca > 0.05 ? <ellipse cx={0} cy={-420} rx={15} ry={6 + 16 * boca} fill="#5a1f22" stroke={KC.ink} strokeWidth={6} />
       : <path d={cara === 'sonrie' ? 'M -26 -428 Q 0 -404 26 -428' : 'M -20 -422 L 20 -422'} stroke={KC.ink} strokeWidth={7} fill="none" strokeLinecap="round" />}
     {dentro > 0.01 && <rect x={-16} y={-412} width={32} height={58} rx={14} fill="#5a1f2a" opacity={dentro * 0.75} />}
@@ -110,9 +110,13 @@ function Renacuajo({ x, y, s = 1, T = 0 }) {
 function Bebe({ x, y, s = 1, T = 0, burbuja = 0, mama = 1 }) {
   const by = klerp(80, -150, kEase.suave(kclamp(burbuja, 0, 1)));
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x={-120} y={-20} width={240} height={250} rx={90} fill="#bfe7ff" stroke={KC.ink} strokeWidth={9} />
-    <rect x={-175} y={0} width={70} height={150} rx={35} fill="#bfe7ff" stroke={KC.ink} strokeWidth={8} transform="rotate(20 -140 10)" />
-    <rect x={105} y={0} width={70} height={150} rx={35} fill="#bfe7ff" stroke={KC.ink} strokeWidth={8} transform="rotate(-20 140 10)" />
+    {[-1, 1].map((g) => <g key={g} transform={`scale(${g} 1)`} data-cine-mano="1">
+      <path d="M 70 -8 Q 150 10 176 96" fill="none" stroke="#10172a" strokeWidth={74} strokeLinecap="round" />
+      <circle cx={186} cy={128} r={31} fill={CPIEL} stroke="#10172a" strokeWidth={8} />
+      <path d="M 172 112 L 160 100" stroke="#10172a" strokeWidth={30} strokeLinecap="round" /><path d="M 172 114 L 161 103" stroke={CPIEL} strokeWidth={16} strokeLinecap="round" />
+      <path d="M 182 146 v 10 M 194 143 l 3 9" stroke="rgba(90,35,20,.5)" strokeWidth={5} strokeLinecap="round" />
+      <path d="M 70 -8 Q 150 10 176 92" fill="none" stroke="#bfe7ff" strokeWidth={58} strokeLinecap="round" /></g>)}
+    <rect x={-120} y={-62} width={240} height={292} rx={92} fill="#bfe7ff" stroke={KC.ink} strokeWidth={9} />
     <circle cx={0} cy={95} r={78} fill={HP.dentro} stroke={KC.ink} strokeWidth={6} />
     <path d="M -40 70 C 0 40 60 55 55 105 C 50 150 -10 155 -35 125 C -50 105 -55 82 -40 70 Z" fill={HP.estomago} stroke={KC.ink} strokeWidth={5} />
     <path d="M -38 112 C -10 104 30 116 53 106 C 48 148 -10 154 -34 126 Z" fill="#fffaf0" opacity=".95" />

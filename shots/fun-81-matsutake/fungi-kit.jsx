@@ -104,7 +104,7 @@ function Sello({ T, at, x, y, texto, color = KC.red, r = 110, rot = -12 }) {
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${klerp(2.2, 1, k)})`} opacity={kprog(T, at, at + 0.15)}>
     <circle r={r} fill="none" stroke={color} strokeWidth={14} />
     <circle r={r - 20} fill="none" stroke={color} strokeWidth={5} />
-    <text y={r * 0.2} textAnchor="middle" style={{ font:`400 ${r * 0.62}px ${KF.titulo}` }} fill={color}>{texto}</text>
+    <text y={r * 0.2} textAnchor="middle" style={{ font:`400 ${Math.min(r * 0.62, (r - 30) * 2 / (Math.max(3, String(texto).length) * 0.5))}px ${KF.titulo}` }} fill={color}>{texto}</text>
   </g>;
 }
 

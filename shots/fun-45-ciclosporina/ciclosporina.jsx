@@ -151,7 +151,7 @@ function Senales({ T, x, y, fuerza = 1, n = 8 }) {
 function Silueta({ x, y, s = 1, color = '#8fb6ff' }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <defs><linearGradient id="silGrad" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#b6cfff" /><stop offset="0.5" stopColor={color} /><stop offset="1" stopColor="#5f80c4" /></linearGradient></defs>
-    <circle cx={0} cy={-330} r={95} fill="url(#silGrad)" stroke={KC.ink} strokeWidth={8} />
+    <rect x={-34} y={-260} width={68} height={70} fill="#f2c29b" stroke="#10172a" strokeWidth={8} /><window.CineCara cx={0} cy={-330} r={92} />
     <path d="M -230 360 L -230 -80 Q -230 -200 -110 -210 L 110 -210 Q 230 -200 230 -80 L 230 360 Z" fill="url(#silGrad)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
   </g>;
 }
@@ -357,7 +357,7 @@ function CiclosporinaShot() {
       <Etq T={T} at={K.S + 2.0} until={K.R - 0.3} x={670} y={520} texto="ciclosporina" tam={36} color={KC.ink} />
       <Etq T={T} at={K.S + 2.6} until={K.R - 0.3} x={590} y={985} texto="anillo de 11 piezas" tam={28} color={KC.ink} />
       <Chip T={T} at={K.R + 2.6} until={K.P - 0.3} texto="rechazo" x={870} y={400} tam={46} borde={KC.red} />
-      <Etq T={T} at={K.R + 0.6} until={K.P - 0.3} x={40} y={400} texto="linfocitos T" tam={30} color={KC.ink} />
+      <Etq T={T} at={K.R + 0.6} until={K.P - 0.3} x={40} y={560} texto="linfocitos T" tam={30} color={KC.ink} />
       <Etq T={T} at={K.R + 1.2} until={K.P - 0.3} x={792} y={945} texto="riñón nuevo" tam={26} color={KC.ink} />
       <Chip T={T} at={K.Ca + 0.2} until={K.Ra - 0.3} texto="AL MICROSCOPIO · linfocito T" x={400} y={310} tam={32} borde={KC.lilac} />
       <Etq T={T} at={K.Ca + 0.9} until={K.Ca + 1.6} x={40} y={470} texto="ciclosporina" tam={30} color={KC.gold2} />
