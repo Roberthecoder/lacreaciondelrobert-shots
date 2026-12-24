@@ -76,3 +76,14 @@ Videos (copias internas en el repo PRIVADO `lacreaciondelrobert-archivo`, `refer
 - Sin subtítulos ni logo durante el video (el logo pequeño sí va por decisión de Robert); cierre con el nombre del canal en chico.
 - Pendiente por shot (no se puede desde la capa general): el «?» gigante amarillo de las escenas «Pregunta» está dibujado dentro
   de cada `.jsx`; la referencia usa a lo más un «?» chico sobre el personaje. Y la riqueza del dibujo (sombreado, pelo trazo a trazo).
+
+## Arreglo del 23 dic 2026 (queja de Robert: zoom exagerado, cierre cortado, manos feas, detalle perdido)
+- **Zona segura:** los teléfonos recortan ~97 px por lado. Nada importante fuera de x 96–984 (cierre incluido). Zoom de cámara ≤ 5 %.
+- **Ajuste por escena:** `node motor/kit/ajustar.mjs shots/<k>` mide el dibujo y escribe `CINE_AJUSTE` en los dos `.dc.html`. Correrlo siempre.
+- **Volumen:** el filtro `cine-vol` usa `feComposite arithmetic k1=1`, nunca `feBlend multiply` (aclaraba lo semitransparente y dejaba grises los fondos).
+- **Manos y personas:** solo con las piezas compartidas de `cine.jsx`: `CineMano` (abierta, puno, senala), `CineBrazo`, `CineCara`, `CinePersona`.
+  Prohibido armar manos con óvalos sueltos o personas sin brazos o sin cara. Excepción: personas reales, que van en silueta (no se inventan caras).
+- **Contornos:** `KC.ink` cambia de color sobre fondo oscuro; lo que deba quedar oscuro lleva `"#10172a"` o `data-cine-mano="1"`.
+- **Fondos propios** (componentes tipo `Cielo`): `inset:-260`, no `inset:0`, porque con zoom menor a 1 se ve el borde.
+- **Etiquetas de dos renglones:** revisar que no choquen con la escala ni con otra nota.
+- `motor/kit/cine.jsx` es el maestro: si cambia, se copia a cada `shots/<k>/cine.jsx`.

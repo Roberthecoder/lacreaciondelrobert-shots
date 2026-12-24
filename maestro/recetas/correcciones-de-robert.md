@@ -91,3 +91,9 @@ Sacadas textualmente de sus mensajes (26 oct–1 nov 2026). Cada una es una regl
 
 ## Pitch MIT Solve
 Ver `pitch-convocatoria.md` §3 y §6.
+
+## Estilo cine en shots (23 dic 2026)
+- "Un zoom amplificado que se sale de pantalla": logo y nombre del canal completos en el cierre, con margen para teléfono.
+- "Lo amplificaste tanto que perdimos detalles": el dibujo completo se ve; zoom suave.
+- "Manos y detalles finos se ven muy mal": usar las manos, brazos y caras compartidos. Reglas en `estilo-cine.md`.
+- Un cambio de estilo a todos los shots se prueba en pocos y Robert los ve antes de aplicarlo al resto.

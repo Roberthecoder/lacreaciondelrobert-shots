@@ -264,3 +264,10 @@ Tareas que necesitan el navegador o el escritorio de la PC y quedaron esperando 
 - 28 oct: festividades en los próximos 60 días SIN Shot Festivo (siguiente libre: fes-07): Día Mundial de la Ciencia para la Paz
   (10 nov), Revolución Mexicana (20 nov), Virgen de Guadalupe (12 dic), Posadas (16 dic), Navidad (24 dic). Año Nuevo (31 dic)
   entra en 64 días. El trabajador no los hace sin que Robert los pida (pedido "Festivo" en la Sala).
+
+## Arreglo del estilo cine (23–24 dic 2026)
+- 394 shots con fecha del 24 dic en adelante, corregidos en código (rama de trabajo respaldada en `claude/great-hopper-o7cj63`). Lo publicado no se toca.
+- Se vuelven a renderizar desde `voces/v4` con la voz guardada y reemplazan su MP4 en el Release `borradores-voces-v4`, que lee el publicador.
+  Corridas: 51485588270 (250, en orden desde Nochebuena) y 51485827077 (144 restantes). Si alguna falla, reenviar solo esas claves en
+  `shots/_render/lista.txt`; si falló en «Guardar caché de voz», no repetirla sin revisar créditos.
+- Al terminar: volver a poner el repositorio en privado (lo hace Robert).
