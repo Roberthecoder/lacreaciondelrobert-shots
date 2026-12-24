@@ -1,6 +1,7 @@
 # Arreglo del estilo cine, en orden de publicación (dic 2026)
 fes-11-nochebuena
 fun-24-roya-cafe
+qui-09-agua-oxigenada
 fun-26-shiitake
 fes-12-fuegos-artificiales
 amb-10-microfibras
@@ -35,6 +36,7 @@ cie-16-luna-se-aleja
 fun-47-micelio-ladrillo
 amb-17-corales
 fun-48-falo-apestoso
+cie-18-gps-relatividad
 fun-51-queroseno
 fun-53-yartsa
 fun-54-micorrizas
@@ -83,6 +85,7 @@ amb-31-contaminacion-luminica
 cie-31-ciclo-nasal
 fun-87-pudricion-seca
 fun-88-moho-refri
+cie-32-dolor-tarde
 qui-32-cerillo
 ia-32-abogado-avianca
 fun-89-neumonia-verano
@@ -246,6 +249,3 @@ bio-57-huella-adn
 amb-57-cenotes
 cie-57-agua-azul
 qui-57-leche-blanca
-ia-57-face-id
-bio-58-flavr-savr
-amb-58-mancha-pacifico

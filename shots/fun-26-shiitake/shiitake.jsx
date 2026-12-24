@@ -88,6 +88,7 @@ function Cuerpo({ x, y, s = 1, p = 0, rasca = 0, T = 0 }) {
     <path d="M -34 -470 L -34 -415 Q 0 -400 34 -415 L 34 -470 Z" fill={SH.piel} stroke={KC.ink} strokeWidth={8} />
     <CineCara cx={0} cy={-525} r={78} gesto="triste" piel={SH.piel} seed={2} />
     <path d="M -120 -420 Q 0 -450 120 -420 L 140 -120 Q 0 -100 -140 -120 Z" fill={SH.piel} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+    {[-1, 1].map((g) => <g key={g}><window.CineMano x={g * 188} y={-86} s={0.62} rot={180 - g * 14} flip={g > 0} pose="abierta" piel={SH.piel} brazo={0} trazo={12} /><ellipse cx={g * 66} cy={302} rx={52} ry={22} fill={SH.piel} stroke={KC.ink} strokeWidth={8} /></g>)}
     <path d="M -120 -410 L -215 -80 L -165 -66 L -110 -300 Z M 120 -410 L 215 -80 L 165 -66 L 110 -300 Z" fill={SH.piel} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <path d="M -140 -120 L 140 -120 L 120 -40 L -120 -40 Z" fill="#3b5bdb" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <path d="M -120 -40 L -100 300 L -20 300 L -4 -20 Z M 120 -40 L 100 300 L 20 300 L 4 -20 Z" fill={SH.piel} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
