@@ -377,12 +377,12 @@ function MicoproteinaShot() {
       <Chip T={T} at={K.H + 1.8} until={K.S - 0.3} texto="no es un champiñón: es un hongo de filamentos" x={540} y={345} tam={28} borde={KC.ink} />
       <Letrero T={T} at={K.S + 0.4} until={K.Ta - 0.3} x={60} y={540} ancho={620} align="left" texto="más de" tam={36} color={KC.ink} />
       {T < K.Ta - 0.2 && <Contador T={T} at={K.S + 0.5} hasta={3000} dur={2.2} sufijo=" microbios" x={350} y={600} tam={56} color={KC.ink} />}
-      <Etq T={T} at={K.S + 0.6} until={K.Ta - 0.3} x={320} y={1110} texto="un campo · Buckinghamshire, Reino Unido" tam={28} color={KC.ink} />
+      <Etq T={T} at={K.S + 0.6} until={K.Ta - 0.3} x={100} y={1238} texto="un campo · Buckinghamshire, Reino Unido" tam={28} color={KC.ink} />
       <Etq T={T} at={K.S + 2.9} until={K.Ta - 0.3} x={40} y={1300} texto="Fusarium venenatum" it tam={34} color={KC.yellow} />
       <Chip T={T} at={K.Ta + 0.3} until={K.D - 0.3} texto="tanque de fermentación" x={540} y={330} tam={38} borde={KC.ink} />
       <Etq T={T} at={K.Ta + 1.3} until={K.D - 0.3} x={30} y={650} texto="glucosa" tam={34} color={KC.ink} />
       <Etq T={T} at={K.Ta + 1.9} until={K.D - 0.3} x={30} y={950} texto="amonio" tam={34} color={KC.ink} />
-      <Cronometro T={T} at={K.D} until={K.Ca - 0.3} factor={14400 / 2.25} etiqueta="≈3.5–4.1 h · DATO DE 2004" x={400} y={370} />
+      <Cronometro T={T} at={K.D} until={K.Ca - 0.3} factor={14400 / 2.25} etiqueta="≈3.5–4.1 h · DATO DE 2004" x={480} y={370} />
       <Etq T={T} at={K.D + 0.2} until={K.Ca - 0.3} x={40} y={1110} texto="dentro del tanque" tam={30} color={KC.ink} />
       <Etq T={T} at={K.Ca + 0.6} until={K.P - 0.3} x={100} y={600} texto="~72 °C" tam={40} color={KC.ink} />
       <Chip T={T} at={K.Ca + 2.4} until={K.P - 0.3} texto="menos ARN → seguro en las pruebas" x={600} y={1310} tam={34} borde={KC.leaf} />
@@ -392,10 +392,10 @@ function MicoproteinaShot() {
       <Etq T={T} at={K.Hi + 1.6} until={K.F - 0.3} x={40} y={mpY(M_HIFAS, 1100)} texto="hifa de Fusarium venenatum" it tam={30} />
       <Etq T={T} at={K.F + 0.8} until={K.E - 0.3} x={40} y={630} texto="haz de hifas" tam={32} color={KC.yellow} />
       <Etq T={T} at={K.F + 1.9} until={K.E - 0.3} x={40} y={1052} texto="fibras de músculo (esquema)" tam={30} color={MI.musc} />
-      <Etq T={T} at={K.F + 2.8} until={K.E - 0.3} x={1040} y={1052} lado="izq" texto="clara de huevo" tam={30} color="#ffffff" />
+      <Etq T={T} at={K.F + 2.8} until={K.E - 0.3} x={1040} y={1225} lado="izq" texto="clara de huevo" tam={30} color="#ffffff" />
       <TarjetaEstudio T={T} at={K.E + 0.2} until={K.E + 2.9} anio="2020" quien="Universidad de Exeter, Reino Unido · 20 hombres jóvenes" revista="Am J Clin Nutr, 2020" y={420} />
       <Letrero T={T} at={K.E + 3.4} until={K.M - 0.3} x={540} y={1400} ancho={960} texto="20 pesistas · cada uno: micoproteína o leche" tam={30} color={KC.ink} />
-      <Chip T={T} at={K.E + 4.6} until={K.Q - 0.3} texto="una sola toma · igual leucina, más proteína en la de hongo" x={540} y={1460} tam={26} borde={KC.ink} />
+      <Chip T={T} at={K.E + 4.6} until={K.Q - 0.3} texto="una sola toma · igual leucina, más proteína en la de hongo" x={540} y={1530} tam={26} borde={KC.ink} />
       <Letrero T={T} at={K.M + 0.2} until={K.Q - 0.3} x={60} y={530} ancho={700} align="left" texto="Aumento en la fabricación de proteína del músculo" tam={36} color={KC.ink} />
       <Letrero T={T} at={K.M + 1.0} until={K.Q - 0.3} x={360} y={1240} ancho={260} texto="micoproteína" tam={28} color={KC.ink} />
       <Letrero T={T} at={K.M + 1.0} until={K.Q - 0.3} x={720} y={1240} ancho={200} texto="leche" tam={28} color={KC.ink} />

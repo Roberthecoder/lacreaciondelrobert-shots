@@ -433,8 +433,8 @@ function TempehShot() {
       <Chip T={T} at={K.Es + 1.9} until={K.Es + 2.8} texto="se enfría (~25 °C)" x={tpX(M_ESP, 360)} y={tpY(M_ESP, 520)} tam={34} borde={KC.ink} />
       <Etq T={T} at={K.Es + 3.1} until={K.H - 0.2} x={tpX(M_ESP, 120)} y={tpY(M_ESP, 500)} texto="moho:" tam={36} color={KC.ink} />
       <Etq T={T} at={K.Es + 3.1} until={K.H - 0.2} x={tpX(M_ESP, 300)} y={tpY(M_ESP, 500)} texto="Rhizopus" it tam={40} color={KC.ink} />
-      <Reloj T={T} at={K.H + 0.3} until={K.A - 0.2} horas={48} dur={4.2} x={250} y={330} />
-      <Chip T={T} at={K.H + 0.8} until={K.A - 0.2} texto="25–30 °C" x={540} y={350} tam={38} borde={KC.orange} />
+      <Reloj T={T} at={K.H + 0.3} until={K.A - 0.2} horas={48} dur={4.2} x={330} y={330} />
+      <Chip T={T} at={K.H + 0.8} until={K.A - 0.2} texto="25–30 °C" x={620} y={350} tam={38} borde={KC.orange} />
       <Etq T={T} at={K.H + 0.9} until={K.H + 3.0} x={tpX(M_HIL, SPO[0][0] + 30)} y={tpY(M_HIL, SPO[0][1] - 80)} texto="espora" tam={30} color={KC.texto} />
       <Etq T={T} at={K.H + 3.0} until={K.A - 0.2} x={tpX(M_HIL, 900)} y={tpY(M_HIL, 760)} texto="hifas = micelio" lado="izq" tam={34} color={FK.hifa} />
       <Etq T={T} at={K.H + 1.0} until={K.A - 0.2} x={1040} y={tpY(M_HIL, 1110)} texto="superficie del grano" lado="izq" tam={26} color="#1a1206" />

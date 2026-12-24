@@ -219,7 +219,7 @@ function Gila11() {
               {j % 2 === 0 && T > t0 - 0.4 && T < t0 + 1.4 && <Tijera x={klerp(40, 220, kprog(T, t0 - 0.4, t0 + 0.3))} y={500 + j * 150} s={0.68} rot={0} abre={Math.abs(Math.sin((T - t0) * 9))} />}
             </g>; })}
         </Capa>
-        <Cronometro T={T} at={K.Ti + 0.4} until={K.P - 0.2} factor={120 / 3.2} y={1520} etiqueta="VIDA MEDIA DEL GLP-1 ≈ 2 MIN" />
+        <Cronometro T={T} at={K.Ti + 0.4} until={K.P - 0.2} factor={120 / 3.2} y={1520} etiqueta="GLP-1: VIDA MEDIA ≈ 2 MIN" />
         <Etiqueta T={T} at={K.Ti + 0.8} until={K.P - 0.2} x={120} y={400} texto="DPP-4 (la enzima)" color={DPP} tam={34} />
       </Escena>
 
@@ -304,7 +304,7 @@ function Gila11() {
           <g transform="translate(290 900) scale(1.4)"><path d="M -70 -40 L 70 -40 L 54 70 L -54 70 Z" fill="#c9d1dc" stroke={KC.ink} strokeWidth={7} /><path d="M -70 -40 Q 0 -110 70 -40" fill="none" stroke={KC.ink} strokeWidth={6} /></g>
           <g opacity={kprog(T, K.F + 0.6, K.F + 0.9)} transform={`translate(290 910) scale(0.75) scale(${klerp(1.6, 1, kprog(T, K.F + 0.6, K.F + 0.9, kEase.rebote))})`}>
             <path d="M -170 -170 L 170 170 M 170 -170 L -170 170" stroke={KC.red} strokeWidth={34} strokeLinecap="round" /></g>
-          <Matraz T={T} x={790} y={1000} s={1.3} />
+          <Matraz T={T} x={745} y={1000} s={1.2} />
           {Array.from({ length: 39 }, (_, i) => { const on = kprog(T, K.F + 1.0 + i * 0.05, K.F + 1.2 + i * 0.05);
             const ang = i * 0.5, rr = (40 + i * 2.2) * 1.3;
             return on > 0 && <Perla key={i} x={790 + Math.cos(ang + T * 0.6) * rr * 0.9} y={1105 + Math.sin(ang + T * 0.6) * rr * 0.35 - i * 2} r={14} color={EXE} o={on} />; })}

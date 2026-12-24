@@ -145,7 +145,7 @@ function Frasco({ x, y, s = 1, texto = 'fungicida' }) {
 function Matraz({ T, x, y, s = 1, lleno = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -36 -240 L -36 -140 L -120 0 Q -126 22 -100 24 L 100 24 Q 126 22 120 0 L 36 -140 L 36 -240 Z" fill="rgba(220,245,255,.6)" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    <path d={`M ${-120 + 60 * (1 - lleno)} ${-90 * lleno + 0} L ${120 - 60 * (1 - lleno)} ${-90 * lleno} L 120 0 Q 126 22 100 24 L -100 24 Q -126 22 -120 0 Z`} fill={KC.yellow} opacity=".9" />
+    <path d={`M ${-(113 - 54 * lleno)} ${-90 * lleno} Q 0 ${-90 * lleno + 8} ${113 - 54 * lleno} ${-90 * lleno} L 113 0 Q 118 18 98 19 L -98 19 Q -118 18 -113 0 Z`} fill={KC.yellow} opacity=".9" />
     {Array.from({ length: 4 }, (_, i) => { const u = ((T * 0.8 + i / 4) % 1); return <circle key={i} cx={-50 + i * 34} cy={-10 - u * 80 * lleno} r={7} fill="#fff8b0" opacity={1 - u} />; })}
     <rect x={-48} y={-262} width={96} height={26} rx={8} fill="#cfd6dd" stroke={KC.ink} strokeWidth={6} />
   </g>;
@@ -375,7 +375,7 @@ function MacetaShot() {
       </Escena>
 
       {/* textos */}
-      <MitoTachado T={T} at={K.G + 0.5} tacharEn={K.G + 2.2} until={K.G + 3.3} texto="está matando a tu planta" x={420} y={240} tam={38} />
+      <MitoTachado T={T} at={K.G + 0.5} tacharEn={K.G + 2.2} until={K.G + 3.3} texto="está matando a tu planta" x={560} y={240} tam={38} />
       <Chip T={T} at={K.G + 3.4} until={K.N - 0.3} texto="se come lo que ya está muerto" x={420} y={240} tam={32} borde={KC.leaf} />
       <Etq T={T} at={K.N + 0.6} until={K.L - 0.3} x={60} y={300} texto="Leucocoprinus birnbaumii" it tam={34} color={KC.ink} />
       <Etq T={T} at={K.N + 1.0} until={K.L - 0.3} x={60} y={356} texto="hongo amarillo de las macetas" tam={27} color={KC.ink} />

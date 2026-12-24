@@ -120,14 +120,7 @@ function Tablaroca({ T, x, y, crece = 0 }) {
 function Cara({ T, x, y, estornudo = 0 }) {
   const sac = Math.sin(kclamp(estornudo, 0, 1) * Math.PI) * 14;
   return <g transform={`translate(${x + sac} ${y})`}>
-    <defs><radialGradient id="mb-cara" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#fff" stopOpacity=".3" /><stop offset=".55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#5a2a10" stopOpacity=".35" /></radialGradient></defs>
-    <circle r={210} fill="#f2c29b" stroke={KC.ink} strokeWidth={8} />
-    <circle r={206} fill="url(#mb-cara)" />
-    <path d="M 190 -40 Q 290 20 200 60 Z" fill="#f2c29b" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    <circle cx={205} cy={45} r={7} fill={KC.ink} />
-    <path d={estornudo > 0.3 && estornudo < 0.9 ? 'M 60 -70 L 120 -60' : 'M 60 -80 Q 95 -100 125 -78'} stroke={KC.ink} strokeWidth={8} fill="none" strokeLinecap="round" />
-    <path d="M 110 110 Q 150 125 180 105" stroke={KC.ink} strokeWidth={8} fill="none" strokeLinecap="round" />
-    <path d="M -200 -60 Q -200 -230 0 -215 Q 160 -210 190 -120 Q 90 -170 -40 -150 Q -150 -140 -200 -60 Z" fill="#3a2a1e" stroke={KC.ink} strokeWidth={6} />
+    <window.CaraPerfil ojo={estornudo > 0.3 && estornudo < 0.9 ? 0 : 1} boca={Math.sin(kclamp(estornudo, 0, 1) * Math.PI)} gesto={estornudo > 0 ? 1 : 0} camisa={KC.cyan} />
   </g>;
 }
 
@@ -337,9 +330,9 @@ function MohoBanoShot() {
       <Chip T={T} at={K.E + 2.0} until={K.Cl - 0.3} texto="sin agua, no crecen" x={rgX(360)} y={rgY(560)} tam={38} borde={KC.red} />
       <NumeroGigante T={T} at={K.Cl + 0.3} until={K.Cl + 2.8} valor={113} dur={1.2} etiqueta="muestras de baños · estudio de 2010" x={540} y={350} tam={200} color={KC.gold2} />
       <Chip T={T} at={K.Cl + 0.6} until={K.Cl + 2.8} texto="Países Bajos · Alemania · Austria" x={540} y={1500} tam={28} borde={KC.gold} />
-      <Etq T={T} at={K.Cl + 3.0} until={K.R - 0.3} x={60} y={1420} texto="Cladosporium" it tam={44} color={MB.oliva2} />
+      <Etq T={T} at={K.Cl + 3.0} until={K.R - 0.3} x={60} y={1415} texto="Cladosporium" it tam={44} />
       <Etq T={T} at={K.Cl + 3.3} until={K.R - 0.3} x={60} y={1480} texto="moho negro" tam={30} />
-      <Chip T={T} at={K.Cl + 3.6} until={K.R - 0.3} texto="el más frecuente en cultivo directo" x={600} y={1545} tam={28} borde={KC.gold} />
+      <Chip T={T} at={K.Cl + 3.6} until={K.R - 0.3} texto="el más frecuente en cultivo directo" x={600} y={1620} tam={28} borde={KC.gold} />
       <Etq T={T} at={K.Cl + 2.9} until={K.R - 0.3} x={1040} y={470} lado="izq" texto="conidios en cadena" tam={26} color={KC.gold2} />
       <Etq T={T} at={K.R + 1.8} until={K.P - 0.3} x={rgX(110)} y={rgY(1110)} texto="Serratia marcescens" it tam={36} color={KC.ink} />
       <Etq T={T} at={K.R + 2.2} until={K.P - 0.3} x={rgX(110)} y={rgY(1160)} texto="bacteria, no hongo" tam={28} color={KC.ink} />

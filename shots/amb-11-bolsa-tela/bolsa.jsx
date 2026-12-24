@@ -139,7 +139,7 @@ function Tablero({ T, x = 90, y = 760, encendidos = [], tono = KC.ink }) {
     {BT_IND.map((n, i) => { const c = i % 5, f = Math.floor(i / 5), on = encendidos[i] || 0;
       return <g key={n} transform={`translate(${c * 182} ${f * 128})`}>
         <rect width={168} height={110} rx={18} fill={mixHex('#26303f', i === 1 ? '#ff3b2f' : '#2fe0a8', on)} stroke={KC.ink} strokeWidth={6} />
-        <text x={84} y={66} textAnchor="middle" style={{ font:`900 ${n.length > 10 ? 22 : 26}px ${KF.texto}` }} fill={on > 0.5 ? '#0b1020' : KC.ink}>{n}</text>
+{n.split(' ').map((w, k, L) => <text key={k} x={84} y={(L.length > 1 ? 48 : 67) + k * 36} textAnchor="middle" style={{ font:`400 34px ${KF.titulo}` }} fill={on > 0.5 ? '#0b1020' : KC.ink}>{w}</text>)}
       </g>; })}
   </g>;
 }
@@ -185,7 +185,7 @@ function BolsaShot() {
           {['fábrica', 'súper', 'casa', 'basura'].map((t, i) => <text key={t} x={pasos[i]} y={1392} textAnchor="middle" style={{ font:`900 34px ${KF.texto}` }} fill={KC.ink} opacity={vida >= i / 3 - 0.01 ? 1 : 0.3}>{t}</text>)}
         </>)}
       </Escena>
-      <TarjetaChica T={T} at={K.E + 0.2} until={K.F - 0.2} anio="2018" linea1="Agencia de Protección Ambiental de Dinamarca" linea2="cálculo: Universidad Técnica de Dinamarca (DTU)" x={50} y={220} w={620} />
+      <TarjetaChica T={T} at={K.E + 0.2} until={K.F - 0.2} anio="2018" linea1="Agencia de Protección Ambiental de Dinamarca" linea2="cálculo: Universidad Técnica de Dinamarca (DTU)" x={200} y={220} w={620} />
       {/* 3 · fabricarla es lo que más pesa */}
       <Escena T={T} a={K.F} b={K.P}>
         <FondoLunares color={KC.mint} />
@@ -236,7 +236,7 @@ function BolsaShot() {
           return ex ? null : <rect key={i} x={c * 62} y={f * 46} width={52} height={38} rx={7} fill={on ? BT.tela : 'rgba(255,255,255,.15)'} stroke={KC.ink} strokeWidth={on ? 4 : 2} />; })}</g>)}
         {svg(<><BolsaTela x={300} y={1400} s={0.82} rot={-4 + Math.sin(T * 2) * 3} /><BolsaPlastico x={790} y={1400} s={0.92} rot={5} arruga={T} /></>)}
       </Escena>
-      <TarjetaChica T={T} at={K.R + 0.2} until={K.M - 0.2} anio="2011" linea1="Agencia Ambiental de Inglaterra" linea2="(datos de 2006)" x={50} y={230} w={560} />
+      <TarjetaChica T={T} at={K.R + 0.2} until={K.M - 0.2} anio="2011" linea1="Agencia Ambiental de Inglaterra" linea2="(datos de 2006)" x={196} y={215} w={500} />
       {/* 8 · la basura tirada: bajada a la Fosa de las Marianas */}
       <Escena T={T} a={K.M} b={K.Co} fondo={`linear-gradient(${mixHex(BT.mar1, BT.mar2, baja)}, ${BT.mar2})`}>
         {svg(<>
@@ -276,8 +276,8 @@ function BolsaShot() {
       <Chip T={T} at={K.F + 2.0} until={K.P - 0.2} texto="agua y contaminación al cultivar" y={1530} x={540} tam={32} borde={KC.leaf} />
       <NumeroGigante T={T} at={K.Cl + 1.4} until={K.O - 0.2} valor={52} desde={7100} dur={1.4} etiqueta="solo clima:" x={720} y={720} tam={190} color={KC.mint} />
       <Chip T={T} at={K.Cl + 2.4} until={K.O - 0.2} texto="algodón convencional · solo clima: 52 usos" y={1450} x={540} tam={30} borde={KC.ink} />
-      <Chip T={T} at={K.O + 2.4} until={K.R - 0.2} texto="sin el ozono: de 50 a 1,400 usos" y={1450} x={540} tam={32} borde={KC.red} />
-      <NumeroGigante T={T} at={K.R + 1.2} until={K.M - 0.2} valor={131} dur={3.4} etiqueta="solo clima:" x={830} y={420} tam={170} color={KC.yellow} />
+      <Chip T={T} at={K.O + 2.4} until={K.R - 0.2} texto="sin el ozono: de 50 a 1,400 usos" y={1590} x={540} tam={32} borde={KC.red} />
+      <NumeroGigante T={T} at={K.R + 1.2} until={K.M - 0.2} valor={131} dur={3.4} etiqueta="solo clima:" x={860} y={400} tam={170} color={KC.yellow} />
       <Chip T={T} at={K.R + 2.0} until={K.M - 0.2} texto="vs. bolsa de plástico usada una vez" y={1450} x={540} tam={32} borde={KC.ink} />
       <Chip T={T} at={K.M + 0.3} until={K.M + 3.0} texto="basura tirada: no se midió" y={380} x={640} tam={36} borde={KC.red} />
       <Chip T={T} at={K.M + 6.4} until={K.Co - 0.2} texto="Fosa de las Marianas · 10,898 m" y={1450} x={540} tam={34} borde={KC.cyan} />

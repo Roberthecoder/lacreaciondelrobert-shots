@@ -448,16 +448,16 @@ function Acitron() {
       <Medidor T={T} at={K.Al + 0.6} until={K.Os - 0.2} y={300} ancho={900} etiqueta="almíbar" valor={(t) => kprog(t, K.Al + 0.8, K.Al + 4.6)} texto={(v) => (v < 0.34 ? 'ralo' : v < 0.67 ? 'más espeso' : 'muy espeso')} color={KC.gold} />
       {/* calendario: hasta una semana */}
       {kvisible(T, K.Al + 1.0, K.Os - 0.2) && <div style={{ position:'absolute', left:90, top:1375, zIndex:42, display:'flex', gap:10, opacity:kentrada(T, K.Al + 1.0, K.Os - 0.2, 'sube').o }}>
-        {Array.from({ length: 7 }, (_, i) => { const on = T > K.Al + 1.2 + i * 0.5; return <div key={i} style={{ width:116, height:86, borderRadius:12, border:`4px solid ${KC.ink}`, background: on ? KC.paper : 'rgba(255,255,255,.35)', textAlign:'center', font:`700 22px ${KF.mono}`, color:KC.ink, paddingTop:6, boxSizing:'border-box' }}>
-          DÍA<div style={{ font:`400 40px/1 ${KF.titulo}` }}>{i + 1}</div></div>; })}
+        {Array.from({ length: 7 }, (_, i) => { const on = T > K.Al + 1.2 + i * 0.5; return <div key={i} style={{ width:116, height:100, borderRadius:12, border:`4px solid ${KC.ink}`, background: on ? KC.paper : 'rgba(255,255,255,.35)', textAlign:'center', font:`700 26px/1 ${KF.mono}`, color:KC.ink, paddingTop:10, boxSizing:'border-box' }}>
+          DÍA<div style={{ font:`400 44px/1.05 ${KF.titulo}` }}>{i + 1}</div></div>; })}
       </div>}
       {T > K.Os - 0.3 && T < K.P + 0.2 && <Escala T={T} z={1} pxPorMm={3000} x={60} y={1430} />}
       <Chip T={T} at={K.Os + 0.4} until={K.P - 0.2} texto="ósmosis" x={560} y={470} tam={46} borde={KC.cyan} />
       <Etq T={T} at={K.Os + 1.0} until={K.P - 0.2} x={690} y={560} texto="sale agua" tam={32} color="#7fd0ff" />
       <Etq T={T} at={K.Os + 1.6} until={K.P - 0.2} x={620} y={1170} texto="entra azúcar" tam={32} color={KC.gold2} />
       <Medidor T={T} at={K.Os + 1.0} until={K.P - 0.2} y={1390} ancho={900} etiqueta="azúcar en la pulpa" valor={(t) => 0.725 * kprog(t, K.Os + 1.2, K.Os + 5.4, kEase.suave)} texto={(v) => (v >= 0.7 ? '70–75 %' : Math.round(v * 100) + ' %')} color={KC.gold} />
-      <Chip T={T} at={K.Mu + 2.0} until={K.E - 0.2} texto="se usa la planta entera" x={540} y={300} tam={42} borde={KC.red} />
-      <TarjetaEstudio T={T} at={K.E + 0.2} until={K.E + 3.0} anio="2008" quien="Tesis doctoral · UNAM" revista="Zapotitlán Salinas, Tehuacán (Puebla)" x={470} y={390} />
+      <Chip T={T} at={K.Mu + 2.0} until={K.E - 0.2} texto="se usa la planta entera" x={540} y={350} tam={42} borde={KC.red} />
+      <TarjetaEstudio T={T} at={K.E + 0.2} until={K.E + 3.0} anio="2008" quien="Tesis doctoral · UNAM" revista="Zapotitlán Salinas, Tehuacán (Puebla)" x={470} y={425} />
       <Chip T={T} at={K.E + 5.2} until={K.Le - 0.2} texto="≈ 25 años · estimación" x={540} y={420} tam={40} borde={KC.ink} />
       <Chip T={T} at={K.Le + 2.4} until={K.Da - 0.2} texto="especie en riesgo · 2019" x={540} y={1460} tam={42} borde={KC.red} />
       <Chip T={T} at={K.Da + 2.4} until={K.Ci - 0.2} texto="1.5 kg de azúcar por kg" x={540} y={1340} tam={42} borde={KC.gold} />

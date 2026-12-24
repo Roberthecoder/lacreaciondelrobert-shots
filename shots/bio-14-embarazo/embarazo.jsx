@@ -52,16 +52,17 @@ function Prueba({ T = 0, x, y, s = 1, rot = 0, t = 0, c = 0, brilla = 0, letras 
 /* mano que sostiene la prueba (detrás y por delante: dedos y pulgar) */
 function ManoAtras({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M 60 120 Q 260 140 300 330 Q 330 520 160 640 L -40 760 L -240 760 Q -200 560 -170 420 Q -140 260 60 120 Z" fill={PIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-    <path d="M 60 120 Q 260 140 300 330 Q 330 520 160 640 L -40 760 L -240 760 Q -200 560 -170 420 Q -140 260 60 120 Z" fill="url(#em-luz)" />
+    <path d="M -190 860 L -150 600 Q -230 480 -180 330 Q -120 200 60 120 Q 230 110 262 290 Q 280 470 130 590 L 90 860 Z" fill={PIEL} stroke="#0b1020" strokeWidth={10} strokeLinejoin="round" />
+    <path d="M -216 760 L 116 760 L 126 900 L -232 900 Z" fill={KC.blue} stroke="#0b1020" strokeWidth={10} strokeLinejoin="round" /><path d="M -214 790 L 116 790" stroke="rgba(0,0,0,.25)" strokeWidth={8} />
+    <path d="M -110 610 Q -30 640 60 600" stroke={PIEL2} strokeWidth={7} fill="none" strokeLinecap="round" />
   </g>;
 }
 function ManoDelante({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {[60, 150, 240].map((dy, i) => <g key={i}><rect x={96} y={dy} width={110 - i * 6} height={74} rx={37} fill={PIEL} stroke={KC.ink} strokeWidth={9} />
-      <rect x={100} y={dy + 4} width={102 - i * 6} height={66} rx={33} fill="url(#em-luz)" /></g>)}
-    <path d="M -230 330 Q -150 250 -96 240 Q -60 236 -70 276 Q -90 320 -170 400 Z" fill={PIEL} stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
-    <path d="M -96 250 Q -78 252 -80 270" stroke={PIEL2} strokeWidth={6} fill="none" />
+    {[40, 118, 196, 270].map((dy, i) => { const d = `M ${218 - i * 4} ${dy + 34} Q 150 ${dy + 6} ${104 + i * 8} ${dy + 40}`; return <g key={i} fill="none" strokeLinecap="round"><path d={d} stroke="#0b1020" strokeWidth={82 - i * 5} /><path d={d} stroke={PIEL} strokeWidth={64 - i * 5} />
+      <ellipse cx={104 + i * 8} cy={dy + 38} rx={17} ry={14} fill="rgba(255,236,226,.85)" /></g>; })}
+    <path d="M -165 430 Q -168 330 -112 250" stroke="#0b1020" strokeWidth={90} fill="none" strokeLinecap="round" /><path d="M -168 450 Q -168 330 -112 250" stroke={PIEL} strokeWidth={72} fill="none" strokeLinecap="round" />
+    <ellipse cx={-106} cy={244} rx={16} ry={22} fill="rgba(255,236,226,.85)" transform="rotate(35 -106 244)" />
   </g>;
 }
 function PruebaEnMano({ T, x, y, s = 1, t, c, brilla, rot = -8 }) {
