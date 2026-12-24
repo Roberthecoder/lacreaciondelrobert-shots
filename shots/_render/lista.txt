@@ -1,4 +1,4 @@
-# Arreglo del estilo cine, en orden de publicación (dic 2026)
+# Arreglo del estilo cine, en orden de publicación (24 dic a 2 ene), render en paralelo
 fes-11-nochebuena
 bio-09-cepario
 amb-09-chapala
