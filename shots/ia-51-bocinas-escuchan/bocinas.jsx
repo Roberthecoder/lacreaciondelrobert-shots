@@ -301,7 +301,7 @@ function Bocinas() {
         {svgL(<>
           <Bocina x={540} y={1400} s={3.0} T={T} mic={T > K.Co + 1.0} luz={0} />
           <g transform={`translate(540 ${klerp(1030, 1105, kprog(T, K.Co + 0.5, K.Co + 1.0, kEase.sale))}) scale(1.25) translate(-530 -930)`} opacity={kprog(T, K.Co + 0.05, K.Co + 0.3)}>
-            <path d="M 470 860 q 0 -40 30 -40 q 30 0 30 40 l 0 60 q 50 -10 60 30 l 0 90 q 0 50 -60 60 l -60 0 q -40 -10 -50 -60 l -10 -70 q 0 -30 30 -20 Z" fill="#f1b48f" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+            <window.CineMano x={500} y={1240} s={1.27} rot={-4} pose="senala" piel="#f1b48f" manga="#2f5bd8" brazo={130} />
           </g>
         </>)}
       </Escena>

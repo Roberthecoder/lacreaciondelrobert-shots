@@ -125,7 +125,7 @@ function Micela({ T = 0, x, y, r = 60, pelos = 1, seed = 1, o = 1, gris = 0 }) {
 }
 // Fondo microscópico con partículas.
 function FondoMicro({ T, seed = 3 }) {
-  return <><div style={{ position:'absolute', inset:0, background:`radial-gradient(circle at 50% 45%, #1b2a44 0%, ${KC.noche} 75%)` }}></div>
+  return <><div style={{ position:'absolute', inset:-260, background:`radial-gradient(circle at 50% 45%, #1b2a44 0%, ${KC.noche} 75%)` }}></div>
     <Ambiente T={T} n={36} seed={seed} color="rgba(180,220,255,.22)" /></>;
 }
 // Tanque de fermentación chico.

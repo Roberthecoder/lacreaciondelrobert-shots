@@ -157,7 +157,7 @@ function Nube({ x, y, p, n = 18, seed = 4 }) {
 
 // Fondo oscuro de microscopio.
 function FondoMicro({ T }) {
-  return <><div style={{ position:'absolute', inset:0, background:KC.noche }}></div><Ambiente T={T} n={18} /></>;
+  return <><div style={{ position:'absolute', inset:-260, background:KC.noche }}></div><Ambiente T={T} n={18} /></>;
 }
 
 function BotrytisShot() {
