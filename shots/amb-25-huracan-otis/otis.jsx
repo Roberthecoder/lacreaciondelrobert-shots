@@ -181,7 +181,7 @@ function OtisShot() {
       <Escena T={T} a={K.Mo} b={K.P}>
         <FondoLunares color={KC.lilac} />
         {svg(<g transform="translate(0 170)">
-          <rect x={0} y={1010} width={KW} height={520} fill="#3e2716" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1010} width={1680} height={1390} fill="#173f5c" stroke={KC.ink} strokeWidth={8} />
           {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M ${60 + i * 180} ${1040 + Math.sin(T * 2 + i) * 6} q 40 -18 80 0`} stroke="#ffd08a" strokeWidth={8} fill="none" strokeLinecap="round" />)}
           {Array.from({ length: 9 }, (_, i) => { const u = ((T - K.Mo) * 0.55 + i / 9) % 1, xx = 140 + i * 100; const op = kprog(T, K.Mo - 0.4, K.Mo) * Math.sin(Math.PI * u);
             return <path key={i} d={`M ${xx} ${1000 - u * 320} q 14 -20 0 -40 q -14 -20 0 -40`} stroke="#ffffff" strokeWidth={8} fill="none" strokeLinecap="round" opacity={op} />; })}

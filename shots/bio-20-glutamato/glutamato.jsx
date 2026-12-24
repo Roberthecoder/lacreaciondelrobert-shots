@@ -353,7 +353,7 @@ function Glutamato() {
       <Escena T={T} a={K.Cc} b={K.Nu} zoom={0.03}>
         <FondoLunares color={KC.cyan} />
         <SvgCapa>
-          <rect x={0} y={1060} width={KW} height={900} fill="#4a3424" />
+          <rect x={-300} y={1060} width={1680} height={1340} fill="#4a3424" />
           <path d="M 0 1060 Q 270 1030 540 1060 T 1080 1060" fill="#6b4220" stroke={KC.ink} strokeWidth={8} />
           {Array.from({ length: 16 }, (_, i) => <circle key={i} cx={(i * 137) % 1080} cy={1110 + (i * 53) % 120} r={10 + (i % 3) * 6} fill="#6b4220" />)}
           <Pajaro T={T} x={pajX} y={700} s={1.3} />

@@ -137,8 +137,8 @@ function CorteMuro({ x, y, lado = 300, o = 1 }) {
 // Dunas del desierto.
 function Dunas({ T }) {
   return <g>
-    <path d={`M 0 980 Q 270 ${820 + Math.sin(T) * 4} 540 960 Q 800 1080 1080 900 L 1080 1920 L 0 1920 Z`} fill="#8a6a3a" stroke={KC.ink} strokeWidth={8} />
-    <path d="M 0 1120 Q 360 1000 700 1120 Q 900 1190 1080 1100 L 1080 1920 L 0 1920 Z" fill="#6b4f28" stroke={KC.ink} strokeWidth={8} />
+    <path d={`M 0 980 Q 270 ${820 + Math.sin(T) * 4} 540 960 Q 800 1080 1080 900 L 1080 2400 L 0 2400 Z`} fill="#8a6a3a" stroke={KC.ink} strokeWidth={8} />
+    <path d="M 0 1120 Q 360 1000 700 1120 Q 900 1190 1080 1100 L 1080 2400 L 0 2400 Z" fill="#6b4f28" stroke={KC.ink} strokeWidth={8} />
     {Array.from({ length: 14 }, (_, i) => <path key={'o' + i} d={`M ${(i * 173) % 1000} ${1180 + (i % 7) * 95} q 40 -12 80 0 t 80 0`} stroke="#8a6a3a" strokeWidth={4} fill="none" opacity={0.5} />)}
     {Array.from({ length: 6 }, (_, i) => { const u = ((T * 0.5 + i / 6) % 1); return <path key={i} d={`M ${-100 + u * 1300} ${700 + i * 40} q 60 -14 120 0`} stroke="#fff" strokeWidth={5} fill="none" opacity={0.6} />; })}
   </g>;

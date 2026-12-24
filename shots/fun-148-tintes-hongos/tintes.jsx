@@ -237,7 +237,7 @@ function TintesShot() {
         <FondoLunares color={KC.mint} />
         {fsvg(<g transform="translate(540 1180) scale(1.2) translate(-540 -1000)">
           {[[1010, 0.8], [860, 1.05]].map(([cx, z], i) => <Conifera key={i} T={T} x={cx} y={1000} s={z} seed={i + 2} />)}
-          <path d="M 0 990 Q 270 960 540 985 Q 810 1010 1080 975 L 1080 1920 L 0 1920 Z" fill={TX.musgo} stroke={KC.ink} strokeWidth={8} />
+          <path d="M 0 990 Q 270 960 540 985 Q 810 1010 1080 975 L 1080 2400 L 0 2400 Z" fill={TX.musgo} stroke={KC.ink} strokeWidth={8} />
           {Array.from({ length: 26 }, (_, i) => { const g = krng(i + 9); const px = g() * 1080, py = 1010 + g() * 220; return <line key={i} x1={px} y1={py} x2={px + 30 - g() * 60} y2={py + 8 - g() * 16} stroke={TX.agujas} strokeWidth={5} strokeLinecap="round" />; })}
           {Array.from({ length: 14 }, (_, i) => { const g = krng(i + 40); return <circle key={i} cx={g() * 1080} cy={1000 + g() * 230} r={10 + g() * 14} fill={TX.musgo2} />; })}
           <SetaSangre T={T} x={330} y={1150} s={1.9} rot={-6} crece={kprog(T, K.H + 0.1, K.H + 1.3)} />

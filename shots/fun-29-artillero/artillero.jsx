@@ -178,7 +178,7 @@ function ArtilleroShot() {
       <Escena T={T} a={K.Es} b={K.Pr} zoom={0.06}>
         <FondoLunares color={KC.mint} />
         {fsvg(<>
-          <rect x={-40} y={1100} width={1160} height={500} fill="#7a5530" stroke={KC.ink} strokeWidth={9} />
+          <rect x={-300} y={1100} width={1680} height={1300} fill="#7a5530" stroke={KC.ink} strokeWidth={9} />
           <Estrellita x={540} y={880} s={6} abre={kprog(T, K.Es + 0.3, K.Es + 2.3, kEase.suave)} />
         </>)}
       </Escena>

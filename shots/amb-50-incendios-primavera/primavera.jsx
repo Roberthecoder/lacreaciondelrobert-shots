@@ -187,7 +187,7 @@ function PrimaveraShot() {
       <Escena T={T} a={K.E} b={K.At}>
         <FondoLunares color={KC.paper} punto="rgba(0,0,0,.06)" />
         {svg(<><g transform="translate(0 -50)">
-          <rect x={0} y={860} width={1080} height={400} fill="#6b4a2e" />
+          <rect x={-300} y={860} width={1680} height={1540} fill="#6b4a2e" />
           <rect x={0} y={840} width={1080} height={24} fill="#2e221c" />
           <ellipse cx={540} cy={846} rx={420 * kprog(T, K.E + 0.2, K.E + 1.0, kEase.sale)} ry={30} fill="none" stroke={KC.yellow} strokeWidth={6} strokeDasharray="18 12" />
           {/* raíz vieja del pino quemado */}

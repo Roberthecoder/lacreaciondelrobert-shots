@@ -37,8 +37,8 @@ function MapaAntartida({ T, x, y, s = 1, punto = 1 }) {
 function Valles({ T }) {
   return <g>
     <defs><linearGradient id="ao-suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0a0f1c" stopOpacity="0" /><stop offset="1" stopColor="#0a0f1c" stopOpacity="0.92" /></linearGradient></defs>
-    <path d="M -20 760 L 180 620 L 330 700 L 520 560 L 700 680 L 880 590 L 1100 690 L 1100 1900 L -20 1900 Z" fill="#5c4733" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    <path d="M -20 900 Q 300 860 540 920 Q 800 980 1100 900 L 1100 1900 L -20 1900 Z" fill="#6f563b" />
+    <path d="M -20 760 L 180 620 L 330 700 L 520 560 L 700 680 L 880 590 L 1100 690 L 1100 2400 L -20 2400 Z" fill="#5c4733" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M -20 900 Q 300 860 540 920 Q 800 980 1100 900 L 1100 2400 L -20 2400 Z" fill="#6f563b" />
     {[[200, 990], [540, 1060], [850, 1010], [360, 1190], [720, 1240]].map(([a, b], i) => <ellipse key={i} cx={a} cy={b} rx={92} ry={44} fill={AO.arena} stroke={KC.ink} strokeWidth={5} />)}
     <rect x={-20} y={1150} width={1120} height={750} fill="url(#ao-suelo)" />
     {Array.from({ length: 6 }, (_, i) => { const xx = ((T * 300 + i * 220) % 1300) - 110; return <path key={i} d={`M ${xx} ${640 + i * 40} q 60 -14 120 0`} stroke="#fff" strokeWidth={5} fill="none" opacity=".6" />; })}

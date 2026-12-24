@@ -56,7 +56,7 @@ function Playa({ T, mar = 760, ola = 1, cielo = '#7fdcff' }) {
     <rect y={mar - 200} width={KW} height={260} fill="#0c4650" />
     <rect y={mar - 200} width={KW} height={60} fill="#09334a" />
     {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M ${((i * 190 + T * 40) % 1240) - 120} ${mar - 120 + (i % 3) * 50} q 30 -14 60 0 t 60 0`} stroke="#9fd6e0" strokeWidth={6} fill="none" strokeLinecap="round" opacity=".7" />)}
-    <path d={`M 0 ${mar + 60} Q 270 ${mar + 30} 540 ${mar + 60} T 1080 ${mar + 60} L 1080 1920 L 0 1920 Z`} fill={`url(#sgArena${mar})`} stroke={KC.ink} strokeWidth={6} />
+    <path d={`M 0 ${mar + 60} Q 270 ${mar + 30} 540 ${mar + 60} T 1080 ${mar + 60} L 1080 2400 L 0 2400 Z`} fill={`url(#sgArena${mar})`} stroke={KC.ink} strokeWidth={6} />
     {ola < 1 && <path d={`M 0 ${mar + 60 + ola * 260} Q 270 ${mar + 20 + ola * 260} 540 ${mar + 60 + ola * 260} T 1080 ${mar + 60 + ola * 260} L 1080 ${mar + 40} L 0 ${mar + 40} Z`} fill="#5fa8b0" opacity={0.75 * (1 - ola * 0.6)} stroke="#fff" strokeWidth={8} />}
     {Array.from({ length: 22 }, (_, i) => { const r = krng(i + 3); return <circle key={i} cx={r() * KW} cy={mar + 120 + r() * 1000} r={3 + r() * 3} fill="#8a7650" />; })}
   </svg>;

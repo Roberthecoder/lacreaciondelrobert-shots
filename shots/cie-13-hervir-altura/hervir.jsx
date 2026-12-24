@@ -194,7 +194,7 @@ function Hervir() {
         <FondoLunares color={KC.cyan} />
         <Lienzo>
           <SolDibujo x={150} y={640} r={80} T={T} />
-          <rect x={-10} y={1240} width={KW + 20} height={330} fill="#84704b" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-10} y={1240} width={KW + 20} height={1160} fill="#84704b" stroke={KC.ink} strokeWidth={8} />
           {[0, 1, 2].map((i) => <path key={i} d={`M ${-40 + ((T * 60 + i * 40) % 80)} ${1200 + i * 18} q 45 -26 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0`} fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.8 - i * 0.2} />)}
           <Olla T={T} x={450} y={1220} s={1.36} hierve={1} />
           <TermoV x={978} y={780} alto={420} valor={100} min={80} max={104} marcas={[92, 100]} />

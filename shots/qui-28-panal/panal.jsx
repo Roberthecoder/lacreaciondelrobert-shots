@@ -167,7 +167,7 @@ function Panal28() {
         <SvgCapa>
           <g transform="translate(0 110)">{/* belleza: la escena baja 110 px al centro del cuadro */}
           {/* la mesa (escenario oscuro, llena la parte de abajo) */}
-          <rect x={-200} y={1256} width={1500} height={900} fill="#1b1510" /><line x1={-200} y1={1256} x2={1300} y2={1256} stroke="#5a4632" strokeWidth={6} />
+          <rect x={-200} y={1256} width={1500} height={1144} fill="#1b1510" /><line x1={-200} y1={1256} x2={1300} y2={1256} stroke="#5a4632" strokeWidth={6} />
           <Panal T={T} x={272} y={1130} s={0.78} rot={-6} />
           {/* cucharita que suelta el polvo */}
           <g transform={`translate(${610} ${520 - polvo * 20}) rotate(${-20 + polvo * 50}) scale(1.5)`} opacity={1 - kprog(T, K.G + 0.7, K.G + 1.0)}>
@@ -280,7 +280,7 @@ function Panal28() {
         <FondoLunares color={KC.yellow} />
         <SvgCapa>
           <g transform="translate(0 110)">{/* belleza: igual que el gancho, baja 110 px */}
-          <rect x={-200} y={1256} width={1500} height={900} fill="#1b1510" /><line x1={-200} y1={1256} x2={1300} y2={1256} stroke="#5a4632" strokeWidth={6} />
+          <rect x={-200} y={1256} width={1500} height={1144} fill="#1b1510" /><line x1={-200} y1={1256} x2={1300} y2={1256} stroke="#5a4632" strokeWidth={6} />
           <Panal T={T} x={272} y={1130} s={0.78} rot={-6} />
           <VasoGel T={T} x={610} y={980} s={1.75} nivel={0.68} gel={1} giro={180} />
           <path d="M 360 1262 L 900 1262" stroke={KC.ink} strokeWidth={12} strokeLinecap="round" />

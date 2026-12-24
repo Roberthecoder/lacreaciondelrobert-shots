@@ -139,7 +139,7 @@ function BallenaGrisShot() {
       <Escena T={T} a={K.Co} b={K.V} zoom={0.03}>
         <div style={{ position:'absolute', inset:0, background:'linear-gradient(#0c1a2d, #0b101e 70%)' }}></div>
         {svg(<g transform="translate(0 140)">{/* belleza (encuadre): fondo marino, ballena y lodo bajan 140 px (estaban ARRIBA) */}
-          <path d="M 0 1000 Q 270 970 540 990 T 1080 985 L 1080 1920 L 0 1920 Z" fill="#3a2a1c" stroke={KC.ink} strokeWidth={6} />
+          <path d="M 0 1000 Q 270 970 540 990 T 1080 985 L 1080 2400 L 0 2400 Z" fill="#3a2a1c" stroke={KC.ink} strokeWidth={6} />
           {Array.from({ length: 10 }, (_, i) => <Anfipodo key={i} x={60 + i * 105} y={1030 + (i % 3) * 30} s={0.6} rot={i * 25} o={0.9} />)}
           <g transform="translate(395 950) scale(1.15) translate(-395 -950)"><g transform={`translate(640 ${840 + Math.sin(T * 1.5) * 6}) scale(-1.25 ${1.25 * klerp(1, 0.75, kprog(T, K.Co + 0.2, K.Co + 1.2))}) rotate(22)`}><BallenaGris T={T} /></g></g>
           {Array.from({ length: 9 }, (_, i) => { const u = ((T - K.Co) * 0.6 + i / 9) % 1; return <circle key={i} cx={400 + Math.sin(i * 2) * 60 + u * 80} cy={985 - u * 160} r={20 + u * 50} fill="#8a6a48" opacity={0.55 * (1 - u)} />; })}

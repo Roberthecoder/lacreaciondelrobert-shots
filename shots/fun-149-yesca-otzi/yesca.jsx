@@ -242,7 +242,7 @@ function Alpes({ T }) {
   return <g>
     <path d="M -40 1000 L 180 560 L 300 720 L 470 420 L 640 700 L 780 520 L 1120 1000 Z" fill={YC.roca} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <path d="M 180 560 L 230 660 L 200 650 L 160 600 Z M 470 420 L 540 540 L 500 530 L 470 560 L 430 500 Z M 780 520 L 840 600 L 800 595 L 750 560 Z" fill="#a9b8c3" stroke={KC.ink} strokeWidth={5} strokeLinejoin="round" />
-    <path d="M -40 1000 Q 300 880 540 900 Q 800 920 1120 860 L 1120 1980 L -40 1980 Z" fill={YC.hielo} stroke={KC.ink} strokeWidth={8} />
+    <path d="M -40 1000 Q 300 880 540 900 Q 800 920 1120 860 L 1120 2400 L -40 2400 Z" fill={YC.hielo} stroke={KC.ink} strokeWidth={8} />
     {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <path key={k} d={`M ${(120 + k * 240) % 1080} ${980 + Math.floor(k / 4) * 320 + (k % 2) * 40} l 60 30 l 50 -20`} stroke="#7f9cb0" strokeWidth={6} fill="none" />)}
     {Array.from({ length: 30 }, (_, i) => { const g = krng(i + 3); const xx = (g() * 1080 + T * (40 + g() * 40)) % 1080, yy = (g() * 900 + 300 + T * (60 + g() * 50)) % 900 + 300; return <circle key={i} cx={xx} cy={yy} r={3 + g() * 5} fill="#fff" opacity=".8" />; })}
   </g>;

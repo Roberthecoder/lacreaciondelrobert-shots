@@ -91,7 +91,7 @@ function Nieve({ T, n = 70, seed = 3, o = 1 }) {
 function SueloNieve({ y = 1470 }) {
   return <g>
     <defs><linearGradient id="nieveNoche" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#3d4b63" /><stop offset="100%" stopColor="#1f2737" /></linearGradient></defs>
-    <path d={`M -20 ${y} Q 260 ${y - 60} 540 ${y - 10} T 1100 ${y - 30} L 1100 1940 L -20 1940 Z`} fill="url(#nieveNoche)" stroke="#9fb0cc" strokeWidth={7} />
+    <path d={`M -20 ${y} Q 260 ${y - 60} 540 ${y - 10} T 1100 ${y - 30} L 1100 2400 L -20 2400 Z`} fill="url(#nieveNoche)" stroke="#9fb0cc" strokeWidth={7} />
   </g>;
 }
 // Ondas de calor que suben (líneas onduladas).

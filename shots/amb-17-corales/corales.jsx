@@ -262,7 +262,7 @@ function CoralesShot() {
       <Escena T={T} a={K.P} b={K.Ca} zoom={0.1}>
         <FondoLunares color={KC.lilac} />
         {svg(<><defs><linearGradient id="prSu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#5a5140" /><stop offset="1" stopColor="#15161a" /></linearGradient></defs>
-          <path d="M 0 1345 Q 270 1320 540 1340 T 1080 1335 L 1080 1920 L 0 1920 Z" fill="url(#prSu)" stroke={KC.ink} strokeWidth={8} />
+          <path d="M 0 1345 Q 270 1320 540 1340 T 1080 1335 L 1080 2400 L 0 2400 Z" fill="url(#prSu)" stroke={KC.ink} strokeWidth={8} />
           {Array.from({ length: 5 }, (_, i) => { const yy = 1410 + i * 70; return <path key={'r' + i} d={`M -40 ${yy} Q 140 ${yy - 16} 320 ${yy} T 680 ${yy} T 1040 ${yy} T 1200 ${yy}`} stroke="#8e8775" strokeWidth={4} fill="none" opacity={0.4 - i * 0.06} />; })}
           <CoralCerebro x={285} y={1355} r={255} blanco={0} /><CoralCerebro x={795} y={1355} r={255} blanco={kprog(T, K.P - 0.2, K.P + 0.8, kEase.suave)} />
           <text x={540} y={1080} textAnchor="middle" style={{ font:`400 340px ${KF.titulo}` }} fill={KC.yellow} stroke={KC.ink} strokeWidth={12} transform={`rotate(${Math.sin(T * 3) * 6} 540 900)`}>?</text></>)}
@@ -277,7 +277,7 @@ function CoralesShot() {
       <Escena T={T} a={K.H} b={K.M}>
         <FondoLunares color={KC.cyan} />
         {svg(<><defs><linearGradient id="haSu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#6a6352" /><stop offset="0.5" stopColor="#4a4538" /><stop offset="1" stopColor="#16171a" /></linearGradient></defs>
-          <path d="M 0 1230 Q 270 1180 540 1220 T 1080 1210 L 1080 1920 L 0 1920 Z" fill="url(#haSu)" stroke={KC.ink} strokeWidth={8} />
+          <path d="M 0 1230 Q 270 1180 540 1220 T 1080 1210 L 1080 2400 L 0 2400 Z" fill="url(#haSu)" stroke={KC.ink} strokeWidth={8} />
           {Array.from({ length: 5 }, (_, i) => { const yy = 1290 + i * 70; return <path key={'r' + i} d={`M -40 ${yy} Q 140 ${yy - 16} 320 ${yy} T 680 ${yy} T 1040 ${yy} T 1200 ${yy}`} stroke="#8e8775" strokeWidth={4} fill="none" opacity={0.4 - i * 0.06} />; })}
           <g transform="translate(540 1260) scale(1.3) translate(-450 -1080)">
           <CoralCerebro x={400} y={1080} r={300} blanco={1} muerto={kprog(T, K.H + 3.4, K.H + 5.0)} />

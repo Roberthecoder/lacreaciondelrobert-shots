@@ -180,7 +180,7 @@ function LunaHorizonte() {
       <Escena T={T} a={K.Dedo} b={K.Pregunta}>
         <FondoLunares color={KC.mint} />
         <Lienzo><g transform="translate(560 980) scale(1.6) translate(-560 -900)">
-          <path d="M -200 1010 Q 200 960 420 1000 T 820 990 T 1280 1000 L 1280 2100 L -200 2100 Z" fill="#164a39" stroke={KC.ink} strokeWidth={8} />
+          <path d="M -200 1010 Q 200 960 420 1000 T 820 990 T 1280 1000 L 1280 2400 L -200 2400 Z" fill="#164a39" stroke={KC.ink} strokeWidth={8} />
           <LunaH x={dX} y={dY} r={24} halo={1} />
           <g transform={`translate(${dX} ${dY + (1 - dMano) * 1400}) scale(0.8)`}><ManoMenique x={0} y={0} /></g>
           <Palomita T={T} at={K.Dedo + 1.5} x={560 - 130} y={950} />

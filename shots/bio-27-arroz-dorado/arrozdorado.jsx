@@ -262,7 +262,7 @@ function ArrozDorado() {
       <Escena T={T} a={K.H} b={K.Gr} zoom={0.04}>
         <FondoLunares color={KC.mint} />
         <Capa>
-          <rect x={0} y={1260} width={KW} height={660} fill="#42342b" />
+          <rect x={-300} y={1260} width={1680} height={1140} fill="#42342b" />
           <rect x={0} y={1240} width={KW} height={40} fill="#3c6a82" opacity=".7" />
           <PlantaArroz T={T} x={560} y={1260} s={1} naranja={kprog(T, K.H + 1.2, K.H + 2.2)} granoGris={0} />
           <Zanahoria x={190} y={1020} s={0.9} rot={-12} />

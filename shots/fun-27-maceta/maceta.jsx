@@ -206,7 +206,7 @@ function MacetaShot() {
       <Escena T={T} a={K.N} b={K.L} zoom={0.05}>
         <FondoLunares color={KC.mint} />
         {fsvg(<>
-          <rect x={0} y={1400} width={KW} height={600} fill={MC.tierra2} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1400} width={1680} height={1000} fill={MC.tierra2} stroke={KC.ink} strokeWidth={8} />
           <path d="M 610 1406 Q 660 1386 710 1408 Q 660 1422 610 1406 Z" fill={MC.seca} stroke={KC.ink} strokeWidth={3} />
           <Leuco x={400} y={1404} s={2.6} crece={kprog(T, K.N - 0.3, K.N + 0.4)} abre={0.7} rot={mece(T, 3, 0.3) * 1.2} />
           <Leuco x={830} y={1404} s={1.46} crece={kprog(T, K.N + 0.1, K.N + 0.6)} abre={0.15} rot={6} />
@@ -265,7 +265,7 @@ function MacetaShot() {
       <Escena T={T} a={K.A} b={K.P} zoom={0.04}>
         <FondoLunares color={KC.yellow} punto="rgba(255,255,255,.4)" />
         {fsvg(<>
-          <rect x={0} y={1330} width={KW} height={700} fill={MC.tierra2} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1330} width={1680} height={1070} fill={MC.tierra2} stroke={KC.ink} strokeWidth={8} />
           <Leuco x={370} y={1334} s={3.0} crece={1} abre={abreA} palido={kprog(T, K.A + 1.6, K.A + 3.4) * 0.55} alto={230} />
           {abreA > 0.75 && Array.from({ length: 14 }, (_, i) => { const q = krng(i + 3); const u = ((T - K.A) * 0.5 + q()) % 1; return <circle key={i} cx={370 + (q() - 0.5) * 450 + Math.sin(T * 2 + i) * 10} cy={680 + u * 640} r={5} fill="#fff" opacity={(1 - u) * kprog(abreA, 0.75, 1)} />; })}
           {/* recuadro al microscopio: esporas */}

@@ -134,7 +134,7 @@ function CieloCables({ T, tarde = 0, flujo = 1 }) {
     {/* belleza: la nube baja (antes tapaba el logo) y el atardecer es oscuro con tinte cálido (antes naranja chillón a pantalla completa) */}
     <Nube x={520 + Math.sin(T * 0.3) * 20} y={560} s={0.9} />
     <Nube x={860 - Math.sin(T * 0.25) * 20} y={1560} s={0.8} />
-    <path d="M 0 1600 Q 200 1520 420 1590 T 820 1570 T 1080 1560 L 1080 1920 L 0 1920 Z" fill={tarde ? '#6a3826' : KC.leaf} stroke={KC.ink} strokeWidth={8} />
+    <path d="M 0 1600 Q 200 1520 420 1590 T 820 1570 T 1080 1560 L 1080 2400 L 0 2400 Z" fill={tarde ? '#6a3826' : KC.leaf} stroke={KC.ink} strokeWidth={8} />
     {[[120, 1640], [330, 1680], [930, 1660]].map(([hx, hy], i) => <Casa key={i} x={hx} y={hy} s={0.45} luz={tarde > 0.5 ? 1 : 0} />)}
     <Poste x={150} yTop={880} /><Poste x={930} yTop={880} />
     {[150, 930].map((px) => <rect key={px} x={px - 120} y={900} width={240} height={26} rx={6} fill={PJ_MADERA} stroke={KC.ink} strokeWidth={7} />)}

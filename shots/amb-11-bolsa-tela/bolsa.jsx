@@ -241,7 +241,7 @@ function BolsaShot() {
       <Escena T={T} a={K.M} b={K.Co} fondo={`linear-gradient(${mixHex(BT.mar1, BT.mar2, baja)}, ${BT.mar2})`}>
         {svg(<>
           {Array.from({ length: 18 }, (_, i) => { const u = ((T * 0.25 + i / 18) % 1); return <circle key={i} cx={180 + ((i * 97) % 820)} cy={1300 - u * 900} r={4 + (i % 4) * 2} fill="none" stroke="#bfe7ff" strokeWidth={2} opacity={0.6 * (1 - u)} />; })}
-          {(() => { const dy = (1 - baja) * 600; return <path d={`M 0 ${1330 + dy} Q 200 ${1280 + dy} 400 ${1320 + dy} Q 560 ${1350 + dy} 720 ${1300 + dy} Q 900 ${1270 + dy} 1080 ${1330 + dy} L 1080 1920 L 0 1920 Z`} fill="#2a2f3a" stroke="#556070" strokeWidth={6} />; })()}
+          {(() => { const dy = (1 - baja) * 600; return <path d={`M 0 ${1330 + dy} Q 200 ${1280 + dy} 400 ${1320 + dy} Q 560 ${1350 + dy} 720 ${1300 + dy} Q 900 ${1270 + dy} 1080 ${1330 + dy} L 1080 2400 L 0 2400 Z`} fill="#2a2f3a" stroke="#556070" strokeWidth={6} />; })()}
           <BolsaPlastico x={580 + Math.sin(T * 1.3) * 30} y={klerp(1000, 1334, baja)} s={1.3} rot={Math.sin(T * 1.1) * 14} arruga={T * 2} o={kprog(T, K.M, K.M + 0.4)} />
           {T > K.M + 3.8 && <Profundidad T={T} x={90} y={470} alto={860} valor={prof} />}
           {T > K.M + 3.8 && <text x={300} y={560} style={{ font:`400 64px ${KF.titulo}` }} fill="#fff">{kformato(prof)} m</text>}

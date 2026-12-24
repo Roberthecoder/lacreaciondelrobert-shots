@@ -186,7 +186,7 @@ function TuleShot() {
       {/* 1 · gancho: parecen varios árboles pegados… y es uno solo */}
       <Escena T={T} a={K.G} b={K.Ci}>
         <FondoLunares color={KC.cyan} />
-        {svg(<><rect x={0} y={1330} width={KW} height={800} fill="#3a3023" /><rect x={0} y={1324} width={KW} height={14} fill="#33542c" stroke={KC.ink} strokeWidth={4} />
+        {svg(<><rect x={-300} y={1330} width={1680} height={1070} fill="#3a3023" /><rect x={0} y={1324} width={KW} height={14} fill="#33542c" stroke={KC.ink} strokeWidth={4} />
           <Ahuehuete x={540} y={1330} s={1.12} separa={sepG} marca={sepG} T={T} /></>)}
         <EscalaFija texto="esquema (no a escala)" largo={0} y={1480} color={KC.ink} />
       </Escena>
@@ -212,7 +212,7 @@ function TuleShot() {
       {/* 4 · pregunta: ¿varios árboles fusionados? */}
       <Escena T={T} a={K.P} b={K.E} zoom={0.08}>
         <FondoLunares color={KC.lilac} />
-        {svg(<><rect x={0} y={1330} width={KW} height={800} fill="#3a3023" /><rect x={0} y={1324} width={KW} height={14} fill="#33542c" stroke={KC.ink} strokeWidth={4} />
+        {svg(<><rect x={-300} y={1330} width={1680} height={1070} fill="#3a3023" /><rect x={0} y={1324} width={KW} height={14} fill="#33542c" stroke={KC.ink} strokeWidth={4} />
           <Ahuehuete x={540} y={1330} s={1.08} separa={sepP} marca={sepP} interrog={sepP} T={T} /></>)}
       </Escena>
       {/* 5 · el estudio de 1996: hojas de las seis ramas principales */}

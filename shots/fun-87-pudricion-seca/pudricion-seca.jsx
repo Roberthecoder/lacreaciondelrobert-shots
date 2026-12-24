@@ -323,7 +323,7 @@ function Himalaya({ T, o = 1, hongo = 0 }) {
       <path d={`M ${x - w} ${y} L ${x} ${y - h} L ${x + w} ${y} Z`} fill={['#8a93a3', '#6f7a8c', '#9aa3b2'][i]} stroke={KC.ink} strokeWidth={7} strokeLinejoin="round" />
       <path d={`M ${x - w * 0.3} ${y - h * 0.7} L ${x} ${y - h} L ${x + w * 0.3} ${y - h * 0.7} L ${x + w * 0.12} ${y - h * 0.62} L ${x - w * 0.05} ${y - h * 0.72} L ${x - w * 0.18} ${y - h * 0.62} Z`} fill="#ffffff" stroke={KC.ink} strokeWidth={4} strokeLinejoin="round" />
     </g>)}
-    <rect x={0} y={1080} width={KW} height={900} fill="#244f33" />
+    <rect x={-300} y={1080} width={1680} height={1320} fill="#244f33" />
     {[80, 200, 330, 760, 880, 1000].map((x, i) => <Conifera key={i} T={T} x={x} y={1150} s={0.42 + (i % 3) * 0.06} seed={i} />)}
     {/* tronco caído con el hongo */}
     <g transform="translate(540 1150)">
@@ -458,7 +458,7 @@ function PudricionSecaShot() {
         <FondoLunares color={KC.pink} />
         {fsvg(<>
           <g transform="translate(540 960) scale(1.15) translate(-560 -860)">
-          <rect x={-20} y={900} width={KW + 40} height={1300} fill={PS.podrida2} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-20} y={900} width={KW + 40} height={1500} fill={PS.podrida2} stroke={KC.ink} strokeWidth={8} />
           {[960, 1030, 1110, 1180, 1290, 1400, 1510, 1620, 1730, 1840].map((y) => <line key={y} x1={0} y1={y} x2={KW} y2={y + 6} stroke={PS.grieta} strokeWidth={6} />)}
           {[120, 300, 470, 650, 820, 990].map((x, i) => <line key={x} x1={x + (i % 2) * 40} y1={900} x2={x + (i % 2) * 40 - 8} y2={1960} stroke={PS.grieta} strokeWidth={6} />)}
           {(() => { const g = krng(31); return Array.from({ length: 120 }, (_, i) => { const a = g() * Math.PI * 2, d = Math.sqrt(g()); const x = 560 + Math.cos(a) * d * 430, y = 860 + Math.sin(a) * d * 170, c = g();
@@ -515,7 +515,7 @@ function PudricionSecaShot() {
       <Escena T={T} a={K.B} b={K.Te} zoom={0.04}>
         <FondoLunares color={KC.cyan} />
         {fsvg(<>
-          <rect x={0} y={1000} width={KW} height={960} fill="#133657" />
+          <rect x={-300} y={1000} width={1680} height={1400} fill="#133657" />
           {Array.from({ length: 18 }, (_, i) => <path key={i} d={`M ${-80 + ((T * 40 + i * 60) % 160)} ${1030 + i * 50} q 40 -16 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0`} stroke="rgba(255,255,255,.22)" strokeWidth={5} fill="none" />)}
           {/* muelle con tablones */}
           <g transform="translate(0 1040) scale(1.3) translate(0 -1000)">

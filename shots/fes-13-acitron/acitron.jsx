@@ -361,7 +361,7 @@ function Acitron() {
       <Escena T={T} a={K.Mu} b={K.E} zoom={0.04}>
         <FondoLunares color={KC.lilac} />
         {svg(<>
-          <rect x={0} y={1400} width={KW} height={520} fill={TIERRA} />
+          <rect x={-300} y={1400} width={1680} height={1000} fill={TIERRA} />
           <path d={`M 0 1400 Q 270 1380 540 1400 T ${KW} 1400`} stroke={KC.ink} strokeWidth={6} fill="none" />
           <ellipse cx={540} cy={1412} rx={240 * arranca} ry={48 * arranca} fill="#24160b" />
           <g transform={`translate(0 ${-arranca * 240})`}>

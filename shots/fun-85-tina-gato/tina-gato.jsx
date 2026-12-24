@@ -232,7 +232,7 @@ const HIFAS_Q = [
 
 function Sofa() {
   return <g>
-    <rect x={-20} y={1150} width={1120} height={800} fill="#1a1238" stroke={KC.ink} strokeWidth={5} />
+    <rect x={-300} y={1150} width={1680} height={1250} fill="#1a1238" stroke={KC.ink} strokeWidth={5} />
     <rect x={-20} y={1150} width={1120} height={70} rx={30} fill="#2b1f58" stroke={KC.ink} strokeWidth={5} />
     {[180, 540, 900].map((x) => <circle key={x} cx={x} cy={1320} r={10} fill="#0f0a24" />)}
   </g>;

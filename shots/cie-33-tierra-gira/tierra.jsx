@@ -130,7 +130,7 @@ function Reloj({ x, y, r = 80, v = 0, color = KC.gold2 }) {
 function Cuarto({ T, curvo = 0, v = 1, noche = 0 }) {
   return <g>
     {/* pase a mano cine: persona y velocímetro x1.5 (llenan el cuadro), piso más abajo y oscuro */}
-    <rect x={0} y={1420} width={KW} height={800} fill="#3b2b22" opacity={1 - curvo} />
+    <rect x={-300} y={1420} width={1680} height={980} fill="#3b2b22" opacity={1 - curvo} />
     <line x1={0} y1={1420} x2={KW} y2={1420} stroke={KC.ink} strokeWidth={8} opacity={1 - curvo} />
     {curvo > 0 && <g opacity={curvo}><Globo x={540} y={1420 + 1300} R={1300} lon0={-100 - 40 * T / 61.5} lat0={-30} id="cuarto" /></g>}
     {/* vuelta de encuadre: en el cierre la Tierra se apaga hacia abajo (lado de noche) para que el peso quede en la silla */}
@@ -161,7 +161,7 @@ function AvionDentro({ T }) {
   // pase a mano cine: cabina oscura (antes pared casi blanca a media pantalla); ventanilla x1.35 y vaso x1.5
   return <g>
     <rect x={0} y={0} width={KW} height={KH} fill="#14151d" />
-    <path d="M -60 190 Q 540 110 1140 190 L 1140 1560 L -60 1560 Z" fill="#2c2b36" stroke={KC.ink} strokeWidth={8} />
+    <path d="M -60 190 Q 540 110 1140 190 L 1140 2400 L -60 2400 Z" fill="#2c2b36" stroke={KC.ink} strokeWidth={8} />
     <g transform="translate(540 700) scale(1.35)">
       <rect x={-200} y={-250} width={400} height={500} rx={190} fill="#8791a3" stroke={KC.ink} strokeWidth={10} />
       <clipPath id="vent"><rect x={-160} y={-210} width={320} height={420} rx={150} /></clipPath>

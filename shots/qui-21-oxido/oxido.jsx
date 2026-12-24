@@ -179,7 +179,7 @@ function Oxido() {
         <FondoLunares color={KC.cyan} />
         <SvgCapa>
           <Reja T={T} oxido={0.85} x={-54} y={-20} s={1.1} />
-          {[0, 1, 2].map((i) => <path key={i} d={`M -20 ${1290 + i * 50} ${Array.from({ length: 12 }, (_, k) => `Q ${k * 100 + 50} ${1290 + i * 50 + Math.sin(T * 3 + k + i) * 24 - 30} ${k * 100 + 100} ${1290 + i * 50}`).join(' ')} L 1100 1920 L -20 1920 Z`} fill={['#103a5a', '#0d3150', '#0a2842'][i]} stroke={KC.ink} strokeWidth={6} />)}
+          {[0, 1, 2].map((i) => <path key={i} d={`M -20 ${1290 + i * 50} ${Array.from({ length: 12 }, (_, k) => `Q ${k * 100 + 50} ${1290 + i * 50 + Math.sin(T * 3 + k + i) * 24 - 30} ${k * 100 + 100} ${1290 + i * 50}`).join(' ')} L 1100 2400 L -20 2400 Z`} fill={['#103a5a', '#0d3150', '#0a2842'][i]} stroke={KC.ink} strokeWidth={6} />)}
         </SvgCapa>
       </Escena>
       {/* 4 · el óxido es poroso: corte del barrote */}

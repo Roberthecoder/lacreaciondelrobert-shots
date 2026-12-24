@@ -199,7 +199,7 @@ function AguaPura() {
       <Escena T={T} a={K.Pr} b={K.Re} zoom={0.08}>
         <FondoLunares color={KC.pink} />
         <SvgCapa>
-          <rect x={0} y={1150} width={KW} height={820} fill="#3a3734" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1150} width={1680} height={1250} fill="#3a3734" stroke={KC.ink} strokeWidth={8} />
           <g transform="translate(540 1000) scale(1.35) translate(-300 -1000)">{/* pase a mano: enchufe y lavabo ×1.35, al centro */}
           <Enchufe x={250} y={820} s={1.1} />
           <Lavabo x={300} y={1150} s={1} T={T} gotea />
@@ -254,7 +254,7 @@ function AguaPura() {
       <Escena T={T} a={K.Pe} b={K.Ci} zoom={0.04}>
         <FondoLunares color={KC.pink} />
         <SvgCapa>
-          <rect x={0} y={1100} width={KW} height={820} fill="#3a3734" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1100} width={1680} height={1300} fill="#3a3734" stroke={KC.ink} strokeWidth={8} />
           <Enchufe x={220} y={860} s={1} />
           <ellipse cx={240} cy={1130} rx={170} ry={34} fill="#7fc8ff" stroke={KC.ink} strokeWidth={5} opacity={kprog(T, K.Pe + 0.4, K.Pe + 1.0)} />
           <Lavabo x={720} y={1140} s={0.9} T={T} gotea />

@@ -218,7 +218,7 @@ function ChicleShot() {
         {svg(<>
           <g transform="translate(0 130)">
           <defs><linearGradient id="chMar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2f8fd8" /><stop offset="0.35" stopColor="#1d5f96" /><stop offset="1" stopColor="#0c2340" /></linearGradient></defs>
-          <path d={`M 0 ${1060 + Math.sin(T * 2) * 6} Q 270 ${1040 - Math.sin(T * 2) * 6} 540 1060 T 1080 1060 L 1080 1380 L 0 1380 Z`} fill="url(#chMar)" stroke={KC.ink} strokeWidth={6} />
+          <path d={`M 0 ${1060 + Math.sin(T * 2) * 6} Q 270 ${1040 - Math.sin(T * 2) * 6} 540 1060 T 1080 1060 L 1400 1060 L 1400 2200 L -300 2200 L -300 1060 Z`} fill="url(#chMar)" stroke={KC.ink} strokeWidth={6} />
           {[0, 1, 2].map((i) => <path key={'o' + i} d={`M ${((i * 190 + T * 30) % 1200) - 100} ${1160 + i * 90} q 30 -14 60 0 t 60 0`} stroke="#6fb6ea" strokeWidth={4} fill="none" opacity={0.5 - i * 0.06} strokeLinecap="round" />)}
           {(() => { const bx = klerp(280, 740, kprog(T, K.Si + 0.3, K.Si + 3.2, kEase.suave)); return <g opacity={1 - kprog(T, K.Si + 2.8, K.Si + 3.4)} transform={`translate(${bx} 1040) scale(1.5) translate(${-bx} -1040)`}><Barco x={bx} y={1040} carga={3} /></g>; })()}
           <g opacity={kprog(T, K.Si + 2.8, K.Si + 3.4)}><Fabrica x={330} y={1040} T={T} s={1.6} /></g>

@@ -202,7 +202,7 @@ function Carne() {
       <EscenaFundido T={T} a={K.Bi} b={K.Ce} zoom={0.04}>
         <FondoLunares color={KC.mint} />
         <SvgCapa>
-          <rect x={0} y={1225} width={KW} height={800} fill="#1b3320" />
+          <rect x={-300} y={1225} width={1680} height={1175} fill="#1b3320" />
           <Vaca T={T} x={490} y={950} s={1.12} />
           <circle cx={749} cy={820} r={20 + 10 * Math.sin(T * 6)} fill="none" stroke={KC.red} strokeWidth={6} opacity={kprog(T, K.Bi + 0.4, K.Bi + 0.8) * (1 - sale)} />
           <Aguja x={agX} y={agY} rot={35} muestra={kprog(T, K.Bi + 1.8, K.Bi + 2.2)} />

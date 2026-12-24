@@ -162,7 +162,7 @@ function ChernobilShot() {
       <Escena T={T} a={K.R} b={K.E} zoom={0.06}>
         <FondoLunares color={KC.cyan} />
         {fsvg(<>
-          <rect x={0} y={1200} width={KW} height={760} fill="#424c3b" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1200} width={1680} height={1200} fill="#424c3b" stroke={KC.ink} strokeWidth={8} />
           <Sarcofago x={540} y={1200} />
           <Trebol x={900} y={1100} r={46} />
           <Traje x={klerp(-80, 330, kprog(T, K.R + 0.3, K.R + 3.2))} y={1250} s={0.9} paso={Math.sin(T * 9)} />

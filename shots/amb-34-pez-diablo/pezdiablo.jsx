@@ -190,7 +190,7 @@ function PezDiabloShot() {
             return <>
               <rect x={0} y={nivel} width={KW} height={KH} fill="#14364e" opacity={0.55} />
               <line x1={0} y1={nivel} x2={KW} y2={nivel} stroke="#9fe3ff" strokeWidth={5} strokeDasharray="20 12" />
-              <path d={`M 0 1060 Q 300 1030 540 1060 T 1080 1050 L 1080 1500 L 0 1500 Z`} fill={mixHex('#3b2a17', '#7a5a35', seca)} stroke={KC.ink} strokeWidth={5} />
+              <path d={`M 0 1060 Q 300 1030 540 1060 T 1080 1050 L 1080 2400 L 0 2400 Z`} fill={mixHex('#3b2a17', '#7a5a35', seca)} stroke={KC.ink} strokeWidth={5} />
               {seca > 0.6 && Array.from({ length: 6 }, (_, i) => <path key={i} d={`M ${120 + i * 160} 1080 l 20 30 l -12 30`} stroke={KC.ink} strokeWidth={4} fill="none" opacity={(seca - 0.6) * 2.5} />)}
               <g opacity={0.95}><Pleco x={500} y={klerp(840, 990, seca)} s={0.95} T={T} o={0.35} /></g>
               {/* estómago vascularizado en corte */}

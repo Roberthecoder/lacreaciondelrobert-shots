@@ -355,7 +355,7 @@ function CoprinaShot() {
       <Escena T={T} a={K.D} b={K.C - 0.5} zoom={0.04}>
         <FondoLunares color={KC.lilac} />
         {fsvg(<>
-          <rect x={-20} y={1300} width={KW + 40} height={800} fill="#241d3a" stroke={KC.ink} strokeWidth={8} />
+          <rect x={-20} y={1300} width={KW + 40} height={1100} fill="#241d3a" stroke={KC.ink} strokeWidth={8} />
           <Frasco x={280} y={1300} s={2.2} />
           <g opacity={klerp(0.45, 1, kprog(T, K.D + 2.4, K.D + 3.0))}><Rata T={T} x={klerp(860, 690, kprog(T, K.D + 2.4, K.D + 3.2, kEase.sale))} y={1200} s={1.45} /></g>
         </>)}

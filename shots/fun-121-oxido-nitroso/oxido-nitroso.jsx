@@ -85,7 +85,7 @@ function Granitos({ T, x, y, suelo = 1000, at, fin, n = 46 }) {
 // Milpa (macro): suelo, 4 matas de maíz y una calabaza. children = lo que va encima (costal, gas, hifas).
 function Milpa({ T, children, hifas = 0, lluvia = 0 }) {
   return <g>
-    <rect x={0} y={1000} width={1080} height={1000} fill="#38271a" />
+    <rect x={-300} y={1000} width={1680} height={1400} fill="#38271a" />
     <path d="M 0 1000 Q 270 985 540 1002 Q 800 1015 1080 996" stroke={KC.ink} strokeWidth={8} fill="none" />
     {[[90, 1050, 60], [400, 1090, 80], [760, 1060, 70], [250, 1140, 50], [930, 1130, 60]].map(([cx, cy, r], i) => <ellipse key={i} cx={cx} cy={cy} rx={r} ry={r * 0.25} fill="#24180f" opacity=".7" />)}
     {hifas > 0 && <><RedHifas T={T} x={300} y={1080} g={hifas} seed={4} n={220} escala={0.22} color="#fff4d6" ancho={3} />

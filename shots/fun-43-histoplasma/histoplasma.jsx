@@ -53,7 +53,7 @@ function Cueva({ T, pisa = -9, esporas = 0, hacia, seed = 3 }) {
     {[[110, 520], [990, 560], [200, 420], [880, 420]].map(([cx, cy], i) => <path key={i} d={`M ${cx - 30} ${cy} L ${cx} ${cy + 60} L ${cx + 30} ${cy} Z`} fill={HP.roca2} stroke={KC.ink} strokeWidth={5} />)}
     {/* belleza: murciélagos más grandes (×1.4), en dos grupos que dejan libre el paso de la bota */}
     {[[190, 470], [270, 452], [350, 444], [630, 436], [710, 440], [790, 448], [870, 462]].map(([mx, my], i) => <Murcielago key={i} T={T} x={mx} y={my} s={1.15 + (i % 2) * 0.2} seed={i + seed} />)}
-    <path d="M -20 1110 Q 300 1080 540 1100 Q 800 1120 1100 1090 L 1100 1500 L -20 1500 Z" fill={HP.piso} stroke={KC.ink} strokeWidth={8} />
+    <path d="M -20 1110 Q 300 1080 540 1100 Q 800 1120 1100 1090 L 1100 2400 L -20 2400 Z" fill={HP.piso} stroke={KC.ink} strokeWidth={8} />
     {Array.from({ length: 16 }, (_, k) => <circle key={'p' + k} cx={(k * 137 + 40) % 1080} cy={1160 + (k * 53) % 260} r={4 + (k % 3) * 2} fill="#3d2616" />)}
     {[[200, 1105, 120], [470, 1110, 150], [760, 1108, 130]].map(([gx, gy, w], i) => <g key={i}>
       <path d={`M ${gx - w} ${gy} Q ${gx} ${gy - 70} ${gx + w} ${gy} Z`} fill={HP.guano} stroke={KC.ink} strokeWidth={6} />

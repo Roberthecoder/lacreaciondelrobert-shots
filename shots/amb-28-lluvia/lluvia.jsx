@@ -225,7 +225,7 @@ function LluviaShot() {
         <FondoLunares color={KC.mint} />
         {svg(<g>
           <Lluvia T={T} x0={20} x1={1060} y0={300} y1={900} n={44} seed={9} />
-          <rect x={0} y={900} width={KW} height={330} fill="#32241f" />
+          <rect x={-300} y={900} width={1680} height={1500} fill="#32241f" />
           <rect x={0} y={880} width={KW} height={24} fill="#4c515a" stroke={KC.ink} strokeWidth={5} />
           <Casa x={60} y={880} w={330} h={260} pared={KC.yellow} tinaco={false} />
           <rect x={400} y={640} width={26} height={240} fill="#9aa3ad" stroke={KC.ink} strokeWidth={5} />

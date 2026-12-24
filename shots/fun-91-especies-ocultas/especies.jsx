@@ -32,8 +32,8 @@ function FilaSetas({ T, at, y = 1060, gris = 0, brilla = 0, k = 1, modo = 'fila'
 function SueloBosque() {
   const r = krng(5), hojas = Array.from({ length: 26 }, () => ({ x: r() * 1080, y: 900 + r() * 900, s: 0.8 + r() * 0.9, a: r() * 60 - 30, c: ['#5a3a1c', '#6b4a22', '#4a2f18', '#70481e'][Math.floor(r() * 4)] }));
   return <g>
-    <path d="M -100 920 Q 540 860 1180 920 L 1180 2100 L -100 2100 Z" fill="#2a1b12" />
-    <path d="M -100 1330 Q 540 1280 1180 1330 L 1180 2100 L -100 2100 Z" fill="#1d120b" />
+    <path d="M -100 920 Q 540 860 1180 920 L 1180 2400 L -100 2400 Z" fill="#2a1b12" />
+    <path d="M -100 1330 Q 540 1280 1180 1330 L 1180 2400 L -100 2400 Z" fill="#1d120b" />
     <path d="M -100 920 Q 540 860 1180 920" stroke="#6b4a32" strokeWidth={6} fill="none" opacity=".7" />
     {hojas.map((h, i) => <ellipse key={i} cx={h.x} cy={h.y} rx={30 * h.s} ry={9 * h.s} transform={`rotate(${h.a} ${h.x} ${h.y})`} fill={h.c} opacity=".75" />)}
   </g>;

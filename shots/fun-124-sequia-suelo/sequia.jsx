@@ -76,7 +76,7 @@ function Milpa({ T, seco = 1, verde = 0, grieta = 1, pecho = 1, exhala = 0, desi
         <path d={`M 0 ${top - 1010} l -14 -50 M 0 ${top - 1010} l 0 -60 M 0 ${top - 1010} l 14 -50`} stroke={mixHex('#b08a40', '#e8c25a', verde)} strokeWidth={7} strokeLinecap="round" />
       </g>; })}
       {/* suelo */}
-      <rect x={-200} y={1010} width={1500} height={1250} fill={suelo} stroke={KC.ink} strokeWidth={10} />
+      <rect x={-200} y={1010} width={1500} height={1390} fill={suelo} stroke={KC.ink} strokeWidth={10} />
       <SubsueloDetalle T={T} seco={seco} />
       <g opacity={seco}>{grietasSuelo.map((p, i) => <path key={i} d={'M ' + p.map((q) => q.join(' ')).join(' L ')} stroke={SQ.grieta} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}</g>
       {/* brotes al final */}

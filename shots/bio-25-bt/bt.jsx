@@ -247,7 +247,7 @@ function Bt() {
       <Escena T={T} a={K.G} b={K.Ge} zoom={0.06} origen="60% 55%">
         <FondoLunares color={KC.yellow} />
         <SvgBt>
-          <rect x={0} y={1700} width={KW} height={220} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1700} width={1680} height={700} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
           <PlantaMaiz T={T} x={250} y={1720} s={1.05} seed={2} id="g1" />
           <PlantaMaiz T={T} x={930} y={1740} s={0.8} seed={5} id="g2" elote={false} />
           <HojaMaiz T={T} x={90} y={1120} L={980} W={150} rot={-8} curva={0.55} seed={9} mordidas={mordidas} id="gh" />
@@ -258,7 +258,7 @@ function Bt() {
       <Escena T={T} a={K.Ge} b={K.C} zoom={0.04}>
         <FondoLunares color={KC.yellow} />
         <SvgBt>
-          <rect x={0} y={910} width={KW} height={1010} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={910} width={1680} height={1490} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
           {Array.from({ length: 34 }, (_, i) => <circle key={i} cx={(i * 137) % KW} cy={950 + ((i * 91) % 950)} r={8 + (i % 5) * 4} fill={TIERRA2} />)}
           {[-60, -20, 25, 60].map((d, i) => <path key={i} d={`M 540 910 q ${d} 80 ${d * 2.2} 200`} stroke="#e9d9b0" strokeWidth={7} fill="none" strokeLinecap="round" />)}
           <PlantaMaiz T={T} x={540} y={920} s={0.56} seed={3} id="ge" elote={false} />
@@ -354,7 +354,7 @@ function Bt() {
       <Escena T={T} a={K.Or} b={K.Es} zoom={0.05}>
         <FondoLunares color={KC.mint} />
         <SvgBt>
-          <rect x={0} y={1180} width={KW} height={740} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1180} width={1680} height={1220} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
           {[160, 360, 560, 760, 960].map((x, i) => <Lechuga key={i} x={x} y={1210} s={1.3} T={T} seed={i + 1} />)}
           {[260, 460, 660, 860].map((x, i) => <Lechuga key={'b' + i} x={x} y={1410} s={1.45} T={T} seed={i + 7} />)}
           <Aspersor T={T} x={200} y={900} s={1.3} rocia={kprog(T, K.Or + 0.6, K.Or + 1.2)} />
@@ -365,7 +365,7 @@ function Bt() {
       <Escena T={T} a={K.Es} b={K.Mx} zoom={0.04}>
         <FondoLunares color={T < PR ? KC.cyan : KC.orange} />
         <SvgBt>
-          <rect x={0} y={1300} width={KW} height={620} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1300} width={1680} height={1100} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
           {T < PR ? [140, 400, 660, 920].map((x, i) => <PlantaMaiz key={i} T={T} x={x} y={1320} s={0.66} seed={i + 20} id={'e' + i} elote={i % 2 === 0} />)
             : <g>
               <IslaPR x={270} y={620} s={0.75} />
@@ -392,7 +392,7 @@ function Bt() {
       <Escena T={T} a={K.Ci} b={FIN} zoom={0.04} origen="60% 55%">
         <FondoLunares color={KC.yellow} />
         <SvgBt>
-          <rect x={0} y={1700} width={KW} height={220} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
+          <rect x={-300} y={1700} width={1680} height={700} fill={TIERRA} stroke={KC.ink} strokeWidth={8} />
           <PlantaMaiz T={T} x={250} y={1720} s={1.05} seed={2} id="c1" cry={kprog(T, K.Ci + 0.3, K.Ci + 2.5)} />
           <PlantaMaiz T={T} x={930} y={1740} s={0.8} seed={5} id="c2" elote={false} cry={kprog(T, K.Ci + 0.3, K.Ci + 2.5)} />
           <HojaMaiz T={T} x={90} y={1120} L={980} W={150} rot={-8} curva={0.55} seed={9} mordidas={[[0.62, 1, 26], [0.68, 1, 22]]} cry={kprog(T, K.Ci + 0.3, K.Ci + 2.0)} id="cih" />

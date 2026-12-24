@@ -227,7 +227,7 @@ function Artemisinina44() {
         <FondoLunares color={KC.yellow} />
         <Capa>
           <defs><linearGradient id="a44Piel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#c58a6d" /><stop offset="40%" stopColor="#4e3229" /><stop offset="100%" stopColor="#2a1a16" /></linearGradient></defs>
-          <path d="M -40 1120 Q 540 1020 1120 1090 L 1120 2000 L -40 2000 Z" fill="url(#a44Piel)" stroke={KC.ink} strokeWidth={10} />
+          <path d="M -40 1120 Q 540 1020 1120 1090 L 1120 2400 L -40 2400 Z" fill="url(#a44Piel)" stroke={KC.ink} strokeWidth={10} />
           <Mosquito T={T} x={klerp(880, 430, kprog(T, K.Mo, K.Mo + 1.0, kEase.sale))} y={klerp(420, 820, kprog(T, K.Mo, K.Mo + 1.0, kEase.sale))} s={2.05} pica={kprog(T, K.Mo + 1.0, K.Mo + 1.3)} />
         </Capa>
         <Lupa T={T} at={K.Mo + 1.6} until={K.Ci - 0.2} x={750} y={560} r={240} fx={680} fy={1075} tinte={KC.red} etiqueta="AL MICROSCOPIO · sangre"

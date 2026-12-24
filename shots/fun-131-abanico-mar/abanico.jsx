@@ -272,7 +272,7 @@ function AbanicoShot() {
         <FondoLunares color={AX.polvo} />
         {fsvg(<>
           <g transform="translate(120 264)">
-            <rect x={-200} y={1060} width={1480} height={900} fill="#452c13" />
+            <rect x={-300} y={1060} width={1680} height={1340} fill="#452c13" />
             <path d="M -200 1060 Q 270 1030 540 1060 Q 810 1090 1280 1050" stroke={KC.ink} strokeWidth={6} fill="none" />
             {[[120, 1160, 30], [380, 1230, 22], [700, 1150, 36], [900, 1260, 26], [250, 1320, 18], [-60, 1250, 24]].map(([a, b, r], i) => <ellipse key={i} cx={a} cy={b} rx={r * 1.4} ry={r} fill="#2e1c0b" stroke={KC.ink} strokeWidth={4} />)}
             <path d="M -120 1090 Q 300 1080 420 1066 Q 540 1052 760 1090 Q 900 1110 1040 1080" stroke="#f2efe2" strokeWidth={9} fill="none" />

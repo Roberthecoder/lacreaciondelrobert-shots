@@ -296,7 +296,7 @@ function GiganteShot() {
         {fsvg(<>
           {[90, 250, 420, 600, 780, 950].map((cx, i) => <Conifera key={i} x={cx} y={870} s={0.8} T={T} seed={i + 5} />)}
           <rect x={0} y={860} width={1080} height={20} fill="#3a7a2a" />
-          <defs><clipPath id="gxSuelo"><rect x={0} y={882} width={1080} height={1038} /></clipPath></defs>
+          <defs><clipPath id="gxSuelo"><rect x={-300} y={882} width={1680} height={1518} /></clipPath></defs>
           <g clipPath="url(#gxSuelo)"><RedHifas T={T} x={540} y={1180} g={kprog(T, K.C + 0.5, K.C + 3.5)} seed={7} n={360} escala={0.42} color={KC.gold2} ancho={4} brillo={1} circ /></g>
         </>)}
       </Escena>
