@@ -426,9 +426,9 @@ function MapleShot() {
       <Etq T={T} at={K.O + 3.0} until={K.Cu - 0.2} x={60} y={515} texto="olor a jarabe de maple»" tam={28} color={KC.ink} />
       <Chip T={T} at={K.Cu + 1.0} until={K.C - 0.3} texto="hay parecidos tóxicos" x={540} y={1480} tam={40} borde={KC.red} />
       <Chip T={T} at={K.C + 1.6} until={K.Ou} texto="olor a maple… de un hongo" x={540} y={340} tam={34} borde={HM.jarabe2} />
-      <Etq T={T} at={K.C + 2.0} until={K.Ou} x={420} y={1415} texto="No comas hongos silvestres" tam={26} color={KC.ink} />
-      <Etq T={T} at={K.C + 2.0} until={K.Ou} x={420} y={1458} texto="sin un experto: hay parecidos" tam={26} color={KC.ink} />
-      <Etq T={T} at={K.C + 2.0} until={K.Ou} x={420} y={1458} texto="tóxicos. El dibujo es esquemático." tam={26} color={KC.ink} />
+      <Etq T={T} at={K.C + 2.0} until={K.Ou} x={420} y={1330} texto="No comas hongos silvestres" tam={26} color={KC.ink} />
+      <Etq T={T} at={K.C + 2.0} until={K.Ou} x={420} y={1395} texto="sin un experto: hay parecidos" tam={26} color={KC.ink} />
+      <Etq T={T} at={K.C + 2.0} until={K.Ou} x={420} y={1460} texto="tóxicos. El dibujo es esquemático." tam={26} color={KC.ink} />
 
       {/* barras de escala: recalculadas en el pase a mano (22 nov 2026) con el tamaño nuevo de cada dibujo.
           Hot cake ≈ 13 cm; sombrero del candy cap ≈ 6 cm fresco (rango 2–8 cm) y ≈ 5 cm junto a L. helvus ≈ 10 cm (4–15 cm);

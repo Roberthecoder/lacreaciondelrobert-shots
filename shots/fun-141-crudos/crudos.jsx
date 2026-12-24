@@ -195,7 +195,7 @@ function Cajones({ T, x, y, p = 1, luz = -1, brilla = 0 }) {
       return <g key={i} transform={`translate(${i * 236} 0) scale(${on})`}>
         <rect x={-100} y={-90} width={200} height={180} rx={20} fill={es ? mixHex(KC.paper, KC.gold2, brilla) : KC.paper} stroke={KC.ink} strokeWidth={es ? 10 : 7} />
         <text x={0} y={22} textAnchor="middle" style={{ font:`400 92px ${KF.titulo}` }} fill={KC.ink}>{n}</text>
-        <text x={0} y={136} textAnchor="middle" style={{ font:`700 25px ${KF.mono}` }} fill={KC.ink}>{t}</text>
+        <text x={0} y={136} textAnchor="middle" textLength={t.length > 13 ? 214 : 200} lengthAdjust="spacingAndGlyphs" style={{ font:`700 25px ${KF.mono}` }} fill={KC.ink}>{t}</text>
       </g>; })}
   </g>;
 }

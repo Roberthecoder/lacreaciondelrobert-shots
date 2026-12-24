@@ -28,7 +28,7 @@ function CalPared({ x, y, s = 1, ini = 10, fin = 20, hoja = 0, titulo = 'TEMPORA
     </g>}
     {nota && notaP > 0 && <g transform="rotate(-6 200 250)" opacity={notaP}>
       <rect x={-20} y={180} width={440} height={120} rx={14} fill={TH.papel} stroke={KC.ink} strokeWidth={6} />
-      {nota.map((t, i) => <text key={i} x={200} y={232 + i * 48} textAnchor="middle" style={{ font:`700 28px ${KF.mono}` }} fill={i ? KC.red : KC.ink}>{t}</text>)}
+      {nota.map((t, i) => <text key={i} x={200} y={232 + i * 48} textAnchor="middle" style={{ font:`700 25px ${KF.mono}` }} fill={i ? KC.red : KC.ink}>{t}</text>)}
     </g>}
   </g>;
 }

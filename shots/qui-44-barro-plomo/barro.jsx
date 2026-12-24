@@ -24,7 +24,7 @@ function Jarrito({ x, y, s = 1, vidrio = 1, cafe = 0, destello = -1, sello = 0, 
     {cafe > 0 && <ellipse cx={0} cy={-170 + 6} rx={128 * cafe + 10} ry={24 * cafe + 3} fill={CAFE} />}
     {sello > 0 && <g transform={`translate(0 40) rotate(-12) scale(${klerp(1.8, 1, kclamp(sello, 0, 1))})`} opacity={kclamp(sello * 2, 0, 1)}>
       <rect x={-135} y={-50} width={270} height={100} rx={18} fill={KC.mint} stroke={KC.ink} strokeWidth={8} />
-      <text x={0} y={22} textAnchor="middle" style={{ font:`400 60px ${KF.titulo}` }} fill={KC.ink}>SIN PLOMO</text></g>}
+      <text x={0} y={22} textAnchor="middle" style={{ font:`400 50px ${KF.titulo}` }} fill={KC.ink}>SIN PLOMO</text></g>}
   </g>;
 }
 // Olla de barro para servir el café (inclina en grados).

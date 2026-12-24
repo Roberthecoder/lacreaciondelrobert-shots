@@ -143,7 +143,7 @@ function Costal({ x, y, s = 1 }) {
     <path d="M -150 -220 Q -170 -230 -150 -250 L 150 -250 Q 170 -230 150 -220 L 170 160 Q 0 190 -170 160 Z" fill="#d9b98a" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <path d="M -140 -236 L 140 -236" stroke="#a8875a" strokeWidth={6} strokeDasharray="14 10" />
     <rect x={-120} y={-150} width={240} height={220} rx={16} fill={KC.paper} stroke={KC.ink} strokeWidth={6} />
-    <text x={0} y={-96} textAnchor="middle" style={{ font:`400 46px ${KF.titulo}` }} fill={KC.ink}>INSECTICIDA</text>
+    <text x={0} y={-96} textAnchor="middle" style={{ font:`400 36px ${KF.titulo}` }} fill={KC.ink}>INSECTICIDA</text>
     <text x={0} y={-52} textAnchor="middle" style={{ font:`400 46px ${KF.titulo}` }} fill={KC.teal}>BIOLÓGICO</text>
     <RacimoConidios x={0} y={20} r={13} n={7} seed={9} />
   </g>;

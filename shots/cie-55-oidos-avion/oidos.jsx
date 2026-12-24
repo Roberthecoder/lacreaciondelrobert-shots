@@ -204,9 +204,9 @@ function OidosAvion() {
           <Montana x={170} y={1500} ancho={800} alto={430} color={KC.leaf} nieve={false} />
           <Montana x={860} y={1500} ancho={900} alto={540} color="#46a85a" nieve={false} />
           <Avion x={klerp(860, 300, kprog(T, K.Bajada, K.Pregunta))} y={klerp(560, 660, kprog(T, K.Bajada, K.Pregunta))} s={1.0} rot={14} />
-          <rect x={90} y={230} width={900} height={150} rx={30} fill="rgba(14,15,18,.85)" stroke={KC.ink} strokeWidth={8} />
-          <BarraH x={140} y={290} ancho={800} v={presCab(T)} color={KC.yellow} etiqueta="presión de la cabina" />
-          {T > K.Bajada + 0.3 && <TextoSvg x={930} y={350} tam={70} color={KC.yellow} o={kprog(T, K.Bajada + 0.4, K.Bajada + 0.8)}>▲</TextoSvg>}
+          <rect x={90} y={330} width={900} height={150} rx={30} fill="rgba(14,15,18,.85)" stroke={KC.ink} strokeWidth={8} />
+          <BarraH x={140} y={390} ancho={800} v={presCab(T)} color={KC.yellow} etiqueta="presión de la cabina" />
+          {T > K.Bajada + 0.3 && <TextoSvg x={930} y={450} tam={70} color={KC.yellow} o={kprog(T, K.Bajada + 0.4, K.Bajada + 0.8)}>▲</TextoSvg>}
         </Lienzo>
         <Lupa T={T} at={K.Bajada + 1.6} until={K.Trago - 0.1} x={540} y={1110} r={340} fx={() => klerp(860, 300, kprog(K.Bajada + 1.6, K.Bajada, K.Pregunta)) - 80} fy={() => klerp(560, 660, kprog(K.Bajada + 1.6, K.Bajada, K.Pregunta)) - 14} tinte={KC.yellow} etiqueta="POR DENTRO · TÍMPANO"
           interior={(t, r) => <svg width={r * 2} height={r * 2}><rect width={r * 2} height={r * 2} fill="#0b1a2c" />

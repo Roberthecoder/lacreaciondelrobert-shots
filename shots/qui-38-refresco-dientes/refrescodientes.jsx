@@ -104,11 +104,8 @@ function Reloj({ T, x, y, r = 80, t0 = 0 }) {
 // Perfil esquemático: labios, incisivo de enfrente y el popote pasando por detrás.
 function PerfilPopote({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -160 -170 Q -40 -190 20 -120 Q 60 -60 40 0 Q 70 50 30 110 Q -40 190 -160 170 Z" fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
-    <path d="M 20 -40 Q 60 -30 50 0 Q 60 30 20 40 L -40 30 L -40 -30 Z" fill="#5b1020" stroke={KC.ink} strokeWidth={6} />
-    <path d="M 4 -36 L 24 -36 L 20 6 L 2 6 Z" fill={ESMALTE} stroke={KC.ink} strokeWidth={5} />
-    <path d="M 190 -10 L -30 4" stroke={KC.pink} strokeWidth={16} strokeLinecap="round" />
-    <path d="M -34 6 q -30 10 -60 0" stroke="#7a3d1c" strokeWidth={10} strokeLinecap="round" fill="none" />
+    <window.CabezaPerfil x={-95} y={-45} s={0.75} boca={0.5} piel="#f1b48f" />
+    <path d="M 196 -14 L 34 4" stroke="#10172a" strokeWidth={26} strokeLinecap="round" /><path d="M 196 -14 L 34 4" stroke={KC.pink} strokeWidth={16} strokeLinecap="round" />
   </g>;
 }
 function Escalita({ texto, ancho = 120, left = 60 }) {

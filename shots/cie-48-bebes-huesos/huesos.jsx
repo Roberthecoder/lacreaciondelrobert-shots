@@ -185,13 +185,13 @@ function PiernaBebe({ x, y, s = 1, T = 0 }) {
   const p = Math.sin(T * 2) * 4;
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <HuDefs />
-    <path d={`M -520 -40 C -300 -120 -80 -110 0 -40 C 40 0 30 60 0 80 C -120 60 -330 70 -520 140 Z`} fill={CPIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-    <path d={`M -520 -40 C -300 -120 -80 -110 0 -40 C 40 0 30 60 0 80 C -120 60 -330 70 -520 140 Z`} fill="url(#hu-luz)" />
     <g transform={`rotate(${p} 0 0)`}>
-      <path d={`M -40 30 C 20 40 70 60 70 120 L 90 420 C 90 470 30 480 0 460 L -60 120 Z`} fill={CPIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
-      <path d={`M -40 30 C 20 40 70 60 70 120 L 90 420 C 90 470 30 480 0 460 L -60 120 Z`} fill="url(#hu-luz)" />
-      <path d={`M -10 440 C 60 420 170 430 200 470 C 220 510 150 530 60 520 C 0 520 -30 490 -10 440 Z`} fill={CPIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
+      <path d="M -108 10 C -116 130 -98 250 -58 372 C -52 410 -52 440 -46 470 C -40 512 0 522 60 520 C 150 524 214 512 206 472 C 196 436 110 424 64 402 C 72 330 104 240 104 130 C 104 40 70 -30 20 -60 Z" fill={CPIEL} stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
+      <path d="M 150 510 q 6 -22 0 -44 M 176 505 q 8 -18 2 -36 M -52 372 Q 6 398 62 380" fill="none" stroke={CPIEL2} strokeWidth={7} strokeLinecap="round" />
     </g>
+    <path d="M -520 -60 C -360 -130 -120 -130 0 -84 C 78 -52 112 10 104 96 C 60 150 -60 140 -110 108 C -220 118 -380 130 -520 150 Z" fill={CPIEL} stroke="none" />
+    <path d="M 104 96 C 112 10 78 -52 0 -84 C -120 -130 -360 -130 -520 -60 M -520 150 C -380 130 -220 118 -110 108" fill="none" stroke={KC.ink} strokeWidth={10} strokeLinecap="round" />
+    <path d="M -22 24 Q 30 4 62 44" fill="none" stroke={CPIEL2} strokeWidth={7} strokeLinecap="round" />
     {/* pliegues gorditos */}
     <path d="M -300 -70 q 20 30 0 60 M -180 -80 q 20 30 0 60" fill="none" stroke={CPIEL2} strokeWidth={7} strokeLinecap="round" />
     <rect x={-560} y={-60} width={140} height={210} rx={40} fill={KC.cyan} stroke={KC.ink} strokeWidth={9} opacity=".95" />

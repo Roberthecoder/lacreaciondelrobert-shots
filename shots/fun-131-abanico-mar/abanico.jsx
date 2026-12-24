@@ -132,10 +132,10 @@ function SelloRect({ T, at, x, y, texto, color = KC.red, tam = 70, rot = -8 }) {
 const MAPA = { mar:'#0f4666', tierra:'#6a5a36' };
 function MapaAtlantico() {
   return <g>
-    <rect x={0} y={380} width={1080} height={900} fill={MAPA.mar} />
-    <path d="M 0 380 L 330 380 Q 300 470 250 520 Q 230 560 270 600 Q 320 640 330 720 Q 335 760 310 770 Q 280 740 250 700 Q 180 690 130 720 Q 90 760 110 820 Q 140 830 170 800 Q 190 840 160 900 Q 200 960 250 990 Q 300 1000 340 1010 Q 450 1020 560 1080 Q 600 1150 560 1280 L 0 1280 Z" fill={MAPA.tierra} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
+    <rect x={-300} y={380} width={1680} height={900} fill={MAPA.mar} />
+    <path d="M -300 380 L 330 380 Q 300 470 250 520 Q 230 560 270 600 Q 320 640 330 720 Q 335 760 310 770 Q 280 740 250 700 Q 180 690 130 720 Q 90 760 110 820 Q 140 830 170 800 Q 190 840 160 900 Q 200 960 250 990 Q 300 1000 340 1010 Q 450 1020 560 1080 Q 600 1150 560 1280 L -300 1280 Z" fill={MAPA.tierra} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
     {[[360, 830, 60, 14], [450, 850, 30, 12], [500, 860, 18, 10], [540, 880, 10, 8], [560, 910, 8, 8], [590, 960, 8, 8]].map(([a, b, rx, ry], i) => <ellipse key={i} cx={a} cy={b} rx={rx} ry={ry} fill={MAPA.tierra} stroke={KC.ink} strokeWidth={4} />)}
-    <path d="M 1080 380 L 760 380 Q 700 460 690 540 Q 640 600 640 690 Q 660 760 730 800 Q 800 820 860 860 Q 900 960 920 1080 Q 960 1200 1000 1280 L 1080 1280 Z" fill={MAPA.tierra} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M 1380 380 L 760 380 Q 700 460 690 540 Q 640 600 640 690 Q 660 760 730 800 Q 800 820 860 860 Q 900 960 920 1080 Q 960 1200 1000 1280 L 1380 1280 Z" fill={MAPA.tierra} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
     <text x={880} y={600} textAnchor="middle" style={{ font:`700 34px ${KF.mono}` }} fill="#f0cf7a">SAHARA</text>
     <text x={150} y={470} style={{ font:`700 26px ${KF.mono}` }} fill="#d8c594">AMÉRICA</text>
     <text x={880} y={1000} textAnchor="middle" style={{ font:`700 26px ${KF.mono}` }} fill="#d8c594">ÁFRICA</text>
@@ -202,9 +202,9 @@ function Filtro({ x, y, tache = 0 }) {
 // Mapa del Caribe (esquemático): Florida y sus Cayos, Cuba, la península de Yucatán.
 function MapaCaribe({ flo = 0, yuc = 0 }) {
   return <g>
-    <rect x={0} y={380} width={1080} height={900} fill={MAPA.mar} />
-    <path d="M 0 380 L 1080 380 L 1080 420 Q 760 420 700 460 Q 660 520 690 600 Q 720 680 700 740 Q 680 770 650 740 Q 600 660 560 600 Q 520 560 440 560 Q 300 560 200 600 Q 120 640 80 720 Q 60 800 80 880 L 0 880 Z" fill={MAPA.tierra} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
-    <path d="M 0 880 L 80 880 Q 120 980 180 1010 Q 230 1040 300 1000 Q 330 960 320 880 Q 300 830 250 820 Q 230 860 200 900 Q 170 960 140 1060 Q 150 1160 200 1280 L 0 1280 Z" fill={MAPA.tierra} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
+    <rect x={-300} y={380} width={1680} height={900} fill={MAPA.mar} />
+    <path d="M -300 380 L 1380 380 L 1380 420 Q 760 420 700 460 Q 660 520 690 600 Q 720 680 700 740 Q 680 770 650 740 Q 600 660 560 600 Q 520 560 440 560 Q 300 560 200 600 Q 120 640 80 720 Q 60 800 80 880 L -300 880 Z" fill={MAPA.tierra} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M -300 880 L 80 880 Q 120 980 180 1010 Q 230 1040 300 1000 Q 330 960 320 880 Q 300 830 250 820 Q 230 860 200 900 Q 170 960 140 1060 Q 150 1160 200 1280 L -300 1280 Z" fill={MAPA.tierra} stroke={KC.ink} strokeWidth={6} strokeLinejoin="round" />
     <path d="M 420 860 Q 520 820 640 830 Q 760 840 880 900 Q 900 920 860 925 Q 760 905 650 880 Q 530 880 440 885 Z" fill={MAPA.tierra} stroke={KC.ink} strokeWidth={5} />
     {[[640, 780], [610, 795], [580, 805], [550, 812], [520, 816]].map(([a, b], i) => <circle key={i} cx={a} cy={b} r={7} fill={MAPA.tierra} stroke={KC.ink} strokeWidth={3} />)}
     {flo > 0 && <circle cx={590} cy={800} r={70 * kEase.rebote(kclamp(flo, 0, 1))} fill="none" stroke={KC.red} strokeWidth={9} />}

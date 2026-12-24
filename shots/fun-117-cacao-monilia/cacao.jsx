@@ -57,9 +57,9 @@ function Pedunculo({ x1, y1, x, y, L, rot = 0 }) {
     <path d={`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.min(y1, y2) - 30} ${x2} ${y2}`} stroke={CC.verde2} strokeWidth={13} fill="none" strokeLinecap="round" /></g>;
 }
 // Tronco con hojas arriba (el fruto del cacao sale directo del tronco).
-function Tronco({ x, y0 = -50, y1 = 2000, ancho = 110, T = 0, hojas = true }) {
+function Tronco({ x, y0 = -50, y1 = 2300, ancho = 110, T = 0, hojas = true }) {
   return <g>
-    <path d={`M ${x - ancho / 2} ${y1} L ${x - ancho / 2 + 8} ${y0} L ${x + ancho / 2 - 8} ${y0} L ${x + ancho / 2} ${y1} Z`} fill={CC.tronco} stroke={KC.ink} strokeWidth={8} />
+    <path d={`M ${x - ancho / 2} ${y1} L ${x - ancho / 2 + 8} ${y0 - 350} L ${x + ancho / 2 - 8} ${y0 - 350} L ${x + ancho / 2} ${y1} Z`} fill={CC.tronco} stroke={KC.ink} strokeWidth={8} />
     {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M ${x - 26 + (i % 3) * 22} ${y0 + 160 + i * 270} q 8 60 -4 120`} stroke={CC.tronco2} strokeWidth={6} fill="none" strokeLinecap="round" />)}
     {hojas && [[-210, 140, -30], [200, 90, 25], [-150, 300, -55], [170, 260, 50]].map(([dx, dy, r], i) =>
       <g key={'h' + i} transform={`translate(${x + dx} ${y0 + dy}) rotate(${r + mece(T, i + 2, 0.3) * 4})`}>

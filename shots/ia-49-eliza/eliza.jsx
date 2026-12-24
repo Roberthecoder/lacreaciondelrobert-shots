@@ -241,7 +241,7 @@ function CajaArchivo({ T, K }) {
     <rect x={340} y={990} width={520} height={50} rx={8} fill="#b38a55" stroke={KC.ink} strokeWidth={8} />
     <rect x={470} y={1070} width={260} height={80} rx={8} fill={PAPEL} stroke={KC.ink} strokeWidth={5} />
     <text x={600} y={1104} textAnchor="middle" style={{ font:`700 26px ${KF.mono}` }} fill={TINTA}>ARCHIVO MIT</text>
-    <text x={600} y={1136} textAnchor="middle" style={{ font:`700 20px ${KF.mono}` }} fill={TINTA}>papeles de Weizenbaum</text>
+    <text x={600} y={1136} textAnchor="middle" style={{ font:`700 15px ${KF.mono}` }} fill={TINTA}>papeles de Weizenbaum</text>
     </g>
   </svg>;
 }

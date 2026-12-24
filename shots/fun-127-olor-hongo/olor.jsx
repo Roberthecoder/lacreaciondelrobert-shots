@@ -171,7 +171,7 @@ function Trampa({ T, x, y, s = 1 }) {
 function Brazo({ T, x, y, s = 1, sudor = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -40 -60 L 420 -50 Q 470 -48 470 0 Q 470 48 420 50 L -40 60 Z" fill="#e8b48a" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
-    <path d="M 470 -20 q 50 -10 60 10 q 4 22 -40 30" fill="#e8b48a" stroke={KC.ink} strokeWidth={7} />
+    <window.CineMano x={424} y={0} s={0.62} rot={90} pose="abierta" piel="#e8b48a" brazo={40} anchoBrazo={150} trazo={12} />
     {sudor > 0 && [60, 150, 240, 330, 400].map((dx, i) => { const u = ((T * 0.6 + i * 0.3) % 1); return <path key={i} d={`M ${dx} ${-52 + u * 30} q -10 18 0 26 q 10 -8 0 -26 Z`} fill="#9fe0ff" stroke={KC.ink} strokeWidth={3} opacity={sudor * (1 - u * 0.5)} />; })}
   </g>;
 }

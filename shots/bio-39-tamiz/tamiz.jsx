@@ -151,7 +151,7 @@ function Lata({ x, y, s = 1, T = 0, gira = 1 }) {
       <ellipse cx={0} cy={-280} rx={150} ry={34} fill="#cfd6df" stroke={KC.ink} strokeWidth={8} />
       <ellipse cx={30} cy={-284} rx={40} ry={12} fill="#9aa3b5" stroke={KC.ink} strokeWidth={4} />
       <text x={0} y={-110} textAnchor="middle" textLength={250} lengthAdjust="spacingAndGlyphs" style={{ font:`400 92px ${KF.titulo}` }} fill="#fff" stroke="#7a1010" strokeWidth={3} paintOrder="stroke">LIGHT</text>
-      <rect x={-130} y={-20} width={260} height={170} rx={14} fill="#fff" stroke={KC.ink} strokeWidth={5} opacity={gira} />
+      <rect x={-130} y={-20} width={260} height={170} rx={14} fill="#10172a" stroke={KC.ink} strokeWidth={5} opacity={gira} />
       <g opacity={gira}>
         <line x1={-100} y1={56} x2={100} y2={56} stroke="#c9ced8" strokeWidth={3} />
         {/* belleza: el texto de la etiqueta va en LataEtiqueta (HTML, sin el filtro de volumen que lo emborronaba) */}

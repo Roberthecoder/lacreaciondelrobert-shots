@@ -140,11 +140,11 @@ function CompostaShot() {
   // relleno en corte
   const cubre = kprog(T, K.S + 0.1, K.S + 1.2, kEase.suave);
   const relleno = <>
-    <rect x={0} y={0} width={KW} height={560} fill="#12262f" />
-    <rect x={0} y={520} width={KW} height={900} fill={CP.tierra} stroke={KC.ink} strokeWidth={6} />
-    {Array.from({ length: 5 }, (_, f) => Array.from({ length: 7 }, (_, i) => <Bolsa key={f + '-' + i} x={70 + i * 160 + (f % 2) * 70} y={760 + f * 130} s={0.75} color={['#3a3f4a', '#4b5563', '#2f6f3a', '#5a4a7a'][(i + f) % 4]} />))}
-    <rect x={0} y={520} width={KW} height={110 * cubre} fill={CP.tierra2} />
-    <rect x={0} y={510} width={KW} height={22} fill={cineMix(KC.leaf, CINE.fondo, 0.55)} opacity={cubre} />
+    <rect x={-300} y={-500} width={KW + 600} height={1060} fill="#12262f" />
+    <rect x={-300} y={520} width={KW + 600} height={1700} fill={CP.tierra} stroke={KC.ink} strokeWidth={6} />
+    {Array.from({ length: 5 }, (_, f) => Array.from({ length: 9 }, (_, i) => <Bolsa key={f + '-' + i} x={-90 + i * 160 + (f % 2) * 70} y={760 + f * 130} s={0.75} color={['#3a3f4a', '#4b5563', '#2f6f3a', '#5a4a7a'][(i + 3 + f) % 4]} />))}
+    <rect x={-300} y={520} width={KW + 600} height={110 * cubre} fill={CP.tierra2} />
+    <rect x={-300} y={510} width={KW + 600} height={22} fill={cineMix(KC.leaf, CINE.fondo, 0.55)} opacity={cubre} />
   </>;
   // metano que sube (escena Arqueas)
   const burbujas = (t0, n, y0) => Array.from({ length: n }, (_, i) => { const u = ((T - t0) * 0.35 + i / n) % 1; if (T < t0 + i * 0.12) return null;

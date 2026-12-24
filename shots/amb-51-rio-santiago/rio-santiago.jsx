@@ -174,12 +174,12 @@ function RioSantiagoShot() {
       <Escena T={T} a={K.Co} b={K.Ca}>
         <FondoLunares color={KC.yellow} />
         {svg(<g transform="translate(540 960) scale(1.5) translate(-351 -895)">
-          <rect x={-200} y={660} width={1100} height={330} fill="#3f4f45" stroke={KC.ink} strokeWidth={5} />
+          <rect x={-500} y={660} width={1700} height={330} fill="#3f4f45" stroke={KC.ink} strokeWidth={5} />
           {[[82, 860, '#ff9db5'], [172, 830, '#9de0ff'], [262, 870, '#ffd36b'], [117, 950, '#b8f0c8'], [207, 960, '#ffb38a'], [297, 940, '#d6c2ff']].map(([x, y, c], i) =>
             <g key={i} opacity={kprog(T, K.Co + 0.1 + i * 0.08, K.Co + 0.4 + i * 0.08)}><Casa x={x} y={y} c={c} /></g>)}
           {[[352, 900, 150], [512, 880, 160], [367, 980, 140], [517, 975, 150]].map(([x, y, w], i) =>
             <g key={i} opacity={kprog(T, K.Co + 1.2 + i * 0.1, K.Co + 1.5 + i * 0.1)}><Nave x={x} y={y} w={w} /></g>)}
-          <rect x={-200} y={1000} width={1100} height={130} fill={mixHex(RS_AGUA, RS_SUCIA, sucioCo)} stroke={KC.ink} strokeWidth={5} />
+          <rect x={-500} y={1000} width={1700} height={130} fill={mixHex(RS_AGUA, RS_SUCIA, sucioCo)} stroke={KC.ink} strokeWidth={5} />
           {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M ${((i * 120 + T * 80) % 840) - 100} 1060 q 25 -10 50 0`} stroke="rgba(255,255,255,.5)" strokeWidth={5} fill="none" />)}
           <Tubo T={T} x={162} y0={960} y1={1000} desde={K.Co + 0.6} />
           <Tubo T={T} x={300} y0={950} y1={1000} desde={K.Co + 0.8} />
@@ -231,7 +231,7 @@ function RioSantiagoShot() {
           <text x={980} y={465} textAnchor="end" style={{ font:`700 26px ${KF.mono}` }} fill={KC.red}>raya roja: norma de entonces (1996)</text>
           <line x1={470} y1={980} x2={980} y2={980} stroke={KC.texto} strokeWidth={5} />
           </g>
-          <rect x={0} y={1130} width={KW} height={200} fill={RS_SUCIA} opacity={kprog(T, K.M + 2.6, K.M + 3.0)} />
+          <rect x={-300} y={1130} width={KW + 600} height={200} fill={RS_SUCIA} opacity={kprog(T, K.M + 2.6, K.M + 3.0)} />
           {Array.from({ length: 7 }, (_, i) => <Bacteria key={i} T={T} seed={i} x={((i * 170 + (T - K.M) * 90) % 1300) - 110} y={1200 + (i % 2) * 60} rot={(i % 3 - 1) * 10} s={0.8}
             color={[KC.mint, KC.pink, KC.yellow][i % 3]} vida={kprog(T, K.M + 2.7 + i * 0.12, K.M + 3.0 + i * 0.12)} />)}
         </>)}
@@ -271,7 +271,7 @@ function RioSantiagoShot() {
       <Escena T={T} a={K.Pl} b={K.C}>
         <FondoLunares color={KC.mint} />
         {svg(<>
-          <rect x={0} y={1150} width={KW} height={190} fill={RS_SUCIA} stroke={KC.ink} strokeWidth={6} />
+          <rect x={-300} y={1150} width={KW + 600} height={190} fill={RS_SUCIA} stroke={KC.ink} strokeWidth={6} />
           <rect x={890} y={1150} width={190} height={190} fill={mixHex(RS_SUCIA, RS_AGUA, 0.55 * kprog(T, K.Pl + 1.5, K.Pl + 3.5))} />
           <path d="M 0 1150 L 1080 1150 M 0 1340 L 1080 1340" stroke={KC.ink} strokeWidth={6} />
           {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M ${((i * 170 + T * 120) % 1240) - 120} 1240 q 25 -10 50 0`} stroke="rgba(255,255,255,.5)" strokeWidth={5} fill="none" />)}
