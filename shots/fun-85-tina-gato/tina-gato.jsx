@@ -62,10 +62,7 @@ function Brazo({ T, anillo = 0, claro = 0.3, rasca = 0 }) {
     <path d={d} stroke={TG.piel} strokeWidth={B.g} fill="none" strokeLinecap="round" />
     <path d={d} stroke={TG.piel2} strokeWidth={B.g * 0.25} fill="none" transform="translate(0 46)" opacity=".55" />
     {/* mano sobre el lomo del gato */}
-    <g transform={`translate(${B.x1 + 30} ${B.y1 - 6}) rotate(8)`}>
-      {[[-6, 50], [26, 56], [56, 50], [82, 36]].map(([fx, fy], i) => <ellipse key={i} cx={fx} cy={fy} rx={20} ry={44} fill={TG.piel} stroke={KC.ink} strokeWidth={6} transform={`rotate(${-14 + i * 6} ${fx} ${fy})`} />)}
-      <ellipse cx={18} cy={0} rx={82} ry={66} fill={TG.piel} stroke={KC.ink} strokeWidth={7} />
-    </g>
+    <window.CineMano x={B.x1 + 20} y={B.y1 + 4} s={0.8} rot={104} flip pose="abierta" piel={TG.piel} brazo={14} />
     {/* la roncha en anillo */}
     {k > 0.01 && <g transform={`translate(${rx} ${ry}) rotate(${ang})`}>
       <ellipse rx={84 * k} ry={52 * k} fill={TG.anillo2} opacity={0.45 * (1 - claro)} />

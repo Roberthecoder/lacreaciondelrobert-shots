@@ -245,9 +245,11 @@ function Falciforme() {
         <SvgCapa><g transform="translate(540 980) scale(1.2) translate(-560 -760)">
           <line x1={250} y1={400} x2={250} y2={1200} stroke="#9aa3b5" strokeWidth={14} />
           <Bolsa x={250} y={560} s={1} color="#e9dcff" etiqueta="editadas" />
-          <path d="M 250 790 Q 250 960 480 1010" stroke="#bfe8ff" strokeWidth={10} fill="none" />
+          <path d="M 250 790 Q 270 930 640 950" stroke="#bfe8ff" strokeWidth={10} fill="none" />
           <Goteo T={T} x={250} y0={790} y1={850} cada={0.45} color="#e9dcff" desde={K.Rg} hasta={K.Vi} r={9} />
-          <path d="M 420 960 L 1100 900 L 1100 1110 L 420 1070 Q 380 1015 420 960 Z" fill="#f1b48f" stroke={KC.ink} strokeWidth={10} />
+          <path d="M 520 966 Q 760 900 1100 890 L 1100 1120 Q 760 1110 520 1064 Z" fill="#f1b48f" stroke={KC.ink} strokeWidth={10} strokeLinejoin="round" />
+          <window.CineMano x={530} y={1015} s={1.15} rot={-90} pose="puno" piel="#f1b48f" brazo={14} />
+          <rect x={632} y={934} width={56} height={34} rx={10} fill="#f4f6fb" stroke={KC.ink} strokeWidth={6} transform="rotate(-8 660 951)" />
           {Array.from({ length: 5 }, (_, i) => { const t0 = K.Rg + 0.8 + i * 0.45, u = kprog(T, t0, t0 + 1.6, kEase.sale);
             return u > 0 ? <Disco key={i} x={klerp(620, 640 + i * 90, u)} y={klerp(1010, 520 + (i % 2) * 120, u)} s={klerp(0.3, 1, u)} fetal={1} brillo={0.6} seed={i + 30} /> : null; })}
         </g></SvgCapa>
