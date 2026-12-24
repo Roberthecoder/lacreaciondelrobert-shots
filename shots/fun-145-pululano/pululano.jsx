@@ -58,12 +58,7 @@ function Capsula({ T = 0, x, y, s = 1, rot = 0, escalera = 0, hongo = 0, id = 'a
 // Mano abierta vista de frente (palma hacia arriba, esquemática). (x, y) = centro de la palma.
 function Palma({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -230 260 Q -260 60 -200 -20 L 210 -20 Q 270 60 230 260 Z" fill={PC.piel} stroke={KC.ink} strokeWidth={8} />
-    {[-165, -58, 50, 155].map((fx, i) => <rect key={i} x={fx - 46} y={-130 + Math.abs(i - 1.5) * 18} width={92} height={170} rx={46} fill={PC.piel} stroke={KC.ink} strokeWidth={8} />)}
-    <path d="M -200 -20 L 210 -20 L 230 120 L -230 120 Z" fill={PC.piel} />
-    <path d="M 200 60 Q 330 -20 360 -110 Q 380 -150 340 -160 Q 300 -160 280 -100 Q 250 -30 190 0" fill={PC.piel} stroke={KC.ink} strokeWidth={8} />
-    <path d="M -150 120 Q 0 170 150 110" stroke={PC.piel2} strokeWidth={8} fill="none" strokeLinecap="round" />
-    <path d="M -120 60 Q 20 90 120 40" stroke={PC.piel2} strokeWidth={6} fill="none" strokeLinecap="round" />
+    <window.CineMano x={0} y={330} s={2.1} pose="abierta" piel={PC.piel} manga="#2f5bd8" brazo={120} />
   </g>;
 }
 
@@ -175,10 +170,10 @@ function Filtro({ T, x, y, at }) {
 // Panza que se infla (esquemática). inf 0..1.
 function Panza({ T, x, y, inf = 0 }) {
   const r = 150 + 70 * inf;
-  return <g transform={`translate(${x} ${y})`}>
-    <circle cx={0} cy={-330} r={95} fill={PC.piel} stroke={KC.ink} strokeWidth={8} />
-    <circle cx={-32} cy={-340} r={10} fill="#0b1020" /><circle cx={32} cy={-340} r={10} fill="#0b1020" />
-    <path d={inf > 0.5 ? 'M -30 -290 Q 0 -275 30 -290' : 'M -30 -295 Q 0 -275 30 -295'} stroke="#0b1020" strokeWidth={6} fill="none" strokeLinecap="round" />
+  return <g transform={`translate(${x + 50} ${y}) scale(0.84)`}>
+    <rect data-cine-mano="1" x={-30} y={-262} width={60} height={60} fill={PC.piel} stroke="#10172a" strokeWidth={8} />
+    <window.CineCara cx={0} cy={-330} r={95} piel={PC.piel} seed={1} gesto={inf > 0.5 ? 'triste' : 'sonrie'} />
+    {[-1, 1].map((g) => <window.CineBrazo key={g} pts={[[g * 104, -190], [g * (190 + inf * 40), -60], [g * (150 + inf * 50), 70]]} g={62} manga="#2fbfa0" piel={PC.piel} mano="puno" flip={g > 0} />)}
     <path d={`M -120 -230 L 120 -230 Q ${130 + inf * 60} -60 ${r * 0.95} 60 Q 0 ${120 + r * 0.6} ${-r * 0.95} 60 Q ${-130 - inf * 60} -60 -120 -230 Z`} fill="#2fbfa0" stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <circle cx={0} cy={40 + inf * 30} r={9} fill="rgba(0,0,0,.4)" />
     {inf > 0.6 && [0, 1, 2].map((k) => <path key={k} d={`M ${r + 20} ${-40 + k * 50} l 40 ${-10 + k * 10}`} stroke={KC.ink} strokeWidth={6} strokeLinecap="round" opacity={inf} />)}

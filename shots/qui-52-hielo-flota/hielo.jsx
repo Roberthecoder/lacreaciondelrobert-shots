@@ -119,11 +119,7 @@ function Tina({ x, y, children }) {
   </g>;
 }
 function Mano({ x, y, s = 1 }) {
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x={-40} y={-420} width={80} height={300} rx={30} fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
-    <path d="M -70 -140 Q -80 -10 -40 0 L 40 0 Q 80 -10 70 -140 Z" fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
-    {[-45, -15, 15, 45].map((d) => <line key={d} x1={d} y1={-40} x2={d} y2={-2} stroke={KC.ink} strokeWidth={5} />)}
-  </g>;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}><window.CineMano x={0} y={-170} s={0.9} rot={180} pose="puno" piel="#f1b48f" brazo={260} manga="#2f5bd8" /></g>;
 }
 function Tubo({ T, hinchar = 0, roto = 0, crece = 0 }) {
   const y = 980, b = 20 + 70 * hinchar;

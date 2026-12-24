@@ -346,8 +346,8 @@ function BassiShot() {
       {/* textos */}
       <MitoTachado T={T} at={K.G + 0.6} tacharEn={K.G + 2.0} until={K.E - 0.3} texto="¿cal?" x={300} y={630} tam={76} />
       {T < K.E && fsvg(<g opacity={1 - kprog(T, K.E - 0.3, K.E)}><Sello T={T} at={K.G + 2.6} x={300} y={800} texto="HONGO" color="#19b552" r={112} rot={-10} /></g>, 43)}
-      <Etq T={T} at={K.G + 3.2} until={K.E - 0.3} x={40} y={1455} texto="gusano de seda" tam={34} color={KC.ink} />
-      <Etq T={T} at={K.G + 3.5} until={K.E - 0.3} x={40} y={1505} texto="Bombyx mori" it tam={34} color={KC.ink} />
+      <Etq T={T} at={K.G + 3.2} until={K.E - 0.3} x={40} y={1415} texto="gusano de seda" tam={34} color={KC.ink} />
+      <Etq T={T} at={K.G + 3.5} until={K.E - 0.3} x={40} y={1458} texto="Bombyx mori" it tam={34} color={KC.ink} />
       <Etq T={T} at={K.E + 0.3} until={K.Cu - 0.3} x={40} y={1470} texto="vivo, comiendo morera" tam={32} color={KC.ink} />
       <Chip T={T} at={K.Cu + 0.1} until={K.Ad - 0.3} texto="POR DENTRO · LA PIEL" x={540} y={370} tam={34} borde={KC.cyan} mono />
       <Etq T={T} at={K.Cu + 0.3} until={K.Ad - 0.3} x={300} y={700} texto="conidio" tam={32} lado="izq" color={KC.texto} />

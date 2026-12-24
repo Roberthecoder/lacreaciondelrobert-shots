@@ -69,7 +69,7 @@ function Lluvia({ T, o = 1, n = 46, y0 = 120, y1 = SUP }) {
 }
 // Cielo con luna que se vuelve sol (anillo de tiempo "anoche → hoy").
 function Cielo({ dia = 0 }) {
-  return <div style={{ position:'absolute', inset:0, background:`linear-gradient(${mixHex(LL.noche, LL.cielo, dia)}, ${mixHex(LL.noche2, LL.cielo2, dia)})` }}></div>;
+  return <div style={{ position:'absolute', inset:-260, background:`linear-gradient(${mixHex(LL.noche, LL.cielo, dia)}, ${mixHex(LL.noche2, LL.cielo2, dia)})` }}></div>;
 }
 function Astro({ x, y, dia = 0 }) {
   return <g transform={`translate(${x} ${y})`}>

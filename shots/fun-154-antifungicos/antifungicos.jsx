@@ -7,14 +7,7 @@ const AF = { piel:'#f1b48f', piel2:'#d98f6b', moho:'#7d9a6a', moho2:'#a9bf8f', m
 
 // Mano esquemática (palma hacia arriba, entra desde la derecha). (x, y) = centro de la palma.
 function Mano({ x, y, s = 1, rot = -8 }) {
-  const dedo = (dx, h, r) => <rect x={dx - 23} y={-110 - h} width={46} height={h + 40} rx={23} fill={AF.piel} stroke={KC.ink} strokeWidth={7} transform={`rotate(${r} ${dx} -90)`} />;
-  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <rect x={40} y={60} width={150} height={260} rx={40} fill={AF.piel2} stroke={KC.ink} strokeWidth={7} />
-    {dedo(-75, 120, -12)}{dedo(-25, 160, -4)}{dedo(25, 165, 3)}{dedo(75, 135, 10)}
-    <rect x={-110} y={-110} width={220} height={210} rx={70} fill={AF.piel} stroke={KC.ink} strokeWidth={7} />
-    <rect x={-150} y={-40} width={110} height={48} rx={24} fill={AF.piel} stroke={KC.ink} strokeWidth={7} transform="rotate(-35 -100 -16)" />
-    <path d="M -60 10 Q 0 40 60 0" stroke={AF.piel2} strokeWidth={6} fill="none" />
-  </g>;
+  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><window.CineMano x={0} y={90} s={1.1} pose="abierta" piel={AF.piel} brazo={220} manga="#e9eef8" /></g>;
 }
 // Cápsula genérica (sin marca).
 function Capsula({ x, y, rot = 0, s = 1 }) {

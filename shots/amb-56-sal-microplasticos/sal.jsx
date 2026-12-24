@@ -87,10 +87,10 @@ function Salina({ T, nivel = 1, cristales = 0 }) {
 // Persona esquemática (para la escena de salud).
 function Persona({ x, y, s = 1 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-330} r={80} fill="#f1b48f" stroke={KC.ink} strokeWidth={8} />
-    <circle cx={-26} cy={-338} r={9} fill="#0b1020" /><circle cx={26} cy={-338} r={9} fill="#0b1020" />
-    <path d="M -22 -300 Q 0 -310 22 -300" stroke="#0b1020" strokeWidth={6} fill="none" strokeLinecap="round" />
-    <path d="M -120 -230 Q 0 -260 120 -230 L 140 60 L -140 60 Z" fill={KC.blue} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
+    <rect data-cine-mano="1" x={-26} y={-268} width={52} height={50} fill="#f1b48f" stroke="#10172a" strokeWidth={8} />
+    <window.CineCara cx={0} cy={-330} r={80} piel="#f1b48f" seed={0} gesto="triste" />
+    {[-1, 1].map((g) => <window.CineBrazo key={g} pts={[[g * 104, -196], [g * 164, -80], [g * 148, 40]]} g={58} manga={KC.blue} piel="#f1b48f" mano="puno" flip={g > 0} />)}
+    <path d="M -120 -206 Q -112 -238 -40 -240 Q 0 -222 40 -240 Q 112 -238 120 -206 L 126 60 L -126 60 Z" fill={KC.blue} stroke={KC.ink} strokeWidth={8} strokeLinejoin="round" />
     <ellipse cx={0} cy={-90} rx={70} ry={80} fill="rgba(255,255,255,.25)" stroke="#fff" strokeWidth={5} strokeDasharray="12 10" />
   </g>;
 }

@@ -395,8 +395,8 @@ function ReinoShot() {
       </Escena>
 
       {/* textos */}
-      <Etq T={T} at={K.G + 1.0} until={K.L - 0.3} x={60} y={555} texto="champiñón" tam={44} color={KC.ink} />
-      <Etq T={T} at={K.G + 1.4} until={K.L - 0.3} x={60} y={612} texto="Agaricus bisporus" it tam={34} color={KC.ink} />
+      <Etq T={T} at={K.G + 1.0} until={K.L - 0.3} x={60} y={690} texto="champiñón" tam={44} color={KC.ink} />
+      <Etq T={T} at={K.G + 1.4} until={K.L - 0.3} x={60} y={747} texto="Agaricus bisporus" it tam={34} color={KC.ink} />
       <Chip T={T} at={K.L + 2.8} until={K.Pa - 0.3} texto="Cryptogamia: plantas sin flor" x={540} y={470} tam={38} borde={RN.verde2} />
       <Chip T={T} at={K.Pa + 0.4} until={K.P1 - 0.2} texto="no se mueve ✓" x={300} y={560} tam={40} borde={RN.verde} />
       <Chip T={T} at={K.Pa + 1.2} until={K.P1 - 0.2} texto="células con pared ✓" x={300} y={655} tam={40} borde={RN.verde} />

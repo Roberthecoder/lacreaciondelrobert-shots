@@ -8,7 +8,7 @@ const POSE = { sent: { t: -97, th: -4, sh: 90, br: 62 }, pie: { t: -90, th: 90, 
 const mixPose = (a, b, p) => ({ t: klerp(a.t, b.t, p), th: klerp(a.th, b.th, p), sh: klerp(a.sh, b.sh, p), br: klerp(a.br, b.br, p) });
 function arco(cx, cy, r, a0, a1) { const [x0, y0] = kadd([cx, cy], a0, r), [x1, y1] = kadd([cx, cy], a1, r); return `M ${x0} ${y0} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`; }
 function Seg({ a, b, w, color }) {
-  return <g><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={KC.ink} strokeWidth={w + 16} strokeLinecap="round" />
+  return <g data-cine-mano="1"><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#10172a" strokeWidth={w + 16} strokeLinecap="round" />
     <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={color} strokeWidth={w} strokeLinecap="round" /></g>;
 }
 function Estrellita({ x, y, r = 30, color = '#fff', rot = 0, o = 1 }) {
@@ -24,7 +24,7 @@ function PersonaLado({ x, y, t = -90, th = 90, sh = 90, br = 96, s = 1, color = 
   const toe = kadd(foot, sh - 90, 46), phi = t + 90;
   const ruta = [head, sho, hip, knee, foot];
   const enRuta = (f) => { const i = Math.min(3, Math.floor(f * 4)), u = f * 4 - i; return [klerp(ruta[i][0], ruta[i + 1][0], u), klerp(ruta[i][1], ruta[i + 1][1], u)]; };
-  return <g transform={`translate(${x} ${y}) scale(${s})`}>
+  return <g data-cine-mano="1" transform={`translate(${x} ${y}) scale(${s})`}>
     <g transform="translate(-14 -8)"><Seg a={hip} b={knee} w={58} color="#2c3049" /><Seg a={knee} b={foot} w={52} color="#2c3049" /></g>
     <Seg a={hip} b={knee} w={60} color={pantalon} /><Seg a={knee} b={foot} w={54} color={pantalon} />
     {piernasRojas > 0 && <g opacity={piernasRojas}><line x1={hip[0]} y1={hip[1]} x2={knee[0]} y2={knee[1]} stroke={SANGRE} strokeWidth={30} strokeLinecap="round" />
@@ -32,20 +32,10 @@ function PersonaLado({ x, y, t = -90, th = 90, sh = 90, br = 96, s = 1, color = 
     <Seg a={foot} b={toe} w={34} color="#22252e" />
     <Seg a={hip} b={sho} w={118} color={color} />
     <g transform={`translate(${head[0]} ${head[1]}) rotate(${phi})`}>
-      <rect x={-26} y={50} width={52} height={40} fill={CPIEL} stroke={KC.ink} strokeWidth={8} transform="rotate(90)" />
-      <circle cx={-8} cy={-6} r={72} fill={CPELO} stroke={KC.ink} strokeWidth={8} />
-      <circle cx={6} cy={4} r={64} fill={CPIEL} stroke={KC.ink} strokeWidth={8} />
-      <path d="M -60 -30 C -50 -80 10 -84 40 -60 C 10 -66 -30 -50 -50 -10 Z" fill={CPELO} />
-      {cara === 'mareo'
-        ? <path d={`M 22 -22 l 22 22 m 0 -22 l -22 22`} stroke={KC.ink} strokeWidth={7} strokeLinecap="round" />
-        : <><circle cx={36} cy={-10} r={9} fill={KC.ink} /><path d="M 22 -32 L 50 -28" stroke={KC.ink} strokeWidth={6} strokeLinecap="round" /></>}
-      {cara === 'sonrie' ? <path d="M 28 24 Q 46 40 60 20" stroke={KC.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
-        : cara === 'o' || cara === 'mareo' ? <ellipse cx={46} cy={28} rx={9} ry={12} fill="#5a1f22" stroke={KC.ink} strokeWidth={5} />
-          : <path d="M 32 28 L 58 26" stroke={KC.ink} strokeWidth={6} strokeLinecap="round" />}
-      <circle cx={-12} cy={6} r={14} fill={CPIEL} stroke={KC.ink} strokeWidth={6} />
+      <CabezaPerfil x={-14} y={-18} s={0.54} ojo={cara === 'mareo' ? 0 : 1} boca={cara === 'o' || cara === 'mareo' ? 0.8 : 0} gesto={cara === 'sonrie' ? 'sonrie' : 'normal'} />
+      {cara === 'mareo' && <path d={`M 34 -46 l 26 26 m 0 -26 l -26 26`} stroke="#10172a" strokeWidth={8} strokeLinecap="round" />}
     </g>
-    <Seg a={sho} b={hand} w={44} color={color} />
-    <circle cx={hand[0]} cy={hand[1]} r={24} fill={CPIEL} stroke={KC.ink} strokeWidth={7} />
+    {(() => { const co = kadd(sho, br + 6, 120); return <window.CineBrazo pts={[kadd(sho, t + 180, 14), co, kadd(co, br - 8, 118)]} g={50} manga={color} piel={CPIEL} mano="puno" flip />; })()}
     {gotas > 0 && Array.from({ length: 7 }, (_, i) => { const f = ((T * 0.55 + i / 7) % 1), [gx, gy] = enRuta(f);
       return <circle key={i} cx={gx} cy={gy} r={13} fill={SANGRE} stroke="#fff" strokeWidth={3} opacity={gotas * Math.min(1, f * 4)} />; })}
   </g>;
@@ -121,7 +111,7 @@ function Manometro({ x, y, r = 170, v = 1, T = 0, tiembla = 0 }) {
     <text x={r * 0.6} y={-r * 0.12} textAnchor="middle" style={{ font: `900 ${r * 0.16}px ${KF.texto}` }} fill={KC.ink}>normal</text>
     <line x1={0} y1={0} x2={nx} y2={ny} stroke={KC.ink} strokeWidth={14} strokeLinecap="round" />
     <circle r={20} fill={KC.ink} />
-    <text x={0} y={r * 0.2 + 18} textAnchor="middle" style={{ font: `400 ${r * 0.24}px ${KF.titulo}` }} fill={KC.ink}>PRESIÓN</text>
+    <text x={0} y={r * 0.5 + 26} textAnchor="middle" style={{ font: `400 ${r * 0.24}px ${KF.titulo}` }} fill="#fff">PRESIÓN</text>
   </g>;
 }
 function Corazon({ x, y, s = 1, fase = 0 }) {
@@ -402,7 +392,7 @@ function Pararte() {
           </g>}
         </g></Lienzo>
         <Chip T={T} at={K.Consejo + 1.3} until={K.Consejo + 3.6} texto="1 · siéntate ~20 s" x={330} y={600} tam={40} borde={KC.gold2} />
-        <Chip T={T} at={K.Consejo + 3.9} until={K.Cierre - 0.1} texto="2 · párate despacio" x={330} y={600} tam={40} borde={KC.mint} />
+        <Chip T={T} at={K.Consejo + 3.9} until={K.Cierre - 0.1} texto="2 · párate despacio" x={330} y={490} tam={40} borde={KC.mint} />
       </Escena>
 
       {/* 11 · cierre: la misma sala; la sangre baja en elevador y regresa */}

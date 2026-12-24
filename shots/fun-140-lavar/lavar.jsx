@@ -328,7 +328,7 @@ function LavarShot() {
       <Etq T={T} at={K.A + 1.0} until={K.R - 0.3} x={615} y={1200} texto="bolsitas de aire" tam={30} color={KC.texto} />
       <Chip T={T} at={K.A + 2.6} until={K.R - 0.3} texto="esponja… de aceite" x={790} y={480} tam={38} borde={LV.aceite} />
       <Chip T={T} at={K.R + 1.2} until={K.Co - 0.3} texto="primero lávalo, luego rebánalo" x={540} y={360} tam={36} borde={KC.mint} />
-      <Chip T={T} at={K.Co + 0.6} until={K.C - 0.3} texto="agua corriente · sin jabón · trapo limpio" x={540} y={1450} tam={28} borde={KC.ink} mono />
+      <Chip T={T} at={K.Co + 0.6} until={K.C - 0.3} texto="agua corriente · sin jabón · trapo limpio" x={540} y={1385} tam={28} borde={KC.ink} mono />
       <Etq T={T} at={K.Co + 1.2} until={K.C - 0.3} x={60} y={1515} texto="FDA: consejo para frutas y verduras en general" tam={22} color={KC.texto} />
       <Chip T={T} at={K.C + 1.6} until={K.Ou} texto="impermeable + ≈ 92 % agua" x={440} y={470} tam={38} borde={KC.cyan} />
 

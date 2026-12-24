@@ -101,8 +101,7 @@ function Matraz({ x, y, s = 1, polvo = 1 }) {
 // Mano esquemática con el índice estirado (apunta hacia arriba). polvo en la punta.
 function Dedo({ x, y, s = 1, rot = 0, polvo = 0, brillo = 0, T = 0 }) {
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <path d="M -70 220 L -80 40 Q -82 0 -50 0 L -36 0 L -36 -170 Q -36 -200 -10 -200 Q 16 -200 16 -170 L 16 -10 Q 60 -20 80 10 L 90 220 Z" fill="#e8b48c" stroke={KC.ink} strokeWidth={9} strokeLinejoin="round" />
-    <path d="M -20 -190 Q -10 -180 0 -190" stroke="#c98d65" strokeWidth={5} fill="none" />
+    <window.CineMano x={36} y={118} s={1.17} pose="senala" piel="#e8b48c" manga="#f4f1ea" brazo={120} />
     {polvo > 0 && [-22, -8, 6].map((dx, i) => <circle key={i} cx={dx} cy={-198 + (i % 2) * 6} r={7} fill="#fff" stroke="#9aa3b5" strokeWidth={2} opacity={polvo} />)}
     {brillo > 0 && [0, 1, 2, 3, 4].map((i) => { const a = i * 1.26 + T * 2; return <path key={i} d={`M ${Math.cos(a) * 60 - 10} ${-200 + Math.sin(a) * 60} l 10 -14 l 10 14 l -10 14 Z`} fill={KC.yellow} stroke={KC.ink} strokeWidth={3} opacity={brillo} />; })}
   </g>;
