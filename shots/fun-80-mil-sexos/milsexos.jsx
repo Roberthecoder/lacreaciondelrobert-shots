@@ -411,7 +411,7 @@ function MilSexosShot() {
         <FondoLunares color={KC.orange} />
         {fsvg(<>
           {/* hifa desconocida (otro color) y hermana (mismo color) junto a cada medidor */}
-          <rect x={50} y={680} width={980} height={700} rx={30} fill="rgba(14,15,18,.82)" stroke={KC.ink} strokeWidth={6} opacity={kprog(T, K.X + 0.1, K.X + 0.4)} />
+          <rect x={-80} y={680} width={1240} height={700} rx={30} fill="rgba(14,15,18,.82)" stroke={KC.ink} strokeWidth={6} opacity={kprog(T, K.X + 0.1, K.X + 0.4)} />
           {(() => { const u1 = kprog(T, K.X + 0.1, K.X + 1.0, kEase.sale), u2 = kprog(T, K.X + 2.2, K.X + 3.0, kEase.sale);
             return <>
               <g opacity={kprog(T, K.X + 0.1, K.X + 0.4)}>

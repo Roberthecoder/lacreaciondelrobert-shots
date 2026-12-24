@@ -269,7 +269,7 @@ function ReflejoBuceo() {
       <Escena T={T} a={K.Focas} b={K.Bebes}>
         <div style={{ position:'absolute', inset:0, background:'linear-gradient(#074257 0%, #0a304d 45%, #0a1b38 100%)' }}></div>
         <Lienzo>
-          <path d={`M 0 300 Q 270 ${280 + Math.sin(T * 2) * 12} 540 300 T 1080 300 L 1080 0 L 0 0 Z`} fill="#3f8196" />
+          <path d={`M -300 300 Q -80 ${320 - Math.sin(T * 2) * 12} 120 300 T 540 300 T 960 300 T 1380 300 L 1380 -500 L -300 -500 Z`} fill="#3f8196" />
           {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M ${i * 200 - ((T * 40) % 200)} ${560 + i * 110} l 260 140`} stroke="rgba(255,255,255,.12)" strokeWidth={30} />)}
           <Ballena x={klerp(1250, -250, kprog(T, K.Focas, K.Bebes))} y={1300} s={1.2} T={T} />
           {(() => { const p = kprog(T, K.Focas, K.Bebes - 0.2, kEase.suave); const fx = klerp(760, 460, p), fy = klerp(900, 1180, p);
