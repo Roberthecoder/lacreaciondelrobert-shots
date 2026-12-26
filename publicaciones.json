@@ -6447,5 +6447,15 @@
   "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
   "ok": false,
   "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
+ },
+ {
+  "clave": "amb-09-chapala",
+  "red": "tiktok",
+  "modo": "real",
+  "fecha": "2026-12-26T20:06:55Z",
+  "run": "52001508752",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": false,
+  "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
  }
 ]
