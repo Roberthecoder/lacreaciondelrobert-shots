@@ -6320,5 +6320,72 @@
   "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
   "ok": false,
   "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
+ },
+ {
+  "clave": "fun-24-roya-cafe",
+  "red": "facebook",
+  "modo": "real",
+  "fecha": "2026-12-26T15:25:33Z",
+  "run": "51967780139",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "1330587242588448",
+  "url": "https://www.facebook.com/reel/1330587242588448",
+  "nota": "ready"
+ },
+ {
+  "clave": "fun-24-roya-cafe",
+  "red": "instagram",
+  "modo": "real",
+  "fecha": "2026-12-26T15:26:19Z",
+  "run": "51967780139",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "18022509083970829",
+  "url": "https://www.instagram.com/reel/DharBzYTf4u/"
+ },
+ {
+  "clave": "fun-24-roya-cafe",
+  "red": "threads",
+  "modo": "real",
+  "fecha": "2026-12-26T15:27:45Z",
+  "run": "51967780139",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "18082727474766347",
+  "url": "https://www.threads.com/@lacreaciondelrobert/post/DharIS4h1kp"
+ },
+ {
+  "clave": "fun-24-roya-cafe",
+  "red": "youtube",
+  "modo": "real",
+  "fecha": "2026-12-26T15:28:40Z",
+  "run": "51967780139",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "tsdkBgsThxg",
+  "url": "https://youtube.com/shorts/tsdkBgsThxg",
+  "nota": "public"
+ },
+ {
+  "clave": "fun-24-roya-cafe",
+  "red": "linkedin",
+  "modo": "real",
+  "fecha": "2026-12-26T15:28:42Z",
+  "run": "51967780139",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "urn:li:ugcPost:7542612449011621890",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542612449011621890/"
+ },
+ {
+  "clave": "fun-24-roya-cafe",
+  "red": "tiktok",
+  "modo": "real",
+  "fecha": "2026-12-26T15:29:03Z",
+  "run": "51967780139",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": false,
+  "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
  }
 ]
