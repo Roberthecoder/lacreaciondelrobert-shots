@@ -6253,5 +6253,72 @@
   "unipost_id": "805847be-d401-4e98-ab18-a9bcc090d105",
   "nota": "publicado en TikTok con UniPost como «Todos»",
   "url": "https://www.tiktok.com/@lacreaciondelrobert"
+ },
+ {
+  "clave": "amb-09-chapala",
+  "red": "facebook",
+  "modo": "real",
+  "fecha": "2026-12-26T15:21:48Z",
+  "run": "51967328391",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "2339987893520081",
+  "url": "https://www.facebook.com/reel/2339987893520081",
+  "nota": "ready"
+ },
+ {
+  "clave": "amb-09-chapala",
+  "red": "instagram",
+  "modo": "real",
+  "fecha": "2026-12-26T15:22:20Z",
+  "run": "51967328391",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "18152807464497805",
+  "url": "https://www.instagram.com/reel/DhaqgS_p3O8/"
+ },
+ {
+  "clave": "amb-09-chapala",
+  "red": "threads",
+  "modo": "real",
+  "fecha": "2026-12-26T15:23:02Z",
+  "run": "51967328391",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "17944888149420282",
+  "url": "https://www.threads.com/@lacreaciondelrobert/post/DhaqltJhF--"
+ },
+ {
+  "clave": "amb-09-chapala",
+  "red": "youtube",
+  "modo": "real",
+  "fecha": "2026-12-26T15:23:57Z",
+  "run": "51967328391",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "eGfHuK3M52Y",
+  "url": "https://youtube.com/shorts/eGfHuK3M52Y",
+  "nota": "public"
+ },
+ {
+  "clave": "amb-09-chapala",
+  "red": "linkedin",
+  "modo": "real",
+  "fecha": "2026-12-26T15:23:59Z",
+  "run": "51967328391",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "urn:li:ugcPost:7542611257225289728",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542611257225289728/"
+ },
+ {
+  "clave": "amb-09-chapala",
+  "red": "tiktok",
+  "modo": "real",
+  "fecha": "2026-12-26T15:24:19Z",
+  "run": "51967328391",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": false,
+  "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
  }
 ]
