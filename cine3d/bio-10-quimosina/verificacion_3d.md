@@ -69,3 +69,7 @@ Las tres correcciones del verificador se aplicaron: «moléculas agrandadas» en
 
 **Revisor de imagen (independiente): 41 observaciones (4 graves).** Resuelto: el pezón entra en la boca del becerro y la leche empieza ahí; el corte 105/106 se ve de frente (la enzima se abrió al frente, rótulo «esquema · enzima abierta al frente») con los números hasta el final; sin bloques en el ADN; pipeta de vidrio con nivel y perilla; frasco con etiqueta «CUAJO de becerro»; ollas ya cuajadas desde el inicio; frasco de la fábrica igual en color al de la cocina, lleno y tapado en cámara; rótulos fuera de la boquilla y de la cabezuela del moho; cabezuelas que se oscurecen poco a poco; pelitos cortados que se alejan; red con huecos; choque más cerca; la quimosina sale del tramo dorado; ubre y pelo rehechos; cuajada cortada a la vista.
 **Queda como esquema o límite:** la rebanada de queso se separa sola (sin cuchillo); el frasco del cierre se ve cortado a la derecha para dejar libre el logo; Robert sale 0.95 s sobre el queso; tanque, lira y color ámbar del cuajo sin foto de fuente abierta.
+
+## Video final (Release `borradores-cine3d`, 28 dic 2026)
+`bio-10-quimosina_3d-revision.mp4` · 67.25 s · 1080×1920 · 48 cuadros/s · sha256 `dfea6a15a7b13f60d701c7ba43640e9953fd3643dc509db79682f077f38bc0a4`
+Control automático de los 3228 cuadros: 0 idénticos, 0 saltos; −11.0 LUFS, pico −1.3 dBFS. A ojo: hoja del MP4 con un cuadro cada 0.58 s y 8 cuadros grandes. Voz contra la aprobada: 0 ms de desfase en los 10 tramos medidos.
