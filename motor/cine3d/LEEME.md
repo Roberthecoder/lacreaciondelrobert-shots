@@ -20,8 +20,7 @@ Programa propio en C++: las formas son funciones de distancia, con luz, sombra s
    regreso a la imagen inicial transformada. Lleva la causa a la vista (no flechas ni tarjetas).
 4. **Rótulos:** pocos, cortos, arriba (y ≈ 150–300 de 1920), ≥ 46 px; placa oscura si pasa algo detrás; científicos en *cursiva*;
    barra de escala en lo microscópico; «esquema, no a escala» cuando aplique. Robert: sticker una sola vez, 0.95 s, junto al logo.
-   **Guiño (Robert, 28 dic 2026):** su presencia va implícita y dentro de la historia, chiquita y sin llamar la atención (p. ej. un poblador de lentes y
-   cabello chino entre otros viendo la plaga, `persona()` en fun-25/src/esc3.h). Nada de muñeco protagonista. No se recrea su cara de forma realista.
+   **Sin autorretratos (Robert, 28 dic 2026):** nada de personajes ni guiños de Robert dentro de la escena; solo su sticker de siempre en el cierre.
 5. **Sonido:** efecto en el mismo cuadro de cada acción; música compuesta (motivo → respuesta → secuencia → cadencia), distinta por sección,
    nunca un patrón repetido más de 4 compases. Meta ≈ −11 LUFS, pico ≤ −1 dB. Mira el espectrograma: sin notas fijas pegadas.
 6. **Rondas de revisión:** (1) tú, hoja de cuadros completa; (2) dos subagentes que no lo hicieron: verificador de hechos y dibujos con fuentes
