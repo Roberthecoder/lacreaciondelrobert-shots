@@ -42,7 +42,7 @@ static vf piel(V3 q,const Bus&b){V3 h=giro(q,-.12f,-.85f,b.cab);V3 a=az(h);
   float ab=b.jaw*.80f;if(b.jaw>.021f)d=smax(d,-elip(h-v3(1.00f,-.515f-ab*.5f,0),.26f,.012f+ab*.52f,.165f)-F(.05f*(1-ss(.022f,.05f,b.jaw))),.02f); // boca
   d=smin(d,oreja(a),.05f);
   vf k=cono(q,{-.14f,-.40f,0},{-.24f,-1.70f,0},.50f,.53f);k=smin(k,elip(q-v3(.26f,-1.22f,0),.165f,.24f,.17f),.14f);d=smin(d,k,.22f);
-  vf t=elip(q-v3(-.34f,-2.42f,0),.68f,.62f,1.95f*b.hom);t=smin(t,elip(q-v3(-.30f,-3.9f,0),.86f,1.95f,1.55f*b.hom),.75f);d=smin(d,t,.72f);return d*.88f;}
+  vf t=elip(q-v3(-.34f,-2.42f,0),.68f,.62f,1.95f*b.hom);t=smin(t,elip(q-v3(-.30f,-3.9f,0),.86f,1.95f,1.55f*b.hom),.75f);t=smin(t,elip(q-v3(-.10f,-2.02f,0),.44f,.52f,1.05f*b.hom),.40f);d=smin(d,t,.72f);return d*(.88f+(1.1f-.88f)*sst(-1.05f,-1.45f,q.y));}
 // cráneo
 static inline vf dientes(V3 q,float y0,float y1,float cx,float A,float C,float fase){vf x=(q.x-cx)/A,z=q.z/C;vf an=vatan2(z,x);float s=.215f;vf k=clamp(vfloor(an/s),-7.f,6.f)+.5f;vf ac=k*s;vf px=vcos(ac)*A+cx,pz=vsin(ac)*C;vf nx=vcos(ac)/A,nz=vsin(ac)/C;vf nl=vsqrt(nx*nx+nz*nz);nx=nx/nl;nz=nz/nl;vf dx=q.x-px,dz=q.z-pz;vf u=dx*nx+dz*nz,w=dz*nx-dx*nz;(void)fase;V3 e=v3(u,q.y-(y0+y1)*.5f,w);return caja(e,.030f,(y1-y0)*.5f,.0345f,.020f)*.85f;}
 static vf craneo(V3 q,const Bus&b,vf&id){id=F(0);V3 h=giro(q,-.12f,-.85f,b.cab);V3 a=az(h);vf bo=vmin(len(h-v3(.05f,.0f,0))-1.45f,vsqrt((q.x+.1f)*(q.x+.1f)+q.z*q.z)-.55f);if(!any(bo<.5f))return bo;
