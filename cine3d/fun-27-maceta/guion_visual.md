@@ -10,10 +10,10 @@
 | 23.9–28.5 | Sale como un huevito amarillo, se abre como campana y suelta esporas blancas | Un solo hongo: huevito → campana → abierto; por debajo, láminas libres y polvo blanco; esporas al microscopio. «huevito», «campana», «esporas blancas», 10 µm |
 | 28.5–33.3 | ¿Y si no daña a tu planta, por qué tener cuidado? Porque se considera tóxico | Un perrito llega a oler los hongos; juguetes en el piso. «se considera tóxico» |
 | 33.3–35.9 | comerlo puede caer muy mal al estómago | Corte del estómago: caen trozos, se irrita y se contrae. «comerlo puede caer muy mal», «corte del estómago · esquema» |
-| 35.9–38.2 | Si hay niños o mascotas, quítalo | Una mano sin guante lo arranca. «niños o mascotas: quítalo» |
+| 35.9–38.2 | Si hay niños o mascotas, quítalo | Una mano sin guante lo arranca. «¿niños o mascotas?», «quítalo» |
 | 38.2–41 | En 2005, químicos en Múnich, Alemania | La Frauenkirche y los techos de Múnich. «Múnich, 2005» |
 | 41–43.1 | buscaron de dónde sale su amarillo | Matraz con tapón esmerilado: el metanol se pinta de amarillo y los hongos se destiñen (tesis de Bartsch, LMU, §4.3 y fig. 58). «el alcohol le saca el color» |
 | 43.1–46.7 | Eran dos pigmentos raros… birnbauminas | Las dos moléculas con su geometría calculada; en la B late el OH extra. «dos pigmentos raros», «birnbauminas», «A», «B», «esquema, no a escala» |
 | 46.7–52.4 | Truco: deja un sombrero una noche sobre papel negro… | Una mano pone el sombrero, pasa la noche, lo levanta: huella blanca con las líneas de las láminas. «1 noche, papel negro», «dibujo de sus esporas» |
-| 52.4–57.9 | Arrancarlo no lo elimina… los fungicidas casi no sirven | Se arranca un hongo y el micelio sigue abajo; rocían fungicida y vuelven a salir bolitas. «el micelio sigue abajo», «fungicidas: casi no sirven» |
+| 52.4–57.9 | Arrancarlo no lo elimina… los fungicidas casi no sirven | Se arranca un hongo y el micelio sigue abajo; un atomizador de fungicida rocía la maceta y vuelven a salir bolitas. «el micelio sigue abajo», «fungicidas: casi no sirven» |
 | 57.9–67.25 | Así que no tires tu planta… reciclando su tierra | La misma maceta: la planta sana, la última hoja muerta se deshace. «recicla su tierra». Logo a los 64.0; Robert 0.95 s |

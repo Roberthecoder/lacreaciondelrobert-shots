@@ -33,7 +33,7 @@ static vf mano(V3 p,const Mano&m,vf*parte=nullptr){V3 q=aMano(p,m);vf bo=cap(q,{
   vf pal=smin(cono(q,{8.0f,3.6f,.7f},{12.2f,5.2f,1.2f},1.75f,1.55f),cono(q,{8.4f,2.4f,1.6f},{12.f,4.8f,1.6f},1.75f,1.5f),.8f);pal=smin(pal,cono(q,{12.f,5.0f,1.3f},{18.f,8.4f,1.5f},1.62f,1.95f),.8f);
   vf d=smin(pal,pul,.55f);d=smin(d,ind,.35f);d=smin(d,med,.30f);d=smin(d,anu,.28f);d=smin(d,men,.28f);
   // uña del pulgar
-  V3 u=q-v3(.62f,.34f,-1.06f-A);u=rz(u,.42f);vf una=elip(v3(u.x,u.y,u.z*1.f),.46f,.34f,.20f);d=smin(d,una,.03f);
+  V3 u=q-v3(.70f,.38f,-1.20f-A);u=rz(u,.42f);u=ry(u,-.20f);vf una=elip(u,.50f,.36f,.13f);d=smin(d,una,.02f);
   vf man=vmax(cono(q,{14.6f,6.45f,1.4f},{26.f,13.0f,1.5f},2.35f,2.9f),-(q.x*.87f+q.y*.49f-16.f));man=man+vsin(q.x*3.1f+q.y*2.f)*.05f;
   if(parte){vf t=una<.012f?F(1):F(0);t=man<d?F(2):t;*parte=t;}return vmin(d,man)*.88f;}
 static Mat matMano(V3 p,const Mano&m){vf pt;mano(p,m,&pt);V3 q=aMano(p,m);vf n=fbm(q.x*1.2f,q.y*1.2f+q.z,3),f=noise3(q*22.f),li=noise3(v3(q.x*9.f,q.y*28.f,q.z*9.f));V3 c=mix(rgb(.40f,.205f,.120f),rgb(.56f,.315f,.200f),n);vf pun=vexp(-(q.x*q.x+q.y*q.y)*.35f);c=mixc(c,rgb(.60f,.27f,.18f),pun*.6f);c=c*(.90f+.14f*f*li*2.f);V3 u=rgb(.62f,.39f,.30f);Mat S=mate(c,.50f,.040f,.38f),U=mate(u,.24f,.05f,.3f);vf te=vsin(q.x*17.f)*vsin((q.y+q.z)*17.f);Mat K=mate(rgb(.055f,.10f,.17f)*(.8f+.25f*te),.9f,.03f,.05f);return elige(pt<.5f,S,elige(pt<1.5f,U,K));}

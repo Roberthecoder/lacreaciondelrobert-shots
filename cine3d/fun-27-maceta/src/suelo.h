@@ -4,7 +4,7 @@
 static inline float t1(vf a){return a[0];}
 static Tie corte(vf x,vf y){return tierra(x*.30f+3.f,y*.30f+1.f);}
 static float frente(float x,float y){Tie t=corte(F(x),F(y));return -t1(t.h)*3.0f;} // z del frente en ese punto
-static float hojaZ(float x,float y){float a=(x+.2f)/8.6f,b=(y+14.2f)/6.6f;return a*a+b*b<1.f?-2.05f:9.f;} // sobre la hoja muerta, los hilos van encima
+static float hojaZ(float x,float y){float a=(x+1.5f)/12.f,b=(y+11.6f+.30f*(x+1.5f))/7.6f;return a*a+b*b<1.f?-2.15f:9.f;} // sobre la hoja muerta, los hilos van encima
 // hilos finos: igual que linea3 del motor, pero sin orilla oscura cuando miden menos de 2 pixeles
 static void trazoF(Buf&b,float x0,float y0,float x1,float y1,float r,f3 col,float al,float z,bool suma=false){float dx=x1-x0,dy=y1-y0,l2=dx*dx+dy*dy+1e-6f;int X0=std::max(0,(int)(std::min(x0,x1)-r-2)),X1=std::min(WD-1,(int)(std::max(x0,x1)+r+2)),Y0=std::max(0,(int)(std::min(y0,y1)-r-2)),Y1=std::min(HT-1,(int)(std::max(y0,y1)+r+2));
   for(int y=Y0;y<=Y1;y++)for(int x=X0;x<=X1;x++){float px=x+.5f-x0,py=y+.5f-y0,h=std::min(1.f,std::max(0.f,(px*dx+py*dy)/l2));float ex=px-dx*h,ey=py-dy*h,d=std::sqrt(ex*ex+ey*ey);float a=std::min(1.f,std::max(0.f,r-d+.5f))*al;if(a<=0)continue;if(z>b.z[(size_t)y*WD+x]*1.01f)continue;float*q=b.at(x,y);float dr=std::min(1.f,d/r);float s=1-.40f*dr*dr;if(suma){q[0]+=col.x*a;q[1]+=col.y*a;q[2]+=col.z*a;}else{q[0]=q[0]*(1-a)+col.x*s*a;q[1]=q[1]*(1-a)+col.y*s*a;q[2]=q[2]*(1-a)+col.z*s*a;}}}
@@ -36,7 +36,7 @@ struct Suelo:Base{ std::vector<Hg> h; std::vector<HP> k; std::vector<Hj> secas; 
     if(any((id>.5f)&(id<1.5f)))M=elige((id>.5f)&(id<1.5f),mate(mix(rgb(.52f,.42f,.27f),rgb(.74f,.66f,.48f),fbm(p.x*1.2f,p.y*.5f,3)),.55f,.045f,.45f),M);
     vi e=(id>1.5f)&(id<2.5f);if(any(e))for(size_t i=0;i<secas.size();i++){vi q=e&(vabs(sb-(float)i)<.5f);if(any(q))M=elige(q,matHoja(p*(1/2.f),n,rd,secas[i],F(secas[i].come*.45f)*sst(.35f,.6f,noise(p.x*.8f,p.y*.8f))),M);}
     e=(id>2.5f)&(id<3.5f);if(any(e))for(size_t i=0;i<h.size();i++){vi q=e&(vabs(sb-(float)i)<.5f);if(any(q))M=elige(q,matHongo(p,n,rd,h[i],k[i]),M);}
-    vf nv=sat(-dot(n,rd));vf fr=vexp(vlog(vmax(1.f-nv,1e-4f))*2.f);e=(id>3.5f)&(id<4.5f);if(any(e)){Mat g=mate(rgb(.10f,.17f,.20f),.05f,.08f,.5f);g.emi=fr*.8f;g.ce=rgb(.45f,.65f,.72f);M=elige(e,g,M);}
+    vf nv=sat(-dot(n,rd));vf fr=vexp(vlog(vmax(1.f-nv,1e-4f))*2.f);e=(id>3.5f)&(id<4.5f);if(any(e)){Mat g=mate(mix(rgb(.050f,.046f,.036f),rgb(.17f,.155f,.12f),sst(.5f,-.8f,n.y)),.04f,.10f,.35f);g.emi=fr*.75f;g.ce=rgb(.72f,.76f,.74f);M=elige(e,g,M);}
     e=(id>4.5f)&(id<5.5f);if(any(e))M=elige(e,matMano(p*(.1f),m),M);
     e=id>5.5f;if(any(e))M=elige(e,mate(sel(sb<.5f,rgb(.62f,.60f,.56f),sel(sb<1.5f,rgb(.62f,.60f,.56f),rgb(.10f,.27f,.50f))),.30f,.045f,.2f),M);
     return M;}

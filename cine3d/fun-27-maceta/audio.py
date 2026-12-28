@@ -85,15 +85,15 @@ pon(sfx,ping(1318.5,1.4,.01),45.5,.022)
 soplo(46.5,47.5,900,350,.030);pon(sfx,golpe(160,.14,30,.6),47.72,.09);cruj(47.7,47.9,10,.02,2000,6000)
 grillo=np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*22*t)>.2)*(np.sin(2*np.pi*1.15*t)>.35);sfx+=(fft_filtro(grillo,3000,6000)*env(48.35,49.9,.6,.5)*.0055)[:,None]
 for i in range(26): pon(sfx,ping(notas[int(rng.random()*7)]*2,.4,.004),48.8+1.4*(i/26),.004+.004*rng.random(),rng.uniform(-.7,.7))
-soplo(50.45,51.4,500,2200,.036)
+soplo(50.3,51.3,500,2200,.036)
 for i in range(6): pon(sfx,ping(notas[i],1.6,.01),50.75+i*.08,.022,(-1)**i*.35)
 # arrancarlo
 soplo(52.2,53.0,300,900,.028);pon(sfx,golpe(210,.16,30,.7),53.12,.13);cruj(53.12,53.5,44,.05,400,2400);soplo(53.2,54.2,1500,300,.035,.3)
 cruj(54.2,55.6,70,.013,1800,7000);soplo(53.6,54.9,700,180,.045,.5)
-for te in (55.82,56.2,56.6):
+for te in (55.80,56.24,56.68):
     n=int(.30*SR);q=np.arange(n)/SR;x=fft_filtro(rng.standard_normal(n),2200,9500);x/=np.sqrt(np.mean(x**2));pon(sfx,x*np.exp(-q*11)*np.minimum(1,q/.012),te,.075,.3);pon(sfx,golpe(420,.06,60,.8),te-.02,.05,.4)
-for i in range(4): brote(56.95+.16*i,330+60*i,.075,(-1)**i*.35)
-soplo(57.8,58.6,500,1700,.036);soplo(60.4,62.2,350,1300,.030);cruj(60.5,63.1,120,.022,900,4200,-.3)
+for i in range(6): brote(56.62+.09*i,330+60*i,.075,(-1)**i*.35)
+soplo(57.8,58.6,500,1700,.036);soplo(59.0,60.9,350,1300,.030);cruj(59.6,63.0,130,.022,900,4200,-.3)
 for k,f in enumerate((130.8,261.6,392,523.3,659.3)): pon(sfx,ping(f,3.0,.03),64.05+.03*k,.042,(-1)**k*.2)
 clic=golpe(1200,.05,150,.6);pon(sfx,clic,64.72,.05)
 # ---- música: tema propio en do mayor (motivo, respuesta, secuencia, cadencia), 100 pulsos por minuto, cada parte con su textura
