@@ -1,0 +1,3 @@
+modo: publicar
+sha256: 37ade10fbdb9213fda6f78bced4d4bd6d23281364090cba2022b82f0175dcdf4
+autorizo: Robert, chat 28 dic 2026, apruebo todo, version retocada para el 30
