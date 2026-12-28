@@ -26,8 +26,8 @@ struct Laringe:Base{ float ab=.05f,fa=0; std::vector<Tren> oro;
 struct Pared:Base{ float fase=0,ent=1,ant=0; 
   Pared(){luz.L={-.45f,.80f,-.65f};luz.c={1.7f,1.58f,1.42f};luz.cielo={.28f,.32f,.40f};luz.suelo={.10f,.08f,.07f};luz.cL={.6f,.4f,.7f};luz.contra={.6f,.7f,.9f};luz.lsom=1.6f;luz.pen=7;luz.grosor=.12f;cerca=.5f;lejos=26;eps=.0026f;paso=.72f;pasos=200;}
   static constexpr float XA=-1.05f,XB=1.05f;
-  vf curva(V3 p)const{vf k=sst(XA-.15f,XB+.05f,p.x);vf am=1.f-.93f*k;return .34f*vsin(p.x*2.15f-fase)+.120f*am*vsin(p.x*13.5f-fase*3.2f);}
-  vf pend(V3 p)const{vf k=sst(XA-.15f,XB+.05f,p.x);vf am=1.f-.93f*k;return .731f*vcos(p.x*2.15f-fase)+1.62f*am*vcos(p.x*13.5f-fase*3.2f);}
+  vf curva(V3 p)const{vf k=sst(XA-.15f,XB+.05f,p.x);vf am=1.f-.72f*k;return .34f*vsin(p.x*2.15f-fase)+.120f*am*vsin(p.x*13.5f-fase*3.2f);}
+  vf pend(V3 p)const{vf k=sst(XA-.15f,XB+.05f,p.x);vf am=1.f-.72f*k;return .731f*vcos(p.x*2.15f-fase)+1.62f*am*vcos(p.x*13.5f-fase*3.2f);}
   vf hilo(V3 p)const{vf s=pend(p);vf dy=(p.y-curva(p))/vsqrt(1.f+s*s);vf d=vsqrt(dy*dy+(p.z+.13f)*(p.z+.13f))-.062f;d=vmax(d,p.x-ent);return d*.55f;}
   static vf esp(V3 p){vf b=vmin(burb(p,1.45f,5),burb(p+v3(.2f,.1f,.05f),2.7f,17));return sst(.020f,-.045f,b)*sst(.45f,.80f,vabs(p.y));}
   static vf medio(V3 p){vf b=.06f*vsin(p.y*1.7f)+.05f*vsin(p.y*3.9f+1.f);return sst(XA+.28f+0.f,XA+.42f,p.x+b)*sst(XB-.24f,XB-.38f,p.x+b*.6f);}
