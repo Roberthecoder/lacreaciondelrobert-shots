@@ -1,0 +1,90 @@
+name: Cine 3D
+
+# Shots 3D (motor/cine3d + cine3d/<clave>/). Se lanza al subir cine3d/<clave>/RENDER.txt a cualquier rama:
+#   modo: revision                      → calcula el video en 20 máquinas y lo deja en el Release «borradores-cine3d» (nadie lo publica)
+#   modo: publicar + sha256: + autorizo: → copia ESE video revisado a «borradores-voces-v4» (de ahí publica la rutina diaria),
+#                                          guardando antes el anterior como <clave>_respaldo-original.mp4
+on:
+  push:
+    paths: ['cine3d/*/RENDER.txt']
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      clave: ${{ steps.p.outputs.clave }}
+      modo: ${{ steps.p.outputs.modo }}
+      sha: ${{ steps.p.outputs.sha }}
+      autorizo: ${{ steps.p.outputs.autorizo }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: p
+        run: |
+          F=$(git diff --name-only HEAD~1 HEAD -- 'cine3d/*/RENDER.txt' | head -1); [ -n "$F" ] || { echo "Sin RENDER.txt en el último commit"; exit 1; }
+          K=$(basename "$(dirname "$F")"); [[ "$K" =~ ^[a-z0-9-]+$ ]]
+          v(){ sed -n "s/^$1: *//p" "$F" | head -1 | tr -cd 'A-Za-z0-9 .,:_-'; }
+          { echo "clave=$K"; echo "modo=$(v modo)"; echo "sha=$(v sha256)"; echo "autorizo=$(v autorizo)"; } >> "$GITHUB_OUTPUT"
+
+  tramo:
+    needs: plan
+    if: needs.plan.outputs.modo == 'revision'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        timeout-minutes: 12
+        run: command -v ffmpeg >/dev/null || for i in 1 2 3; do timeout 180 sudo apt-get update -qq && timeout 240 sudo apt-get install -y -qq ffmpeg >/dev/null && break; done
+      - run: |
+          S=cine3d/${{ needs.plan.outputs.clave }}
+          motor/cine3d/compila.sh $S
+          time motor/cine3d/tramo.sh $S ${{ matrix.i }} 20
+      - uses: actions/upload-artifact@v4
+        with: { name: "parte-${{ matrix.i }}", path: "cine3d/${{ needs.plan.outputs.clave }}/salida/p_*.mkv", retention-days: 3, compression-level: 0 }
+
+  unir:
+    needs: [plan, tramo]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env: { GH_TOKEN: "${{ github.token }}", K: "${{ needs.plan.outputs.clave }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        timeout-minutes: 12
+        run: |
+          command -v ffmpeg >/dev/null || for i in 1 2 3; do timeout 180 sudo apt-get update -qq && timeout 240 sudo apt-get install -y -qq ffmpeg >/dev/null && break; done
+          pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: { pattern: "parte-*", merge-multiple: true, path: "cine3d/${{ needs.plan.outputs.clave }}/salida" }
+      - run: mkdir -p cine3d/$K/tmp && motor/cine3d/ensambla.sh cine3d/$K 20
+      - run: |
+          gh release view borradores-cine3d >/dev/null 2>&1 || gh release create borradores-cine3d --prerelease --title "Borradores · Cine 3D (revisión, no se publican solos)" --notes "Videos 3D en revisión. La rutina diaria no toma nada de aquí."
+          cd cine3d/$K/salida; cp ${K}_narrado.mp4 ${K}_3d-revision.mp4; cp control.json ${K}_3d-control.json
+          gh release upload borradores-cine3d ${K}_3d-revision.mp4 ${K}_3d-control.json --clobber
+
+  publicar:
+    needs: plan
+    if: needs.plan.outputs.modo == 'publicar'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env: { GH_TOKEN: "${{ github.token }}", K: "${{ needs.plan.outputs.clave }}", SHA: "${{ needs.plan.outputs.sha }}", POR: "${{ needs.plan.outputs.autorizo }}", R: borradores-voces-v4 }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e; [ -n "$POR" ] && [ ${#SHA} = 64 ]
+          gh release download borradores-cine3d -p "${K}_3d-revision.mp4" -D nuevo
+          echo "$SHA  nuevo/${K}_3d-revision.mp4" | sha256sum -c -
+          if ! gh release view $R --json assets --jq '.assets[].name' | grep -qx "${K}_respaldo-original.mp4"; then
+            gh release download $R -p "${K}_narrado.mp4" -D viejo && mv "viejo/${K}_narrado.mp4" "viejo/${K}_respaldo-original.mp4" && gh release upload $R "viejo/${K}_respaldo-original.mp4"
+          fi
+          mv "nuevo/${K}_3d-revision.mp4" "nuevo/${K}_narrado.mp4"; gh release upload $R "nuevo/${K}_narrado.mp4" --clobber
+          echo "Autorizó: $POR"
