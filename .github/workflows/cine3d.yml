@@ -75,7 +75,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.modo == 'publicar'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     env: { GH_TOKEN: "${{ github.token }}", K: "${{ needs.plan.outputs.clave }}", SHA: "${{ needs.plan.outputs.sha }}", POR: "${{ needs.plan.outputs.autorizo }}", R: borradores-voces-v4 }
     steps:
       - uses: actions/checkout@v4
@@ -86,5 +86,17 @@ jobs:
           if ! gh release view $R --json assets --jq '.assets[].name' | grep -qx "${K}_respaldo-original.mp4"; then
             gh release download $R -p "${K}_narrado.mp4" -D viejo && mv "viejo/${K}_narrado.mp4" "viejo/${K}_respaldo-original.mp4" && gh release upload $R "viejo/${K}_respaldo-original.mp4"
           fi
-          mv "nuevo/${K}_3d-revision.mp4" "nuevo/${K}_narrado.mp4"; gh release upload $R "nuevo/${K}_narrado.mp4" --clobber
+          V="nuevo/${K}_3d-revision.mp4"
+          # TikTok (rutas directas de motor/redes/publicar.py) no acepta más de 64 MB: se aligera en dos pasadas y se mide el parecido.
+          if [ $(stat -c %s "$V") -gt 60000000 ]; then
+            command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V"); B=$(python3 -c "print(int(56e6*8/$D-256000))")
+            O="-c:v libx264 -preset slow -b:v $B -maxrate $((B*2)) -bufsize $((B*3)) -profile:v high -pix_fmt yuv420p -g 96 -color_primaries bt709 -color_trc bt709 -colorspace bt709"
+            ffmpeg -nostdin -y -loglevel error -i "$V" $O -pass 1 -an -f null - && ffmpeg -nostdin -y -loglevel error -i "$V" $O -pass 2 -c:a copy -movflags +faststart nuevo/ligero.mp4
+            S=$(ffmpeg -nostdin -hide_banner -i nuevo/ligero.mp4 -i "$V" -lavfi ssim -f null - 2>&1 | sed -n 's/.*All:\([0-9.]*\).*/\1/p'); echo "Parecido SSIM: $S"
+            [ $(stat -c %s nuevo/ligero.mp4) -lt 62000000 ] && python3 -c "assert $S>.96"
+            [ "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 nuevo/ligero.mp4)" = "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$V")" ]
+            mv nuevo/ligero.mp4 "$V"; sha256sum "$V"
+          fi
+          mv "$V" "nuevo/${K}_narrado.mp4"; gh release upload $R "nuevo/${K}_narrado.mp4" --clobber
           echo "Autorizó: $POR"
