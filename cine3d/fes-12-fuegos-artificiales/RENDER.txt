@@ -1,0 +1,3 @@
+modo: publicar
+sha256: 79a9de54b9a0d8ec7886cd407c4e325f79cca3c23d4498f0ac049041eef66bc6
+autorizo: Robert, chat 28 dic 2026, si a programar los fuegos para el 31
