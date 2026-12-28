@@ -11,5 +11,5 @@
 | 29.3–34.6 | ¿Entonces qué es?… algas pardas y diatomeas | Zoospora unida por ramas cortas a un alga parda y una diatomea; el hongo queda lejos. «dibujos no a escala» |
 | 34.6–43.8 | Llegó a Europa en 1845… | Campo de papa en surcos, cabaña de techo de paja, el tizón ennegrece el campo; se apaga la ventana; se va un velero. «Irlanda, 1845», «≈ 1 millón de muertes», «más de 1 millón emigró» |
 | 43.8–51 | En 2013 leyeron su ADN… extinto | Hoja de papa prensada con cintas y tarjeta «1845 · *Solanum tuberosum* · hoja de papa»; sale una hélice de ADN dextrógira que se apaga. «ADN del tizón / leído en 2013, en hojas de 1845 a 1896», «¿extinto?» |
-| 51–62.8 | en 2014 hallaron su rastro… Aún se discute | Mapa en relieve de América; se encienden México y Sudamérica (Andes de Perú). «su rastro, 2014», «¿de dónde salió?», «¿México?», «¿los Andes?», «aún se discute» |
+| 51–62.8 | en 2014 hallaron su rastro… Aún se discute | Mapa en relieve de América; se encienden México y Sudamérica (Andes de Ecuador). «su rastro, 2014», «¿de dónde salió?», «¿México?», «¿los Andes?», «aún se discute» |
 | 62.8–72.4 | Así que… en todo el mundo | La misma papa y el mismo jitomate; se manchan los demás. Logo; Robert 0.95 s |

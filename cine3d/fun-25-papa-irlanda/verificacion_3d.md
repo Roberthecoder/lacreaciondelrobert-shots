@@ -51,3 +51,8 @@ No. «agua fría» = «con agua y frío»; «8 a 12», «hasta 300 mil», «≈ 
 2. ⚠️ Fila 22: sacar la rama naranja de «hongos» de más abajo o de la mitad del tallo turquesa, no del cuerpo del moho de agua.
 3. ⚠️ menor, fila 13: separar las zoosporas al salir.
 4. ⚠️ menor, fila 26: sin fuente abierta; se puede dejar como ambientación.
+
+## Cierre (28 dic 2026)
+- ❌ corregida: el punto de Sudamérica pasó de Perú a Ecuador (Martin 2016, PMC4866541).
+- ⚠️ corregidas: la rama de los hongos nace de una raíz aparte y es más larga; los nadadores salen separados. La cabaña queda como ambientación, sin rótulo que afirme nada de ella.
+- Video revisado: `fun-25-papa-irlanda_3d-revision.mp4`, sha256 e367793f2530d3889cf0b6a6584b8b9a9fca9d0c9c805d0f74043d601585ee11 (3475 cuadros, sin saltos ni repetidos, −11.0 LUFS).
