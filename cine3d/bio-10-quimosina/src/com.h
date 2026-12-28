@@ -9,7 +9,7 @@ static inline f3 rot3(f3 p,f3 k,float a){float c=std::cos(a),s=std::sin(a);retur
 static inline void cual(vf&d,vf&id,vf x,float k){id=x<d?F(k):id;d=vmin(d,x);}
 static inline vf disco(V3 q,float R,float h,float r){vf x=vsqrt(q.x*q.x+q.z*q.z)-(R-r),y=vabs(q.y)-(h-r);vf X=vmax(x,0.f),Y=vmax(y,0.f);return vsqrt(X*X+Y*Y)+vmin(vmax(x,y),0.f)-r;} // cilindro vertical de orillas redondas
 static inline vf aro(V3 q,float R,float r){vf x=vsqrt(q.x*q.x+q.z*q.z)-R;return vsqrt(x*x+q.y*q.y)-r;}
-static Tex TE,TQ; // etiqueta del frasco · quimosina
+static Tex TE,TE2,TQ; // etiqueta del frasco · quimosina
 // colores que significan lo mismo en todo el shot
 static inline V3 cQUI(){return rgb(.035f,.46f,.50f);} static inline V3 cKAP(){return rgb(.86f,.25f,.07f);} static inline V3 cGEN(){return rgb(.95f,.55f,.08f);} static inline V3 cCAS(){return rgb(.74f,.62f,.44f);}
 // ---- madera de la mesa
