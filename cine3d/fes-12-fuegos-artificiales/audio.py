@@ -11,7 +11,7 @@ def fft_filtro(x,lo,hi,o=2):
     X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR)+1e-3; H=1/np.sqrt(1+(f/hi)**(2*o)); H*=1/np.sqrt(1+(lo/f)**(2*o)); return np.fft.irfft(X*H,len(x))
 def ruido(lo,hi): x=fft_filtro(rng.standard_normal(N),lo,hi); return x/np.sqrt(np.mean(x**2))
 def pon(b,x,t0,g=1,pan=0):
-    i=int(t0*SR); n=min(len(x),N-i)
+    i=max(0,int(t0*SR)); n=min(len(x),N-i)
     if n<=0:return
     b[i:i+n,0]+=x[:n]*g*np.sqrt((1-pan)/2)*1.414; b[i:i+n,1]+=x[:n]*g*np.sqrt((1+pan)/2)*1.414
 def ping(f,d,a=.002,ar=((1,1),(2.76,.35),(5.4,.12))):
@@ -70,18 +70,18 @@ q=np.arange(int(1.7*SR))/SR;pon(sfx,np.sin(2*np.pi*(150*q+30*q*q))*(q/1.7)**2*(.
 pon(sfx,golpe(900,.12,45,1.0),38.90,.22);pon(sfx,golpe(95,.6,7,.4),38.92,.20)
 for tt in (38.4,38.9,39.2,39.5,39.9): pon(sfx,golpe(700+400*rng.random(),.10,50,.8),tt+.1*rng.random(),.045,rng.uniform(-.6,.6))
 glis(39.0,1.3,740,392,.026)
-pon(sfx,golpe(330,.10,40,.6),42.9,.07);soplo(42.95,43.7,300,1200,.050,.3);soplo(45.0,45.6,400,1300,.034,.4)
+pon(sfx,golpe(330,.10,40,.6),42.9,.07);soplo(42.95,43.7,300,1200,.050,.3);soplo(44.68,45.4,400,1400,.050,.3)
 for k in range(8): pon(sfx,ping(880*2**([0,2,4,7,9,12,14,16][k]/12),.9),46.05+.05*k,.014,(k-4)*.15)
 pon(sfx,ping(740,1.6),47.2,.050,.2)
 for k in range(5): pon(sfx,ping([370,587.3,659.3,740,880][k],1.2),47.78+.045*k,.026,-.2+.1*k)
 for k in range(6): pon(sfx,ping([493.9,554.4,587.3,659.3,740,830.6][k],1.2),48.43+.045*k,.022,-.2+.1*k)
 for i in range(26): gota(700+900*rng.random(),.010,49.9+2.2*rng.random(),rng.uniform(-.7,.2))
-gota(520,.07,50.95);soplo(51.95,52.7,500,1600,.055,.25);cruj(51.95,52.2,14,.03,2500,7000)
+gota(300,.09,50.42);gota(620,.05,50.62);soplo(51.95,52.7,500,1600,.055,.25);cruj(51.95,52.2,14,.03,2500,7000)
 pon(sfx,ping(1174.7,2.0),53.42,.040,-.1);pon(sfx,ping(1318.5,2.0),53.72,.040,.1)
 for k in range(3): pon(sfx,golpe(1500,.05,140,.5),58.30+k,.075 if k<2 else .0);pon(sfx,golpe(1100,.05,140,.4),57.80+k,.022)
 estallido(60.30,.50,.72,0,1);soplo(60.25,61.6,140,420,.055,.15)
 silbo(62.4,63.95,.012);estallido(63.95,.36,.95);crepita(63.95,.020)
-for i,(e,tn,g) in enumerate(((66.62,1.,.26),(67.62,1.12,.26),(67.95,1.41,.24),(68.25,1.26,.24),(68.75,.9,.30),(69.35,1.05,.16),(69.95,1.12,.13),(70.45,.95,.10))): estallido(e,g,tn,(-1)**i*.4);crepita(e,.015*g/.26,50,(-1)**i*.4)
+for i,(e,tn,g) in enumerate(((66.62,1.,.26),(67.62,1.12,.26),(67.95,1.41,.24),(68.25,1.26,.24),(68.50,.9,.30),(69.35,1.05,.16),(69.95,1.12,.13),(70.45,.95,.10))): estallido(e,g,tn,(-1)**i*.4);crepita(e,.015*g/.26,50,(-1)**i*.4)
 pon(sfx,golpe(1200,.05,150,.6),69.77,.05)
 # ---- música: tema propio (motivo, respuesta, secuencia, cadencia), 100 pulsos por minuto, cada parte con su textura
 from collections import defaultdict

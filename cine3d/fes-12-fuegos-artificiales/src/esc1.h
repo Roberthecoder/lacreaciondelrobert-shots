@@ -5,7 +5,7 @@ static inline V3 mixc(V3 a,V3 b,vf k){return mix(a,b,sat(k));}
 static inline f3 azar3(int i,int k){return{azar(i,k)*2-1,azar(i,k+50)*2-1,azar(i,k+90)*2-1};}
 // ================= PUEBLO de noche: casas de azotea plana con pretil, tinacos, iglesia con dos torres y cúpula (metros)
 struct Pueblo:Base{ f3 ch={-26,0,92}; float ondaR=-1;f3 ondaP={0,0,0}; bool lejosM=false;
-  Pueblo(){luz.L={.1f,.9f,.6f};luz.c={.04f,.04f,.06f};luz.cielo={.050f,.066f,.115f};luz.suelo={.030f,.022f,.016f};luz.lsom=7;luz.pen=5;luz.niebla=.0011f;cerca=.5f;lejos=900;eps=.03f;paso=.92f;pasos=210;psom=14;}
+  Pueblo(){luz.L={.1f,.9f,.6f};luz.c={.04f,.04f,.06f};luz.cielo={.050f,.066f,.115f};luz.suelo={.030f,.022f,.016f};luz.lsom=4.6f;luz.pen=5;luz.niebla=.0011f;cerca=.5f;lejos=900;eps=.03f;paso=.92f;pasos=210;psom=14;}
   static constexpr float C=9.f;
   struct Ce{vf d,dt,h,a,b;V3 q;};
   Ce celda(V3 p)const{vf ix=vround(p.x/C),iz=vround(p.z/C);vi H=hashi(toi(ix)*7+31,toi(iz)*13+17);vf a=h2f(H),b=h2f(H*5+7),c=h2f(H*11+3);vf mx5=ix-5.f*vround(ix*.2f),mz6=iz-6.f*vround((iz+2.f)/6.f)+2.f;vi calle=(vabs(mx5)<.5f)|(vabs(mz6)<.5f);
@@ -33,7 +33,7 @@ struct Pueblo:Base{ f3 ch={-26,0,92}; float ondaR=-1;f3 ondaP={0,0,0}; bool lejo
     vf cruz=sst(.02f,.05f,vmin(du,vabs(yy-1.6f)));vi on=ven&(rr<.40f);m.a=sel(ven,rgb(.03f,.035f,.05f),m.a);m.rug=ven?F(.2f):m.rug;vf br=h2f(H*3+1);m.ce=sel(on,mix(rgb(1.f,.50f,.17f),rgb(1.f,.72f,.38f),br),v3(0,0,0));m.emi=on?(.35f+1.0f*br)*(.35f+.65f*cruz):F(0);
     Mat ti=mate(rgb(.022f,.022f,.025f),.34f,.05f);m=elige(c.dt<vmin(c.d,ig),ti,m);
     // suelo: calle con charcos de luz de faroles
-    vf lx=p.x-18.f*vround(p.x/18.f),lz=p.z-18.f*vround(p.z/18.f);vf fa=vexp(-(lx*lx+lz*lz)*.03f);Mat su=mate(rgb(.036f,.033f,.032f),.7f,.04f);su.ce=rgb(1.f,.52f,.20f);su.emi=fa*.16f;m=elige(p.y<.05f,su,m);
+    vf lx=p.x-18.f*vround(p.x/18.f),lz=p.z-18.f*vround(p.z/18.f);vf fa=vexp(-(lx*lx+lz*lz)*.03f);Mat su=mate(rgb(.036f,.033f,.032f),.7f,.04f);su.ce=rgb(1.f,.52f,.20f);su.emi=fa*.06f;m=elige(p.y<.05f,su,m);
     V3 q=p-v(ch);Mat I=mate(rgb(.70f,.50f,.30f)*(.7f+.4f*gr),.85f,.03f);vi cup=(q.y>11.6f)&(q.z>.6f);I.a=sel(cup,rgb(.42f,.17f,.08f),I.a);I.ce=rgb(1.f,.56f,.22f);I.emi=.30f*vexp(-vabs(q.y-1.f)*.16f)*sat(.75f-n.y)+((vabs(q.y-15.9f)<1.2f)&(len(v3(vabs(q.x)-5.9f,F(0),q.z+10.6f))<1.6f)?F(.5f):F(0));m=elige(ig<vmin(vmin(c.d,c.dt),p.y),I,m);
     if(ondaR>0){vf dd=(len(p-v(ondaP))-ondaR)*.075f;vf k=vexp(-dd*dd)+.55f*vexp(-(dd+3.f)*(dd+3.f))+.28f*vexp(-(dd+6.f)*(dd+6.f));m.ce=m.ce*m.emi+(m.a*1.1f+rgb(.035f,.05f,.06f))*rgb(.55f,.85f,1.f)*(k*(.55f+.45f*sat(n.y+n.z)));m.emi=F(1);}
     return m;}
@@ -48,13 +48,13 @@ static f3 posF(const Flor&F_,f3 d,float v,float s){float k=1-std::exp(-2.5f*s);r
 static f3 satur(f3 c,float k){return{std::pow(c.x,k),std::pow(c.y,k),std::pow(c.z,k)};}
 static float luzF(const Flor&f,float t){float a=t-f.t0;if(a<0)return 0;return std::exp(-a*1.5f)*1.0f*(1-ss(f.vida*.7f,f.vida,a))+1.6f*std::exp(-a*14);}
 static void pintaF(Buf&B,const Cam&c,const Flor&f,float t,float gr=.0062f){float a=t-f.t0;if(a<0||a>f.vida*1.1f)return;float sx,sy,sz;
-  if(proy(c,f.P,sx,sy,sz)){float px=HT*.5f/(sz*c.tv);float fl=std::exp(-a*11);mancha(B,sx,sy,f.R*.34f*px*(.55f+fl),(f.col*.8f+f3{1.f,.85f,.65f}*1.0f)*(1.5f*fl),sz*.9f);
+  if(proy(c,f.P,sx,sy,sz)){float px=HT*.5f/(sz*c.tv);float fl=std::exp(-a*11);mancha(B,sx,sy,f.R*.34f*px*(.55f+fl),(f.col*1.5f+f3{.40f,.34f,.26f})*(1.5f*fl),sz*.9f);
     // resplandor en el humo
     float h=std::exp(-a*1.0f)*(1-ss(f.vida*.6f,f.vida,a));mancha(B,sx,sy,f.R*.62f*px,f.col*(.070f*h),sz*.9f);}
   const int NS=14;
   for(int i=0;i<f.n;i++){f3 d=rumboF(i,f.n,f.se);float v=.86f+.22f*azar(i,f.se+5);float vi_=f.vida*(.80f+.30f*azar(i,f.se+9));float la=.12f+.80f*std::min(1.f,a*1.2f);float fin=1-ss(vi_*.62f,vi_,a);if(fin<=.003f)continue;float tit=a>vi_*.5f?.55f+.75f*azar(i+(int)(t*24)*131,3):1;
     float s0=std::max(0.f,a-la),X0=0,Y0=0,Z0=0;bool ok=proy(c,posF(f,d,v,s0),X0,Y0,Z0);
-    for(int k=1;k<=NS;k++){float q=(float)k/NS,s=s0+(a-s0)*q;float X,Y,Z;bool o2=proy(c,posF(f,d,v,s),X,Y,Z);if(ok&&o2){float px=HT*.5f/(Z*c.tv);float r=std::max(.62f*U(),f.R*gr*(.40f+.60f*q)*px);float e=fin*tit*(.05f+.95f*q*q)*1.30f;f3 co=f.col;float ca=std::exp(-s*4.2f)*.75f;co=mx(co,f3{1.f,.70f,.40f},std::min(.6f,ca));co=mx(co,f3{.85f,.88f,.95f},f.pal);trazo(B,X0,Y0,X,Y,r,co*(e*1.55f),1,Z,true);}X0=X;Y0=Y;Z0=Z;ok=o2;}
+    for(int k=1;k<=NS;k++){float q=(float)k/NS,s=s0+(a-s0)*q;float X,Y,Z;bool o2=proy(c,posF(f,d,v,s),X,Y,Z);if(ok&&o2){float px=HT*.5f/(Z*c.tv);float r=std::max(.62f*U(),f.R*gr*(.40f+.60f*q)*px);float e=fin*tit*(.05f+.95f*q*q)*1.30f;f3 co=f.col;float ca=std::exp(-s*4.2f)*.75f;co=mx(co,f.col*.45f+f3{.55f,.40f,.24f},std::min(.55f,ca));co=mx(co,f3{.85f,.88f,.95f},f.pal);trazo(B,X0,Y0,X,Y,r,co*(e*1.55f),1,Z,true);}X0=X;Y0=Y;Z0=Z;ok=o2;}
     if(ok){float px=HT*.5f/(Z0*c.tv);f3 co=mx(mx(f.col,f3{1,1,1},.07f),f3{.85f,.88f,.95f},f.pal);mancha(B,X0,Y0,std::max(1.5f*U(),f.R*gr*1.7f*px),co*(1.9f*fin*tit),Z0);}}}
 // Cohete que sube: estela dorada con chispas que caen
 static f3 posS(f3 a,f3 b,float u){float k=1-(1-u)*(1-u)*.85f-.15f*(1-u);return f3{mx(a.x,b.x,u)+.9f*std::sin(u*5),mx(a.y,b.y,k),mx(a.z,b.z,u)};}
