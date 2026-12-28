@@ -1,0 +1,45 @@
+#pragma once
+#include "laringe.h"
+// «voz grabada» como objeto: fila de barras redondas (la forma de un audio)
+static vf barras(V3 q,int sem,float amp,float anima){const int N=9;const float S=.150f;vf i=clamp(vround(q.x*(1.f/S)),-4.f,4.f);vf x=q.x-i*S;vi h=hashi(toi(i)+20+sem*31,CERO+sem*7+3);vf al=(.09f+.36f*h2f(h)*(1.f-vabs(i)*.11f)+.05f*h2f(h*3+1))*(1.f+anima*.35f*vsin(i*1.7f+T*11.f+(float)sem))*amp;vf y=q.y-clamp(q.y,0.f,1.f)*0.f;vf dy=vabs(y)-al;dy=vmax(dy,0.f);(void)N;return vsqrt(x*x+dy*dy+q.z*q.z)-.052f;}
+static vf audif(V3 q){V3 a=az(q);vf c=vmax(vsqrt((q.x-.02f)*(q.x-.02f)+(q.y-.0f)*(q.y-.0f))-.36f,vabs(a.z-.86f)-.10f);c=c-.03f;vf y=(q.y-.08f)/1.36f,z=q.z/.98f;vf r=(vsqrt(y*y+z*z)-1.f)*.95f;vf b=vmax(vmax(vabs(r)-.045f,vabs(q.x-.0f)-.11f),-q.y+.1f);return vmin(c,b)*.85f;}
+static Mat matAud(V3 q,float luz){V3 a=az(q);vf r=vsqrt((q.x-.02f)*(q.x-.02f)+q.y*q.y);Mat m=mate(rgb(.045f,.050f,.060f),.35f,.06f);m.emi=vexp(-(r-.23f)*(r-.23f)*1400.f)*sst(.90f,.94f,a.z)*luz;m.ce=v(AIRE)*1.3f;return m;}
+static inline Mat barMat(vi mia,vf on,vf nv){Mat g=mate(rgb(.20f,.22f,.25f),.35f,.05f,.3f),m=mate(rgb(.05f,.42f,.55f),.25f,.06f,.4f);g.emi=on*(.25f+.5f*nv);g.ce=rgb(.75f,.80f,.85f);m.emi=.35f+.45f*nv;m.ce=v(AIRE);return elige(mia,m,g);}
+// ================= 80 PERSONAS con audífonos: 8 por fila, 10 filas (la cuenta es exacta; el acomodo es esquema)
+struct Ochenta:Base{ float fila=0; static constexpr float CX=2.55f,CZ=2.7f;
+  Ochenta(){luz.L={-.5f,.85f,-.5f};luz.c={2.2f,2.15f,2.1f};luz.cielo={.20f,.27f,.36f};luz.suelo={.04f,.05f,.07f};luz.cL={.5f,.4f,.75f};luz.contra={.6f,.85f,1.1f};luz.lsom=3.f;luz.pen=7;luz.grosor=.15f;cerca=.8f;lejos=110;eps=.004f;paso=.82f;pasos=300;psom=22;luz.niebla=.0075f;}
+  static vf gente(V3 q){static const Bus neu=[]{Bus n;n.hom=.56f;return n;}();return piel(q,neu);}
+  void celda(V3 p,V3&q,vf&ix,vf&iz)const{ix=clamp(vround(p.x/CX+3.5f),0.f,7.f);iz=clamp(vround(p.z/CZ),0.f,9.f);vi h=hashi(toi(ix)*7+3,toi(iz)*11+5);vf a=h2f(h),b=h2f(h*5+7);V3 w=v3(p.x-(ix-3.5f)*CX,p.y+.0f*(b-.5f),p.z-iz*CZ);vf an=1.5708f+(a-.5f)*.5f;vf c=vcos(an),s=vsin(an);q=v3(w.x*c-w.z*s,w.y,w.z*c+w.x*s);}
+  vf dd(V3 p,vf&id,V3&q,vf&ix,vf&iz,float ex=0)const{vf su=p.y+2.55f;id=F(0);vf al=p.y-1.60f;celda(p,q,ix,iz);vf d=vmin(gente(q),F(9));vf a=audif(q);id=a<d?F(2):F(1);d=vmin(d,a);vf bx=CX*.5f-vabs(p.x-(ix-3.5f)*CX),bz=CZ*.5f-vabs(p.z-iz*CZ);vf ce=vmin(bx,bz);d=vmin(d,(ce>0.f?ce:F(9))+.22f+ex);id=su<d?F(0):id;d=vmin(d,su);(void)al;return d;}
+  vf d(V3 p)const{vf i,a,b;V3 q;return dd(p,i,q,a,b);} vf df(V3 p)const{return d(p);} vf ds(V3 p)const{vf i,a,b;V3 q;return dd(p,i,q,a,b,.8f)+.02f;}
+  Mat mat(V3 p,V3 n,V3 rd)const{vf id,ix,iz;V3 q;dd(p,id,q,ix,iz);vf nv=sat(-dot(n,rd));vf bo=vexp(vlog(vmax(1.f-nv,1e-4f))*2.4f);vf on=sst(0.f,.6f,fila-iz-ix*.05f);vi h=hashi(toi(ix)*17+9,toi(iz)*23+1);vf c=h2f(h);Mat S=mate(rgb(.030f,.040f,.055f),.5f,.05f);Mat G=mate(mix(rgb(.10f,.14f,.18f),rgb(.20f,.25f,.30f),c)*(.45f+.75f*on),.42f,.05f,.2f);G.emi=bo*on*.5f;G.ce=rgb(.25f,.45f,.58f);Mat A=matAud(q,1);G.emi=G.emi+on*ss(39.f,39.5f,T)*vexp(-(iz-fract(F(T*.75f))*13.f+1.5f)*(iz-fract(F(T*.75f))*13.f+1.5f)*.5f)*.55f;A.emi=A.emi*on*(.8f+.5f*vsin(T*9.f+c*40.f));return elige(id<.5f,S,elige(id<1.5f,G,A));}
+  V3 fondo(V3 r)const{return mix(rgb(.040f,.056f,.078f),rgb(.026f,.040f,.062f),sst(-.5f,.4f,r.y));}
+};
+// ================= VOCES GRABADAS: repisas con audios que siguen más allá del cuadro; en 3 está la suya
+struct Voces:Base{ Bus b; float son=-1,mia[3]={0,0,0}; static constexpr float PX=1.72f,PY=1.42f,ZR=3.2f;
+  Voces(){luz.L={-.5f,.80f,-.60f};luz.c={2.2f,2.1f,2.0f};luz.cielo={.22f,.29f,.38f};luz.suelo={.05f,.06f,.08f};luz.cL={.55f,.35f,.75f};luz.contra={.7f,.95f,1.2f};luz.lsom=2.2f;luz.pen=7;luz.grosor=.12f;cerca=.5f;lejos=30;eps=.0028f;paso=.80f;pasos=190;hayVidrio=true;}
+  static int cual(int i){static const int C[3][2]={{0,1},{1,-1},{-1,0}};return C[i][0]*10+C[i][1];}
+  vf dd(V3 p,vf&id,vf&ix,vf&iy,V3&q)const{ix=vround(p.x/PX);iy=vround(p.y/PY);V3 w=v3(p.x-ix*PX,p.y-iy*PY,p.z-ZR);id=F(0);vf d=F(9);vf rep=caja(v3(w.x*0.f,vabs(w.y)-PY*.5f,w.z-.15f),9.f,.035f,.42f,.02f);vf mur=-(p.z-ZR-.62f);d=vmin(rep,mur);const float S=.150f;vf i=clamp(vround(w.x*(1.f/S)),-4.f,4.f);vf x=w.x-i*S;vi h=hashi(toi(i)+20+toi(ix)*31+toi(iy)*77,toi(iy)*7+toi(ix)*3+3);vi m=esMia(ix,iy);vi hm=hashi(toi(i)+411,CERO+19);h=m?hm:h;vf o=toca(ix,iy);vf al=(.08f+.30f*h2f(h)*(1.f-vabs(i)*.11f)+.05f*h2f(h*3+1))*(1.f+o*.45f*vsin(i*1.7f+T*13.f));vf dy=vmax(vabs(w.y+.0f)-al,0.f);vf ba=vsqrt(x*x+dy*dy+w.z*w.z)-.050f;vf pie=caja(v3(w.x,w.y+PY*.5f-.075f,w.z),.70f,.045f,.13f,.03f);vf po=vmax(vsqrt(w.x*w.x+w.z*w.z)-.022f,vmax(w.y,-(w.y+PY*.5f)));ba=iy>2.5f?F(9):ba*.8f;id=ba<d?F(1):id;d=vmin(d,ba);pie=vmin(pie,po);pie=iy>2.5f?F(9):pie;id=pie<d?F(3):id;d=vmin(d,pie);vf bx=PX*.5f-vabs(w.x);d=vmin(d,bx+.10f);if(b.p.x<50){q=b.loc(p);vf bo=len(p-v(b.p)-v3(0,-1.3f,0))-3.2f;if(any(bo<.3f)){vf s;(void)s;vf a=audif(q)*b.es;id=a<d?F(2):id;d=vmin(d,a);}else d=vmin(d,vmax(bo,.2f));}return d;}
+  static vi esMia(vf ix,vf iy){return ((ix>-.5f)&(ix<.5f)&(iy>.5f)&(iy<1.5f))|((ix>.5f)&(ix<1.5f)&(iy>1.5f)&(iy<2.5f))|((ix<-.5f)&(ix>-1.5f)&(iy>-.5f)&(iy<.5f));}
+  vf reve(vf ix,vf iy)const{return iy<.5f?F(mia[2]):iy<1.5f?F(mia[0]):F(mia[1]);}
+  vf toca(vf ix,vf iy)const{vf k=(3.f-iy)*3.f+ix+1.f;return vexp(-(k-son)*(k-son)*1.6f)*F(son>-.5f?1.f:0.f);}
+  vf d(V3 p)const{vf i,a,b2;V3 q;return dd(p,i,a,b2,q);} vf df(V3 p)const{return d(p);}
+  vf vidrio(V3 p)const{return piel(b.loc(p),b)*b.es;}
+  V3 pasaVidrio(V3 c,V3 p,V3 n,V3 rd,vf gr,vf fr,vf nv,vf sp)const{Mundo m;m.b={b};m.opaco=1;return m.pasaVidrio(c,p,n,rd,gr,fr,nv,sp);}
+  Mat mat(V3 p,V3 n,V3 rd)const{vf id,ix,iy;V3 q;dd(p,id,ix,iy,q);vf nv=sat(-dot(n,rd));vf ve;V3 w=madera(v3(p.x,p.z,p.y+p.z),ve);Mat R=mate(w*.75f,.5f,.04f),Mu=mate(rgb(.035f,.045f,.060f)*(.8f+.4f*fbm(p.x*1.5f,p.y*1.5f,3)),.8f,.03f);R=elige(p.z>ZR+.55f,Mu,R);vi m=esMia(ix,iy);vf o=toca(ix,iy),re=reve(ix,iy);Mat G=barMat(CERO,o,nv),M=barMat(~CERO,o,nv);Mat Bm=elige(m,Mat{mix(G.a,M.a,re),G.rug,G.esp,G.sss,F(1),mix(G.ce*G.emi,M.ce*M.emi*1.25f,re)},G);Mat P=mate(rgb(.06f,.065f,.075f),.35f,.06f);Mat s=elige(id<.5f,R,elige(id<1.5f,Bm,elige(id<2.5f,matAud(q,1),P)));if(any(id>9.5f)){Mat K=matCraneo(q,b,id-10.f,F(1),{0,0,0});s=elige(id>9.5f,K,s);}return s;}
+  V3 fondo(V3)const{return rgb(.012f,.018f,.028f);} V3 reflejo(V3 r)const{Mundo m;return m.entorno(r);}
+};
+// ================= CALIFICACIÓN: la misma voz en dos pedestales; uno lo sube ella misma y otro lo suben los demás (sin escala)
+struct Calif:Base{ float h[2]={0,0}; Bus b; float brillo=0;
+  Calif(){luz.L={-.5f,.85f,-.6f};luz.c={2.4f,2.3f,2.2f};luz.cielo={.22f,.29f,.38f};luz.suelo={.05f,.06f,.08f};luz.cL={.55f,.35f,.75f};luz.contra={.7f,.95f,1.2f};luz.lsom=3.f;luz.pen=7;luz.grosor=.12f;cerca=.5f;lejos=40;eps=.003f;paso=.80f;pasos=200;hayVidrio=true;b.p={-1.02f,-1.62f,-1.75f};b.yaw=-1.75f;b.es=.62f;}
+  static constexpr float XP=1.02f,Y0=-2.9f; float tope(int i)const{return Y0+.55f+h[i];}
+  static f3 oyp(int i){static const f3 P[3]={{.50f,-1.66f,-1.45f},{1.62f,-1.66f,-1.45f},{1.06f,-1.86f,-2.30f}};return P[i];}
+  vf dd(V3 p,vf&id,V3&q,float ex=0)const{vf su=p.y-Y0;id=F(0);vf d=su;q=p;for(int i=0;i<2;i++){float x=i?XP:-XP;V3 w=v3(p.x-x,p.y,p.z);float t=tope(i);vf r=vsqrt(w.x*w.x+w.z*w.z);vf col=smax(r-.66f,vmax(p.y-t,-p.y+Y0-1.f),.05f);id=col<d?F(1.f+i):id;d=vmin(d,col);vf ba=barras(w-v3(0,t+.52f,0),6,1.0f,.6f)*.8f;id=ba<d?F(3):id;d=vmin(d,ba);vf pi=caja(w-v3(0,t+.035f,0),.62f,.035f,.10f,.02f);id=pi<d?F(4):id;d=vmin(d,pi);}
+    for(int i=0;i<3;i++){vf bo=len(p-v(oyp(i))-v3(0,-.8f,0))-2.0f;if(!any(bo<.3f)){d=vmin(d,vmax(bo,.2f)+ex);continue;}V3 l=ry((p-v(oyp(i)))*(1/.50f),-1.5708f+(i==0?-.25f:i==1?.3f:.05f));vf x=Ochenta::gente(l)*.50f;id=x<d?F(5):id;d=vmin(d,x);}
+    {vf bo=len(p-v(b.p)-v3(0,-.8f,0))-2.2f;(void)bo;}return d;}
+  vf d(V3 p)const{vf i;V3 q;return dd(p,i,q);} vf df(V3 p)const{return d(p);} vf ds(V3 p)const{vf i;V3 q;return dd(p,i,q,2.f)+.015f;}
+  vf vidrio(V3 p)const{return piel(b.loc(p),b)*b.es;}
+  V3 pasaVidrio(V3 c,V3 p,V3 n,V3 rd,vf gr,vf fr,vf nv,vf sp)const{Mundo m;m.b={b};m.opaco=1;return m.pasaVidrio(c,p,n,rd,gr,fr,nv,sp);}
+  Mat mat(V3 p,V3 n,V3 rd)const{vf id;V3 q;dd(p,id,q);vf nv=sat(-dot(n,rd));vf bo=vexp(vlog(vmax(1.f-nv,1e-4f))*2.4f);Mat S=mate(rgb(.028f,.038f,.052f),.35f,.05f);vf iz=id<1.5f?F(1):F(0);vf t=id<1.5f?F(tope(0)):F(tope(1));Mat C=mate(rgb(.075f,.090f,.110f),.40f,.05f,.1f);vf an=vexp(-(t-.09f-p.y)*(t-.09f-p.y)*900.f);C.emi=F(1);C.ce=mix(rgb(.75f,.80f,.85f)*.6f,v(AIRE),iz)*(an*.9f)+rgb(.10f,.16f,.20f)*(sst(.02f,.008f,vabs(fract(p.y*5.f)-.5f)*.2f)*.35f*sst(.0f,.2f,-n.z));Mat Bm=barMat(~CERO,F(1),nv);Mat G=mate(rgb(.115f,.150f,.185f),.42f,.05f,.2f);G.emi=bo*.6f;G.ce=rgb(.25f,.42f,.55f);Mat P=mate(rgb(.05f,.055f,.065f),.35f,.06f);Mat m=elige(id<.5f,S,elige(id<2.5f,C,elige(id<3.5f,Bm,elige(id<4.5f,P,G))));if(any(id>9.5f)){Mat K=matCraneo(q,b,id-10.f,F(1),{0,0,0});m=elige(id>9.5f,K,m);}return m;}
+  V3 fondo(V3 r)const{Mundo m;return m.fondo(r);} V3 reflejo(V3 r)const{Mundo m;return m.entorno(r);}
+};
