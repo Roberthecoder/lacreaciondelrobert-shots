@@ -6,7 +6,7 @@ struct Tronco:Base{ float cre=1; struct S{float x,th,e,t0;Shi s;};std::vector<S>
     float P[8][5]={{-.15f,-.10f,1.f,0,1.f},{-1.75f,.32f,.80f,.10f,2.3f},{1.50f,.28f,.86f,.06f,3.7f},{-2.9f,-.25f,.9f,.2f,4.4f},{2.85f,-.12f,.72f,.15f,5.2f},{.95f,-.62f,.62f,.22f,6.6f},{-1.35f,-.66f,.64f,.12f,7.3f},{2.1f,-1.05f,.58f,.2f,8.2f}};for(auto&q:P){S a;a.x=q[0];a.th=q[1];a.e=q[2];a.t0=q[3];a.s.se=q[4];a.s.alto=.72f;h.push_back(a);}}
   static constexpr float R0=2.05f; // radio del tronco (14 cm de diámetro)
   static vf cort(V3 p,vf&an){vf y=p.y+R0,r=vsqrt(y*y+p.z*p.z);an=vatan2(p.z,y);vf d=r-R0;return vmax(d,vabs(p.x-.6f)-8.f);}
-  static vf bark(vf x,vf an){vf a=noise(an*19.f+(noise(x*1.6f,an*5.f)-.5f)*1.5f,x*.85f),b=noise(an*41.f+x*.5f,x*3.6f),c=noise(an*83.f,x*17.f);vf g=vabs(a*2.f-1.f);return sst(.0f,.42f,g)*.55f+b*.28f+c*.17f;}
+  static vf bark(vf x,vf an){vf a=noise(an*19.f+(noise(x*1.6f,an*5.f)-.5f)*1.5f,x*.85f),b=noise(an*41.f+x*1.7f+a*3.f,x*3.6f-an*5.f+a*2.f),c=noise(an*71.f+x*9.f+b*2.f,x*13.f-an*19.f+a*4.f)*.55f+noise(an*47.f-x*21.f,x*27.f+an*31.f)*.45f;vf g=vabs(a*2.f-1.f);return sst(.0f,.42f,g)*.55f+b*.28f+c*.17f;}
   static vf cera(vf x,vf an){vf m=F(9);for(int f=0;f<3;f++){float a0=-1.32f+f*.62f;vf u=x+(f&1)*1.9f+.9f;vf k=vround(u/3.8f);vf dx=u-k*3.8f,da=(an-a0)*R0;m=vmin(m,vsqrt(dx*dx+da*da));}return m;}
   float k(const S&a)const{return eo(a.t0,a.t0+.75f,cre);}
   V3 loc(V3 p,const S&a,float&e)const{float q=k(a);e=a.e*mx(.16f,1.f,q);float th=a.th;f3 b={a.x,-R0+R0*std::cos(th),R0*std::sin(th)};V3 w=rx(p-v(b),-th*.55f);w=w*(1/e);return v3(w.x+.17f,w.y-.30f-a.s.alto+.06f,w.z);}
