@@ -6730,5 +6730,72 @@
   "id": "v_inbox_file~v2.7724152854453504021",
   "nota": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increa); se usó el camino de siempre: TikTok todavía no aprueba la publicación directa: se mandó como BORRADOR a tu app. Ábrelo en TikTok, pega el texto (Sala, pestaña TikTok) y publícalo.",
   "borrador": true
+ },
+ {
+  "clave": "qui-09-agua-oxigenada",
+  "red": "facebook",
+  "modo": "real",
+  "fecha": "2026-12-28T15:22:38Z",
+  "run": "52324741569",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "1834618217763364",
+  "url": "https://www.facebook.com/reel/1834618217763364",
+  "nota": "ready"
+ },
+ {
+  "clave": "qui-09-agua-oxigenada",
+  "red": "instagram",
+  "modo": "real",
+  "fecha": "2026-12-28T15:23:30Z",
+  "run": "52324741569",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "17921688366498630",
+  "url": "https://www.instagram.com/reel/Dhf0TBcTMj7/"
+ },
+ {
+  "clave": "qui-09-agua-oxigenada",
+  "red": "threads",
+  "modo": "real",
+  "fecha": "2026-12-28T15:24:56Z",
+  "run": "52324741569",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "17919452478576736",
+  "url": "https://www.threads.com/@lacreaciondelrobert/post/Dhf0Zh4JgcZ"
+ },
+ {
+  "clave": "qui-09-agua-oxigenada",
+  "red": "youtube",
+  "modo": "real",
+  "fecha": "2026-12-28T15:25:55Z",
+  "run": "52324741569",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "BhluoCTiapU",
+  "url": "https://youtube.com/shorts/BhluoCTiapU",
+  "nota": "public"
+ },
+ {
+  "clave": "qui-09-agua-oxigenada",
+  "red": "linkedin",
+  "modo": "real",
+  "fecha": "2026-12-28T15:25:57Z",
+  "run": "52324741569",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "urn:li:ugcPost:7543336511996329984",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543336511996329984/"
+ },
+ {
+  "clave": "qui-09-agua-oxigenada",
+  "red": "tiktok",
+  "modo": "real",
+  "fecha": "2026-12-28T15:26:13Z",
+  "run": "52324741569",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": false,
+  "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
  }
 ]
