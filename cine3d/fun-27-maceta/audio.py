@@ -11,7 +11,7 @@ def fft_filtro(x,lo,hi,o=2):
     X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR)+1e-3; H=1/np.sqrt(1+(f/hi)**(2*o)); H*=1/np.sqrt(1+(lo/f)**(2*o)); return np.fft.irfft(X*H,len(x))
 def ruido(lo,hi): x=fft_filtro(rng.standard_normal(N),lo,hi); return x/np.sqrt(np.mean(x**2))
 def pon(b,x,t0,g=1,pan=0):
-    i=int(t0*SR); n=min(len(x),N-i)
+    i=max(0,int(t0*SR)); n=min(len(x),N-i)
     if n<=0:return
     b[i:i+n,0]+=x[:n]*g*np.sqrt((1-pan)/2)*1.414; b[i:i+n,1]+=x[:n]*g*np.sqrt((1+pan)/2)*1.414
 def ping(f,d,a=.002,ar=((1,1),(2.76,.35),(5.4,.12))):
