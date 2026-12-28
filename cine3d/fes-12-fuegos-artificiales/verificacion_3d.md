@@ -27,3 +27,9 @@
 Graves: rayo que cruzaba la madera (45.3 s) → se enciende cuando la cámara ya ve dentro de la caja · destello café (16.9 s) → chico y sobre la bolita · flama rosa → roja.
 Medias: ¡pum! sin efecto propio → sacudida y luz en las casas, y el estallido verde se movió a 61.4 s · agua mineral → cápsula con agua, el alambre toma la gota y la lleva a la flama · botella hundida en la tabla, burbujas fuera y sin sombra → corregida · rótulos «cobre» y «cloro» se apagan antes de juntarse · la muestra de estroncio entra a la flama a la vista (44.7 s) · prisma con aristas · logo con cielo más oscuro y usuario más grande · Robert más grande y junto al logo · disolvencia de los pozos sin doble imagen.
 Menores: calle, luces desenfocadas, chispas, rótulos del cesio dentro de su lámina, azul menos blanco al nacer, brillo al romperse la pareja y guion visual.
+
+## Ronda final sobre el MP4 (28 dic 2026)
+`fes-12-fuegos-artificiales_3d-revision.mp4` · 72.000 s · 3456 cuadros a 48 por segundo, 0 repetidos · 1080×1920 · 101.2 MB · −10.8 LUFS, pico −1.0 dB
+sha256 `79a9de54b9a0d8ec7886cd407c4e325f79cca3c23d4498f0ac049041eef66bc6` (igual a la huella del Release).
+Hoja de todo el video (2 cuadros por segundo) y los 14 fundidos (10 por segundo): sin defectos. Los «saltos» del control caen en los estallidos (0.95, 9.62, 11.22, 12.55, 13.82, 15.28, 16.88 s…), son intencionales.
+Límite: el sonido se revisó con medidas y espectrograma, no de oído.
