@@ -1,10 +1,9 @@
 #pragma once
 #include "nucleo.h"
-#include "robert.h"
 static float T=0; // segundo del video
 static inline V3 mixc(V3 a,V3 b,vf k){return mix(a,b,sat(k));}
 // ================= 1. COCINA: papa cortada que se pudre + jitomate (ref. MSU E2945 fig. 6; fotos de jitomate con tizón)
-struct Cocina:Base{ float rot=0,rotJ=0,resto=0; Robert3D rb; bool conR=false;
+struct Cocina:Base{ float rot=0,rotJ=0,resto=0;
   Cocina(){luz.L={-.55f,.95f,-.62f};luz.c={2.75f,2.35f,1.85f};luz.cielo={.27f,.30f,.38f};luz.suelo={.13f,.085f,.055f};luz.cL={.8f,.35f,.6f};luz.contra={.55f,.42f,.28f};luz.lsom=3.2f;luz.pen=7;luz.grosor=.22f;cerca=.4f;lejos=22;eps=.0022f;paso=.88f;pasos=260;}
   // papa cortada
   static V3 lp(V3 p){return rx(p-v3(0,.70f,0),.20f);} 
@@ -17,8 +16,8 @@ struct Cocina:Base{ float rot=0,rotJ=0,resto=0; Robert3D rb; bool conR=false;
   Celda otros(V3 p,float pad=.10f)const{const float C=1.95f;vf ix=vround((p.x-.35f)/C),iz=clamp(vround((p.z-2.25f)/C),0.f,6.f);vi h=hashi(toi(ix)*7+31,toi(iz)*13+17);vf a=h2f(h),b=h2f(h*5+7),c=h2f(h*11+3);V3 q=v3(p.x-.35f-ix*C-(a-.5f)*.26f,p.y,p.z-2.25f-iz*C-(b-.5f)*.26f);vf es=.70f+.18f*c;vi J=(b*7.f-vfloor(b*7.f))>.52f;
     vf ca=vcos(a*6.28f),sa=vsin(a*6.28f);V3 g=v3(q.x*ca-q.z*sa,q.y-.60f*es,q.z*ca+q.x*sa);g=g*(1.f/es);vf dp=cuerpo(g),dj=vmin(jit(g+v3(0,.02f,0),.70f),caliz(g+v3(0,.02f,0),.70f));vf d=(J?dj:dp)*es;vf bx=C*.5f-vabs(p.x-.35f-ix*C),bz=C*.5f-vabs(p.z-2.25f-iz*C);d=vmin(d,vmax(vmin(bx,bz),0.f)+pad);return{d,J?F(1):F(0),a,g};}
   vf ds(V3 p)const{return d(p,.42f);}
-  vf d(V3 p,float pad=.10f)const{vf dm=p.y;V3 q=lp(p);vf pa=F(9);{vf bo=len(p-v3(0,.7f,0))-1.12f;if(!any(bo<.25f))pa=bo;else{pa=smax(cuerpo(q),-q.z,.05f);pa=bo<.25f?pa:bo;}}V3 j=p-v3(JX,.60f,JZ);vf bj=len(j)-.98f;vf dj=bj;if(any(bj<.25f)){dj=vmin(jit(j,.74f),caliz(j,.74f));dj=bj<.25f?dj:bj;}vf o=otros(p,pad).d;vf t=vmin(vmin(dm,pa),vmin(dj,o));if(conR){vf i;t=vmin(t,rb.d(p,i));}return t;}
-  vf df(V3 p)const{V3 q=lp(p);vf x=d(p);vf f=noise3(v3(q.x*26.f,q.y*26.f,q.z*26.f))*.0045f;vf k=(p.y>.01f?F(1):F(0));if(conR){vf i;k=rb.d(p,i)<x+.004f?F(0):k;}return x-f*k;}
+  vf d(V3 p,float pad=.10f)const{vf dm=p.y;V3 q=lp(p);vf pa=F(9);{vf bo=len(p-v3(0,.7f,0))-1.12f;if(!any(bo<.25f))pa=bo;else{pa=smax(cuerpo(q),-q.z,.05f);}}V3 j=p-v3(JX,.60f,JZ);vf bj=len(j)-.98f;vf dj=bj;if(any(bj<.25f))dj=vmin(jit(j,.74f),caliz(j,.74f));vf o=otros(p,pad).d;return vmin(vmin(dm,pa),vmin(dj,o));}
+  vf df(V3 p)const{V3 q=lp(p);vf x=d(p);vf f=noise3(v3(q.x*26.f,q.y*26.f,q.z*26.f))*.0045f;return x-f*(p.y>.01f?F(1):F(0));}
   static V3 piel(V3 q,vf les){vf n=fbm(q.x*5.f+q.z*4.f,q.y*5.f+q.z*3.f,4),m=noise3(v3(q.x*34.f,q.y*34.f,q.z*34.f));V3 c=mix(rgb(.46f,.30f,.15f),rgb(.66f,.47f,.26f),n);c=c*(.78f+.34f*m);vf oj=noise3(v3(q.x*3.1f+9.f,q.y*3.1f,q.z*3.1f));c=mixc(c,rgb(.24f,.14f,.07f),sst(.80f,.90f,oj)*.8f);return mixc(c,rgb(.115f,.060f,.048f)*(.75f+.7f*n),les);}
   Mat mat(V3 p,V3 n,V3)const{V3 q=lp(p),j=p-v3(JX,.60f,JZ);vf pa=smax(cuerpo(q),-q.z,.05f),dt=jit(j,.74f),dc=caliz(j,.74f);Celda o=otros(p);const float e=.012f;
     // mesa de madera
@@ -34,7 +33,7 @@ struct Cocina:Base{ float rot=0,rotJ=0,resto=0; Robert3D rb; bool conR=false;
     vf lj=sst(.18f,-.18f,len(j-v3(-.34f,.14f,-.62f))-rotJ*.62f+(fbm(j.x*3.5f+4.f,j.y*3.5f,4)-.5f)*.42f)*F(ss(0.f,.2f,rotJ));Mat JI=jito(j,lj,F(.3f));Mat CZ=mate(mix(rgb(.075f,.15f,.03f),rgb(.17f,.29f,.07f),noise3(j*9.f)),.62f,.04f,.25f);
     // los demás
     vf w=sst(.25f,-.25f,len(o.q-v3(.35f,.30f,-.55f))-(sat(F(resto*2.2f)-o.id*1.1f))*.95f+(fbm(o.q.x*4.f,o.q.y*4.f+o.q.z*3.f,3)-.5f)*.5f)*sat(F(resto*12.f)-o.id*6.f);vf cza=caliz(o.q+v3(0,.02f,0),.70f),jja=jit(o.q+v3(0,.02f,0),.70f);Mat OT=elige(o.tipo>.5f,elige(cza<jja,CZ,jito(o.q+v3(0,.02f,0),w,o.id)),mate(piel(o.q,w),.66f,.035f,.10f));
-    vf dj=vmin(dt,dc);Mat m=elige(p.y<o.d,R,OT);vf mm=vmin(p.y,o.d);m=elige(dj<mm,elige(dc<dt,CZ,JI),m);m=elige(pa<vmin(mm,dj),PA,m);if(conR){vf i;vf r=rb.d(p,i);vi cu=r<vmin(vmin(mm,dj),pa);if(any(cu))m=elige(cu,rb.mat(p,n,v3(0,0,1),i),m);}return m;}
+    vf dj=vmin(dt,dc);Mat m=elige(p.y<o.d,R,OT);vf mm=vmin(p.y,o.d);m=elige(dj<mm,elige(dc<dt,CZ,JI),m);return elige(pa<vmin(mm,dj),PA,m);}
   V3 fondo(V3 r)const{vf a=vatan2(r.x,r.z);vf v0=sst(-.3f,.7f,r.y);V3 c=mix(rgb(.045f,.028f,.018f),rgb(.085f,.070f,.062f),v0);vf ve=sst(.62f,.36f,vabs(a+.62f))*sst(.02f,.12f,r.y)*sst(.85f,.6f,r.y);c=c+rgb(1.1f,.85f,.55f)*(ve*.55f);return c;}
   V3 reflejo(V3 r)const{vf ve=sst(.55f,.40f,vabs(vatan2(r.x,-r.z)+.75f))*sst(.25f,.35f,r.y)*sst(.95f,.85f,r.y);return mix(v(luz.suelo),v(luz.cielo),sst(-.2f,.5f,r.y))+rgb(4.2f,3.8f,3.1f)*ve;}
 };

@@ -69,10 +69,6 @@ for k in range(4): pon(sfx,ping(587.3 if k%2==0 else 440,.8),61.75+k*.3,.022,-.5
 soplo(62.4,63.2,600,1800,.045);cruj(65.6,69.0,150,.034,450,2400);soplo(65.2,68.6,200,900,.040,.7)
 for k,f in enumerate((146.8,293.7,440,587.3,740)): pon(sfx,ping(f,3.0,.03),69.3+.03*k,.045,(-1)**k*.2)
 clic=golpe(1200,.05,150,.6);pon(sfx,clic,69.92,.05)
-# ---- Robert 3D: pasos, sorpresa y saludo
-def pasos(t0,t1,n,g,pan0,pan1):
-    for i in range(n): k=i/max(1,n-1);pon(sfx,golpe(210 if i%2 else 180,.09,45,.5),t0+(t1-t0)*k,g,pan0+(pan1-pan0)*k)
-pasos(3.75,4.45,4,.050,0,.1);pon(sfx,ping(880,.35,.01),4.97,.022,.1);pasos(46.65,47.35,4,.040,.7,.4);pasos(66.95,68.6,7,.075,.8,0);soplo(69.0,69.6,700,2200,.020)
 # ---- música: tema propio (motivo, respuesta, secuencia, cadencia), 100 pulsos por minuto, cada parte con su textura
 from collections import defaultdict
 B=.6

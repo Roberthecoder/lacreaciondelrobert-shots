@@ -1,11 +1,6 @@
 #pragma once
 // Dirección de las escenas 1–3: qué pasa y dónde está la cámara en cada segundo (t = segundo del video)
-static void parpadea(Robert3D&r,float t,float f=2.4f){float b=std::fmod(t+.3f,f);r.cierra=std::max(0.f,1-std::fabs(b-(f-.2f))/.075f);}
 static void esc_cocina(Buf&B,float t,Cam&c){Cocina e;bool fin=t>50;
-  {Robert3D&r=e.rb;r.piernas=true;r.cabeza=1.5f;parpadea(r,t);
-   if(!fin&&t>3.45f){e.conR=true;r.esc=.20f;float k=ss(3.7f,4.5f,t);r.paso=k>0&&k<1?t*13:0;r.c={mx(.30f,1.12f,k),5.55f*.20f+.03f*std::fabs(std::sin(t*13))*(k<1),1.18f};float m=ss(4.45f,4.75f,t);r.giro=mx(-1.2f,.10f,m)-.55f*ss(5.0f,5.3f,t);r.lado=-.16f*m;r.ceja=1.2f*ss(4.9f,5.15f,t);r.abre=.75f*ss(4.95f,5.2f,t);r.rie=mx(.75f,.2f,ss(4.85f,5.1f,t));r.mirax=.9f*ss(5.0f,5.2f,t);r.miray=-.5f*ss(5.0f,5.2f,t);}
-   if(fin&&t>66.6f){e.conR=true;r.esc=.325f;float k=ss(66.9f,68.7f,t);bool an=k>0&&k<1;r.paso=an?t*11:0;r.c={mx(4.0f,.84f,k),5.55f*.325f+(an?.05f*std::fabs(std::sin(t*11)):0),-2.15f};r.giro=mx(1.35f,.08f,ss(68.3f,68.9f,t))+.10f*std::sin(t*1.6f);r.incl=-.26f*ss(68.4f,69.f,t);r.rie=mx(.4f,1.f,ss(68.6f,69.1f,t));r.abre=.75f*ss(68.9f,69.3f,t)*(1-.5f*ss(71.f,71.4f,t));r.ceja=.6f*ss(68.9f,69.2f,t);r.brazo=ss(68.8f,69.3f,t);r.saluda=.32f*std::sin(t*9.5f)*ss(69.1f,69.4f,t);r.lado=.08f*std::sin(t*2.2f);}}
-
   if(!fin){e.rot=.03f+.80f*ss(-.35f,3.2f,t)+.12f*ss(3.2f,6.5f,t);e.rotJ=ss(4.55f,6.3f,t)*.95f;float k=ss(3.55f,5.15f,t);c=mira(mx(f3{.15f,1.95f,-5.75f+.13f*t},f3{1.55f,1.75f,-4.9f},k),mx(f3{.03f,.72f,0},f3{1.45f,.60f,.1f},k),mx(35.f,36.f,k),mx(5.7f,4.6f,k),.0080f);}
   else{float k=ss(65.2f,68.4f,t);e.rot=1.02f;e.rotJ=1.f;e.resto=ss(65.5f,69.2f,t);c=mira(mx(f3{.55f,1.95f,-6.3f},f3{.95f,5.2f,-7.6f},k),mx(f3{.62f,.62f,0},f3{.85f,.15f,2.6f},k),mx(38.f,46.f,k),mx(6.f,9.0f,k),mx(.0075f,.0035f,k));}
   traza(B,e,c);dof(B,c);}
