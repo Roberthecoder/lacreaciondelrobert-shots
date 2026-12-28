@@ -36,3 +36,6 @@ De Murphy 2016, Napper 2016 y Napper 2020 se abrió el resumen, no el artículo 
 ## Límites que quedan
 - La ropa del tambor y los árboles son esquemáticos; la caída del vertedor se ve algo rígida de cerca.
 - El hilo del tejido conserva una marca suave donde una puntada cruza a la otra.
+
+## Cálculo
+- Intento 1 (run 52381566866): fallaron los tramos 11, 12 y 13 por desborde de pila en `Frascos::df` (g++ -O3 la incrustaba sin devolver 128 bytes por llamada). Corregido con `noinline`; la imagen es la misma (diferencia máxima de 1 nivel). Probado a 1080×1920 de 36.1 a 46 s, un cuadro de cada 11.
