@@ -23,9 +23,9 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-11 | qui-11-gas-estufa | listo, espera aprobación (7.19 USD) |
 | 2027-01-12 | ia-11-foto-celular | listo, espera aprobación (5.66 USD) |
 | 2027-01-12 | fun-31-plastico | en producción |
-| 2027-01-13 | fun-32-esporas-conteo | pendiente |
-| 2027-01-14 | bio-12-antiveneno | pendiente |
-| 2027-01-15 | amb-12-plantas-aire | pendiente |
+| 2027-01-13 | fun-32-esporas-conteo | en producción |
+| 2027-01-14 | bio-12-antiveneno | en producción |
+| 2027-01-15 | amb-12-plantas-aire | en producción |
 | 2027-01-16 | cie-12-tronar-dedos | pendiente |
 | 2027-01-16 | fun-33-moho-bano | pendiente |
 | 2027-01-17 | qui-12-palomitas | pendiente |
