@@ -1,0 +1,44 @@
+#pragma once
+#include "busto.h"
+// ================= ESCENARIO COMÚN: mesa de madera, celular, cabezas de vidrio con cráneo, oyentes
+static Tex VOZ; // volumen real de la voz aprobada: una muestra cada 1/48 s
+static float vol(float t){int i=(int)(t*48);if(i<0||i>=VOZ.w)return 0;return VOZ.d[i];}
+static inline V3 madera(V3 p,vf&ve){vf tb=vfloor(p.z/.92f+.5f);vf gx=p.z*9.f+fbm(p.z*2.2f+tb*7.f,p.x*.55f,4)*7.f;ve=fbm(gx,p.x*.9f+tb*3.f,4);vf fi=noise(p.z*90.f,p.x*3.5f);V3 cm=mix(rgb(.165f,.082f,.038f),rgb(.40f,.225f,.112f),ve*.85f+fi*.22f);vf ju=vabs(p.z/.92f+.5f-tb-.5f);ju=vmin(ju,1.f-ju);return cm*(.22f+.78f*sst(.004f,.018f,ju));}
+struct Cel{f3 p{0,0,0};float yaw=0,incl=.20f,prog=0,viv=1,mic=0;bool pie=true;V3 loc(V3 w)const{return rx(ry(w-v(p),yaw),incl);}}; // pantalla mira a −z
+struct Mundo:Base{ std::vector<Bus> b; std::vector<Tren> skin,oro; std::vector<Cel> cel; float mesaY=-99,mesaX=99,mesaZ=2,mesaH=5.2f,brillo=0,cuarto=0,tinte=1,opaco=0; /* opaco: 1 = piel, 0 = transparente */ f3 oy[6];int nOy=0;float oyYaw[6];
+  Mundo(){luz.L={-.55f,.80f,-.62f};luz.c={2.5f,2.35f,2.15f};luz.cielo={.26f,.33f,.42f};luz.suelo={.05f,.06f,.08f};luz.cL={.55f,.35f,.75f};luz.contra={.8f,1.0f,1.2f};luz.lsom=2.6f;luz.pen=8;luz.grosor=.12f;cerca=.5f;lejos=26;eps=.0022f;paso=.86f;pasos=230;hayVidrio=true;}
+  static vf dcel(V3 q){vf x=vabs(q.x)-(.36f-.085f),y=vabs(q.y)-(.76f-.085f);vf X=vmax(x,0.f),Y=vmax(y,0.f);vf r=vsqrt(X*X+Y*Y)+vmin(vmax(x,y),0.f)-.085f;vf z=vabs(q.z)-.036f;return smax(r,z,.024f);}
+  static vf dpie(V3 w,const Cel&c){V3 q=ry(w-v(c.p),c.yaw);vf base=caja(q-v3(0,-.80f,.10f),.34f,.055f,.34f,.03f);V3 e=c.loc(w);base=smax(base,-(vmax(vabs(e.z)-.044f,vabs(e.x)-.42f)),.01f);vf esp=caja(rx(q-v3(0,-.52f,.245f),c.incl),.15f,.32f,.035f,.02f);return vmin(base,esp);}
+  // oyente sólido, liso (los demás)
+  static vf otro(V3 q){static const Bus neu;return piel(q,neu);}
+  vf dd(V3 p,vf&id,vf&sub,V3&q,float ex=0)const{vf d=F(9);id=F(-1);sub=F(0);q=p;
+    if(mesaY>-50){vf m=caja(p-v3(mesaX-6.f,mesaY-.09f,mesaZ),6.f,.09f,mesaH,.03f);id=F(0);d=m;}
+    for(auto&c:cel){vf bo=len(p-v(c.p))-1.05f;if(!any(bo<.3f)){d=vmin(d,vmax(bo,.2f)+ex);continue;}vf x=dcel(c.loc(p));vi m=x<d;d=vmin(d,x);id=m?F(1):id;if(c.pie){x=dpie(p,c);m=x<d;d=vmin(d,x);id=m?F(2):id;}}
+    for(size_t i=0;i<b.size();i++){if(!b[i].craneo||opaco>.99f)continue;V3 l=b[i].loc(p);vf s;vf x=craneo(l,b[i],s);if(b[i].corte<5)x=smax(x,l.y-b[i].corte,.02f);x=x*b[i].es;vi m=x<d;d=vmin(d,x);id=m?F(4):id;sub=m?s+(float)i*10.f:sub;}
+    for(int i=0;i<nOy;i++){vf bo=len(p-v(oy[i])-v3(0,-2.4f,0))-4.4f;if(!any(bo<.3f)){d=vmin(d,vmax(bo,.2f)+ex);continue;}vf x=otro(ry(p-v(oy[i]),oyYaw[i]));vi m=x<d;d=vmin(d,x);id=m?F(5):id;sub=m?F((float)i):sub;}
+    return d;}
+  vf d(V3 p)const{vf a,b2;V3 q;return dd(p,a,b2,q);}
+  vf df(V3 p)const{return d(p);} vf ds(V3 p)const{vf a,b2;V3 q;return dd(p,a,b2,q,3.f)+.035f;}
+  vf vidrio(V3 p)const{vf d=F(1e3f);for(auto&u:b){vf bo=len(p-v(u.p)-v3(0,-2.4f,0))-4.5f;if(!any(bo<.4f)){d=vmin(d,vmax(bo,.3f));continue;}V3 l=u.loc(p);vf x=piel(l,u);if(u.manos)x=vmin(smin(x,brazo(l,u.man),.30f),mano(l,u.man));d=vmin(d,x*u.es);}return d;}
+  // tinte suave de labios, cejas y línea del párpado cerrado (figura estilizada, sin parecido a nadie)
+  V3 rasgos(V3 p,V3 a)const{for(auto&u:b){V3 l=giro(u.loc(p),-.12f,-.85f,u.cab);V3 h=az(l);vi yo=(h.x>.70f)&(h.y>-.8f)&(h.y<.5f)&(h.z<.6f);if(!any(yo))continue;vf dz=h.z-.30f;vf li=h.y-.045f-dz*dz*2.2f;vf k=vexp(-li*li*9000.f)*sst(.135f,.105f,vabs(dz))*sst(.80f,.84f,h.x);vf ce=h.y-.292f+(h.z-.22f)*(h.z-.22f)*1.1f;vf kc=sst(.034f,.004f,vabs(ce))*sst(.075f,.12f,h.z)*sst(.42f,.34f,h.z);V3 m=giro(l,CJx,CJy,u.jaw);vf lb=vmin(elip(l-v3(.935f,-.455f,0),.13f,.052f,.18f),elip(m-v3(.925f,-.575f,0),.13f,.058f,.155f));vf kl=sst(.012f,-.018f,lb);V3 c=mixc(a,rgb(.42f,.125f,.105f),kl*.5f);c=mixc(c,rgb(.085f,.045f,.030f),kc*.55f);c=mixc(c,rgb(.10f,.045f,.030f),k*.85f);a=sel(yo,c,a);}return a;}
+  V3 onda(V3 p,const std::vector<Tren>&L,float w)const{V3 s=v3(0,0,0);for(auto&o:L)s=s+v(o.col)*enTren(p,o,w);return s;}
+  V3 pasaVidrio(V3 c,V3 p,V3 n,V3 rd,vf gr,vf fr,vf nv,vf sp)const{vf bo=vexp(vlog(vmax(1.f-nv,1e-4f))*1.9f);V3 rf=rd-n*(2.f*dot(n,rd));V3 k=c*(1.f-.55f*bo)*v3(vexp(-gr*.20f),vexp(-gr*.10f),vexp(-gr*.075f));V3 L=v(nrm(luz.L));vf di=sat(dot(n,L)*.6f+.4f);k=k+rgb(.020f,.034f,.046f)*(di*1.1f)*tinte+entorno(rf)*(fr*.9f+.030f)+rgb(.40f,.62f,.78f)*(bo*(.22f+.42f*di))*tinte+rgb(1,1,1)*(sp*.55f);if(opaco>0){vf ao=sat(vidrio(p+n*F(.10f))*10.f)*.45f+sat(vidrio(p+n*F(.32f))*3.1f)*.55f;ao=.12f+.88f*ao;vf dl=sat(dot(n,L)*.70f+.30f)*(.35f+.65f*ao);V3 a=mix(rgb(.50f,.285f,.205f),rgb(.58f,.345f,.250f),noise3(p*3.f))*.86f;a=rasgos(p,a);V3 am=mix(v(luz.suelo)*1.3f,v(luz.cielo),n.y*.5f+.5f);V3 o=a*(v(luz.c)*dl*.88f+am*(ao*1.55f))+rgb(.42f,.16f,.09f)*(vexp(-(dot(n,L)-.05f)*(dot(n,L)-.05f)*14.f)*.16f*ao)+entorno(rf)*(fr*.35f*ao)+rgb(.55f,.62f,.70f)*(bo*.16f*ao)+rgb(1,.95f,.9f)*(sp*.10f);k=mix(k,o,F(opaco));}V3 on=onda(p,skin,.62f);on=v3(vmin(on.x,.16f),vmin(on.y,.75f),vmin(on.z,.95f));return k+on*(.55f+.35f*opaco);}
+  V3 pantalla(V3 q,const Cel&c)const{vf x=q.x/.315f,y=q.y;V3 k=mix(rgb(.012f,.022f,.034f),rgb(.030f,.050f,.075f),sst(-.7f,.7f,y));
+    // burbuja del audio: barras de volumen; el tramo ya sonado va en azul
+    vf by=y-.02f;vf bub=smax(vabs(x)-.90f,(vabs(by)-.24f)*3.f,.10f);k=mixc(k,rgb(.050f,.085f,.125f),sst(.03f,-.02f,bub));const int N=19;vf u=(x+.78f)/1.56f*(float)N;vf iu=vfloor(u),fu=u-iu-.5f;vi in=(u>0.f)&(u<(float)N);vf hh=h2f(hashi(toi(iu)+5,toi(iu)*3+1))*.62f+.20f+.18f*vsin(iu*.9f);vf pas=sst(c.prog*N+.5f,c.prog*N-.5f,iu+.5f);vf act=vexp(-(iu+.5f-c.prog*N)*(iu+.5f-c.prog*N)*.35f);hh=hh*.150f*(1.f+act*1.2f*c.viv);hh=vmin(hh,F(.20f));vf bar=sst(.30f,.20f,vabs(fu))*sst(.010f,-.006f,vabs(by)-hh)*(in?F(1):F(0));V3 cb=mix(rgb(.16f,.21f,.27f),v(AIRE)*1.5f,pas);k=mix(k,cb*(1.f+act*c.viv),bar);
+    // botón y barra de avance
+    vf bx=q.x,bz=y+.42f;vf ci=vsqrt(bx*bx+bz*bz)-.085f;k=mixc(k,rgb(.75f,.85f,.92f),sst(.008f,-.004f,ci));vf pa=vmax(vabs(vabs(bx)-.026f)-.011f,vabs(bz)-.036f);k=mixc(k,rgb(.02f,.04f,.06f),sst(.004f,-.003f,pa));vf ln=vmax(vabs(x)-.78f,(vabs(y+.29f)-.007f)*3.f);k=mixc(k,mix(rgb(.12f,.16f,.2f),v(AIRE)*1.4f,sst(.01f,-.01f,(x+.78f)/1.56f-c.prog)),sst(.01f,-.01f,ln));
+    // punto rojo de grabar
+    if(c.mic>0){vf g=vsqrt(bx*bx+(y-.44f)*(y-.44f))-.062f;k=mixc(k,rgb(1.8f,.14f,.10f),sst(.008f,-.004f,g)*c.mic);}
+    return k;}
+  Mat mat(V3 p,V3 n,V3 rd)const{vf id,sub;V3 q;dd(p,id,sub,q);Mat m=mate(rgb(.2f,.2f,.2f));if(mesaY>-50){vf ve;V3 c=madera(p,ve);Mat W=mate(c,.45f,.045f);W.rug=.40f+.28f*ve;m=elige(id<.5f,W,m);}
+    if(cel.size()){for(auto&c:cel){V3 l=c.loc(p);vi yo=len(p-v(c.p))<1.1f;V3 nl=rx(ry(n,c.yaw),c.incl);vi pa=(nl.z<-.8f)&(vabs(l.x)<.325f)&(vabs(l.y)<.725f);Mat C=mate(rgb(.030f,.033f,.040f),.28f,.07f);C.a=sel((nl.z<-.8f),rgb(.006f,.007f,.009f),C.a);vf bo=vabs(l.y+.752f);vi al=(bo<.03f)&(vabs(l.z)<.010f)&(vabs(vabs(l.x)-.19f)<.075f)&(fract(l.x*28.f)<.5f);C.a=sel(al,rgb(.002f,.002f,.002f),C.a);Mat P=mate(rgb(.004f,.005f,.007f),.10f,.05f);P.emi=F(1);P.ce=pantalla(l,c);C=elige(pa,P,C);vf ve;Mat W=mate(madera(v3(l.y,l.x,l.z)*1.3f,ve)*1.35f,.5f,.04f);m=elige((id>.5f)&(id<1.5f)&yo,C,m);m=elige((id>1.5f)&(id<2.5f)&yo,W,m);}}
+    if(any(id>3.5f)){for(size_t i=0;i<b.size();i++){if(!b[i].craneo||opaco>.99f)continue;V3 l=b[i].loc(p);vf s=sub-(float)i*10.f;Mat K=matCraneo(l,b[i],s,F(1),{0,0,0});V3 g=onda(p,oro,1.f);K.ce=g*1.25f+v(HUESO)*(brillo*(.10f+.30f*vexp(vlog(vmax(1.f+dot(n,rd),1e-4f))*2.f)));if(b[i].corte<5)K.ce=K.ce+v(HUESO)*(vexp(-(l.y-b[i].corte)*(l.y-b[i].corte)*900.f)*1.6f);m=elige((id>3.5f)&(id<4.5f)&(vabs(s-1.f)<3.f),K,m);}
+      vf nv=sat(-dot(n,rd));vf bo=vexp(vlog(vmax(1.f-nv,1e-4f))*2.6f);Mat O=mate(rgb(.115f,.150f,.185f),.42f,.05f,.2f);O.emi=F(1);O.ce=rgb(.22f,.36f,.46f)*(bo*.5f)+onda(p,skin,1.2f)*.8f;m=elige(id>4.5f,O,m);}
+    return m;}
+  V3 entorno(V3 r)const{V3 c=mix(rgb(.012f,.020f,.034f),rgb(.055f,.085f,.120f),sst(-.4f,.8f,r.y));vf ve=sst(.62f,.10f,vabs(vatan2(r.x,-r.z)+.70f))*sst(-.05f,.45f,r.y)*sst(1.0f,.55f,r.y);return c+rgb(1.6f,1.7f,1.75f)*ve;}
+  V3 reflejo(V3 r)const{return entorno(r);}
+  V3 fondo(V3 r)const{vf n=fbm(r.x*2.6f+4.f,r.y*2.6f+T*.02f,3);V3 c=mix(rgb(.006f,.010f,.022f),rgb(.026f,.046f,.080f),n*.7f+sst(-.6f,.6f,r.y)*.4f);if(cuarto>0){V3 w=mix(rgb(.050f,.036f,.030f),rgb(.105f,.080f,.066f),sst(-.4f,.5f,r.y+n*.2f));vf ve=sst(.30f,.24f,vabs(r.x-.10f))*sst(-.10f,-.04f,r.y)*sst(.62f,.55f,r.y);vf cr=sst(.012f,.022f,vabs(r.x-.10f));w=w+rgb(.55f,.62f,.70f)*(ve*cr*.55f);c=mix(c,w,F(cuarto));}return c;}
+};
+static void polvo(Buf&B,float t,int n,f3 col){for(int i=0;i<n;i++){float X=azar(i,1)*WD+30*std::sin(t*.3f+i)*U(),Y=std::fmod(azar(i,2)*HT-t*(8+16*azar(i,3))*U()+40*HT,(float)HT);mancha(B,X,Y,(1.2f+2.8f*azar(i,4))*U(),col*(.4f+azar(i,5)),2.f+5.f*azar(i,6));}}
