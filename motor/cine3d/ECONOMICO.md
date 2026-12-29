@@ -13,6 +13,11 @@ fue volver a cargar la memoria de la sesión (no dibujar), y una pausa de más d
    - fun-27-maceta: hongo, micelio, mano, estómago, matraz, perro, moléculas (`At`).
    - amb-10-microfibras: tela, fibras, agua, lavadora, frascos.
    - qui-10-gelatina-pina: cadenas y red de proteína, enzima real desde PDB (`proteina.py`), piña, lata, kiwi, olla, cuchara, reloj, termómetro, vasos de laboratorio.
+   - ia-10-captcha: escritorio, monitores, manos, multitud, libro, `env.h` (reflejos; usa la versión de `cie-11-moscas-volantes`, que corrige objetos negros).
+   - fun-28-gota-buller: sombrero y laminillas, basidios, esporas, pasto, microscopio con cámara, bosque. fes-13-acitron: cactus, desierto, mapa de México, rosca, balanza.
+   - fun-30-chernobil: muro en ruinas, reactor, placas de Petri, hifa por dentro, estación espacial. bio-11-gila: lagarto, intestino, páncreas, receptor, reloj de arena.
+   - amb-11-bolsa-tela: bolsa de tela y de plástico, mar, playa, cocina. cie-11-moscas-volantes: ojo por fuera y en corte, cielo, celular en mano.
+   - qui-11-gas-estufa: estufa, nariz en corte, propano y butano, alberca, ventana.
    - fun-25-papa-irlanda: papa, hoja, ADN, mapas. fes-12: fuego, chispas, multitud de luces.
 3. **Diez a doce escenas** bien hechas, no veinte; cada una vive más tiempo y cambia por dentro.
 4. **Imágenes chicas:** una hoja por ronda, cuadros de 200 px; solo se amplía el cuadro dudoso. Máximo 6 hojas en todo el trabajo.
