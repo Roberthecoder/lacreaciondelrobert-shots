@@ -21,8 +21,8 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-09 | fun-30-chernobil | listo, espera aprobación (8.12 USD) |
 | 2027-01-10 | cie-11-moscas-volantes | listo, espera aprobación (6.88 USD) |
 | 2027-01-11 | qui-11-gas-estufa | listo, espera aprobación (7.19 USD) |
-| 2027-01-12 | ia-11-foto-celular | en producción |
-| 2027-01-12 | fun-31-plastico | pendiente |
+| 2027-01-12 | ia-11-foto-celular | listo, espera aprobación (5.66 USD) |
+| 2027-01-12 | fun-31-plastico | en producción |
 | 2027-01-13 | fun-32-esporas-conteo | pendiente |
 | 2027-01-14 | bio-12-antiveneno | pendiente |
 | 2027-01-15 | amb-12-plantas-aire | pendiente |
