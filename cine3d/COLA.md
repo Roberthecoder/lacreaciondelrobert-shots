@@ -20,15 +20,15 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-05 | fun-28-gota-buller | ✅ programado en 3D |
 | 2027-01-06 | fes-13-acitron | ✅ programado en 3D |
 | 2027-01-07 | fun-29-artillero | ✅ programado en 3D |
-| 2027-01-08 | bio-11-gila | aprobado (29 dic), programándose (7.32 USD) |
+| 2027-01-08 | bio-11-gila | ✅ programado en 3D |
 | 2027-01-09 | amb-11-bolsa-tela | ✅ programado en 3D |
 | 2027-01-09 | fun-30-chernobil | ✅ programado en 3D |
 | 2027-01-10 | cie-11-moscas-volantes | ✅ programado en 3D |
 | 2027-01-11 | qui-11-gas-estufa | ✅ programado en 3D |
 | 2027-01-12 | ia-11-foto-celular | ✅ programado en 3D |
 | 2027-01-12 | fun-31-plastico | ✅ programado en 3D |
-| 2027-01-13 | fun-32-esporas-conteo | recalculando un detalle, espera aprobación (5.99 USD) |
-| 2027-01-14 | bio-12-antiveneno | en producción |
+| 2027-01-13 | fun-32-esporas-conteo | listo (corregido), espera aprobación |
+| 2027-01-14 | bio-12-antiveneno | listo, espera aprobación |
 | 2027-01-15 | amb-12-plantas-aire | en producción |
 | 2027-01-16 | cie-12-tronar-dedos | en producción |
 | 2027-01-16 | fun-33-moho-bano | pendiente |
