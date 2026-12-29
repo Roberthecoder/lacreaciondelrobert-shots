@@ -4,3 +4,4 @@
 - **CO₂:** carbono oscuro entre dos oxígenos rojos, en línea. «80% of which is CO2» (Chandran Suja 2018).
 - **Monitor y diploma:** rotulados como recreación; no son la imagen ni el papel originales.
 - **Revisión externa (un revisor aparte), 17 observaciones.** Corregidas: moléculas rotas o encimadas, base de la falange en bola, músculo junto a la falange, cuerda que atravesaba la tabla, uñas grises, dedos encajados en el puño, línea guía, línea en el líquido, cápsula, huesos del pulgar grises, disco naranja, arco doble, rótulos sobre el sujeto, manchas rectangulares y rótulo del diploma. Queda: la base de la falange en el monitor, algo más cóncava que en la figura de lado.
+- **MP4 final:** 62.0 s, 2976 cuadros, ninguno repetido; −11.0 LUFS, pico −1.3 dB; único cambio brusco: el tronido (0.31 s), que es a propósito. sha256 `a664230ca5814847bd79a95df5d2082375e2a312b2b37f5bd5f209c46da346c3`.
