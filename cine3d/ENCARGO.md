@@ -11,6 +11,6 @@ Las piezas de otros shots están en las ramas `claude/cine3d-<clave>`.
 - El logo del canal lo pone el ensamblado arriba a la izquierda (ver LEEME, punto 4): deja libre ese recuadro en tus rótulos.
 - Nada de personajes ni guiños de Robert en la escena; solo su sticker de siempre en el cierre.
 - De corrido, pocas lecturas, imágenes chicas. Antes de GitHub, un cuadro por escena a tamaño real con el binario portátil (sin `ARQ=native`),
-  y una pasada chica de todo el video buscando objetos que aparezcan o desaparezcan de golpe.
+  y una pasada chica de todo el video **en un solo proceso** (los errores que se acumulan no salen en cuadros sueltos) buscando objetos que aparezcan o desaparezcan de golpe.
 - Al terminar el cálculo revisa el MP4 y avisa a la sesión que te creó (send_message a "@parent") en menos de 150 palabras: rama, duración,
   sha256, revisiones, límites que quedan y consumo (get_session, `usage.cost_usd`).

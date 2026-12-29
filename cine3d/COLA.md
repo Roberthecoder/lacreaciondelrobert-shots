@@ -29,8 +29,8 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-12 | fun-31-plastico | ✅ programado en 3D |
 | 2027-01-13 | fun-32-esporas-conteo | listo (corregido), espera aprobación |
 | 2027-01-14 | bio-12-antiveneno | listo, espera aprobación |
-| 2027-01-15 | amb-12-plantas-aire | en producción |
-| 2027-01-16 | cie-12-tronar-dedos | en producción |
+| 2027-01-15 | amb-12-plantas-aire | listo, espera aprobación |
+| 2027-01-16 | cie-12-tronar-dedos | listo, espera aprobación |
 | 2027-01-16 | fun-33-moho-bano | pendiente |
 | 2027-01-17 | qui-12-palomitas | pendiente |
 | 2027-01-18 | ia-12-lobo-nieve | pendiente |
