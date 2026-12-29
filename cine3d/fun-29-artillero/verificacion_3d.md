@@ -1,8 +1,18 @@
 # Revisión del shot 29 · El hongo artillero
 
-[Hoja nativa de 36 cuadros](hoja.jpg) · [Escuchar la mezcla](escucha.m4a) · [Guion visual](guion_visual.md) · [Fuentes abiertas y dudas](referencias.md) · [Texto y tiempos originales](fuente/)
+[Hoja anterior de 36 cuadros](hoja.jpg) · [Mezcla anterior con la primera frase](escucha.m4a) · [Guion visual](guion_visual.md) · [Fuentes abiertas y dudas](referencias.md) · [Texto y tiempos originales](fuente/)
 
-![Treinta y seis muestras de la puerta, el jardín, la apertura, la eversión, el vuelo y los testigos del estudio](hoja.jpg)
+## Cambio de apertura · 29 dic 2026
+
+Robert autorizó retirar la primera frase. La animación arranca con una toma de la copa, su disparo y el vuelo hasta la pintura. La voz original vuelve con «Vienen del mantillo» en el segundo 5.00. Las doce frases siguientes conservan sus tiempos. La atribución del cierre se refiere a la marca cuyo origen se ve en la apertura.
+
+- El MP3, la alineación y el texto histórico permanecen intactos. `audio.py` silencia también música y efectos hasta 4.992 s y aplica una entrada de 8 ms. Para generar la nueva mezcla hay que ejecutar `audio.py` como se indica abajo. El archivo `escucha.m4a` conservado en Git corresponde a la **versión anterior** y contiene la primera frase. La prueba de edición en memoria reutilizó silencio de la misma pista para los primeros 235 paquetes AAC y conservó sin recodificar los 2,895 siguientes.
+- En la nueva lista hay 31 entradas. Se conservan las anteriores desde la segunda frase y se reutilizan la escala y el aviso de esquema en el adelanto. El sticker de Robert aparece una vez entre 64.40 y 65.35 s, bajo el logo, como en el cuadro 3111 de la primera prueba.
+- Se comprobó la lectura de los cuatro nuevos PNG, los intervalos de cámara y los rótulos. La conexión al equipo de edición se interrumpió durante la compilación. Quedan por confirmar la ejecución del C++ revisado, la hoja nueva con `hoja.py --full`, el MP4 y la medición de sonoridad del corte. Las mediciones históricas de abajo corresponden a la primera versión. Los comandos finales reconstruyen el corte actual.
+
+## Versión anterior · 28 dic 2026
+
+![Hoja anterior de la versión que empezaba con la puerta del coche](hoja.jpg)
 
 ## Material y sincronía
 
@@ -35,7 +45,7 @@
 - **Prueba nativa de 12 tramos superada.** Cuadros 101, 365, 802, 1037, 1264, 1305, 1663, 1829, 2088, 2390, 2752 y 3108 a 1080 × 1920, dos submuestras y rótulos. En cada uno se verificaron los 6,220,800 bytes de RGB y el contraste de los canales. La hoja de 36 muestras de 200 × 352 se obtuvo del mismo ejecutable con los PNG de la rama. Se revisó el cuadro 811 ampliado.
 - Se regeneraron las placas con `rotulos.mjs` en una carpeta aparte. La lista de 27 entradas y los píxeles RGBA de las 24 imágenes coinciden con los archivos de producción. Los PNG de logo y sticker proceden del cierre de Irlanda.
 - En la comprobación escalar de las 3,204 posiciones de tiempo quedaron 72 cuadros en fundidos de dos tramos, sin huecos ni triples cruces. Las 29,484 evaluaciones de distancia, normal auxiliar y material en nueve puntos por cámara activa devolvieron valores finitos.
-- La prueba nativa fue en serie en Windows. No se verificó GCC con OpenMP en Linux ni hubo revisión externa independiente. El análisis de saltos, repetidos y sonoridad del MP4 corresponde a una fase posterior. No se calculó el video completo.
+- La prueba nativa fue en serie en Windows. No se verificó GCC con OpenMP en Linux ni hubo revisión externa independiente. El análisis de saltos, repetidos y sonoridad del MP4 corresponde a una fase posterior. Después se exportó una vista local de los 3,204 fotogramas a 360 × 640 y 48 fps.
 
 ### Reproducir las pruebas locales
 

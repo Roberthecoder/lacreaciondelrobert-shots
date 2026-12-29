@@ -23,10 +23,10 @@ FILM = Path('tmp') / ('film.exe' if os.name == 'nt' else 'film')
 if not FILM.is_file() or not Path('rot/lista.txt').is_file():
     raise SystemExit('Compila con motor/cine3d/compila.sh desde la raíz del repositorio.')
 cfg = json.loads(Path('shot.json').read_text(encoding='utf-8'))
-times = [.33,2.37,4.91,5.86,8.11,9.94,12.61,14.97,16.89,18.76,20.20,21.82,
+times = [.59,1.46,3.21,4.71,6.68,9.94,12.61,14.97,16.89,18.76,20.20,21.82,
          24.32,25.69,26.43,26.82,27.044,28.42,30.38,34.70,36.83,38.07,39.70,
          41.17,43.19,44.56,46.18,49.68,51.29,53.22,54.5,55.44,57.61,60.62,63.04,64.81]
-full = [2.1,7.6,16.7,21.6,26.34,27.18,34.65,38.1,43.5,49.8,57.33,64.75]
+full = [.59,1.46,3.21,4.71,7.6,16.7,21.6,26.34,27.18,34.65,38.1,43.5,49.8,57.33,64.75]
 
 def cuadro(w,h,t):
     f = round(t*cfg['fps'])

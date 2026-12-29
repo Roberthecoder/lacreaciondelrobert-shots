@@ -123,6 +123,13 @@ duck=np.interp(np.arange(n)/480,np.arange(len(duck)),duck)[:,None]
 fondo=mus*(1-.29*duck)+ef*(1-.23*duck)
 fondo[-sr//3:]*=np.linspace(1,0,sr//3)[:,None]
 mezcla=voz[:,None]*(.126/np.sqrt(np.mean(voz[abs(voz)>.01]**2)))+fondo
+# El adelanto ocupa los primeros 240 cuadros. Conservar la sílaba inicial
+# de «Vienen» y todo lo que sigue, sin desplazar la pista original.
+inicio = round(5.0*sr)
+rampa = round(.008*sr)
+mezcla[:inicio-rampa] = 0
+mezcla[inicio-rampa:inicio] *= np.linspace(0,1,rampa)[:,None]
+assert not mezcla[:inicio-rampa].any()
 mezcla.astype('<f4').tofile('tmp/mezcla.f32')
 def medir(args):
     r=sp.run(['ffmpeg','-nostdin','-hide_banner',*args,'-af','ebur128=peak=true',

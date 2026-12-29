@@ -6,8 +6,10 @@ import {deflateSync} from 'node:zlib';
 
 const blanco=[255,250,240],oro=[255,207,105],aqua=[156,233,223];
 const titulos=[
- ['lodo','¿Lodo?',.48,2.91,84],
- ['disparos','Disparos de un hongo',3.13,4.98,69,oro],
+ ['escala','Este hongo mide',0,1.875,74],
+ ['milimetros','unos 2 mm',.10,1.875,96,oro],
+ ['disparos','Sus disparos llegan',1.875,4.94,73],
+ ['metros','hasta 6 metros',2.02,4.94,91,oro],
  ['mantillo','Mantillo de madera',5.38,8.50,68],
  ['nombre','Sphaerobolus',9.31,11.55,82,oro,true],
  ['tam','Unos 2 mm',11.83,13.61,74],
@@ -37,11 +39,12 @@ function componer(bytes,guardar){
         guardar(k,img);
         const pie=k==='mm'||k==='esquema';
         const x=k==='mm'?54:Math.round(540-img.w/2);
-        const y=pie?1618:Math.round(235-img.h/2);
+        const centro=({escala:180,milimetros:328,disparos:180,metros:328})[k]??235;
+        const y=pie?1618:Math.round(centro-img.h/2);
         const pon=(u,v)=>lista.push([k,x,y,u,v,.18,.16,pie?0:1]);
         pon(a,b);
-        if(k==='mm')pon(26.74,29);
-        if(k==='esquema'){pon(35.82,40.24);pon(45.14,54.70);}
+        if(k==='mm'){pon(0,1.32);pon(26.74,29);}
+        if(k==='esquema'){pon(1.875,4.25);pon(35.82,40.24);pon(45.14,54.70);}
     }
     lista.push(['logo',64,250,63.75,67,.45,.1,1],['robert',413,1400,64.40,65.35,.12,.14,2]);
     return lista;
