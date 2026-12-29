@@ -6849,5 +6849,72 @@
   "id": "v_inbox_file~v2.7724518184170309653",
   "nota": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increa); se usó el camino de siempre: TikTok todavía no aprueba la publicación directa: se mandó como BORRADOR a tu app. Ábrelo en TikTok, pega el texto (Sala, pestaña TikTok) y publícalo.",
   "borrador": true
+ },
+ {
+  "clave": "ia-09-detectores",
+  "red": "facebook",
+  "modo": "real",
+  "fecha": "2026-12-29T15:22:01Z",
+  "run": "52551168691",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "1889229365556585",
+  "url": "https://www.facebook.com/reel/1889229365556585",
+  "nota": "ready"
+ },
+ {
+  "clave": "ia-09-detectores",
+  "red": "instagram",
+  "modo": "real",
+  "fecha": "2026-12-29T15:22:44Z",
+  "run": "52551168691",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "17984483169141102",
+  "url": "https://www.instagram.com/reel/DhiZAO4h9cQ/"
+ },
+ {
+  "clave": "ia-09-detectores",
+  "red": "threads",
+  "modo": "real",
+  "fecha": "2026-12-29T15:24:17Z",
+  "run": "52551168691",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "17983592913167631",
+  "url": "https://www.threads.com/@lacreaciondelrobert/post/DhiZHlvAt-j"
+ },
+ {
+  "clave": "ia-09-detectores",
+  "red": "youtube",
+  "modo": "real",
+  "fecha": "2026-12-29T15:25:13Z",
+  "run": "52551168691",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "XEwj75QDjNI",
+  "url": "https://youtube.com/shorts/XEwj75QDjNI",
+  "nota": "public"
+ },
+ {
+  "clave": "ia-09-detectores",
+  "red": "linkedin",
+  "modo": "real",
+  "fecha": "2026-12-29T15:25:15Z",
+  "run": "52551168691",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "urn:li:ugcPost:7543698709109260288",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543698709109260288/"
+ },
+ {
+  "clave": "ia-09-detectores",
+  "red": "tiktok",
+  "modo": "real",
+  "fecha": "2026-12-29T15:25:27Z",
+  "run": "52551168691",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": false,
+  "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
  }
 ]
