@@ -61,4 +61,4 @@ for i,t in enumerate(times):
     lienzo.paste(img,(x,y))
     d.text((x+2,y+h+6),f'{i+1:02d}     {f/48:.2f} s',font=fuente(15),fill='#84e3d0')
     d.text((x+140,y+h+6),f'f{f}',font=fuente(15),fill='#fffaf0')
-lienzo.save('hoja.jpg',quality=90,subsampling=0)
+lienzo.save('hoja.jpg',quality=87,subsampling=2,optimize=True)
