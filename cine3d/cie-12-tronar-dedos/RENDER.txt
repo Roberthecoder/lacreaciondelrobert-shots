@@ -1,1 +1,2 @@
 modo: revision
+intento: 2, la malla del modelo entra sin salto de color (36.7 s)
