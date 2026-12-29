@@ -1,0 +1,6 @@
+# Verificación de dibujos (los hechos ya estaban aprobados en `fuente/verificacion.md`)
+- **Mano:** proporciones medidas en una foto dorsal real; izquierda y derecha comprobadas; siempre se jala el índice izquierdo (en la resonancia, la mano derecha del voluntario, como en la foto del estudio).
+- **Nudillo por dentro:** cabeza redonda del metacarpiano abajo, base cóncava de la falange arriba, palma a la izquierda con grasa y tendones flexores, como en la fig. 3 de Kawchuk 2015 (PLOS ONE, abierta). La separación en cámara lenta está exagerada y rotulada «esquema, no a escala».
+- **CO₂:** carbono oscuro entre dos oxígenos rojos, en línea. «80% of which is CO2» (Chandran Suja 2018).
+- **Monitor y diploma:** rotulados como recreación; no son la imagen ni el papel originales.
+- **Revisión externa (un revisor aparte), 17 observaciones.** Corregidas: moléculas rotas o encimadas, base de la falange en bola, músculo junto a la falange, cuerda que atravesaba la tabla, uñas grises, dedos encajados en el puño, línea guía, línea en el líquido, cápsula, huesos del pulgar grises, disco naranja, arco doble, rótulos sobre el sujeto, manchas rectangulares y rótulo del diploma. Queda: la base de la falange en el monitor, algo más cóncava que en la figura de lado.
