@@ -12,7 +12,7 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 
 | Fecha | Shot | Estado |
 |---|---|---|
-| 2027-01-05 | ia-10-captcha | en producción |
+| 2027-01-05 | ia-10-captcha | listo, espera aprobación (6.07 USD) |
 | 2027-01-05 | fun-28-gota-buller | listo, espera aprobación (6.40 USD) |
 | 2027-01-06 | fes-13-acitron | en producción |
 | 2027-01-07 | fun-29-artillero | apartado para la prueba con Astra (Robert) |
