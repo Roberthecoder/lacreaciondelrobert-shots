@@ -113,8 +113,8 @@ struct Astillas:Exterior{
 static void esc_marca(Buf& b,float t,Cam& c){
     using namespace art;
     bool fin=t>50;float u=fin?t-58.58f:t;
-    Puerta e;e.llega=ss(.23f,.375f,u);
-    float retro=ss(.21f,2.53f,u),acerca=ss(3.32f,5.14f,u);
+    Puerta e;e.llega=mx(.34f,1.f,ss(-.05f,.375f,u));
+    float retro=mx(fin?0.f:.40f,1.f,ss(.21f,2.53f,u)),acerca=ss(3.32f,5.14f,u);
     float d=.53f+4.18f*retro-(fin?2.55f:4.49f)*acerca;
     float h=.54f*retro*(1-acerca);
     c=mira({d*(.15f-.31f*retro),h+.06f*d,-d},{0,h,0},53,0,.009f);
