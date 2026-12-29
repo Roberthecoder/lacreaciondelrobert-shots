@@ -1,2 +1,2 @@
 modo: revision
-intento: 1
+intento: 2, mapa sin salto
