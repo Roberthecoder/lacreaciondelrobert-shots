@@ -1,2 +1,3 @@
-modo: revision
-intento: 3
+modo: publicar
+sha256: e5b820e4491557febaf8d28648928e743ddef4045bf4c4dec3799ea5589b3c56
+autorizo: Robert, chat 28 dic 2026, apruebo todo, version corregida para el 3 de enero
