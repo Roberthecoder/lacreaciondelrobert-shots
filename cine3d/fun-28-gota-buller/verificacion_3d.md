@@ -24,3 +24,7 @@ Referencias abiertas: Stolze-Rybczynski 2009 (figs. 1 y 3, PLoS ONE 4:e4163), Ia
 | Púa vacía con punta roma; gota algo separada al crecer; sin barra durante el vuelo; sticker pequeño | se quedan así (leves; el sticker es el estándar del canal) |
 
 Además (revisión propia): huecos en la oreja, rayas de sombra, bloques en las esporas y encuadre del disparo.
+
+## Video final (cálculo 2)
+70.5 s, 3384 cuadros a 48 por segundo, 0 repetidos, sin saltos, −10.7 LUFS, pico −1.1 dB. Hoja de 32 cuadros del MP4 revisada. No se escuchó: el sonido se midió con números y espectrograma.
+sha256 `8f581dc1388b578f58da88137f689ea82b1f42d823a47101d1eabebec9668819`
