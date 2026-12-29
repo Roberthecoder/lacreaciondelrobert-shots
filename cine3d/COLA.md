@@ -1,0 +1,43 @@
+# Cola de rediseño 3D (Robert, 28 dic 2026: «en cuanto termines el piloto te sigues con todo»)
+
+Regla: después del piloto qui-10, seguir en orden de fecha con `ECONOMICO.md`, una sesión por video. Se producen en `modo: revision`, se le mandan a Robert
+y se publican solo con su visto bueno. Si uno no llega a su fecha, sale la versión 2D. No usar el reinicio gratis de Robert antes de agotar la semana que empieza el jueves 31.
+Al terminar el piloto: PushNotification a Robert para que tome captura de su uso (inicio: 58 % semanal, 9 % de 5 h, 7:36 pm del 28 dic) y dejar aquí la estimación.
+
+| Fecha | Shot | Estado |
+|---|---|---|
+| 2027-01-05 | ia-10-captcha | pendiente |
+| 2027-01-05 | fun-28-gota-buller | pendiente |
+| 2027-01-06 | fes-13-acitron | pendiente |
+| 2027-01-07 | fun-29-artillero | pendiente |
+| 2027-01-08 | bio-11-gila | pendiente |
+| 2027-01-09 | amb-11-bolsa-tela | pendiente |
+| 2027-01-09 | fun-30-chernobil | pendiente |
+| 2027-01-10 | cie-11-moscas-volantes | pendiente |
+| 2027-01-11 | qui-11-gas-estufa | pendiente |
+| 2027-01-12 | ia-11-foto-celular | pendiente |
+| 2027-01-12 | fun-31-plastico | pendiente |
+| 2027-01-13 | fun-32-esporas-conteo | pendiente |
+| 2027-01-14 | bio-12-antiveneno | pendiente |
+| 2027-01-15 | amb-12-plantas-aire | pendiente |
+| 2027-01-16 | cie-12-tronar-dedos | pendiente |
+| 2027-01-16 | fun-33-moho-bano | pendiente |
+| 2027-01-17 | qui-12-palomitas | pendiente |
+| 2027-01-18 | ia-12-lobo-nieve | pendiente |
+| 2027-01-19 | fun-34-candida | pendiente |
+| 2027-01-20 | bio-13-pcr | pendiente |
+| 2027-01-20 | fun-35-unas | pendiente |
+| 2027-01-21 | amb-13-tortugas-arena | pendiente |
+| 2027-01-22 | cie-13-hervir-altura | pendiente |
+| 2027-01-23 | qui-13-aguacate | pendiente |
+| 2027-01-23 | fun-36-tempeh | pendiente |
+| 2027-01-24 | ia-13-tarea-chatgpt | pendiente |
+| 2027-01-25 | fun-37-micoproteina | pendiente |
+| 2027-01-26 | bio-14-embarazo | pendiente |
+| 2027-01-26 | fun-38-kombucha | pendiente |
+| 2027-01-27 | amb-14-glaciar-izta | pendiente |
+| 2027-01-28 | cie-14-contar-trueno | pendiente |
+| 2027-01-29 | qui-14-sal-sodio | pendiente |
+| 2027-01-30 | ia-14-caras-falsas | pendiente |
+| 2027-01-30 | fun-39-amanita-muscaria | pendiente |
+| 2027-01-31 | fun-40-coprinus | pendiente |
