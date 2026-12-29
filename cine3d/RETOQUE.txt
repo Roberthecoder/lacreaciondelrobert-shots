@@ -1,18 +1,7 @@
-# 29 dic 2026 · Robert: menos viento, logo del canal arriba a la izquierda, y aprobados («Luce bien, puedes continuar»)
-fun-26-shiitake marca programar
-fes-12-fuegos-artificiales sonido marca programar
-bio-10-quimosina sonido marca programar
-fun-27-maceta sonido marca programar
-amb-10-microfibras sonido marca programar
-cie-10-voz-grabada sonido marca programar
-qui-10-gelatina-pina sonido marca programar
-ia-10-captcha sonido marca programar
-fes-13-acitron sonido marca programar
-fun-29-artillero marca programar
-bio-11-gila sonido marca programar
-fun-30-chernobil sonido marca programar
-amb-11-bolsa-tela sonido marca programar
-cie-11-moscas-volantes sonido marca programar
-qui-11-gas-estufa sonido marca programar
-ia-11-foto-celular sonido marca programar
-fun-31-plastico sonido marca programar
+# 29 dic 2026 · aprobados por Robert; estos ya traen logo y sonido nuevo, falta programarlos (y fun-28 con el hongo de oreja corregido)
+fun-26-shiitake programar
+fes-12-fuegos-artificiales programar
+bio-10-quimosina programar
+fun-27-maceta programar
+cie-10-voz-grabada programar
+fun-28-gota-buller marca programar

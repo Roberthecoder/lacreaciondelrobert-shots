@@ -46,7 +46,8 @@ jobs:
           if [[ " $QUE " == *" marca "* ]]; then $PY /tmp/motor/marca.py . $V m/n.mp4; mv m/n.mp4 $V; fi
           [ "$(cuadros $V)" = "$C" ]; cp $V "m/$N"; gh release upload borradores-cine3d "m/$N" --clobber; sha256sum "m/$N"
           if [[ " $QUE " == *" programar "* ]]; then
-            if ! gh release view $R --json assets --jq '.assets[].name' | grep -qx "${K}_respaldo-original.mp4"; then
+            HAY=$(gh release view $R --json assets --jq "[.assets[].name|select(.==\"${K}_respaldo-original.mp4\")]|length"); echo "respaldo: $HAY"
+            if [ "$HAY" = 0 ]; then
               gh release download $R -p "${K}_narrado.mp4" -D viejo && mv "viejo/${K}_narrado.mp4" "viejo/${K}_respaldo-original.mp4" && gh release upload $R "viejo/${K}_respaldo-original.mp4"; fi
             if [ $(stat -c %s $V) -gt 60000000 ]; then
               B=$(python3 -c "print(int(56e6*8/($C/48)-256000))"); O="-c:v libx264 -preset slow -b:v $B -maxrate $((B*2)) -bufsize $((B*3)) -profile:v high -pix_fmt yuv420p -g 96 -color_primaries bt709 -color_trc bt709 -colorspace bt709"
