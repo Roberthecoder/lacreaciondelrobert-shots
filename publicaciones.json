@@ -6916,5 +6916,72 @@
   "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
   "ok": false,
   "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
+ },
+ {
+  "clave": "fun-25-papa-irlanda",
+  "red": "facebook",
+  "modo": "real",
+  "fecha": "2026-12-29T15:26:54Z",
+  "run": "52552094123",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "1086121411182597",
+  "url": "https://www.facebook.com/reel/1086121411182597",
+  "nota": "ready"
+ },
+ {
+  "clave": "fun-25-papa-irlanda",
+  "red": "instagram",
+  "modo": "real",
+  "fecha": "2026-12-29T15:27:54Z",
+  "run": "52552094123",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "18114168638205331",
+  "url": "https://www.instagram.com/reel/DhiZmhRS9ef/"
+ },
+ {
+  "clave": "fun-25-papa-irlanda",
+  "red": "threads",
+  "modo": "real",
+  "fecha": "2026-12-29T15:29:30Z",
+  "run": "52552094123",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "18023083217745861",
+  "url": "https://www.threads.com/@lacreaciondelrobert/post/DhiZuGsiNqq"
+ },
+ {
+  "clave": "fun-25-papa-irlanda",
+  "red": "youtube",
+  "modo": "real",
+  "fecha": "2026-12-29T15:30:35Z",
+  "run": "52552094123",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "jdHzwI9Wfsk",
+  "url": "https://youtube.com/shorts/jdHzwI9Wfsk",
+  "nota": "public"
+ },
+ {
+  "clave": "fun-25-papa-irlanda",
+  "red": "linkedin",
+  "modo": "real",
+  "fecha": "2026-12-29T15:30:38Z",
+  "run": "52552094123",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "urn:li:ugcPost:7543700122115891200",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543700122115891200/"
+ },
+ {
+  "clave": "fun-25-papa-irlanda",
+  "red": "tiktok",
+  "modo": "real",
+  "fecha": "2026-12-29T15:31:04Z",
+  "run": "52552094123",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": false,
+  "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
  }
 ]
