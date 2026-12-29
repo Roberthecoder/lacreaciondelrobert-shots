@@ -4,9 +4,9 @@
 static Tex REN;static void haceRenglon(){for(int i=0;i<5;i++)VIC[i].chica(VIS[i],i?10:20);REN.w=512;REN.h=15;REN.d.assign(512*15,0);std::vector<float> l(512);for(int x=0;x<512;x++){float s=0;for(int j=-3;j<=3;j++)for(int k=-3;k<=3;k++){int X=std::min(767,std::max(0,(int)(x*1.5f)+j*2)),Y=430+k*3;const float*c[3]={&FOT.c[0].d[Y*768+X],&FOT.c[1].d[Y*768+X],&FOT.c[2].d[Y*768+X]};s+=.3f**c[0]+.58f**c[1]+.12f**c[2];}l[x]=std::pow(s/49,.6f);}
   for(int i=0;i<13;i++)for(int x=0;x<512;x++){float g=x/512.f*62;int a=g;float f=g-a;f=f*f*(3-2*f);REN.d[(i+1)*512+x]=azar(a+i*101,3)*(1-f)+azar(a+1+i*101,3)*f;}for(int x=0;x<512;x++){REN.d[x]=l[x];}}
 struct Ondas:Base{ float sp=.62f,gr=1,red=1;static constexpr float W=2.45f;
-  Ondas(){cerca=2;lejos=40;eps=.004f;pasos=190;paso=.8f;luz.L={-.35f,.85f,-.45f};luz.c={1.7f,1.6f,1.5f};luz.cielo={.22f,.28f,.42f};luz.suelo={.06f,.06f,.10f};luz.lsom=3;luz.contra={.6f,.8f,1.2f};luz.cL={.4f,.6f,.7f};}
+  Ondas(){cerca=2;lejos=40;eps=.004f;pasos=250;paso=.8f;luz.L={-.35f,.85f,-.45f};luz.c={1.7f,1.6f,1.5f};luz.cielo={.22f,.28f,.42f};luz.suelo={.06f,.06f,.10f};luz.lsom=3;luz.contra={.6f,.8f,1.2f};luz.cL={.4f,.6f,.7f};}
   vf alt(vf x,vf i)const{vf u=clamp(x/(2*W)+.5f,0,1)*511.f;vi a=toi(clamp(vfloor(u),0,510));vf f=u-tof(a);auto g=[&](vi r){return mix(recoge(REN.d.data(),r*512+a),recoge(REN.d.data(),r*512+a+1),f);};return g(CERO)*1.25f+(g(toi(i)+1)-.5f)*gr*.85f;}
-  vf d2(V3 p,vf&id,vf&i)const{i=clamp(vround(p.z/sp),0,12);vf bo=caja(p-v3(0,.95f,sp*6),W+.05f,1.55f,sp*6.5f+.1f,.02f);vf d=bo;id=F(1);if(any(bo<.2f)){vf y=alt(p.x,i);vf z=p.z-i*sp;vf e=vmax((vabs(p.y-y)-.055f)*.33f,vmax(vabs(z)-std::max(.36f*sp,.05f),vabs(p.x)-W));d=bo<.2f?vmax(e,bo-.1f):bo;}
+  vf d2(V3 p,vf&id,vf&i)const{i=clamp(vround(p.z/sp),0,12);vf bo=caja(p-v3(0,.95f,sp*6),W+.05f,1.55f,sp*6.5f+.1f,.02f);vf d=bo;id=F(1);if(any(bo<.2f)){vf y=alt(p.x,i);vf z=p.z-i*sp;vf e=vmax((vabs(p.y-y)-.055f)*.24f,vmax(vabs(z)-std::max(.36f*sp,.05f),vabs(p.x)-W));d=bo<.2f?vmax(e,bo-.1f):bo;}
     cual(d,id,p.y+.95f,0);
     {V3 q=p-v3(-1.95f,3.35f,sp*6+2.2f);vf ix=clamp(vround(q.x/1.3f),0,3);vi me=(ix>.5f)&(ix<2.5f);vf n=me?F(2.f):F(1.5f);n=me?F(2.f):F(1.f);vf iy=vmin(vmax(vround(q.y/.62f),-n),n);cual(d,id,len(v3(q.x-ix*1.3f,q.y-iy*.62f,q.z))-.17f,2);}
     return d;}

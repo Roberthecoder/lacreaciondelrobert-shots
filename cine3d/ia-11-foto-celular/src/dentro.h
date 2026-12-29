@@ -8,7 +8,7 @@ struct Modulo:Base{
     case 3:return L(1.96f-q*.13f+q*q*.03f,1.66f-q*.20f+q*q*.045f,1.30f);case 4:return L(1.42f-q*.02f-q*q*.028f,1.06f-q*.10f,1.46f);default:return L(.78f-q*.34f+q*q*.115f,.52f-q*.10f+q*q*.018f,1.66f);}}
   static vf rin(vf y){vf k=vmax(3.35f-y,0.f);return .92f+k*k*.115f;}
   vf d2(V3 p,vf&id)const{vf r=rho2(p.x,p.z);id=F(0);vf d=F(99);for(int i=0;i<6;i++)cual(d,id,lente(i,r,p.y),i+1);
-    vf ba=vmax(vmax(r-1.98f+sst(2.9f,3.9f,p.y)*.55f+vsin(p.y*26.f)*.012f,rin(p.y)-r),vabs(p.y-2.15f)-1.75f);ba=vmin(ba,vmax(vmax(r-1.4f,.70f-r),vabs(p.y-3.86f)-.08f));cual(d,id,ba,10);
+    vf ba=vmax(vmax(r-1.98f+sst(2.9f,3.9f,p.y)*.55f,rin(p.y)-r),vabs(p.y-2.15f)-1.75f);ba=vmin(ba,vmax(vmax(r-1.4f,.70f-r),vabs(p.y-3.86f)-.08f));cual(d,id,ba,10);
     vf yb=vabs(p.y-1.9f)-.62f;vf cb=vmax(vmax(vabs(r-2.22f)-.15f,yb),F(-9));vf cx=fract((r-2.07f)/.075f)-.5f,cy=fract(p.y/.075f)-.5f;cb=cb+.018f-vmax(.25f-(cx*cx+cy*cy),0.f)*.08f;cual(d,id,cb,11);
     V3 a=v3(vabs(p.x),p.y,p.z);cual(d,id,vmax(vmax(caja(a-v3(2.72f,1.9f,0),.24f,.72f,1.7f,.03f),F(-9)),-9.f),12);
     vf ca=caja(p-v3(0,1.65f,0),3.15f,2.35f,3.15f,.12f);ca=vmax(ca,-caja(p-v3(0,1.55f,0),3.02f,2.32f,3.02f,.05f));ca=vmax(ca,1.55f-r+(p.y<3.f?F(9):F(0))*0.f);ca=vmax(ca,-vmax(r-1.62f,3.f-p.y));cual(d,id,ca,13);
@@ -27,7 +27,7 @@ struct Modulo:Base{
   V3 fondo(V3 d)const{return mix(rgb(.022f,.030f,.055f),rgb(.060f,.070f,.11f),sat(d.y*1.5f+.5f));}
 };
 // la luz de tres puntos de la escena entra por el frente y cada una se junta en un punto del sensor
-static void rayosLente(Buf&B,const Cam&c,float k){const float H[3]={-1.05f,0,1.05f};const f3 C[3]={{1.0f,.62f,.20f},{.95f,.95f,.85f},{.30f,.80f,1.f}};for(int a=0;a<3;a++)for(int j=-3;j<=3;j++){float x0=j*.20f,h=H[a];std::vector<f3> p;const float Y[]={9,3.6f,3.06f,2.4f,1.8f,1.25f,.62f,-.39f};const float w[]={1,1,.90f,.78f,.62f,.47f,.30f,0};const float g[]={-1.75f,0,.05f,.14f,.29f,.46f,.70f,1};
+static void rayosLente(Buf&B,const Cam&c,float k){const float H[3]={-1.05f,0,1.05f};const f3 C[3]={{1.0f,.62f,.20f},{.95f,.95f,.85f},{.30f,.80f,1.f}};for(int a=0;a<3;a++)for(int j=-3;j<=3;j++){float x0=j*.20f,h=H[a];std::vector<f3> p;const float Y[]={9,3.66f-.46f*(x0*x0),3.06f,2.4f,1.8f,1.25f,.62f,-.39f};const float w[]={1,1,.90f,.78f,.62f,.47f,.30f,0};const float g[]={-1.75f,0,.05f,.14f,.29f,.46f,.70f,1};
     float L=0;for(int i=0;i<8;i++)p.push_back({x0*w[i]+h*g[i],Y[i],-.05f});float ym=mx(9,-.39f,k);std::vector<f3> q;for(int i=0;i<8;i++){if(p[i].y>=ym)q.push_back(p[i]);else{if(i){float u=(p[i-1].y-ym)/(p[i-1].y-p[i].y);q.push_back(mx(p[i-1],p[i],u));}break;}}if(q.size()>1)linea3(B,c,q,.016f,.016f,C[a],.75f,true);(void)L;}}
 // ================= PIXELES: microlente, filtro de color y pozo de silicio. Cada bolita dorada es luz ya atrapada. 1 = un pixel
 struct Pix:Base{ alignas(64) float ct[16]={0};float foto=0,lx=26,lz=69;
