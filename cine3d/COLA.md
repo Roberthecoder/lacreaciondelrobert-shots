@@ -27,7 +27,7 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-11 | qui-11-gas-estufa | ✅ programado en 3D |
 | 2027-01-12 | ia-11-foto-celular | ✅ programado en 3D |
 | 2027-01-12 | fun-31-plastico | ✅ programado en 3D |
-| 2027-01-13 | fun-32-esporas-conteo | en producción |
+| 2027-01-13 | fun-32-esporas-conteo | recalculando un detalle, espera aprobación (5.99 USD) |
 | 2027-01-14 | bio-12-antiveneno | en producción |
 | 2027-01-15 | amb-12-plantas-aire | en producción |
 | 2027-01-16 | cie-12-tronar-dedos | en producción |
