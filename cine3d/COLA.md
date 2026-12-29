@@ -16,17 +16,17 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 
 | Fecha | Shot | Estado |
 |---|---|---|
-| 2027-01-05 | ia-10-captcha | aprobado (29 dic), programándose (6.07 USD) |
-| 2027-01-05 | fun-28-gota-buller | corregido el hongo de oreja (Robert), recalculando |
-| 2027-01-06 | fes-13-acitron | aprobado (29 dic), programándose (9.61 USD, 2 cálculos) |
-| 2027-01-07 | fun-29-artillero | aprobado (29 dic), programándose (Astra) |
+| 2027-01-05 | ia-10-captcha | ✅ programado en 3D |
+| 2027-01-05 | fun-28-gota-buller | ✅ programado en 3D |
+| 2027-01-06 | fes-13-acitron | ✅ programado en 3D |
+| 2027-01-07 | fun-29-artillero | ✅ programado en 3D |
 | 2027-01-08 | bio-11-gila | aprobado (29 dic), programándose (7.32 USD) |
-| 2027-01-09 | amb-11-bolsa-tela | aprobado (29 dic), programándose (6.85 USD) |
-| 2027-01-09 | fun-30-chernobil | aprobado (29 dic), programándose (8.12 USD) |
-| 2027-01-10 | cie-11-moscas-volantes | aprobado (29 dic), programándose (6.88 USD) |
-| 2027-01-11 | qui-11-gas-estufa | aprobado (29 dic), programándose (7.19 USD) |
-| 2027-01-12 | ia-11-foto-celular | aprobado (29 dic), programándose (5.66 USD) |
-| 2027-01-12 | fun-31-plastico | aprobado (29 dic), programándose (6.2 USD) |
+| 2027-01-09 | amb-11-bolsa-tela | ✅ programado en 3D |
+| 2027-01-09 | fun-30-chernobil | ✅ programado en 3D |
+| 2027-01-10 | cie-11-moscas-volantes | ✅ programado en 3D |
+| 2027-01-11 | qui-11-gas-estufa | ✅ programado en 3D |
+| 2027-01-12 | ia-11-foto-celular | ✅ programado en 3D |
+| 2027-01-12 | fun-31-plastico | ✅ programado en 3D |
 | 2027-01-13 | fun-32-esporas-conteo | en producción |
 | 2027-01-14 | bio-12-antiveneno | en producción |
 | 2027-01-15 | amb-12-plantas-aire | en producción |
