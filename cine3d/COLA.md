@@ -4,10 +4,16 @@ Regla: después del piloto qui-10, seguir en orden de fecha con `ECONOMICO.md`, 
 y se publican solo con su visto bueno. Si uno no llega a su fecha, sale la versión 2D. No usar el reinicio gratis de Robert antes de agotar la semana que empieza el jueves 31.
 Al terminar el piloto: PushNotification a Robert para que tome captura de su uso (inicio: 58 % semanal, 9 % de 5 h, 7:36 pm del 28 dic) y dejar aquí la estimación.
 
+## Estimación tras el piloto (28 dic, 9:20 pm)
+- Piloto qui-10: 6.18 dólares equivalentes (`usage.cost_usd`), contra 16–21 de los siete anteriores. Un solo cálculo de ~92 min, sin repetir.
+- Preliminar, falta la captura de Robert: si un video de ~18 gastaba como mucho 8 % de una semana doble, uno de ~6 gasta como mucho ~2.7 %:
+  ~37 por semana doble y ~18 por semana normal de Pro. El calendario pide ~9 por semana.
+- Calidad: escenas de cocina un poco más simples que las de los anteriores; pedir más detalle en objetos de primer plano.
+
 | Fecha | Shot | Estado |
 |---|---|---|
-| 2027-01-05 | ia-10-captcha | pendiente |
-| 2027-01-05 | fun-28-gota-buller | pendiente |
+| 2027-01-05 | ia-10-captcha | en producción |
+| 2027-01-05 | fun-28-gota-buller | en producción |
 | 2027-01-06 | fes-13-acitron | pendiente |
 | 2027-01-07 | fun-29-artillero | pendiente |
 | 2027-01-08 | bio-11-gila | pendiente |

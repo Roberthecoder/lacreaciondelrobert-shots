@@ -12,6 +12,7 @@ fue volver a cargar la memoria de la sesión (no dibujar), y una pausa de más d
    - cie-10-voz-grabada: cabeza, cráneo, dientes, oreja, mano, ondas de sonido.
    - fun-27-maceta: hongo, micelio, mano, estómago, matraz, perro, moléculas (`At`).
    - amb-10-microfibras: tela, fibras, agua, lavadora, frascos.
+   - qui-10-gelatina-pina: cadenas y red de proteína, enzima real desde PDB (`proteina.py`), piña, lata, kiwi, olla, cuchara, reloj, termómetro, vasos de laboratorio.
    - fun-25-papa-irlanda: papa, hoja, ADN, mapas. fes-12: fuego, chispas, multitud de luces.
 3. **Diez a doce escenas** bien hechas, no veinte; cada una vive más tiempo y cambia por dentro.
 4. **Imágenes chicas:** una hoja por ronda, cuadros de 200 px; solo se amplía el cuadro dudoso. Máximo 6 hojas en todo el trabajo.
@@ -22,3 +23,5 @@ fue volver a cargar la memoria de la sesión (no dibujar), y una pausa de más d
    `static thread_local`. Así un cálculo basta (dos videos se repitieron por esto).
 8. **Sin pausas:** termina hasta lanzar el cálculo de una sentada. No esperes despierto: cuando salga, se revisa con una hoja del MP4 y `control.py`.
 9. Al final escribe en `cine3d/<clave>/costo.md` el consumo de la sesión (`get_session`, `usage.cost_usd`) y qué piezas nuevas quedan para reutilizar.
+10. **Donde sí se gasta:** el objeto del primer plano de cada escena (textura a su escala real, bordes, imperfecciones, luz). El piloto quedó algo simple en madera,
+    hueso y piel. El primer cuadro tiene que decir de qué trata el video sin leer nada.
