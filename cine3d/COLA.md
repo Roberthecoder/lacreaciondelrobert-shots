@@ -27,10 +27,10 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-11 | qui-11-gas-estufa | aprobado (29 dic), programándose (7.19 USD) |
 | 2027-01-12 | ia-11-foto-celular | aprobado (29 dic), programándose (5.66 USD) |
 | 2027-01-12 | fun-31-plastico | aprobado (29 dic), programándose (6.2 USD) |
-| 2027-01-13 | fun-32-esporas-conteo | propuesto para Astra |
-| 2027-01-14 | bio-12-antiveneno | propuesto para Astra |
-| 2027-01-15 | amb-12-plantas-aire | propuesto para Astra |
-| 2027-01-16 | cie-12-tronar-dedos | propuesto para Astra |
+| 2027-01-13 | fun-32-esporas-conteo | en producción |
+| 2027-01-14 | bio-12-antiveneno | en producción |
+| 2027-01-15 | amb-12-plantas-aire | en producción |
+| 2027-01-16 | cie-12-tronar-dedos | en producción |
 | 2027-01-16 | fun-33-moho-bano | pendiente |
 | 2027-01-17 | qui-12-palomitas | pendiente |
 | 2027-01-18 | ia-12-lobo-nieve | pendiente |

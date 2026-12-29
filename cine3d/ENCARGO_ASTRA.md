@@ -8,5 +8,6 @@ Lee `motor/cine3d/LEEME.md`, `motor/cine3d/ECONOMICO.md` (catálogo de piezas ya
 - Entre escenas, fundido de 0.15 a 0.3 s: **nunca corte seco**. Nada aparece ni desaparece de golpe.
 - El primer cuadro dice de qué trata el video sin leer nada. El sujeto ocupa al menos la mitad del cuadro.
 - Fondos y objetos secundarios (casas, coches, muebles) con el mismo detalle que el protagonista: textura, desgaste y sombras de contacto.
+- El logo del canal se pone solo arriba a la izquierda (x 96–176, y 355–435): deja libre ese recuadro en los rótulos.
 - Guion y voz intactos, sin ElevenLabs. Datos dudosos se marcan como dudosos.
 - No toques main, `shots/`, calendario ni `motor/cine3d/`. No crees `RENDER.txt`, no publiques, sin PR. Commits con `[sin render]`.
