@@ -1,1 +1,2 @@
 modo: revision
+intento: 2, el ojo se abre en corte sin formas raras (8.6 a 9.9 s)
