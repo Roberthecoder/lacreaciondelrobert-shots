@@ -43,7 +43,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Herramientas
         timeout-minutes: 12
-        run: command -v ffmpeg >/dev/null || for i in 1 2 3; do sudo timeout -k 5 180 apt-get update -qq && sudo timeout -k 5 240 apt-get install -y -qq ffmpeg >/dev/null && break; done
+        run: |
+          command -v ffmpeg >/dev/null && exit 0
+          sudo timeout -k 5 100 apt-get update -qq && sudo timeout -k 5 150 apt-get install -y -qq ffmpeg >/dev/null || true
+          command -v ffmpeg >/dev/null && exit 0
+          # si el servidor de paquetes se atora: ffmpeg empaquetado en PyPI
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install imageio-ffmpeg
+          sudo ln -sf "$(/tmp/v/bin/python -c 'import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; ffmpeg -version | head -1
+          mkdir -p /tmp/np && cd /tmp/np && npm init -y >/dev/null && npm i --silent ffprobe-static && sudo ln -sf "$(node -p "require('ffprobe-static').path")" /usr/local/bin/ffprobe; sudo chmod +x "$(readlink -f /usr/local/bin/ffprobe)"; ffprobe -version | head -1
       - run: |
           S=cine3d/${{ needs.plan.outputs.clave }}
           motor/cine3d/compila.sh $S
