@@ -1,5 +1,6 @@
 #pragma once
 #include "nucleo.h"
+#define NOI __attribute__((noinline)) // sin esto g++ va gastando la pila en los ciclos largos y el cálculo truena en GitHub (binario portátil)
 static float T=0; // segundo del video
 static inline V3 mixc(V3 a,V3 b,vf k){return mix(a,b,sat(k));}
 struct Cd{vf d,id,x,y;}; static inline Cd cel2(vf px,vf py){vf X=vfloor(px-.5f),Y=vfloor(py-.5f);Cd o{F(9),F(0),F(0),F(0)};for(int i=0;i<4;i++){vf cx=X+(float)(i&1),cy=Y+(float)(i>>1);vi h=hashi(toi(cx)*3+5,toi(cy)*7+9);vf a=h2f(h),b=h2f(h*5+7);vf x=px-cx-.5f-(a-.5f)*.6f,y=py-cy-.5f-(b-.5f)*.6f;vf q=x*x+y*y;vi m=q<o.d;o.d=m?q:o.d;o.id=m?h2f(h*17+11):o.id;o.x=m?x:o.x;o.y=m?y:o.y;}o.d=vsqrt(o.d);return o;}

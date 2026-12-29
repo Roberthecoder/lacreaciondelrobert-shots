@@ -18,13 +18,13 @@ struct Him:Base{std::vector<Ba> b;std::vector<Mo> m;bool heroe=false;Ag ag;float
   V3 h(V3 p)const{V3 q=p-v3(0.f,off,0.f);if(gx!=0){q=q-v3(0.f,4.f,0.f);q=rz(q,gx);q=q+v3(0.f,4.f,0.f);}return q;}
   vf piso(V3 p)const{vf b0=p.y+5.6f;if(!any(b0<5.f))return b0;vf px=p.x*(1/7.2f),pz=p.z*(1/7.2f),X=vfloor(px-.5f),Z=vfloor(pz-.5f),m=F(99);for(int i=0;i<4;i++){vf cx=X+(float)(i&1),cz=Z+(float)(i>>1);vi h=hashi(toi(cx)*3+5,toi(cz)*7+9);vf a=h2f(h),b=h2f(h*5+7),id=h2f(h*17+11);vf x=(px-cx-.5f-(a-.5f)*.6f)*7.2f,z=(pz-cz-.5f-(b-.5f)*.6f)*7.2f,y=vmax(p.y+(12.6f-2.6f*id),0.f);m=vmin(m,vsqrt(x*x+z*z+y*y)-3.75f);}return smin(m,p.y+13.5f,.6f)*.92f;}
   vf sol(V3 p)const{vf d=piso(p);for(auto&x:b)d=vmin(d,basidio(p,x));if(heroe)d=vmin(d,espora(h(p)));return d;}
-  vf d(V3 p)const{vf d=sol(p);for(auto&x:m)d=vmin(d,mol(p,x));return d*.93f;}
-  vf ds(V3 p)const{vf d=piso(p)+.9f;for(auto&x:b)d=vmin(d,basidio(p,x)+.22f);if(heroe)d=vmin(d,espora(h(p))+.18f);return d*.35f;}
-  vf df(V3 p)const{return d(p)-(noise3(p*1.7f)-.5f)*.10f*sst(.6f,.0f,piso(p));}
-  vf vidrio(V3 p)const{vf d=F(1e3f);if(heroe)d=agua(h(p),ag);for(auto&x:b)if(x.g>0){BQ o=dobla(p,x);vf e=len(o.q-v3(3.8f-.1f-x.g*.95f,8.4f+x.g*.3f,0.f))-x.g;d=vmin(d,o.hay?e:F(3));d=vmin(d,vmax(e,o.lat*1.f));}return d;}
-  V3 pasaVidrio(V3 c,V3,V3 n,V3 rd,vf gr,vf fr,vf nv,vf sp)const{V3 s=v3(n.x,n.x*up.x+n.y*up.y,n.z);(void)s;return agua_(c,n,rd,gr,fr,nv,sp,1.6f);}
-  V3 fondo(V3 d)const{vf u=d.x*up.x+d.y*up.y;V3 a=mix(fondo_a,fondo_b,sst(-.35f,.45f,u));return a+rgb(.10f,.045f,.05f)*noise(d.x*7.f+3.f,d.y*7.f+d.z*3.f);}
-  Mat mat(V3 p,V3 n,V3 rd)const{vf pi=piso(p),es=F(1e3f),ba=F(1e3f);for(auto&x:b){vf e;vf q=basidio(p,x,&e);ba=vmin(ba,q);es=vmin(es,e);}vf he=heroe?espora(h(p)):F(1e3f);vf mo=F(1e3f),mi=F(0);for(auto&x:m){vf i;vf q=mol(p,x,&i);mi=q<mo?i:mi;mo=vmin(mo,q);}
+  NOI vf d(V3 p)const{vf d=sol(p);for(auto&x:m)d=vmin(d,mol(p,x));return d*.93f;}
+  NOI vf ds(V3 p)const{vf d=piso(p)+.9f;for(auto&x:b)d=vmin(d,basidio(p,x)+.22f);if(heroe)d=vmin(d,espora(h(p))+.18f);return d*.35f;}
+  NOI vf df(V3 p)const{return d(p)-(noise3(p*1.7f)-.5f)*.10f*sst(.6f,.0f,piso(p));}
+  NOI vf vidrio(V3 p)const{vf d=F(1e3f);if(heroe)d=agua(h(p),ag);for(auto&x:b)if(x.g>0){BQ o=dobla(p,x);vf e=len(o.q-v3(3.8f-.1f-x.g*.95f,8.4f+x.g*.3f,0.f))-x.g;d=vmin(d,o.hay?e:F(3));d=vmin(d,vmax(e,o.lat*1.f));}return d;}
+  NOI V3 pasaVidrio(V3 c,V3,V3 n,V3 rd,vf gr,vf fr,vf nv,vf sp)const{V3 s=v3(n.x,n.x*up.x+n.y*up.y,n.z);(void)s;return agua_(c,n,rd,gr,fr,nv,sp,1.6f);}
+  NOI V3 fondo(V3 d)const{vf u=d.x*up.x+d.y*up.y;V3 a=mix(fondo_a,fondo_b,sst(-.35f,.45f,u));return a+rgb(.10f,.045f,.05f)*noise(d.x*7.f+3.f,d.y*7.f+d.z*3.f);}
+  NOI Mat mat(V3 p,V3 n,V3 rd)const{vf pi=piso(p),es=F(1e3f),ba=F(1e3f);for(auto&x:b){vf e;vf q=basidio(p,x,&e);ba=vmin(ba,q);es=vmin(es,e);}vf he=heroe?espora(h(p)):F(1e3f);vf mo=F(1e3f),mi=F(0);for(auto&x:m){vf i;vf q=mol(p,x,&i);mi=q<mo?i:mi;mo=vmin(mo,q);}
     vf g=gran(p*.55f),f=noise3(p*3.1f);V3 cel=mix(rgb(.40f,.165f,.150f),rgb(.58f,.32f,.265f),g);cel=cel*(.88f+.2f*f);cel=cel*(.74f+.48f*noise(p.x*.13f+4.f,p.z*.13f));
     V3 bas=mix(rgb(.66f,.43f,.37f),rgb(.84f,.66f,.56f),g);vf nu=noise3(p*1.25f+v3(3.f,1.f,7.f));bas=mixc(bas,rgb(.52f,.27f,.26f),sst(.60f,.74f,nu)*.55f);
     V3 pe=heroe?h(p):p;V3 esc=mix(rgb(.060f,.020f,.012f),rgb(.165f,.066f,.036f),gran(pe*.9f));esc=esc*(.86f+.28f*noise3(pe*7.f));if(heroe)esc=mixc(esc,rgb(.34f,.17f,.10f),sst(1.9f,.2f,pe.y)*(he<es?F(1):F(0)));
@@ -54,10 +54,10 @@ static vf salchicha(V3 q){vf x=q.x-1.25f+q.y*q.y*.055f;return (len(v3(x,vmax(vab
 struct Fuerza:Base{float ys[7];float al[7];int n=0;Ag ag;Fuerza(){cerca=2;lejos=200;eps=.02f;psom=18;hayVidrio=true;luz.L={-.6f,.5f,-.62f};luz.c={2.9f,2.6f,2.3f};luz.cielo={.22f,.34f,.50f};luz.suelo={.05f,.08f,.16f};luz.lsom=16;luz.grosor=2;luz.contra={.35f,.60f,.9f};luz.cL={.9f,.1f,.45f};}
   V3 q(V3 p,int i)const{return rz(p-v3(0.f,ys[i],0.f),-.12f);}
   vf ste(V3 p)const{vf d=smin(cono(p,{-1.5f,-22,0},{-.4f,-9,0},2.0f,1.4f),cono(p,{-.4f,-9,0},{0,-5.2f,0},1.4f,.45f),.8f);vf g=p.y+17.f+(noise(p.x*.12f,p.z*.12f)-.5f)*3.f;return smin(d,g*.8f,2.5f);}
-  vf d(V3 p)const{vf d=ste(p);for(int i=0;i<n;i++)d=vmin(d,salchicha(q(p,i)));return d*.92f;}vf df(V3 p)const{return d(p)-(noise3(p*1.3f)-.5f)*.08f;}
-  vf vidrio(V3 p)const{vf d=F(1e3f);for(int i=0;i<n;i++){V3 a=q(p,i);d=vmin(d,i==0?vmin(len(a-v3(-1.95f,-4.6f,0.f))-1.75f,elip(a-v3(-1.35f,-.2f,0.f),.9f,2.4f,1.7f)):elip(a-v3(.35f,2.6f,0.f),2.75f,3.0f,2.8f));}return d;}
-  V3 pasaVidrio(V3 c,V3,V3 n,V3 rd,vf gr,vf fr,vf nv,vf sp)const{return agua_(c,n,rd,gr,fr,nv,sp,1.8f);}
-  V3 fondo(V3 d)const{return mix(rgb(.006f,.014f,.040f),rgb(.030f,.085f,.17f),sst(-.4f,.5f,d.y+d.x*.4f))+rgb(.012f,.03f,.05f)*noise(d.x*6.f,d.y*6.f);}
-  Mat mat(V3 p,V3,V3)const{vf s=ste(p),g=gran(p*.5f);vf m=F(1e3f),k=F(1);for(int i=0;i<n;i++){vf x=salchicha(q(p,i));k=x<m?F(al[i]):k;m=vmin(m,x);}V3 a=mix(rgb(.125f,.048f,.032f),rgb(.215f,.095f,.062f),g),b=mix(rgb(.40f,.30f,.17f),rgb(.60f,.50f,.33f),g);b=mix(rgb(.05f,.14f,.26f),b,k);Mat M=elige(m<s,mate(b,.36f,.06f,.55f),mate(a,.45f,.05f,.5f));M.emi=(m<s)?(1.f-k)*.35f:F(0);M.ce=rgb(.10f,.38f,.70f);return M;}};
+  NOI vf d(V3 p)const{vf d=ste(p);for(int i=0;i<n;i++)d=vmin(d,salchicha(q(p,i)));return d*.92f;}NOI vf df(V3 p)const{return d(p)-(noise3(p*1.3f)-.5f)*.08f;}
+  NOI vf vidrio(V3 p)const{vf d=F(1e3f);for(int i=0;i<n;i++){V3 a=q(p,i);d=vmin(d,i==0?vmin(len(a-v3(-1.95f,-4.6f,0.f))-1.75f,elip(a-v3(-1.35f,-.2f,0.f),.9f,2.4f,1.7f)):elip(a-v3(.35f,2.6f,0.f),2.75f,3.0f,2.8f));}return d;}
+  NOI V3 pasaVidrio(V3 c,V3,V3 n,V3 rd,vf gr,vf fr,vf nv,vf sp)const{return agua_(c,n,rd,gr,fr,nv,sp,1.8f);}
+  NOI V3 fondo(V3 d)const{return mix(rgb(.006f,.014f,.040f),rgb(.030f,.085f,.17f),sst(-.4f,.5f,d.y+d.x*.4f))+rgb(.012f,.03f,.05f)*noise(d.x*6.f,d.y*6.f);}
+  NOI Mat mat(V3 p,V3,V3)const{vf s=ste(p),g=gran(p*.5f);vf m=F(1e3f),k=F(1);for(int i=0;i<n;i++){vf x=salchicha(q(p,i));k=x<m?F(al[i]):k;m=vmin(m,x);}V3 a=mix(rgb(.125f,.048f,.032f),rgb(.215f,.095f,.062f),g),b=mix(rgb(.40f,.30f,.17f),rgb(.60f,.50f,.33f),g);b=mix(rgb(.05f,.14f,.26f),b,k);Mat M=elige(m<s,mate(b,.36f,.06f,.55f),mate(a,.45f,.05f,.5f));M.emi=(m<s)?(1.f-k)*.35f:F(0);M.ce=rgb(.10f,.38f,.70f);return M;}};
 static void esc_fuerza(Buf&B,float t,Cam&c){Fuerza e;static const float P[6]={0,11.5f,25,42,63,88};float u=(t-43.5f)/.42f;int n=std::min(6,std::max(1,(int)std::floor(u)+1));e.n=n;for(int i=0;i<n;i++){e.ys[i]=P[i];float ed=u-i;e.al[i]=i==n-1?1.f:mx(.30f,1.f,std::exp(-(ed-1)*1.2f));}
   float v=ss(43.3f,45.9f,t);f3 A=mx(f3{0,1,0},f3{0,44,0},v),C=mx(f3{-10,8,-50},f3{-34,6,-104},v)+f3{(t-43)*1.3f,0,0};c=mira(C,A,40,0,.0022f,mx(-.75f,-.42f,v));traza(B,e,c);for(int i=0;i+1<n;i++)linea3(B,c,{{2.9f,P[i]+4,0},{2.9f,P[i+1]-4,0}},.16f,.10f,{.35f,.8f,1.2f},.7f,true);dof(B,c);escala(c,{0,20,0},10,ss(43.6f,44,t)*(1-ss(46.6f,46.9f,t)));}
