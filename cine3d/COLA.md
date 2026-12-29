@@ -13,9 +13,9 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | Fecha | Shot | Estado |
 |---|---|---|
 | 2027-01-05 | ia-10-captcha | en producción |
-| 2027-01-05 | fun-28-gota-buller | en producción |
-| 2027-01-06 | fes-13-acitron | pendiente |
-| 2027-01-07 | fun-29-artillero | pendiente |
+| 2027-01-05 | fun-28-gota-buller | listo, espera aprobación (6.40 USD) |
+| 2027-01-06 | fes-13-acitron | en producción |
+| 2027-01-07 | fun-29-artillero | apartado para la prueba con Astra (Robert) |
 | 2027-01-08 | bio-11-gila | pendiente |
 | 2027-01-09 | amb-11-bolsa-tela | pendiente |
 | 2027-01-09 | fun-30-chernobil | pendiente |
