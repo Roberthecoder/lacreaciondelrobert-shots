@@ -10,10 +10,14 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
   ~37 por semana doble y ~18 por semana normal de Pro. El calendario pide ~9 por semana.
 - Calidad: escenas de cocina un poco más simples que las de los anteriores; pedir más detalle en objetos de primer plano.
 
+## Medición real (capturas de Robert, 28–29 dic)
+- De 58 % a 83 % semanal = 25 puntos en 11 videos completos (76.6 USD equivalentes) + revisiones del admin: **~2.3 % por video en semana doble**.
+- Alcanza para ~44 por semana doble o ~22 por semana normal de Pro. El calendario pide ~9. Con Astra, el gasto por video baja a solo revisar.
+
 | Fecha | Shot | Estado |
 |---|---|---|
 | 2027-01-05 | ia-10-captcha | listo, espera aprobación (6.07 USD) |
-| 2027-01-05 | fun-28-gota-buller | listo, espera aprobación (6.40 USD) |
+| 2027-01-05 | fun-28-gota-buller | corregido el hongo de oreja (Robert), recalculando |
 | 2027-01-06 | fes-13-acitron | listo, espera aprobación (9.61 USD, 2 cálculos) |
 | 2027-01-07 | fun-29-artillero | listo, espera aprobación (Astra) |
 | 2027-01-08 | bio-11-gila | listo, espera aprobación (7.32 USD) |

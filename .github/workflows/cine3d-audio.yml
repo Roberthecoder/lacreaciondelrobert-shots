@@ -1,0 +1,52 @@
+name: Cine 3D · solo sonido
+
+# Rehace el sonido de shots 3D ya calculados sin volver a calcular la imagen (el video se copia tal cual).
+# Se lanza al subir cine3d/AUDIO.txt; una línea por shot:
+#   <clave>              → cambia el sonido de <clave>_3d-revision.mp4 (borradores-cine3d)
+#   <clave> programado   → además, el de <clave>_narrado.mp4 en borradores-voces-v4 (solo shots 3D ya aprobados por Robert)
+on:
+  push:
+    paths: ['cine3d/AUDIO.txt']
+
+permissions:
+  contents: write
+
+jobs:
+  lista:
+    runs-on: ubuntu-24.04
+    outputs: { m: "${{ steps.l.outputs.m }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: python3 -c "import re,json;L=[l.split() for l in open('cine3d/AUDIO.txt') if l.strip() and l[0]!='#'];print('m='+json.dumps([{'clave':x[0],'prog':len(x)>1 and x[1]=='programado'} for x in L if re.fullmatch('[a-z0-9-]+',x[0])]))" >> "$GITHUB_OUTPUT"
+  sonido:
+    needs: lista
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { x: "${{ fromJson(needs.lista.outputs.m) }}" } }
+    env: { GH_TOKEN: "${{ github.token }}", K: "${{ matrix.x.clave }}", PROG: "${{ matrix.x.prog }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        timeout-minutes: 8
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install numpy imageio-ffmpeg
+          command -v ffmpeg >/dev/null || sudo ln -sf "$(/tmp/v/bin/python -c 'import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -version | head -1
+      - run: |
+          set -e; [ -f cine3d/$K/audio.py ] || { git fetch -q --depth 1 origin claude/cine3d-$K; git checkout FETCH_HEAD -- cine3d/$K; }
+          cp motor/cine3d/viento.py /tmp/viento.py; cd cine3d/$K; mkdir -p tmp salida m; /tmp/v/bin/python /tmp/viento.py audio.py
+          /tmp/v/bin/python audio.py "$(python3 -c "import json;print(json.load(open('shot.json')).get('sonoridad',-11))")"
+          huella(){ ffmpeg -nostdin -v error -i "$1" -map 0:v -c copy -f md5 -; }
+          cambia(){ # release archivo
+            gh release download $1 -p "$2" -D m
+            ffmpeg -nostdin -y -v error -i "m/$2" -i salida/mezcla.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart m/n.mp4
+            [ "$(huella "m/$2")" = "$(huella m/n.mp4)" ]
+            d(){ ffmpeg -nostdin -i "$1" 2>&1 | sed -n 's/.*Duration: 00:\([0-9]*\):\([0-9.]*\),.*/\1 \2/p' | awk '{print $1*60+$2}'; }
+            python3 -c "assert abs($(d m/n.mp4)-$(d "m/$2"))<.12"
+            mv m/n.mp4 "m/$2"; gh release upload $1 "m/$2" --clobber; sha256sum "m/$2"; }
+          cambia borradores-cine3d ${K}_3d-revision.mp4
+          if [ "$PROG" = true ]; then
+            gh release view borradores-voces-v4 --json assets --jq '.assets[].name' | grep -qx "${K}_respaldo-original.mp4"   # solo si ya es la versión 3D
+            cambia borradores-voces-v4 ${K}_narrado.mp4
+          fi
