@@ -24,8 +24,8 @@ static void esc_agua(Buf&B,float t,Cam&c){Tej e;e.tur=1-.62f*ss(17.55f,18.9f,t);
 // ---- 5. se corta
 static void esc_corte(Buf&B,float t,Cam&c){Taller e;e.h.fl=0;e.h.gy=.05f;const int ord[8]={0,7,1,6,2,5,3,4};const float t0[8]={21.62f,21.92f,22.18f,22.42f,22.5f,22.56f,22.62f,22.66f};for(int i=0;i<8;i++)e.cae[ord[i]]=ei(t0[i],t0[i]+.62f,t);e.regla=mx(-1.8f,.0f,eo(19.6f,20.5f,t));if(t>20.95f)e.regla=mx(0,-1.8f,ei(20.95f,21.45f,t));
   // el cuchillo baja pegado al costado y luego parte la pulpa
-  if(t>21.1f&&t<22.75f){int j=t<21.8f?0:t<22.07f?1:2;float a=ord[j]*PI/4,q=j==0?ss(21.25f,21.62f,t):lin(t0[j]-.18f,t0[j],t);if(j==0)q=q*q;float y=mx(2.5f,.35f,q);f3 l={-.30f,y,-1.02f};e.kn={l.x*std::cos(a)+l.z*std::sin(a),l.y,l.z*std::cos(a)-l.x*std::sin(a)};e.ka=a;if(t>22.2f)e.kn.y=mx(e.kn.y,3.6f,ss(22.2f,22.6f,t));}
-  if(t>22.75f){float q=ei(22.85f,23.12f,t);e.kn={.1f,mx(3.0f,.25f,q)+5.8f*ss(23.14f,23.42f,t),-.05f};e.ka=PI/2*0+.0f;}e.abre=eo(23.10f,24.0f,t)*.999f;if(t<23.1f)e.abre=0;
+  if(t>20.75f&&t<23.6f)e.kn=t<22.8f?via3(t,{{20.75f,{-.30f,5.9f,-1.02f}},{21.28f,{-.30f,2.45f,-1.02f}},{21.62f,{-.30f,.35f,-1.02f}},{22.10f,{-.20f,4.3f,-1.55f}},{22.80f,{.10f,3.2f,-.05f}}}):via3(t,{{22.80f,{.10f,3.2f,-.05f}},{23.12f,{.10f,.25f,-.05f}},{23.50f,{.10f,6.2f,-.05f}}});if(e.kn.y>5.8f)e.kn.y=9;
+  e.abre=eo(23.10f,24.0f,t)*.999f;if(t<23.1f)e.abre=0;
   f3 C=via3(t,{{18.9f,{-1.3f,2.5f,-5.6f}},{21.0f,{.7f,2.0f,-6.7f}},{22.8f,{.35f,2.9f,-6.6f}},{24.3f,{-.5f,3.3f,-5.0f}}}),A=via3(t,{{18.9f,{.0f,1.05f,0}},{21.0f,{.16f,1.0f,0}},{22.8f,{0,.85f,-.2f}},{24.3f,{0,.75f,0}}});c=mira(C,A,40,0,.0040f);traza(B,e,c);dof(B,c);}
 // ---- 6. almíbar
 static void esc_cazo(Buf&B,float t,Cam&c){Cazo e;e.esp=via(t,{{24.7f,.0f},{26.2f,.38f},{27.2f,.58f},{29.4f,1.f}});e.chorro=ss(24.9f,25.15f,t)*(1-ss(26.95f,27.2f,t));e.giro=.05f*(t-24)+.12f*ss(27.3f,29.6f,t);float s=(t-27.3f);float sw=ss(27.2f,28.f,t);float a=.45f*std::sin(s*3.0f)*sw;e.luz.L={-.55f*std::cos(a)-.35f*std::sin(a),.85f,-.35f*std::cos(a)+.55f*std::sin(a)};

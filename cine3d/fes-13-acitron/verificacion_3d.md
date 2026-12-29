@@ -11,3 +11,5 @@ Referencias: fotos de *E. platyacanthus* en iNaturalist (obs. 119765723, 2482296
 Revisión externa de dibujos (un subagente, 16 observaciones). Corregido: costillas más delgadas y pulpa maciza, acitrón, ate y papaya apoyados, corte sin costura y con cilindro abierto a la raíz, células sin manchas ni gris,
 gajo apartado, tetechos opacos, biznaga joven verde, flores en copa, rótulos con placa, relieve más bajo, espinas en dos biznagas del fondo.
 Se dejó: cuchillo visto de frente y barra que entra sola.
+
+Cálculo 1 (74.0 s, 3552 cuadros, sin repetidos, −10.8 LUFS): el cuchillo aparecía de golpe en 21.1 s y brincaba en 21.8 s. Corregido en el cálculo 2 con un movimiento continuo.
