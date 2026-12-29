@@ -13,3 +13,4 @@ gajo apartado, tetechos opacos, biznaga joven verde, flores en copa, rótulos co
 Se dejó: cuchillo visto de frente y barra que entra sola.
 
 Cálculo 1 (74.0 s, 3552 cuadros, sin repetidos, −10.8 LUFS): el cuchillo aparecía de golpe en 21.1 s y brincaba en 21.8 s. Corregido en el cálculo 2 con un movimiento continuo.
+Cálculo 2 (final): 74.0 s, 3552 cuadros, sin repetidos, −10.8 LUFS, pico −1.1 dB. Los cambios bruscos que marca el control en 67.3 y 67.9 s son la caída del ate y la papaya. sha256 0467d768febabe43aa9fe8c2d3cc4d34164a71be71095e79d8ee36288a43740e
