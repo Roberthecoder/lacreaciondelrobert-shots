@@ -21,6 +21,8 @@ Programa propio en C++: las formas son funciones de distancia, con luz, sombra s
 4. **Rótulos:** pocos, cortos, arriba (y ≈ 150–300 de 1920), ≥ 46 px; placa oscura si pasa algo detrás; científicos en *cursiva*;
    barra de escala en lo microscópico; «esquema, no a escala» cuando aplique. Robert: sticker una sola vez, 0.95 s, junto al logo.
    **Sin autorretratos (Robert, 28 dic 2026):** nada de personajes ni guiños de Robert dentro de la escena; solo su sticker de siempre en el cierre.
+   **Logo del canal** (Robert, 29 dic): `marca.py` lo pone solo al ensamblar, arriba a la izquierda (x 96–176, y 355–435). El de la serie sale de
+   `fuente/logo_<tema>.svg`. No pongas rótulos ni datos en ese recuadro: si uno lo toca, el logo se desvanece mientras dura.
 5. **Sonido:** (viento y aire casi imperceptibles: Robert, 29 dic; `viento.py` los baja solo al ensamblar y la voz siempre manda.) efecto en el mismo cuadro de cada acción; música compuesta (motivo → respuesta → secuencia → cadencia), distinta por sección,
    nunca un patrón repetido más de 4 compases. Meta ≈ −11 LUFS, pico ≤ −1 dB. Mira el espectrograma: sin notas fijas pegadas.
 6. **Rondas de revisión:** (1) tú, hoja de cuadros completa; (2) dos subagentes que no lo hicieron: verificador de hechos y dibujos con fuentes

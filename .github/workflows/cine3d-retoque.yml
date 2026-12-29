@@ -1,0 +1,58 @@
+name: Cine 3D · retoque
+
+# Cambia sonido y logo de shots 3D ya calculados, sin volver a calcular la imagen. Se lanza al subir cine3d/RETOQUE.txt; una línea por shot:
+#   <clave> [sonido] [marca] [programar]
+#   sonido    → rehace la mezcla con audio.py (viento.py baja el viento)
+#   marca     → pone el logo del canal (una sola vez por video)
+#   programar → además lo deja en borradores-voces-v4 como <clave>_narrado.mp4 (SOLO con aprobación de Robert), con respaldo del original
+on:
+  push:
+    paths: ['cine3d/RETOQUE.txt']
+
+permissions:
+  contents: write
+
+jobs:
+  lista:
+    runs-on: ubuntu-24.04
+    outputs: { m: "${{ steps.l.outputs.m }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: python3 -c "import re,json;L=[l.split() for l in open('cine3d/RETOQUE.txt') if l.strip() and l[0]!='#'];print('m='+json.dumps([{'clave':x[0],'que':' '.join(w for w in x[1:] if w in('sonido','marca','programar'))} for x in L if re.fullmatch('[a-z0-9-]+',x[0])]))" >> "$GITHUB_OUTPUT"
+  retoque:
+    needs: lista
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { x: "${{ fromJson(needs.lista.outputs.m) }}" } }
+    env: { GH_TOKEN: "${{ github.token }}", K: "${{ matrix.x.clave }}", QUE: "${{ matrix.x.que }}", R: borradores-voces-v4 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        timeout-minutes: 8
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install numpy pillow imageio-ffmpeg
+          command -v ffmpeg >/dev/null || sudo ln -sf "$(/tmp/v/bin/python -c 'import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+      - run: |
+          set -eo pipefail; cp -r motor/cine3d /tmp/motor; PY=/tmp/v/bin/python
+          [ -f cine3d/$K/audio.py ] || { git fetch -q --depth 1 origin claude/cine3d-$K; git checkout FETCH_HEAD -- cine3d/$K; }
+          cd cine3d/$K; mkdir -p tmp salida m; N="${K}_3d-revision.mp4"; gh release download borradores-cine3d -p "$N" -D m; V=m/v.mp4; mv "m/$N" $V
+          cuadros(){ ffmpeg -nostdin -v error -i "$1" -map 0:v -c copy -f framecrc - | grep -vc '^#'; }
+          C=$(cuadros $V); [ "$C" = "$(python3 -c "import json;print(json.load(open('shot.json'))['cuadros'])")" ]
+          if [[ " $QUE " == *" sonido "* ]]; then
+            $PY /tmp/motor/viento.py audio.py; $PY audio.py "$(python3 -c "import json;print(json.load(open('shot.json')).get('sonoridad',-11))")"
+            ffmpeg -nostdin -y -v error -i $V -i salida/mezcla.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart m/n.mp4; mv m/n.mp4 $V
+          fi
+          if [[ " $QUE " == *" marca "* ]]; then $PY /tmp/motor/marca.py . $V m/n.mp4; mv m/n.mp4 $V; fi
+          [ "$(cuadros $V)" = "$C" ]; cp $V "m/$N"; gh release upload borradores-cine3d "m/$N" --clobber; sha256sum "m/$N"
+          if [[ " $QUE " == *" programar "* ]]; then
+            if ! gh release view $R --json assets --jq '.assets[].name' | grep -qx "${K}_respaldo-original.mp4"; then
+              gh release download $R -p "${K}_narrado.mp4" -D viejo && mv "viejo/${K}_narrado.mp4" "viejo/${K}_respaldo-original.mp4" && gh release upload $R "viejo/${K}_respaldo-original.mp4"; fi
+            if [ $(stat -c %s $V) -gt 60000000 ]; then
+              B=$(python3 -c "print(int(56e6*8/($C/48)-256000))"); O="-c:v libx264 -preset slow -b:v $B -maxrate $((B*2)) -bufsize $((B*3)) -profile:v high -pix_fmt yuv420p -g 96 -color_primaries bt709 -color_trc bt709 -colorspace bt709"
+              ffmpeg -nostdin -y -v error -i $V $O -pass 1 -an -f null - && ffmpeg -nostdin -y -v error -i $V $O -pass 2 -c:a copy -movflags +faststart m/l.mp4
+              P=$(ffmpeg -nostdin -hide_banner -i m/l.mp4 -i $V -lavfi ssim -f null - 2>&1 | sed -n 's/.*All:\([0-9.]*\).*/\1/p'); echo "Parecido SSIM: $P"; python3 -c "assert $P>.96"
+              [ $(stat -c %s m/l.mp4) -lt 62000000 ]; [ "$(cuadros m/l.mp4)" = "$C" ]; mv m/l.mp4 $V
+            fi
+            mv $V "m/${K}_narrado.mp4"; gh release upload $R "m/${K}_narrado.mp4" --clobber; echo "Programado: $K"; sha256sum "m/${K}_narrado.mp4"
+          fi
