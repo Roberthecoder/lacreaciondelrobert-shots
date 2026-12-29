@@ -18,9 +18,9 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-07 | fun-29-artillero | apartado para la prueba con Astra (Robert) |
 | 2027-01-08 | bio-11-gila | en producción |
 | 2027-01-09 | amb-11-bolsa-tela | en producción |
-| 2027-01-09 | fun-30-chernobil | en producción |
+| 2027-01-09 | fun-30-chernobil | listo, espera aprobación (8.12 USD) |
 | 2027-01-10 | cie-11-moscas-volantes | en producción |
-| 2027-01-11 | qui-11-gas-estufa | pendiente |
+| 2027-01-11 | qui-11-gas-estufa | en producción |
 | 2027-01-12 | ia-11-foto-celular | pendiente |
 | 2027-01-12 | fun-31-plastico | pendiente |
 | 2027-01-13 | fun-32-esporas-conteo | pendiente |
