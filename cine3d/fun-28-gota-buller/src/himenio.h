@@ -1,0 +1,63 @@
+#pragma once
+#include "comun.h"
+// Superficie de una laminilla. 1 unidad = 1 µm. +y = hacia afuera de la laminilla (dirección del disparo).
+// Proporciones: micrografías de Stolze-Rybczynski 2009 (fig. 1a) e Iapichino 2019 (fig. 1); espora de Agaricus campestris ~8 × 5 µm (Kuo 2018).
+static vf espora(V3 q){vf x=q.x-.75f,y=q.y-4.3f;vf ax=x<0.f?F(2.05f):F(2.65f);vf est=1.f+y*.030f;V3 s=v3(x/(ax*est),y*(1/4.f),q.z/(2.6f*est));vf k0=len(s);V3 g=v3(s.x/ax,s.y*(1/4.f),s.z*(1/2.6f));vf d=k0*(k0-1.f)/vmax(len(g),1e-5f);return smin(d,cono(q,{0,0,0},{.55f,1.5f,0},.34f,.75f),.9f);}
+struct Ag{float gr=0,f=0,m=0,w=0,rz=0;}; // gota, capa, fusión, corrimiento, temblor
+static vf agua(V3 q,const Ag&a){f3 c0={-.15f-a.gr*.95f,.45f+a.gr*.35f,0},c1={-1.35f,3.7f,0},c2={-.15f,6.2f,0};f3 c=a.m<=0?c0:mx(mx(c0,c1,a.m),c2,a.w);f3 s=mx(mx(f3{a.gr,a.gr,a.gr},f3{1.15f,2.45f,1.95f},a.m),f3{2.55f,2.55f,2.65f},a.w);vf d=F(1e3f);if(a.gr>.03f){V3 p=q-v(c);if(a.rz>0)p=p+v3(vsin(q.y*2.6f-T*13.f)*(a.rz*.16f),vsin(q.x*2.9f+T*11.f)*(a.rz*.16f),F(0));d=elip(p,s.x,s.y,s.z);}
+  float f=a.f*(1-a.w);if(f>.02f){vf l=elip(q-v3(-1.22f+.12f*(1-f),4.55f,0.f),.20f+.62f*f,.35f+1.55f*f,.35f+1.30f*f);d=smin(d,l,.02f+1.1f*a.m);}return d;}
+struct Ba{f3 b;float a=0;int falta=0;float g=0,br=0;}; // falta: esporas que ya salieron; g: gota
+struct BQ{V3 q;vf lat;vi hay,hay2,hay3;};
+static BQ dobla(V3 p,const Ba&b){V3 q=ry(p-v(b.b),b.a);vf ax=vabs(q.x),az=vabs(q.z);vi h=ax>az,px=q.x>0.f,pz=q.z>0.f;BQ o;o.q=v3(h?ax:az,q.y,h?(px?q.z:-q.z):(pz?-q.x:q.x));o.lat=(o.q.x-vabs(o.q.z))*.70f+.5f;vi k=h?(px?(toi(F(1))):toi(F(4))):(pz?toi(F(2)):toi(F(8)));vi fa=toi(F((float)b.falta));o.hay=(k&fa)==0;vi uno=toi(F(1)),och=toi(F(8));vi k2=o.q.z>0.f?(k==8?uno:k+k):(k==1?och:srl(k,1));o.hay2=(k2&fa)==0;vi k3=k>3?srl(k,2):k*4;o.hay3=(k3&fa)==0;return o;}
+static vf basidio(V3 p,const Ba&b,vf*esp=nullptr){vf bo=cap(p-v(b.b),{0,-18,0},{0,12.5f,0},8.6f);if(esp)*esp=F(1e3f);if(!any(bo<4.f))return bo+.1f;BQ o=dobla(p,b);V3 q=o.q;V3 r=p-v(b.b);
+  vf d=cono(r,{0,-20,0},{0,0,0},2.6f,4.2f);vf s=smin(cono(q,{2.1f,2.9f,0},{3.35f,5.5f,0},1.15f,.66f),cono(q,{3.35f,5.5f,0},{3.8f,8.f,0},.66f,.27f),.3f);V3 w=v3(vabs(q.z),q.y,q.x);vf s2=smin(cono(w,{2.1f,2.9f,0},{3.35f,5.5f,0},1.15f,.66f),cono(w,{3.35f,5.5f,0},{3.8f,8.f,0},.66f,.27f),.3f);d=smin(d,vmin(s,s2),.9f);vf e=o.hay?espora(q-v3(3.8f,8.f,0.f)):F(1e3f),e2=o.hay2?espora(w-v3(3.8f,8.f,0.f)):F(1e3f);if(b.falta)e2=vmin(e2,o.hay3?espora(v3(-q.x-3.8f,q.y-8.f,q.z)):F(1e3f));e=vmin(e,e2);if(esp)*esp=e;return vmin(d,e);}
+struct Mo{f3 c;float s;int k;float a;float al=1;}; // molécula: 0 agua, 1 azúcar
+static vf mol(V3 p,const Mo&m,vf*id=nullptr){V3 q=(p-v(m.c))*(1/m.s);vf bo=len(q)-1.05f;if(id)*id=F(0);if(!any(bo<3.f))return bo*m.s;q=rz(ry(q,m.a),m.a*.7f);vf d,w=F(0);if(m.k==0){vf o=len(q)-.50f,h=vmin(len(q-v3(.48f,.36f,0.f)),len(q-v3(-.48f,.36f,0.f)))-.33f;d=vmin(o,h);w=h<o?F(1):F(0);}else{vf a=vatan2(q.y,q.x);vf k=vround(a*(6/6.2831853f))*(6.2831853f/6);V3 u=v3(q.x*vcos(k)+q.y*vsin(k),q.y*vcos(k)-q.x*vsin(k),q.z);d=vmin(len(u-v3(.46f,0.f,0.f))-.25f,len(u-v3(.80f,0.f,0.f))-.17f);w=(vsqrt(q.x*q.x+q.y*q.y)>.66f)?F(3):F(2);}if(id)*id=w;return d*m.s;}
+struct Him:Base{std::vector<Ba> b;std::vector<Mo> m;bool heroe=false;Ag ag;float off=0,gx=0;float yema=0;V3 fondo_a=rgb(.030f,.012f,.022f),fondo_b=rgb(.16f,.055f,.060f);f3 up{0,1,0};
+  Him(){cerca=2;lejos=260;eps=.045f;pasos=150;psom=90;hayVidrio=true;luz.L={-.55f,.62f,-.60f};luz.c={2.35f,2.0f,1.7f};luz.cielo={.36f,.30f,.38f};luz.suelo={.17f,.07f,.07f};luz.lsom=22;luz.grosor=2.4f;luz.pen=22;luz.contra={.9f,1.2f,1.5f};luz.cL={.8f,.35f,.55f};luz.niebla=.0052f;}
+  V3 h(V3 p)const{V3 q=p-v3(0.f,off,0.f);if(gx!=0){q=q-v3(0.f,4.f,0.f);q=rz(q,gx);q=q+v3(0.f,4.f,0.f);}return q;}
+  vf piso(V3 p)const{vf b0=p.y+5.6f;if(!any(b0<5.f))return b0;vf px=p.x*(1/7.2f),pz=p.z*(1/7.2f),X=vfloor(px-.5f),Z=vfloor(pz-.5f),m=F(99);for(int i=0;i<4;i++){vf cx=X+(float)(i&1),cz=Z+(float)(i>>1);vi h=hashi(toi(cx)*3+5,toi(cz)*7+9);vf a=h2f(h),b=h2f(h*5+7),id=h2f(h*17+11);vf x=(px-cx-.5f-(a-.5f)*.6f)*7.2f,z=(pz-cz-.5f-(b-.5f)*.6f)*7.2f,y=vmax(p.y+(12.6f-2.6f*id),0.f);m=vmin(m,vsqrt(x*x+z*z+y*y)-3.75f);}return smin(m,p.y+13.5f,.6f)*.92f;}
+  vf sol(V3 p)const{vf d=piso(p);for(auto&x:b)d=vmin(d,basidio(p,x));if(heroe)d=vmin(d,espora(h(p)));return d;}
+  vf d(V3 p)const{vf d=sol(p);for(auto&x:m)d=vmin(d,mol(p,x));return d*.93f;}
+  vf ds(V3 p)const{vf d=piso(p)+.9f;for(auto&x:b)d=vmin(d,basidio(p,x)+.22f);if(heroe)d=vmin(d,espora(h(p))+.18f);return d*.35f;}
+  vf df(V3 p)const{return d(p)-(noise3(p*1.7f)-.5f)*.10f*sst(.6f,.0f,piso(p));}
+  vf vidrio(V3 p)const{vf d=F(1e3f);if(heroe)d=agua(h(p),ag);for(auto&x:b)if(x.g>0){BQ o=dobla(p,x);vf e=len(o.q-v3(3.8f-.1f-x.g*.95f,8.4f+x.g*.3f,0.f))-x.g;d=vmin(d,o.hay?e:F(3));d=vmin(d,vmax(e,o.lat*1.f));}return d;}
+  V3 pasaVidrio(V3 c,V3,V3 n,V3 rd,vf gr,vf fr,vf nv,vf sp)const{V3 s=v3(n.x,n.x*up.x+n.y*up.y,n.z);(void)s;return agua_(c,n,rd,gr,fr,nv,sp,1.6f);}
+  V3 fondo(V3 d)const{vf u=d.x*up.x+d.y*up.y;V3 a=mix(fondo_a,fondo_b,sst(-.35f,.45f,u));return a+rgb(.10f,.045f,.05f)*noise(d.x*7.f+3.f,d.y*7.f+d.z*3.f);}
+  Mat mat(V3 p,V3 n,V3 rd)const{vf pi=piso(p),es=F(1e3f),ba=F(1e3f);for(auto&x:b){vf e;vf q=basidio(p,x,&e);ba=vmin(ba,q);es=vmin(es,e);}vf he=heroe?espora(h(p)):F(1e3f);vf mo=F(1e3f),mi=F(0);for(auto&x:m){vf i;vf q=mol(p,x,&i);mi=q<mo?i:mi;mo=vmin(mo,q);}
+    vf g=gran(p*.55f),f=noise3(p*3.1f);V3 cel=mix(rgb(.40f,.165f,.150f),rgb(.58f,.32f,.265f),g);cel=cel*(.88f+.2f*f);cel=cel*(.74f+.48f*noise(p.x*.13f+4.f,p.z*.13f));
+    V3 bas=mix(rgb(.66f,.43f,.37f),rgb(.84f,.66f,.56f),g);vf nu=noise3(p*1.25f+v3(3.f,1.f,7.f));bas=mixc(bas,rgb(.52f,.27f,.26f),sst(.60f,.74f,nu)*.55f);
+    V3 pe=heroe?h(p):p;V3 esc=mix(rgb(.060f,.020f,.012f),rgb(.165f,.066f,.036f),gran(pe*.9f));esc=esc*(.86f+.28f*noise3(pe*7.f));if(heroe)esc=mixc(esc,rgb(.34f,.17f,.10f),sst(1.9f,.2f,pe.y)*(he<es?F(1):F(0)));
+    Mat P=mate(cel,.55f,.05f,.45f),B=mate(bas,.42f,.05f,.55f),E=mate(esc,.34f,.06f,.42f);Mat M=elige(pi<ba,P,B);M=elige(vmin(es,he)<vmin(pi,ba)+.02f,E,M);if(!m.empty()){V3 mc=sel(mi<.5f,rgb(.70f,.055f,.040f),sel(mi<1.5f,rgb(.82f,.86f,.90f),sel(mi<2.5f,rgb(.85f,.47f,.05f),rgb(.95f,.72f,.22f))));Mat Q=mate(mc,.28f,.06f,.2f);Q.emi=F(.22f);Q.ce=mc;M=elige(mo<vmin(vmin(pi,ba),vmin(es,he)),Q,M);}(void)n;(void)rd;return M;}
+};
+static std::vector<Ba> prado(int modo){std::vector<Ba> r;for(int i=0;i<20;i++){float x=-46+23.f*(i%5)+ (azar(i,1)-.5f)*8,z=-14+19.f*(i/5)+(azar(i,2)-.5f)*7;if(modo&&std::fabs(x+3.8f)<13&&std::fabs(z)<14)continue;Ba b;b.b={x,-8.6f+2.2f*azar(i,3),z};b.a=azar(i,4)*1.57f;b.falta=azar(i,5)<.35f?(1<<(int)(azar(i,6)*4)):0;if(azar(i,7)<.18f)b.falta|=(1<<(int)(azar(i,8)*4));b.g=azar(i,9)<.3f?.5f+.9f*azar(i,10):0;r.push_back(b);}return r;}
+// ---- «En sus laminillas, los basidios cargan las esporas, cada una en su puntita»
+static void esc_basidio(Buf&B,float t,Cam&c){Him e;e.b=prado(1);Ba h;h.b={-3.8f,-8,0};h.a=.62f;h.g=0;e.b.push_back(h);Ll k=llave({{4.6f,{-6,70,-104},{-4,-2,4},34,-1.571f},{7.0f,{-9,30,-68},{-5,-1,0},33,-1.571f},{8.7f,{-8,17,-46},{-4.2f,1,0},33,-1.50f},{10.4f,{-4,11,-31},{-2.0f,1.5f,0},33,-1.25f}},t);
+  for(auto&x:e.b)if(x.g>0)x.g*=.7f+.3f*ss(4.6f,9,t);e.up={0,0,0};e.up={-1,0,0};c=mira(k.C,k.A,k.fov,0,.0038f,k.rol);c.foco=std::sqrt(dot(f3{-3.8f,0,-2}-k.C,f3{-3.8f,0,-2}-k.C));traza(B,e,c);dof(B,c);escala(c,{-3.8f,0,0},10,ss(5.2f,5.6f,t)*(1-ss(9.4f,9.8f,t)));}
+// ---- la gota, la capa de agua, la fusión y el disparo: una sola toma en cámara lentísima
+static const float TF=24.55f,TS=31.12f;
+static void esc_gota(Buf&B,float t,Cam&c){Him e;e.heroe=true;e.b=prado(1);Ba h;h.b={-3.8f,-8,0};h.falta=1|8;h.g=0;e.b.push_back(h);Ag&a=e.ag;
+  a.gr=.18f*ss(14.2f,14.8f,t)+.62f*ss(14.8f,16.9f,t)+.98f*ss(16.8f,20.6f,t);a.f=.05f*ss(16,17.5f,t)+.95f*ss(18.1f,20.6f,t);float s=t-TF;if(s>0){a.m=eo(0,.85f,s);a.rz=std::exp(-s*1.5f)*ss(0,.12f,s);}a.gr*=1+.012f*std::sin(t*5)*(s<0);a.w=ss(29.1f,30.95f,t);if(t>29)a.rz+=.6f*ss(29.1f,29.6f,t)*(1-ss(30.8f,31.4f,t));
+  float q=t-TS;e.off=-.30f*ss(29.6f,30.9f,t)*(1-ss(0,.05f,q));if(q>0){e.off=70*(1-std::exp(-q/1.5f));e.gx=-.25f*q;}
+  // moléculas: azúcar que sale por la base; agua del aire que llega
+  if(t<21.3f){for(int i=0;i<7;i++){float t0=12.75f+.17f*i,k=eo(t0,t0+.9f,t),fi=1-ss(15.6f,17.2f,t);if(k<=0||fi<=0)continue;float an=2.0f+.55f*(i-3)*.5f;f3 d={std::cos(an)*(1.3f+.45f*(i%3)),std::sin(an)*1.0f-.45f+.35f*(i%2),-1.6f+.30f*i-.3f};Mo o;o.c=mx(f3{.0f,.35f,0},f3{-.35f,.45f,0}+d,k);o.s=.50f*k*fi;o.k=1;o.a=t*.8f+i;e.m.push_back(o);}
+    for(int i=0;i<30;i++){float t0=13.5f+.23f*i,u=lin(t0,t0+2.1f,t);if(u<=0||u>=1)continue;float an=1.5f+2.6f*azar(i,31),R=5.6f+2.2f*azar(i,32);f3 p0={std::cos(an)*R,std::sin(an)*R*.8f+1.5f,-4.5f+3.5f*azar(i,33)},p1={-.2f-a.gr*.9f,.5f+a.gr*.4f,-.1f};if(i%4==3&&t0>16.5f)p1={-1.4f,4.6f,-.3f};f3 pm=mx(p0,p1,.5f)+f3{2*std::sin(i*2.f),2*std::cos(i*3.f),0};Mo o;o.c=bez(p0,pm,p1,u*u*(.4f+.6f*u));o.s=.80f*ss(0,.12f,u)*(1-.55f*u);o.k=0;o.a=t*1.7f+i*1.3f;e.m.push_back(o);}}
+  Ll k=llave({{9.7f,{3,14,-40},{-1.5f,2.2f,0},30,-.95f},{12.6f,{1,9,-32},{-1.1f,2.4f,0},30,-.80f},{16.6f,{-2,6,-27},{-1.6f,2.2f,0},30,-.72f},{20.6f,{-5,5,-29},{-1.2f,3.2f,0},31,-.62f},{23.6f,{-7,3,-25},{-1.6f,3.0f,0},30,-.62f},{26.4f,{-10,5,-28},{-.8f,3.5f,0},31,-.75f},{27.0f,{-12,4,-31},{-.8f,2.5f,0},32,-.85f},{29.3f,{-6,2,-30},{-.6f,2.6f,0},32,-.95f},{31.1f,{-3,6,-34},{0,4.0f,0},33,-1.0f}},t);
+  if(q>0){float v=ss(0,.9f,q);f3 S={0,e.off+4,0};k.A=mx(k.A,S+f3{0,-2.5f,0},ss(-.05f,.16f,q));k.C=mx(k.C+f3{0,e.off*.75f,0},S+f3{9,20+3*q,-25},v);k.rol=mx(-1.0f,-.85f,v);k.fov=36;}
+  float tr=q>0?std::exp(-q*4)*.35f:0;k.A=k.A+f3{tr*std::sin(t*70),tr*std::cos(t*83),0};e.up={-std::sin(-k.rol),std::cos(k.rol),0};
+  c=mira(k.C,k.A,k.fov,0,.0040f,k.rol);{f3 S={-.5f,3+std::max(0.f,e.off),0};c.foco=std::sqrt(dot(S-c.C,S-c.C))-1.5f;}traza(B,e,c);
+  // polvo del aire que queda atrás
+  if(q>0)for(int i=0;i<60;i++){f3 p={-22+44*azar(i,51),5+90*azar(i,52),-14+40*azar(i,53)};float x,y,z;if(proy(c,p,x,y,z)&&z>6)mancha(B,x,y,std::max(.9f*U(),260*U()/z*.5f),{.20f,.13f,.10f},z);}
+  dof(B,c);escala(c,{0,3,0},2,ss(12.4f,12.8f,t)*(1-ss(30.6f,31.0f,t)));}
+// ---- «más de diez mil veces la gravedad»: la misma espora retratada a cada instante, cada vez más lejos. Espora alargada y curva de Auricularia
+static vf salchicha(V3 q){vf x=q.x-1.25f+q.y*q.y*.055f;return (len(v3(x,vmax(vabs(q.y)-3.6f,0.f),q.z))-(2.35f-.012f*q.y*q.y))*.88f;}
+struct Fuerza:Base{float ys[7];float al[7];int n=0;Ag ag;Fuerza(){cerca=2;lejos=200;eps=.02f;psom=18;hayVidrio=true;luz.L={-.6f,.5f,-.62f};luz.c={2.9f,2.6f,2.3f};luz.cielo={.22f,.34f,.50f};luz.suelo={.05f,.08f,.16f};luz.lsom=16;luz.grosor=2;luz.contra={.35f,.60f,.9f};luz.cL={.9f,.1f,.45f};}
+  V3 q(V3 p,int i)const{return rz(p-v3(0.f,ys[i],0.f),-.12f);}
+  vf ste(V3 p)const{vf d=smin(cono(p,{-1.5f,-22,0},{-.4f,-9,0},2.0f,1.4f),cono(p,{-.4f,-9,0},{0,-5.2f,0},1.4f,.45f),.8f);vf g=p.y+17.f+(noise(p.x*.12f,p.z*.12f)-.5f)*3.f;return smin(d,g*.8f,2.5f);}
+  vf d(V3 p)const{vf d=ste(p);for(int i=0;i<n;i++)d=vmin(d,salchicha(q(p,i)));return d*.92f;}vf df(V3 p)const{return d(p)-(noise3(p*1.3f)-.5f)*.08f;}
+  vf vidrio(V3 p)const{vf d=F(1e3f);for(int i=0;i<n;i++){V3 a=q(p,i);d=vmin(d,i==0?vmin(len(a-v3(-1.95f,-4.6f,0.f))-1.75f,elip(a-v3(-1.35f,-.2f,0.f),.9f,2.4f,1.7f)):elip(a-v3(.35f,2.6f,0.f),2.75f,3.0f,2.8f));}return d;}
+  V3 pasaVidrio(V3 c,V3,V3 n,V3 rd,vf gr,vf fr,vf nv,vf sp)const{return agua_(c,n,rd,gr,fr,nv,sp,1.8f);}
+  V3 fondo(V3 d)const{return mix(rgb(.006f,.014f,.040f),rgb(.030f,.085f,.17f),sst(-.4f,.5f,d.y+d.x*.4f))+rgb(.012f,.03f,.05f)*noise(d.x*6.f,d.y*6.f);}
+  Mat mat(V3 p,V3,V3)const{vf s=ste(p),g=gran(p*.5f);vf m=F(1e3f),k=F(1);for(int i=0;i<n;i++){vf x=salchicha(q(p,i));k=x<m?F(al[i]):k;m=vmin(m,x);}V3 a=mix(rgb(.125f,.048f,.032f),rgb(.215f,.095f,.062f),g),b=mix(rgb(.40f,.30f,.17f),rgb(.60f,.50f,.33f),g);b=mix(rgb(.05f,.14f,.26f),b,k);Mat M=elige(m<s,mate(b,.36f,.06f,.55f),mate(a,.45f,.05f,.5f));M.emi=(m<s)?(1.f-k)*.35f:F(0);M.ce=rgb(.10f,.38f,.70f);return M;}};
+static void esc_fuerza(Buf&B,float t,Cam&c){Fuerza e;static const float P[6]={0,11.5f,25,42,63,88};float u=(t-43.5f)/.42f;int n=std::min(6,std::max(1,(int)std::floor(u)+1));e.n=n;for(int i=0;i<n;i++){e.ys[i]=P[i];float ed=u-i;e.al[i]=i==n-1?1.f:mx(.30f,1.f,std::exp(-(ed-1)*1.2f));}
+  float v=ss(43.3f,45.9f,t);f3 A=mx(f3{0,1,0},f3{0,44,0},v),C=mx(f3{-10,8,-50},f3{-34,6,-104},v)+f3{(t-43)*1.3f,0,0};c=mira(C,A,40,0,.0022f,mx(-.75f,-.42f,v));traza(B,e,c);for(int i=0;i+1<n;i++)linea3(B,c,{{2.9f,P[i]+4,0},{2.9f,P[i+1]-4,0}},.16f,.10f,{.35f,.8f,1.2f},.7f,true);dof(B,c);escala(c,{0,20,0},10,ss(43.6f,44,t)*(1-ss(46.6f,46.9f,t)));}
