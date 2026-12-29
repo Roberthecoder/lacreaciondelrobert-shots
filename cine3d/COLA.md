@@ -15,18 +15,18 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-05 | ia-10-captcha | listo, espera aprobación (6.07 USD) |
 | 2027-01-05 | fun-28-gota-buller | listo, espera aprobación (6.40 USD) |
 | 2027-01-06 | fes-13-acitron | listo, espera aprobación (9.61 USD, 2 cálculos) |
-| 2027-01-07 | fun-29-artillero | apartado para la prueba con Astra (Robert) |
+| 2027-01-07 | fun-29-artillero | dibujado por Astra, calculándose |
 | 2027-01-08 | bio-11-gila | listo, espera aprobación (7.32 USD) |
 | 2027-01-09 | amb-11-bolsa-tela | listo, espera aprobación (6.85 USD) |
 | 2027-01-09 | fun-30-chernobil | listo, espera aprobación (8.12 USD) |
 | 2027-01-10 | cie-11-moscas-volantes | listo, espera aprobación (6.88 USD) |
 | 2027-01-11 | qui-11-gas-estufa | listo, espera aprobación (7.19 USD) |
 | 2027-01-12 | ia-11-foto-celular | listo, espera aprobación (5.66 USD) |
-| 2027-01-12 | fun-31-plastico | en producción |
-| 2027-01-13 | fun-32-esporas-conteo | en producción |
-| 2027-01-14 | bio-12-antiveneno | en producción |
-| 2027-01-15 | amb-12-plantas-aire | en producción |
-| 2027-01-16 | cie-12-tronar-dedos | pendiente |
+| 2027-01-12 | fun-31-plastico | listo, espera aprobación (6.2 USD) |
+| 2027-01-13 | fun-32-esporas-conteo | propuesto para Astra |
+| 2027-01-14 | bio-12-antiveneno | propuesto para Astra |
+| 2027-01-15 | amb-12-plantas-aire | propuesto para Astra |
+| 2027-01-16 | cie-12-tronar-dedos | propuesto para Astra |
 | 2027-01-16 | fun-33-moho-bano | pendiente |
 | 2027-01-17 | qui-12-palomitas | pendiente |
 | 2027-01-18 | ia-12-lobo-nieve | pendiente |
