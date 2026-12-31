@@ -31,11 +31,11 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-14 | bio-12-antiveneno | listo, espera aprobación |
 | 2027-01-15 | amb-12-plantas-aire | listo, espera aprobación |
 | 2027-01-16 | cie-12-tronar-dedos | listo, espera aprobación |
-| 2027-01-16 | fun-33-moho-bano | pendiente |
-| 2027-01-17 | qui-12-palomitas | pendiente |
-| 2027-01-18 | ia-12-lobo-nieve | pendiente |
-| 2027-01-19 | fun-34-candida | pendiente |
-| 2027-01-20 | bio-13-pcr | pendiente |
+| 2027-01-16 | fun-33-moho-bano | en producción |
+| 2027-01-17 | qui-12-palomitas | en producción |
+| 2027-01-18 | ia-12-lobo-nieve | en producción |
+| 2027-01-19 | fun-34-candida | en producción |
+| 2027-01-20 | bio-13-pcr | en producción |
 | 2027-01-20 | fun-35-unas | pendiente |
 | 2027-01-21 | amb-13-tortugas-arena | pendiente |
 | 2027-01-22 | cie-13-hervir-altura | pendiente |

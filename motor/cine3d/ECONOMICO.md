@@ -18,6 +18,9 @@ fue volver a cargar la memoria de la sesión (no dibujar), y una pausa de más d
    - fun-30-chernobil: muro en ruinas, reactor, placas de Petri, hifa por dentro, estación espacial. bio-11-gila: lagarto, intestino, páncreas, receptor, reloj de arena.
    - amb-11-bolsa-tela: bolsa de tela y de plástico, mar, playa, cocina. cie-11-moscas-volantes: ojo por fuera y en corte, cielo, celular en mano.
    - qui-11-gas-estufa: estufa, nariz en corte, propano y butano, alberca, ventana.
+   - fun-32-esporas-conteo: champiñón en mano y mesa, huellas de esporas, bejín, hongo de repisa, libro, libreta. fun-31-plastico: tubos, matraz, basurero, contenedores.
+   - bio-12-antiveneno: caballo, alacrán, frasco, anticuerpo real, hospital, mapa con alturas por estado, velas. cie-12-tronar-dedos: mano con huesos, articulación, resonancia.
+   - amb-12-plantas-aire: sala, casa en corte, cámara de laboratorio, muro de plantas, campana. ia-11-foto-celular: celular, lentes y sensor, circuito, calle de noche.
    - fun-25-papa-irlanda: papa, hoja, ADN, mapas. fes-12: fuego, chispas, multitud de luces.
 3. **Diez a doce escenas** bien hechas, no veinte; cada una vive más tiempo y cambia por dentro.
 4. **Imágenes chicas:** una hoja por ronda, cuadros de 200 px; solo se amplía el cuadro dudoso. Máximo 6 hojas en todo el trabajo.
