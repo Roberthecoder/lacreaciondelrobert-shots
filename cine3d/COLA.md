@@ -34,10 +34,10 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-16 | fun-33-moho-bano | en producción |
 | 2027-01-17 | qui-12-palomitas | en producción |
 | 2027-01-18 | ia-12-lobo-nieve | en producción |
-| 2027-01-19 | fun-34-candida | en producción |
+| 2027-01-19 | fun-34-candida | listo, espera aprobación (6.85 USD) |
 | 2027-01-20 | bio-13-pcr | en producción |
-| 2027-01-20 | fun-35-unas | pendiente |
-| 2027-01-21 | amb-13-tortugas-arena | pendiente |
+| 2027-01-20 | fun-35-unas | en producción |
+| 2027-01-21 | amb-13-tortugas-arena | en producción |
 | 2027-01-22 | cie-13-hervir-altura | pendiente |
 | 2027-01-23 | qui-13-aguacate | pendiente |
 | 2027-01-23 | fun-36-tempeh | pendiente |
