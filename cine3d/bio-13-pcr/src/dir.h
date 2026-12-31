@@ -3,7 +3,7 @@
 #include "lugares.h"
 template<class E> static void ver(Buf&B,E&e,Cam&c,const Ll&k,float ap,float rol=0){c=mira(k.C,k.A,k.fov,0,ap,rol);traza3(B,e,c);dof(B,c);}
 // posiciones de las copias dentro del tubito: la 0 es la original
-static f3 lugT(int i){if(i==0)return{0,-.55f,0};for(int k=0;k<40;k++){float y=-2.9f+4.0f*azar(i*41+k,21),R=.08f+.64f*std::min(1.f,(y+3.3f)/3.6f),a=azar(i*41+k,22)*6.283f,r=R*std::sqrt(azar(i*41+k,23));f3 p{r*std::cos(a),y,r*std::sin(a)};if(y<1.0f)return p;}return{0,0,0};}
+static f3 lugT(int i){if(i==0)return{0,-.55f,0};for(int k=0;k<40;k++){float y=-2.9f+4.0f*azar(i*41+k,21),R=.08f+.64f*std::min(1.f,(y+3.3f)/3.6f),a=azar(i*41+k,22)*6.283f,r=R*std::sqrt(azar(i*41+k,23));f3 p{r*std::cos(a),y,r*std::sin(a)};if(y<.50f)return p;}return{0,0,0};}
 static void enTubo(Lab&e,float n,float t){e.copias=true;int N=(int)std::ceil(n);for(int i=0;i<N;i++){float s=ss(0,1,std::min(1.f,n-i));int ma=i?i-(1<<(31-__builtin_clz(i))):0;f3 a=lugT(ma),b=lugT(i);Cop c;c.orig=i<2;float gr=mx(.80f,.30f,ss(1,40,n));c.E.c=mx(a,b,s)+f3{.03f*std::sin(t*1.2f+i),.05f*std::sin(t*.9f+i*2),0};c.E.s=S*gr*(i?.06f+.94f*s:1.f)*.36f;c.E.y=t*1.3f+i;c.E.z=.10f*std::sin(t+i)+(i?(azar(i,31)-.5f)*1.1f:.12f);c.E.x=(i?(azar(i,32)-.5f)*.8f:0);c.e=.14f+.25f*ss(8,60,n);e.K.h.push_back(c);}}
 // ---- 1. una sola molécula en un tubito → miles
 static void esc_gancho(Buf&B,float t,Cam&c){Lab e;float n=1;for(int k=0;k<7;k++)n+=(1<<k)*ss(2.45f+.28f*k,2.80f+.28f*k,t);enTubo(e,n,t);e.niv=1.3f+.035f*std::sin(t*9)*std::exp(-t*2.2f);e.bril=.10f+.9f*ss(2.6f,4.8f,t);
