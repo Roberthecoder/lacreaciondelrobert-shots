@@ -42,7 +42,7 @@ struct Cel:Base{static constexpr int NC=23;f3 c[NC];float ro=0;struct Bo{f3 p;fl
   NOI Mat mat(V3 p,V3 n,V3 rd)const{vf id;dd(p,id);vf nv=sat(-dot(n,rd));vf no=gran(p*4.f);Mat m=mate(mix(rgb(.26f,.44f,.07f),rgb(.52f,.66f,.20f),no),.36f,.05f,.6f);m.emi=bor(nv,2.f)*.22f;m.ce=rgb(.75f,1.f,.35f);
     Mat f=mate(mix(rgb(.075f,.19f,.024f),rgb(.17f,.31f,.045f),gran(p*2.f)),.5f,.045f,.3f);f.a=mixc(f.a,rgb(.17f,.085f,.028f),F(ro)*sst(.40f,.75f,gran(p*1.1f+v3(5,0,0)))*.0f);m=elige(id>3.5f,f,m);
     Mat a=mate(rgb(.05f,.42f,.36f),.20f,.06f,.5f);a.emi=bor(nv,1.6f)*.7f+.05f;a.ce=rgb(.35f,1.2f,.95f);m=elige((id>.5f)&(id<1.5f),a,m);Mat e=mate(rgb(.36f,.18f,.68f),.20f,.06f,.5f);e.emi=bor(nv,1.6f)*.7f+.05f;e.ce=rgb(.75f,.5f,1.4f);m=elige((id>1.5f)&(id<2.5f),e,m);
-    Mat o=mate(rgb(.80f,.62f,.12f),.14f,.06f,.6f);o.emi=bor(nv,2.f)*.3f;o.ce=rgb(1.f,.85f,.3f);return elige((id>2.5f)&(id<3.5f),o,m);}
+    Mat o=mate(rgb(.52f,.66f,.30f),.14f,.06f,.6f);o.emi=bor(nv,2.f)*.3f;o.ce=rgb(.8f,1.f,.55f);return elige((id>2.5f)&(id<3.5f),o,m);}
 };
 // ---- ESTUDIO de 1975: tres variedades, tubo con la enzima que tenía cada una y reloj
 static Tex NOM;
@@ -51,7 +51,7 @@ struct Est:Base{std::vector<Ag> a;float lle[3]={0,0,0};float ho=0;static constex
   V3 reloj(V3 p)const{return rx(p-v3(.35f,1.05f,4.95f),.35f);}
   NOI vf dd(V3 p,vf&id)const{vf d=p.y;id=F(0);cual(d,id,6.9f-p.z,1);vf j;for(size_t i=0;i<a.size();i++){vf x=agD(p,a[i],j);id=x<d?j+40.f+(float)i*2.f:id;d=vmin(d,x);}
     for(int i=0;i<3;i++){V3 q=p-v3(XT,0,ZF[i]);cual(d,id,smax(caja(q-v3(0,.16f,0),.36f,.16f,.32f,.04f),-(vsqrt(q.x*q.x+q.z*q.z)-.21f),.01f),2);float y=.10f+1.35f*lle[i];if(lle[i]>.01f)cual(d,id,smax(vsqrt(q.x*q.x+q.z*q.z)-.165f,vmax(q.y-y,.05f-q.y),.03f),3);
-      V3 t=rx(p-v3(-.42f,.19f,ZF[i]-1.06f),1.05f);cual(d,id,caja(t,.92f,.29f,.018f,.012f),4);}
+      V3 t=rx(p-v3(-.42f,.20f,ZF[i]-1.06f),-1.02f);cual(d,id,caja(t,.92f,.29f,.018f,.012f),4);}
     {V3 q=reloj(p);cual(d,id,disco(yz(q),1.0f,.12f,.05f),5);cual(d,id,vmax(disco(yz(q-v3(0,0,-.10f)),.90f,.05f,.01f),F(-1)),6);auto man=[&](float g,float l,float w){f3 e={l*std::sin(g),l*std::cos(g),-.19f};return cap(q,{0,0,-.19f},e,w);};cual(d,id,man(ho*2*PI,.72f,.030f),7);cual(d,id,man(ho*2*PI/12+1.0f,.46f,.042f),7);}
     return d;}
   vf d(V3 p)const{vf i;return dd(p,i);} vf df(V3 p)const{return d(p);}
@@ -60,7 +60,7 @@ struct Est:Base{std::vector<Ag> a;float lle[3]={0,0,0};float ho=0;static constex
   V3 fondo(V3)const{return rgb(.3f,.33f,.35f);} V3 reflejo(V3 r)const{vf ve=sst(.5f,.4f,vabs(r.x+.3f))*sst(.5f,.6f,r.y);return mix(rgb(.25f,.25f,.24f),rgb(.55f,.6f,.65f),sst(-.2f,.5f,r.y))+rgb(1.8f,1.8f,1.7f)*ve;}
   NOI Mat mat(V3 p,V3 n,V3 rd)const{vf id;dd(p,id);(void)rd;Mat m=mate(rgb(.40f,.43f,.42f)*(.92f+.16f*noise3(p*31.f)),.30f,.05f);{vf X=p.x/1.2f,Y=p.y/1.2f;vf e=vmax(vabs(X-vfloor(X)-.5f),vabs(Y-vfloor(Y)-.5f));m=elige((id>.5f)&(id<1.5f),mate(mix(rgb(.42f,.50f,.48f),rgb(.22f,.25f,.24f),sst(.47f,.485f,e)),.2f,.05f),m);}
     m=elige((id>1.5f)&(id<2.5f),mate(madera(p*1.3f+v3(3,0,1))*F(1.8f),.5f,.04f),m);Mat li=mate(rgb(.46f,.24f,.72f),.15f,.05f,.5f);li.emi=F(.16f);li.ce=rgb(.55f,.32f,1.0f);m=elige((id>2.5f)&(id<3.5f),li,m);
-    if(any((id>3.5f)&(id<4.5f))){V3 c=rgb(.78f,.76f,.70f);for(int i=0;i<3;i++){V3 t=rx(p-v3(-.42f,.19f,ZF[i]-1.06f),1.05f);vi q=(vabs(t.x)<.90f)&(vabs(t.y)<.28f)&(vabs(t.z)<.1f);vf k=NOM.en(t.x/1.84f+.5f,(F(.5f)+t.y*(1/.58f)+(float)i)*(1/3.f));c=sel(q,mix(c,rgb(.03f,.05f,.04f),k),c);}m=elige((id>3.5f)&(id<4.5f),mate(c,.6f,.04f),m);}
+    if(any((id>3.5f)&(id<4.5f))){V3 c=rgb(.78f,.76f,.70f);for(int i=0;i<3;i++){V3 t=rx(p-v3(-.42f,.20f,ZF[i]-1.06f),-1.02f);vi q=(vabs(t.x)<.90f)&(vabs(t.y)<.28f)&(vabs(t.z)<.1f);vf k=NOM.en(t.x/1.84f+.5f,(F(.5f)-t.y*(1/.58f)+(float)i)*(1/3.f));c=sel(q,mix(c,rgb(.03f,.05f,.04f),k),c);}m=elige((id>3.5f)&(id<4.5f),mate(c,.6f,.04f),m);}
     m=elige((id>4.5f)&(id<5.5f),mate(rgb(.05f,.10f,.13f),.25f,.055f),m);if(any((id>5.5f)&(id<6.5f))){V3 q=reloj(p);vf r=vsqrt(q.x*q.x+q.y*q.y),an=vatan2(q.x,q.y)*(12/(2*PI));vf e=vabs(an-vround(an))*r*.5236f;vf k=sst(.030f,.018f,e)*sst(.66f,.68f,r)*sst(.84f,.82f,r);m=elige((id>5.5f)&(id<6.5f),mate(mix(rgb(.80f,.78f,.72f),rgb(.03f,.03f,.03f),k),.35f,.045f),m);}m=elige((id>6.5f)&(id<7.5f),mate(rgb(.35f,.03f,.02f),.3f,.05f),m);
     for(size_t i=0;i<a.size();i++){float b=40+2*i;vi q=(id>b-.5f)&(id<b+1.5f);if(any(q))m=elige(q,agM(p,n,a[i],id-b),m);}return m;}
 };

@@ -16,3 +16,9 @@ Los hechos de la voz ya estaban aprobados en `shots/qui-13-aguacate/verificacion
 | Dos bolsitas en la célula | esquema sin nombres: las fuentes no coinciden en cuál guarda la enzima y cuál los polifenoles |
 | Fuerte, Horeshim, Lerman | orden de Kahn 1975; nivel de los tubos y forma de cada fruta son esquema |
 | O₂, H⁺ y moléculas | tamaño exagerado para que se vean |
+
+## Revisión externa (1, sobre 36 cuadros fijos)
+
+Corregido: puño que rodea el tejolote, limón dentro de la mano, plástico visible con arrugas y orilla, O₂ que entra a la enzima antes del destello, gotas de la célula en verde pálido e iones H⁺ en celeste (el amarillo queda solo para la quinona), mitades que se abren sin tapar letreros, letreros de frente, la mano con el totopo sale antes del logo, pulpa machacada irregular, cuchara embarrada, «abajo: no llega» sobre lo verde y acercamiento al cobre más temprano.
+
+Límites: la enzima es la de uva; el café total de la mitad se dibujó a partir de una foto donde apenas empieza; el resplandor de la enzima es un recurso visual.
