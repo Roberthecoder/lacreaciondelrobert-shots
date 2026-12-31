@@ -31,15 +31,15 @@ Al terminar el piloto: PushNotification a Robert para que tome captura de su uso
 | 2027-01-14 | bio-12-antiveneno | listo, espera aprobación |
 | 2027-01-15 | amb-12-plantas-aire | listo, espera aprobación |
 | 2027-01-16 | cie-12-tronar-dedos | listo, espera aprobación |
-| 2027-01-16 | fun-33-moho-bano | en producción |
+| 2027-01-16 | fun-33-moho-bano | listo, espera aprobación (7.11 USD) |
 | 2027-01-17 | qui-12-palomitas | en producción |
-| 2027-01-18 | ia-12-lobo-nieve | en producción |
+| 2027-01-18 | ia-12-lobo-nieve | cabeza del lobo corregida, recalculando |
 | 2027-01-19 | fun-34-candida | listo, espera aprobación (6.85 USD) |
 | 2027-01-20 | bio-13-pcr | en producción |
 | 2027-01-20 | fun-35-unas | en producción |
 | 2027-01-21 | amb-13-tortugas-arena | en producción |
-| 2027-01-22 | cie-13-hervir-altura | pendiente |
-| 2027-01-23 | qui-13-aguacate | pendiente |
+| 2027-01-22 | cie-13-hervir-altura | en producción |
+| 2027-01-23 | qui-13-aguacate | en producción |
 | 2027-01-23 | fun-36-tempeh | pendiente |
 | 2027-01-24 | ia-13-tarea-chatgpt | pendiente |
 | 2027-01-25 | fun-37-micoproteina | pendiente |
