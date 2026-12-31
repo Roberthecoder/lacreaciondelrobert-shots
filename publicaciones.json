@@ -7296,5 +7296,72 @@
   "id": "v_inbox_file~v2.7725260966530762760",
   "nota": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increa); se usó el camino de siempre: TikTok todavía no aprueba la publicación directa: se mandó como BORRADOR a tu app. Ábrelo en TikTok, pega el texto (Sala, pestaña TikTok) y publícalo.",
   "borrador": true
+ },
+ {
+  "clave": "fes-12-fuegos-artificiales",
+  "red": "facebook",
+  "modo": "real",
+  "fecha": "2026-12-31T15:22:02Z",
+  "run": "52989561459",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "2082093585790467",
+  "url": "https://www.facebook.com/reel/2082093585790467",
+  "nota": "ready"
+ },
+ {
+  "clave": "fes-12-fuegos-artificiales",
+  "red": "instagram",
+  "modo": "real",
+  "fecha": "2026-12-31T15:22:55Z",
+  "run": "52989561459",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "17911264053671756",
+  "url": "https://www.instagram.com/reel/Dhnin9ViemP/"
+ },
+ {
+  "clave": "fes-12-fuegos-artificiales",
+  "red": "threads",
+  "modo": "real",
+  "fecha": "2026-12-31T15:24:40Z",
+  "run": "52989561459",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "17920049352570730",
+  "url": "https://www.threads.com/@lacreaciondelrobert/post/DhniwQRxtcl"
+ },
+ {
+  "clave": "fes-12-fuegos-artificiales",
+  "red": "youtube",
+  "modo": "real",
+  "fecha": "2026-12-31T15:25:39Z",
+  "run": "52989561459",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "F3nbFA6uTe0",
+  "url": "https://youtube.com/shorts/F3nbFA6uTe0",
+  "nota": "public"
+ },
+ {
+  "clave": "fes-12-fuegos-artificiales",
+  "red": "linkedin",
+  "modo": "real",
+  "fecha": "2026-12-31T15:25:41Z",
+  "run": "52989561459",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "urn:li:ugcPost:7544423645285134336",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544423645285134336/"
+ },
+ {
+  "clave": "fes-12-fuegos-artificiales",
+  "red": "tiktok",
+  "modo": "real",
+  "fecha": "2026-12-31T15:26:06Z",
+  "run": "52989561459",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": false,
+  "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
  }
 ]
