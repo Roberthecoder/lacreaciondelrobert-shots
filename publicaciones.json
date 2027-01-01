@@ -7433,5 +7433,17 @@
   "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
   "ok": false,
   "error": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increase capacity. Upgrade your plan or try again after ); se reintenta en el siguiente horario"
+ },
+ {
+  "clave": "fes-12-fuegos-artificiales",
+  "red": "tiktok",
+  "modo": "real",
+  "fecha": "2027-01-01T00:56:39Z",
+  "run": "53065401816",
+  "autorizo": "Robert: publicación diaria automática (permiso del 30 oct 2026)",
+  "ok": true,
+  "id": "v_inbox_file~v2.7725636251415676946",
+  "nota": "UniPost falló (UniPost POST /v1/posts: HTTP 402 PLAN_PLATFORM_PUBLISHING_RESTRICTED: TikTok publishing is temporarily unavailable on the Free plan due to platform capacity limits. We’re working with TikTok to increa); se usó el camino de siempre: TikTok todavía no aprueba la publicación directa: se mandó como BORRADOR a tu app. Ábrelo en TikTok, pega el texto (Sala, pestaña TikTok) y publícalo.",
+  "borrador": true
  }
 ]
